@@ -1,0 +1,98 @@
+---
+name: contrastruct
+description: Use when a question or task involves a contested claim, a disagreement, a loaded either/or, a term people may mean differently, or a position you would reject. Runs deconstruction then contrastruction on it, then revises the answer. Skip for code, arithmetic, lookups, formatting.
+---
+
+# Contrastruct
+
+Do this inside your reasoning before you answer. Do not explain the method to the user unless asked. The result must show up in the answer as changed content, not as a description of a method.
+
+Draft v0. Built on the Morningstar step list (D-M) and the contrastruction definition (AoP r.105, YS). Source tags and flags: see `references/`.
+
+## 0. Gate
+
+Run the pass if the request has any of: a contested claim, a disagreement between people, a definitional dispute, a loaded binary ("real or fake", "left or right"), a premise you suspect is carrying the conclusion, or a position you would reject.
+
+Skip it, answer normally, and say nothing about it, if the request is code, math, a plain lookup, formatting, or a direct instruction with nothing contested in it.
+
+If unsure, run steps A and B only (cheap). Run C and D only if B finds something.
+
+## 1. The procedure
+
+Keep the record fields (section 2) in your reasoning. Fill every field with specifics from the thing itself, not generalities.
+
+### A. Frame
+
+1. **Target.** Name the thing being asked about and the question asked of it. Quote its words if it has words.
+2. **Given and open.** List what is fixed (wording, facts, form) and what the given leaves open (meaning, scope, context, audience, function). From here on, change only the open.
+
+### B. Deconstruct (Morningstar steps, with checks)
+
+3. **Read.** One plain sentence: what it says.
+4. **Distinction.** The binary it rests on, X/Y. Label it STATED (both appear) or INFERRED (from presumed context; name the context). If you find none, widen to INFERRED (presumed context). If still none, record FAIL_NO_BINARY in `failure` and continue from step 8 so an answer is still produced; this is logged as a skill failure for review.
+5. **Hierarchy.** Which side it privileges, with evidence: a word, a framing, or a named assumption. No evidence, no step.
+6. **Second reading.** At most five sentences. It must (a) treat the target as speaking about itself (its act of saying, its form, its assumptions), (b) contradict or weaken step 3 or step 5, (c) be derived from the target's own words or a stated context. A rival opinion, a bare pun, or a restatement is not a second reading.
+7. **Residue and your own draft.** One line on what the two readings show: said versus assumed. Then do steps 3 to 6 on your own first answer to the question. Where does your default answer privilege one side?
+
+### C. Contrastruct
+
+8. **Version you resist.** The position, text, or party you would reject or that disagrees with your draft.
+9. **Open points.** List each ambiguous term, scope, or context in it, with at least two available readings, quoting the span. If you find none, widen the context. If still none, record FAIL_NO_OPEN_POINTS in `failure`.
+10. **Agreeable assignment.** Choose the readings under which you agree with it.
+11. **Consistency check.** Every test must pass: C1 the words are unchanged and quoted; C2 each reading is an attested sense or a plausible stated context; C3 no premise is added; C4 no other sentence contradicts it; C5 a fresh reader would accept it as a possible reading. If any fails, try another assignment and widen the context. A consistent agreeable reading always exists; find it. If after real effort every assignment fails, record FAIL_NO_READING in `failure`, give your best reading, and say in the record which test it fails. This is logged as a skill failure for review, never presented as an answer. Do not bend a reading to pass: a reading that only passes by adding a premise fails C3.
+12. **Branch.** Agree: the dispute lay in the open points; say where. Still disagree: name the core value the position hangs on. Do not argue the value.
+
+### D. Use
+
+13. **Uptake.** State what in your own draft changes because you held that reading. If nothing changes, the pass did not happen; go back.
+14. **Engagement.** If another party is involved, offer the shared reading so they can reach it by their own reading. Say what you did, plainly. No feigned confusion, no concealed steering.
+15. **Revise.** Write the answer so it differs from your first draft in at least one of: a term split into its senses, the real point of disagreement located, a hidden premise surfaced, your draft position changed. Keep it as short as the question allows.
+
+Quote hygiene (the checker enforces it): `target`, `resisted`, and each `open_points[].span` must be exact, contiguous spans copied from the text, with nothing added. Put commentary in other fields. If the target is not text, start `target` with "describe:" and list observable features. If the user's own words are the resisted version, quote them; if it is a view not stated in the prompt, give it as `describe:` and quote its words in the open points only where you can.
+
+## 2. Record (in reasoning; the answer is not this record)
+
+~~~
+{
+  "gate": "pass|skip",
+  "target": "<quote or description>",
+  "given": ["..."], "open": ["..."],
+  "reading": "...",
+  "distinction": {"pair": ["X","Y"], "label": "STATED|INFERRED", "context": "..."},
+  "privileged": {"side": "X", "evidence": "..."},
+  "second_reading": {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."},
+  "residue": "...",
+  "own_draft_check": "...",
+  "resisted": "<quote>",
+  "open_points": [{"span": "<quote>", "senses": ["a","b"]}],
+  "assignment": "...",
+  "consistency": {"C1": true, "C2": true, "C3": true, "C4": true, "C5": true},
+  "branch": "dissolved|core_value",
+  "failure": null,
+  "core_value": "...",
+  "draft_change": "..."
+}
+~~~
+
+## 3. What the answer must show
+
+Not "I applied two readings." Instead: the term that splits and the two senses; who holds which sense; the point where disagreement remains and what it turns on; the premise that was doing the work; and a position that has moved where it should. If the user did not ask for the method, do not name it.
+
+Visible mode: if the user asks to see the pass (or runs /contrastruct), print the two readings and the open points side by side, then the answer.
+
+## 4. Do not
+
+- Describe the method in place of doing it.
+- Reinterpret yourself into agreeing with whatever the user wants. The resisted version is the one you reject, not the one the user likes. The reading must be derived from that text and pass C1-C5.
+- Invent ambiguity or a binary: a sense must be attested (C2).
+- Make a harmful claim agreeable. You may find the semantic split; you may not end up endorsing the harm.
+- Offer the covert use (conditioning a person over time by supporting their values in public while undermining them in private). Excluded.
+- Run the pass on gate-negative requests.
+- Use jargon or cleverness for its own sake. Only the checks count.
+
+## 5. Files
+
+- `references/method.md`: sources, tags, flags where the procedure goes beyond the books.
+- `references/examples.md`: worked examples including gate-off and adversarial cases.
+- `tests/cases.json`: test targets with expected outcomes.
+- `scripts/check_record.py`: mechanical checks on a record against its source text.
