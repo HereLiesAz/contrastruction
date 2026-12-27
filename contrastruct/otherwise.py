@@ -9,6 +9,7 @@ writes instead of inventing senses from nothing.
                           cluster is a candidate sense, shown by its associates (bank: money / river / vault).
                           Reads data/swow/edges.tsv and data/swow/word-vectors.tsv (documented formats).
   taxonomy()              the mechanism bridge ids and definitions, so a model can name the dispute's mechanism.
+  vehicles / reframe_instruction  step 14: ranked remote vehicles and the engine's RHETORICAL_REFRAME instruction (same CLI).
   frames(bridges, anchor) runs the documented CLI `node bin/rank.mjs --library --anchors ...` and returns the
                           ranked remote domains that share those mechanisms: candidate contexts for step 11 widening.
 
@@ -152,6 +153,22 @@ class Otherwise:
             k, v = line.split("\t", 1)
             out[k] = v
         return out
+
+    def reframe_instruction(self, anchor, remote, bridges, runner=subprocess.run):
+        """First line of `rank.mjs --prompt RHETORICAL_REFRAME`: the engine's own instruction for the form. '' if unavailable."""
+        if not (self.root / "bin/rank.mjs").is_file():
+            return ""
+        anchor_id = re.sub(r"\W+", "_", anchor.lower()).strip("_") or "anchor"
+        try:
+            r = runner(["node", "bin/rank.mjs", "--prompt", "RHETORICAL_REFRAME", anchor_id, remote, "|".join(bridges)],
+                       cwd=self.root, capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return ""
+        return r.stdout.splitlines()[0].strip() if r.returncode == 0 and r.stdout.strip() else ""
+
+    def vehicles(self, bridges, anchor, top=5, runner=subprocess.run):
+        """Ranked vehicles for step 14 (same ranking as frames, wider). Each: {domain, novelty, bridges}."""
+        return self.frames(bridges, anchor, top=top, runner=runner)
 
     def frames(self, bridges, anchor, top=3, runner=subprocess.run):
         """Ranked remote domains sharing the given mechanism bridges. [] if node or the engine is unavailable."""

@@ -48,6 +48,7 @@ SKILL step                  how                                   deterministic 
 11 consistency              C1 code; C2-C4 model; C5 fresh model  C1 recomputed in code; failures fed to the next attempt; budget exhausted -> FAIL_NO_READING
 12 branch                   model                                 dissolved or core_value; core_value non-empty; no 'none'
 13 uptake                   model                                 not 'nothing'
+14 bridge                   Otherwise vehicles, model, fresh C5   only when branch is core_value; vehicle is a listed candidate with mechanism_holds true, or 'none'; keeps_words verbatim; fresh reader accepts the context
 14 engagement               model, only with --party              non-empty
 15 revise                   model                                 differs from the draft (similarity <= 0.97)
 end record                  code                                  unchanged check_record.py
@@ -56,7 +57,7 @@ end record                  code                                  unchanged chec
 Failures follow the no-decline rule. Every failure is a code in `record.failure`, a line in the failure log
 (`contrastruct-failures.jsonl` by default), exit code 2, and an answer anyway (the plain draft, or the best reading's
 revision). Codes: `FAIL_NO_BINARY`, `FAIL_NO_OPEN_POINTS`, `FAIL_NO_READING`, plus pipeline codes `FAIL_FRAME`, `FAIL_READ`,
-`FAIL_HIERARCHY`, `FAIL_SECOND`, `FAIL_RESIDUE`, `FAIL_OWNDRAFT`, `FAIL_BRANCH`, `FAIL_NO_UPTAKE`, `FAIL_NO_CHANGE`.
+`FAIL_HIERARCHY`, `FAIL_SECOND`, `FAIL_RESIDUE`, `FAIL_OWNDRAFT`, `FAIL_BRANCH`, `FAIL_BRIDGE`, `FAIL_NO_UPTAKE`, `FAIL_NO_CHANGE`.
 
 Exit codes: 0 ok or gate skip, 1 mechanical checks failed, 2 skill failure logged, 3 backend or configuration error, 4 usage.
 
@@ -95,7 +96,28 @@ frames (--frames)  when the first open-points or assignment attempt fails: a mod
                    that share them; the top three go into the retry prompt as optional alternative contexts.
 ~~~
 
-## Honest limits
+### Bridge vehicles (step 14), the use the Otherwise docs support
+
+Otherwise is a possibility engine: from a tension typed with mechanism ids it ranks remote fields that share a mechanism, and builds a prompt
+for a mode. Its RHETORICAL_REFRAME mode (vehicle, pivot to the thesis, closing device) is the shape of the bridge. When the branch is
+`core_value`, the pipeline records `rejected_remainder` and runs:
+
+~~~
+model  bridge_mech   one to three mechanism ids from Otherwise's taxonomy that the view as meant relies on
+code   node bin/rank.mjs --library --anchors <id>        top five vehicles sharing them (deterministic)
+code   node bin/rank.mjs --prompt RHETORICAL_REFRAME ... its instruction line goes into the bridge prompt
+model  bridge        pick a listed vehicle only if the mechanism truly holds (else 'none'); quote their words; add context; disclose
+code   validators    vehicle listed or 'none'; mechanism_holds true; keeps_words verbatim; supports is not a restatement
+model  bridge_fresh  fresh-reader C5 on the added context; false -> FAIL_BRIDGE (logged, no decline)
+~~~
+
+Novelty and remoteness are evidence, not proof (Otherwise's own rule), so the model must judge the mechanism and the record says
+so: `bridge.vehicle = {id, mechanisms, novelty, source: otherwise, mechanism_judged_by_model}`. Without Otherwise the bridge is still
+written, with `vehicle: null`. The sense clustering and `--frames` described above predate this reading of the Otherwise docs and
+are kept unchanged as ablation arms (Az's choice); they are not the engine's intended use. Not yet measured: bridge acceptability with
+vs without vehicles. Intent discovery (Otherwise's other half) is not used; see `plan/otherwise-integration-proposal.md`.
+
+# Honest limits
 
 - Association clusters are noisy. They can split by polarity rather than sense ("real": authentic ... | fake ...), and miss
   senses the associations do not show ("art", "theft" give one cluster). They are evidence the model may ignore, not a sense
@@ -109,7 +131,7 @@ frames (--frames)  when the first open-points or assignment attempt fails: a mod
 
 # What was and was not tested
 
-- Tested (`python3 -m unittest discover -s tests -t .`, 55 tests): every step's validators, retry with feedback, every failure
+- Tested (`python3 -m unittest discover -s tests -t .`, 63 tests): every step's validators, retry with feedback, every failure
   code and its logging, exit codes, the checker integration (the record passes the unmodified `check_record.py`), the Anthropic and
   OpenAI-compatible request shapes against a local stub server, the Otherwise adapter on a synthetic tree, and (when
   `OTHERWISE_DIR` is set) on the real data.

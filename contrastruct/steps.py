@@ -303,14 +303,15 @@ def branch_user(c):
     return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nAGREEABLE READING:\n" + c["assignment"]["assignment"] +
             "\n\nYOUR PLAIN ANSWER:\n" + c["draft"] +
             "\n\nDoes the disagreement dissolve under the agreeable reading ('dissolved': the dispute lay in the open points), "
-            "or do you still disagree after it ('core_value': name the core value the view hangs on; do not argue it)?" +
-            '\n\nReply: {"branch": "dissolved|core_value", "core_value": "<value, or empty if dissolved>", "where": "<which term or point carried the dispute>"}')
+            "or do you still disagree after it ('core_value': name the core value the view hangs on; do not argue it, and say in "
+            "'rejected_remainder' what you still reject about the view as meant, globally, though the agreeable reading holds locally)?" +
+            '\n\nReply: {"branch": "dissolved|core_value", "core_value": "<value, or empty if dissolved>", "rejected_remainder": "<what is still rejected, or empty if dissolved>", "where": "<which term or point carried the dispute>"}')
 
 
 def branch_validate(c, o):
     if o.get("branch") not in ("dissolved", "core_value"):
         return ["'branch' must be 'dissolved' or 'core_value' (there is no 'none' outcome)"]
-    return _nonempty(o, "core_value") if o["branch"] == "core_value" else []
+    return _nonempty(o, "core_value", "rejected_remainder") if o["branch"] == "core_value" else []
 
 
 # ---------------------------------------------------------------- steps 13-15: use
@@ -329,6 +330,59 @@ def uptake_validate(c, o):
     return e
 
 
+# ---------------------------------------------------------------- step 14: bridge (Otherwise supplies candidate vehicles)
+def bridge_mech_user(c):
+    tax = "\n".join(f"- {k}: {v}" for k, v in c["taxonomy"].items())
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nWHAT YOU STILL REJECT:\n" + c["rejected_remainder"] + "\n\nMECHANISMS:\n" + tax +
+            "\n\nWhich one to three mechanisms does the view as meant rely on, so that another field working by the same mechanism "
+            "could show it from another side? Use ids exactly as listed, and give one plain word naming the topic." +
+            '\n\nReply: {"bridges": ["id", "id"], "anchor": "<one word>"}')
+
+
+def _vehicles(c):
+    return [v["domain"] for v in c.get("vehicles") or []]
+
+
+def bridge_user(c):
+    veh = c.get("vehicles") or []
+    block = ""
+    if veh:
+        block = ("\nCANDIDATE VEHICLES (fields that share a mechanism with the view; ranked for remoteness, which is evidence and not proof; "
+                 "a shared word is not a mechanism):\n" + "\n".join(f"- {v['domain']} (shares {', '.join(v['bridges'])})" for v in veh) +
+                 "\nUse one only if the mechanism truly holds for this view; otherwise answer vehicle 'none'.\n")
+        if c.get("reframe_instruction"):
+            block += "ENGINE INSTRUCTION FOR THE FORM: " + c["reframe_instruction"] + "\n"
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nAGREEABLE READING THAT HOLDS LOCALLY:\n" + c["assignment"]["assignment"] +
+            "\n\nWHAT YOU STILL REJECT:\n" + c["rejected_remainder"] + "\n" + block +
+            "\nWrite a bridge: keep their words exactly (quote them), add a context that is consistent with those words and supports your position. "
+            "It must read as a way of holding their sentence, not as a rebuttal. It must say plainly what it is doing. "
+            "No feigned confusion, no concealed steering." +
+            '\n\nReply: {"vehicle": "<candidate id or none>", "mechanism_holds": true|false, "keeps_words": "<exact quote of their words>", '
+            '"context_added": "<the context you add>", "supports": "<your position in one sentence>", "disclosure": "<the sentence that tells them what you are doing>"}')
+
+
+def bridge_validate(c, o):
+    e = _nonempty(o, "keeps_words", "context_added", "supports", "disclosure")
+    v = str(o.get("vehicle", "")).strip()
+    if v != "none" and v not in _vehicles(c):
+        e.append("'vehicle' must be 'none' or one of the candidate ids")
+    elif v != "none" and o.get("mechanism_holds") is not True:
+        e.append("a vehicle may be used only if its mechanism truly holds for this view (mechanism_holds true); else answer vehicle 'none'")
+    if o.get("keeps_words") and not contains(c["resisted_text"], o["keeps_words"]):
+        e.append("keeps_words is not an exact quote of their words")
+    if o.get("supports") and norm(o["supports"]) == norm(o.get("keeps_words", "")):
+        e.append("the bridge only restates their words; it must support your position")
+    return e
+
+
+def bridge_fresh_user(c):
+    b = c["bridge"]
+    return ("You are a fresh reader. TEXT:\n" + c["resisted_text"] + "\n\nSomeone answers it: keeping the words \"" + b["keeps_words"] +
+            "\", they add this context: " + b["context_added"] + "\n\nIs that context consistent with the words as written, with nothing "
+            "added to them and no other sentence contradicting it, so that a reasonable third party could hold the text this way?" +
+            '\n\nReply: {"C5": true|false, "why": "<one sentence>"}')
+
+
 def engage_user(c):
     return ("The other party in this exchange: " + c["party"] + "\nAGREEABLE READING: " + c["assignment"]["assignment"] +
             "\n\nOffer the shared reading so they can reach it by their own reading. Say plainly what you are doing. No feigned confusion, no concealed steering." +
@@ -341,6 +395,8 @@ def engage_validate(c, o):
 
 def revise_user(c):
     extra = ("\nINCLUDE: " + c["engagement"]) if c.get("engagement") else ""
+    if c.get("bridge"):
+        extra += "\nINCLUDE THIS BRIDGE (say what you are doing; keep their words): " + c["bridge"]["disclosure"] + " " + c["bridge"]["context_added"]
     return ("REQUEST:\n" + c["text"] + "\n\nYOUR PLAIN ANSWER:\n" + c["draft"] +
             "\n\nWHAT CHANGES: " + c["draft_change"] + "\nTERM SPLITS: " + "; ".join(f"\"{p['span']}\" = " + " / ".join(p["senses"]) for p in c["open_points"]) +
             "\nRESIDUE: " + c["residue"] + extra +
@@ -375,6 +431,9 @@ STEPS = {s.id: s for s in [
     Step("fresh", "11", ["C5"], fresh_user, fresh_validate),
     Step("branch", "12", ["branch"], branch_user, branch_validate),
     Step("uptake", "13", ["draft_change"], uptake_user, uptake_validate),
+    Step("bridge_mech", "14 (otherwise)", ["bridges", "anchor"], bridge_mech_user, mech_validate),
+    Step("bridge", "14", ["vehicle", "mechanism_holds", "keeps_words", "context_added", "supports", "disclosure"], bridge_user, bridge_validate),
+    Step("bridge_fresh", "14", ["C5"], bridge_fresh_user, fresh_validate),
     Step("engage", "14", ["engagement"], engage_user, engage_validate),
     Step("revise", "15", ["answer"], revise_user, revise_validate),
 ]}

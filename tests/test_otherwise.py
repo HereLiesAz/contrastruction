@@ -57,6 +57,19 @@ class Adapter(unittest.TestCase):
         self.assertNotIn("bogus", seen["input"])
         self.assertEqual([f["domain"] for f in fr], ["coral_bleaching", "bonsai"])
 
+    def test_vehicles_and_reframe_instruction_use_documented_flags(self):
+        seen = []
+
+        def fake(cmd, **kw):
+            seen.append(cmd)
+            out = ("asset\tcoral_bleaching\t1.7\t0\tboundary\t\n" if "--library" in cmd
+                   else "Reframe in three sentences.\nAnchor: asset\n")
+            return subprocess.CompletedProcess(cmd, 0, out, "")
+
+        self.assertEqual(self.ow.vehicles(["boundary"], "Asset", top=5, runner=fake)[0]["domain"], "coral_bleaching")
+        self.assertEqual(self.ow.reframe_instruction("Asset", "coral_bleaching", ["boundary"], runner=fake), "Reframe in three sentences.")
+        self.assertEqual(seen[1], ["node", "bin/rank.mjs", "--prompt", "RHETORICAL_REFRAME", "asset", "coral_bleaching", "boundary"])
+
     def test_frames_degrades_to_empty(self):
         def boom(cmd, **kw):
             raise FileNotFoundError("node")

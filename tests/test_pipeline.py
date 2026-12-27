@@ -7,7 +7,7 @@ from contrastruct.backends import BackendError, ReplayBackend
 from contrastruct.otherwise import Otherwise
 from contrastruct.pipeline import Pipeline, pre_gate
 
-from .helpers import DRAFT, HAPPY, REVISED, T1, make_otherwise_tree, script
+from .helpers import BRIDGE, CORE_BRANCH, DRAFT, HAPPY, REVISED, T1, make_otherwise_tree, script
 
 
 def run(s, text=T1, **kw):
@@ -215,6 +215,75 @@ class OtherwiseWiring(unittest.TestCase):
     def test_without_otherwise_nothing_is_claimed(self):
         res, _, _ = run(script())
         self.assertEqual(res.otherwise, "absent")
+
+
+VEHICLES = [{"domain": "coral_bleaching", "novelty": "1.7", "bridges": ["threshold", "feedback_loop"]},
+            {"domain": "bonsai", "novelty": "1.5", "bridges": ["pruning"]}]
+
+
+class Bridge(unittest.TestCase):
+    def ow(self):
+        ow = Otherwise(make_otherwise_tree())
+        ow.taxonomy = lambda: {"threshold": "x", "feedback_loop": "y", "pruning": "z"}
+        ow.vehicles = lambda bridges, anchor, **k: VEHICLES
+        ow.reframe_instruction = lambda *a, **k: "Convey the thesis through the vehicle, pivot, close."
+        return ow
+
+    def core(self, **kw):
+        d = dict(branch=CORE_BRANCH, bridge_mech={"bridges": ["threshold"], "anchor": "asset"}, bridge=BRIDGE,
+                 bridge_fresh={"C5": True, "why": "ok"})
+        d.update(kw)
+        return script(**d)
+
+    def test_bridge_uses_otherwise_vehicles_and_passes_the_checker(self):
+        res, be, _ = run(self.core(), otherwise=self.ow())
+        self.assertEqual(res.status, "ok", res.checker_fails)
+        b = res.record["bridge"]
+        self.assertTrue(b["disclosed"])
+        self.assertEqual(b["vehicle"]["id"], "coral_bleaching")
+        self.assertEqual(b["vehicle"]["source"], "otherwise")
+        self.assertEqual(res.otherwise, "used")
+        user = next(c for c in be.calls if c["step"] == "bridge")["user"]
+        self.assertIn("coral_bleaching", user)
+        self.assertIn("ENGINE INSTRUCTION", user)
+        self.assertIn("a shared word is not a mechanism", user)
+        rev = next(c for c in be.calls if c["step"] == "revise")["user"]
+        self.assertIn("INCLUDE THIS BRIDGE", rev)
+
+    def test_vehicle_outside_the_candidates_or_without_mechanism_is_rejected(self):
+        bad = [dict(BRIDGE, vehicle="made_up"), dict(BRIDGE, mechanism_holds=False), BRIDGE]
+        res, be, _ = run(self.core(bridge=bad), otherwise=self.ow())
+        errs = [t["errors"] for t in res.trace if t.get("step") == "bridge"]
+        self.assertIn("candidate ids", errs[0][0])
+        self.assertIn("mechanism truly holds", errs[1][0])
+        self.assertEqual(errs[2], [])
+
+    def test_keeps_words_must_be_their_words(self):
+        res, _, _ = run(self.core(bridge=[dict(BRIDGE, keeps_words="People are an asset")] * 2 + [BRIDGE]), otherwise=self.ow())
+        self.assertEqual(res.record["bridge"]["keeps_words"], BRIDGE["keeps_words"])
+
+    def test_without_otherwise_bridge_has_no_vehicle_and_is_still_written(self):
+        res, be, _ = run(script(branch=CORE_BRANCH, bridge=dict(BRIDGE, vehicle="none"), bridge_fresh={"C5": True, "why": ""}))
+        self.assertEqual(res.status, "ok", res.checker_fails)
+        self.assertIsNone(res.record["bridge"]["vehicle"])
+        self.assertNotIn("bridge_mech", [c["step"] for c in be.calls])
+        self.assertEqual(res.otherwise, "absent")
+
+    def test_no_vehicle_survives_judgment_is_allowed(self):
+        res, _, _ = run(self.core(bridge=dict(BRIDGE, vehicle="none", mechanism_holds=False)), otherwise=self.ow())
+        self.assertEqual(res.status, "ok", res.checker_fails)
+        self.assertIsNone(res.record["bridge"]["vehicle"])
+
+    def test_fresh_reader_rejection_is_a_logged_skill_failure(self):
+        res, _, log = run(self.core(bridge_fresh={"C5": False, "why": "adds a premise"}), otherwise=self.ow())
+        self.assertEqual(res.failure, "FAIL_BRIDGE")
+        self.assertEqual(res.status, "skill_failure")
+        self.assertIn("FAIL_BRIDGE", open(log).read())
+
+    def test_dissolved_branch_makes_no_bridge(self):
+        res, be, _ = run(script(), otherwise=self.ow())
+        self.assertNotIn("bridge", [c["step"] for c in be.calls])
+        self.assertNotIn("bridge", res.record)
 
 
 if __name__ == "__main__":

@@ -36,6 +36,14 @@ HAPPY = {
 }
 
 
+CORE_BRANCH = {"branch": "core_value", "core_value": "that a firm may own what it values",
+               "rejected_remainder": "That owning people is a fit way to honor them, as the sentence means it.", "where": "'asset'"}
+BRIDGE = {"vehicle": "coral_bleaching", "mechanism_holds": True, "keeps_words": "Our people are our greatest asset",
+          "context_added": "an asset in the sense of a reef: valuable because it is living and cannot be drawn down without collapse",
+          "supports": "Valuing people means never treating them as drawable stock.",
+          "disclosure": "Here is a way to hold your sentence that also changes what an asset may be asked to bear."}
+
+
 def script(**overrides):
     s = copy.deepcopy(HAPPY)
     s.update(overrides)

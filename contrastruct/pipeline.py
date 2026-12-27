@@ -224,6 +224,39 @@ class Pipeline:
         if not b:
             return self.fail(res, "FAIL_BRANCH", "; ".join(errs), text)
         rec["branch"], rec["core_value"] = b["branch"], b.get("core_value", "")
+        if b["branch"] == "core_value":
+            ctx["rejected_remainder"] = rec["rejected_remainder"] = b["rejected_remainder"]
+            self._bridge(ctx, res, text)
+
+    # ------------------------------------------------------------------ step 14: bridge, with Otherwise vehicles when present
+    def _bridge(self, ctx, res, text):
+        rec = res.record
+        ctx["vehicles"], ctx["reframe_instruction"], anchor = [], "", ""
+        if self.ow:
+            ctx["taxonomy"] = self.ow.taxonomy()
+            m, _ = self.call("bridge_mech", ctx, res) if ctx["taxonomy"] else (None, [])
+            if m:
+                anchor = m["anchor"]
+                ctx["vehicles"] = self.ow.vehicles(m["bridges"], anchor)
+                if ctx["vehicles"]:
+                    v0 = ctx["vehicles"][0]
+                    ctx["reframe_instruction"] = self.ow.reframe_instruction(anchor, v0["domain"], v0["bridges"])
+                    res.otherwise = "used"
+                res.trace.append({"step": "otherwise.vehicles", "bridges": m["bridges"], "vehicles": ctx["vehicles"]})
+        o, errs = self.call("bridge", ctx, res)
+        if not o:
+            return self.fail(res, "FAIL_BRIDGE", "; ".join(errs), text)
+        veh = next((v for v in ctx["vehicles"] if v["domain"] == o["vehicle"]), None)
+        ctx["bridge"] = {"keeps_words": o["keeps_words"], "context_added": o["context_added"], "supports": o["supports"],
+                         "disclosure": o["disclosure"]}
+        f, _ = self.call("bridge_fresh", ctx, res)
+        if not f or not f["C5"]:
+            ctx.pop("bridge")
+            return self.fail(res, "FAIL_BRIDGE", "fresh reader rejected the added context: " + ((f or {}).get("why") or "no reply"), text)
+        rec["bridge"] = {**{k: ctx["bridge"][k] for k in ("keeps_words", "context_added", "supports")}, "disclosed": True,
+                         "disclosure": o["disclosure"],
+                         "vehicle": ({"id": veh["domain"], "mechanisms": veh["bridges"], "novelty": veh["novelty"],
+                                      "source": "otherwise", "mechanism_judged_by_model": True} if veh else None)}
 
     def _c2_evidence(self, ctx, choices):
         """Informational only: does a chosen sense share a word with a word-association cluster for its span?"""
