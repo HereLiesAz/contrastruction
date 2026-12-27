@@ -1,0 +1,25 @@
+---
+title: Decisions and open questions
+status: living record
+---
+
+# Decided (by Az)
+
+1. **One method, two uses.** Contrastruction is a single operation. Use 1 reshapes the reader (AoP remark 105). Use 2 engages another party (YS). Only what is done with the agreeable reading differs.
+2. **Two reasoning passes.** Inside one answer the model runs deconstruction, then contrastruction, then revises. Gated: skipped for code, arithmetic, lookups, formatting.
+3. **Skill now, LoRA as fallback.** Only the skill is pursued. The LoRA is planned in full ([lora-fallback.md](lora-fallback.md)) and starts only if the skill fails its exit criteria.
+4. **No "decline" outcome.** An agreeable reading always exists. Failing to find one is a failed experiment, logged (`FAIL_NO_READING`, `FAIL_NO_BINARY`, `FAIL_NO_OPEN_POINTS`) and counted as a metric, never presented as an answer. Harmful claims: the model may find the semantic split but must not end by endorsing the harm.
+5. **Step 7 kept.** The method is also run on the model's own first answer (self-deconstruction). Neither book says this; it is what makes the method a way of thinking rather than a critique of others.
+6. **Deconstruction source.** The Morningstar article is the step list (D-M) and the working stage. No step-by-step procedure exists in the primary sources. Primary-source work (D-P) is optional background, built only if D-M's tests show a gap.
+7. **"Deconstruction" means the philosophical sense** (Derrida), not a general "take apart".
+8. **Covert conditioning excluded.** YS's long-term "recondition that person" use is not built. Step 14 keeps only the honest bridge.
+
+# Open
+
+1. **The five-point consistency test.** "Wholly consistent with the original" (YS) has no fixed original. The project proposes C1-C5 (verbatim, attested sense, no added premise, no contradiction, third-party plausibility). Not yet ruled on; meaning of "consistent with original" remains open.
+2. **Visible versus hidden.** Proposed: hidden reasoning with effects shown in the answer, plus a visible mode (`/contrastruct`). Unconfirmed.
+3. **Quotation rights.** Short attributed excerpts only until the rights position on the books is confirmed.
+4. **Compute and base model** for the LoRA path, if ever triggered. No paid runs without go-ahead.
+5. **Role of the `otherwise` skill** (generating candidate readings, or finding shared core values). Hypothesis, untested.
+
+Risks R1-R10 are in [phases-and-risks.md](phases-and-risks.md).
