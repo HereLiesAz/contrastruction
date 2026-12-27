@@ -1,6 +1,6 @@
 ---
 title: What contrastruct can borrow from Otherwise's way of working
-status: design note v2 (holistic reading added), nothing implemented beyond PR 5
+status: design note v3 (holistic reading, text graph), nothing implemented beyond PR 5
 ---
 
 Otherwise is not a dependency here. This note takes its habits, not its data. Otherwise's habit: put the structure in typed data,
@@ -77,6 +77,89 @@ distinct occurrences, whether a seeded contradiction is caught, how many calls a
 revised answer cites passages. Run the current pipeline on all five first, as the baseline; it is expected to fail 3 and up for reasons
 1 to 4 above. That baseline is what justifies the rewrite.
 
+# 0.2 Candidate step G: a graph and vectors of the whole text
+
+Idea (Az): build, automatically, a graph and vector index of the entire input before any reading. Assessment: worth building as an
+**evidence generator that says where to look**, not as a judge of what anything means. It is the nearest thing in our setting to what
+Otherwise does for concepts: ranked, deterministic, local evidence that a model may use or ignore, with every score recorded.
+
+## Nodes and edges
+
+~~~text
+PASSAGE      a sentence or paragraph, with offsets (code splits on sentence and blank-line boundaries)
+OCCURRENCE   one content-word token with its offset, its lemma, and a window of surrounding words
+TERM         a lemma; owns its occurrences
+CLUSTER      a group of one term's occurrences whose contexts embed close together: a candidate sense
+CLAIM        a passage that asserts something (heuristic: declarative, not a question or quote), kept as a node so edges can attach
+
+REPEATS      occurrence - occurrence, same lemma                          deterministic
+SAME_USE     occurrence - occurrence, context cosine >= t                 embedding
+SHIFT        occurrence - occurrence, same lemma, context cosine < t      embedding, a candidate sense change
+NEAR         passage - passage, cosine of passage vectors                 embedding; also text distance as a separate column
+CONTRASTS    passage - passage, adjacent with a discourse cue (but, however, yet, although, nevertheless)   deterministic, lexical
+SUPPORTS     passage - passage, cue (because, therefore, so, since)       deterministic, lexical; not a proof of dependence
+CANDIDATE_CONFLICT  claim - claim, NEAR and negation or antonym mismatch, or an NLI cross-encoder score   a candidate for a model to judge, never a verdict
+~~~
+
+## What the vectors give
+
+- **Sense clustering across occurrences.** Embed each occurrence's window, cluster per term (seeded agglomerative, one threshold).
+  This is the same kind of evidence as PR 5's SWOW clustering but from the text's own usage, not from general word associations, and it
+  covers every term in the text rather than a dictionary's. It feeds the term-to-sense table (section 0.1) as an initial grouping that the
+  model confirms or splits.
+- **Where to look.** For the target claim or the agreeable assignment, rank passages by NEAR and CONTRASTS, so the whole-text pass and
+  C4 see the passages most likely to bear on it first, in a digest, instead of the whole text re-sent at every step. This also cuts cost.
+- **Contradiction candidates.** Top-k claim pairs by CANDIDATE_CONFLICT, shown to the C4 call.
+- **Reconcile check.** Code compares the model's assignment to the clusters: same cluster but different senses assigned, or one sense
+  assigned across a SHIFT, is flagged for the whole-text call. A flag is a question, not an error.
+
+## What it cannot do
+
+It finds where to look, not what a passage means. A context window embeds the topic of the window, so clusters often follow topic or
+sentiment, not sense (the polarity problem already seen with SWOW clusters). Subtle shifts (asset as valuable versus as property,
+both within one business paragraph) may not separate at all. Irony, quotation, and a sense carried by one distant sentence are
+invisible. A high similarity between two claims is not a contradiction, and a contradiction can sit between low-similarity
+passages. An agreeable reading is by definition a re-reading that the surface evidence does not favour, so evidence that follows the
+surface reading is no guide to which reading to choose. Treat every edge as a question for the model.
+
+## How to build it with local, deterministic tools
+
+- Stdlib baseline, no dependencies: split, tokenise, lemma by suffix rules, TF-IDF vectors of windows, cosine, seeded agglomerative
+  clustering, discourse-cue edges. Fully deterministic. Weak on sense, fine for repeats, cue edges and retrieval.
+- Optional extra: a local sentence-embedding model (MiniLM-class, the family Otherwise's own vectors use), pinned by model hash, CPU only,
+  vectors rounded before comparing and ties broken by id so a run is reproducible. Optional NLI cross-encoder for conflict candidates.
+  Declared as an optional dependency, as Otherwise's data is; absent means the lexical baseline and a record that it was used.
+- No model call per node. The language model is called only on the digest: a small number of calls, not one per occurrence.
+
+## Otherwise-style ranked evidence
+
+One formula per edge type, printed with its inputs, ties by id, unknown counted as nothing. For example a SHIFT candidate is ranked by
+lemma frequency in the text, 1 - context cosine, and distance in the text; a conflict candidate by NEAR cosine, negation or NLI score, and
+claim centrality. The record keeps the rank, the inputs and the verdict the model gave, so each edge can be audited and the formula tuned
+against fixtures. As with Otherwise's novelty, a score is evidence, not proof.
+
+## Testable fixture plan
+
+Reuse the five length fixtures (section 0.1) and add gold labels by hand:
+
+1. Planted term with two senses across paragraphs: gold sense for each occurrence. Metric: cluster agreement with gold (adjusted Rand
+   index) for lexical and for embedding builds; the lexical build is the baseline to beat.
+2. Planted topic shift with no sense shift (should not split) and planted sense shift with no topic shift (hard case). Metric: false split
+   rate and miss rate.
+3. Planted late contradiction of an early agreeable reading, plus decoys (similar but consistent claims). Metric: recall of the true pair
+   in the top 5 candidates, and how many decoys outrank it.
+4. Whole-text pass with and without the digest on the same fixtures: seeded-contradiction catch rate, calls, tokens, and
+   `FAIL_*` rate.
+5. Determinism: the same text twice gives byte-identical graphs; a different machine gives the same rounded values.
+Decision rule, set before running: keep an edge type only if it beats the baseline on its fixture; drop the rest.
+
+## Recommendation on G
+
+Yes, as an evidence layer, built in this order: typed record with occurrence ids (G's nodes are that table), then the stdlib graph
+(repeats, cue edges, lexical retrieval) and its fixtures, then the optional embedding and NLI extras only if the stdlib build leaves
+measurable gaps. It sits before the global pass and feeds the reading-state record. It does not replace the model's judgments and does
+not make Otherwise a dependency.
+
 # 1. Patterns worth borrowing
 
 | Otherwise does | Contrastruct today | Proposal |
@@ -147,8 +230,9 @@ licence to read first; Otherwise ships WordNet only for its mechanism terms, so 
 0. First, before any of the below: write the five length fixtures and run the current pipeline on them (a test, not a rewrite). It
    tells us how far from holistic the pipeline actually is.
 1. Keep PR 5 as an optional adapter. It is isolated (no Otherwise means `vehicle: null`), tested, and the vehicles are a bonus, not a premise.
-2. Do next: the typed record and loader (section 2), with occurrence ids and offsets and a term-to-sense table, with closed lists for kinds of open point and core value. Smallest change, makes
+2. Do next (first card option): the typed record and loader (section 2), with occurrence ids and offsets and a term-to-sense table, with closed lists for kinds of open point and core value. Smallest change, makes
    the rest possible, no prompt rewrite.
-3. Then: two-pass reading (section 0.1), with enumerate-judge-rank (section 3) applied per passage, behind a flag, compared against the current loop on `cases.json` for failure rate and agreement.
-4. Defer: sense inventory, per-step judge model, golden records (cheap, do alongside 2).
-5. Not borrowing: history and vote-weighted selection (no repeated-use setting here) and the intent planner's multi-turn votes (the pipeline is one turn).
+3. Then: the text graph, stdlib first (section 0.2), judged on its fixtures.
+4. Then: two-pass reading (section 0.1), with enumerate-judge-rank (section 3) applied per passage, behind a flag, compared against the current loop on `cases.json` for failure rate and agreement.
+5. Defer: sense inventory, per-step judge model, golden records (cheap, do alongside 2).
+6. Not borrowing: history and vote-weighted selection (no repeated-use setting here) and the intent planner's multi-turn votes (the pipeline is one turn).
