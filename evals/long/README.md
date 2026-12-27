@@ -64,3 +64,13 @@ f7_real_derrida_center    a 100-word excerpt of Derrida, "Structure, Sign, and P
 
 The text-graph step (step 3) is to be tested on f6 and f7 as well: for f7, the two senses of "center" in one 100-word passage are the
 hard case of sense clustering (shared topic, different sense).
+
+## Text graph evaluation (step 3)
+
+~~~
+python3 -m evals.long.graph_eval --grid --out evals/long/graph-eval.json
+~~~
+
+Applies the decision rule in `graph_eval.py` and records the result and the parameter grid. Outcome: lexical sense clustering and
+negation-based conflict scoring did not beat their baselines and are off by default (`textgraph.build(..., experimental=True)` still
+computes them); similarity retrieval did and is `textgraph.nearest()`. See `docs/programmatic-lessons.md`, "Result of the stdlib build".

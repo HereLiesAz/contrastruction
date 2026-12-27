@@ -160,6 +160,32 @@ Reuse the five length fixtures (section 0.1) and add gold labels by hand:
 5. Determinism: the same text twice gives byte-identical graphs; a different machine gives the same rounded values.
 Decision rule, set before running: keep an edge type only if it beats the baseline on its fixture; drop the rest.
 
+## Result of the stdlib build (step 3, `contrastruct/textgraph.py`, `evals/long/graph_eval.py`)
+
+Decision rule applied as written above. Numbers are in `evals/long/graph-eval.json` (default parameters plus a grid); `tests/test_textgraph.py`
+pins the verdicts.
+
+~~~
+sense clusters (context windows, TF-IDF, average link)   DROPPED from the default build. Mean ARI over the four multi-sense terms
+                                                         (bank; asset and charge in f5; center in Derrida) is 0.05 at the default and
+                                                         at most 0.07 on the grid where no single-sense term is falsely split. The one
+                                                         setting that reaches 0.36 (window 15, t 0.1) falsely splits the one-sense
+                                                         "asset" paragraph twice. On the real Derrida passage, ARI is about 0.
+conflict scoring (negation parity x similarity)          DROPPED. It ties similarity alone on f4 (both rank 1 of 51) and misses the
+                                                         f5 pair entirely, whose claims both carry two negations, so parity does not differ.
+sentence retrieval (NEAR, TF-IDF cosine)                 KEPT, as `textgraph.nearest()`. From each claim, the paired claim ranks
+                                                         1 and 1 of 28 sentences (f4) and 3 and 2 of 40 (f5), against a random expectation of 14 and 20.
+cue edges (CONTRASTS, SUPPORTS)                          KEPT as lexical facts, unevaluated (no gold), not used in any digest.
+occurrence list with offsets                             KEPT (deterministic; matches gold on every fixture).
+~~~
+
+Caveats that matter: eight fixtures, mostly written by the same hand that wrote the method, so the paired claims share words
+("vote", "without asking") and retrieval by shared words is flattering; a real text will be harder. Any threshold tuned on these is tuned on the
+test set (the grid is printed so this is visible). Nothing here shows embeddings would do better on senses; they are not tried and
+should not be built until a held-out text shows the stdlib gap matters. What the result supports: use similarity retrieval to
+build the digest for the whole-text consistency call (step 4), and leave sense identity to the model with the typed record
+(step 2) as the place it is stored and checked. The determinism of the build is tested across hash seeds.
+
 ## Recommendation on G
 
 Yes, as an evidence layer, built in this order: typed record with occurrence ids (G's nodes are that table), then the stdlib graph
