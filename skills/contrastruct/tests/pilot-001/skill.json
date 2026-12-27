@@ -1,0 +1,591 @@
+[
+ {
+  "id": "R1",
+  "record": {
+   "gate": "pass",
+   "target": "John F. Kennedy was not a homosexual.",
+   "given": [
+    "the wording of the sentence",
+    "it is a negation about a named historical person"
+   ],
+   "open": [
+    "what 'a homosexual' covers (identity, conduct, attraction)",
+    "what kind of evidence 'not' rests on",
+    "why the sentence is said at all"
+   ],
+   "reading": "It denies that Kennedy belonged to the category 'homosexual'.",
+   "distinction": {
+    "pair": [
+     "homosexual",
+     "heterosexual"
+    ],
+    "label": "INFERRED",
+    "context": "Only one pole is named; the denial presumes the opposite pole as the default category a person falls into."
+   },
+   "privileged": {
+    "side": "heterosexual",
+    "evidence": "The sentence defines by negation ('not a') and treats the named pole as something to be denied; the unnamed pole needs no mention."
+   },
+   "second_reading": {
+    "text": "A denial is only made where an accusation is imaginable. By saying 'not', the sentence brings the category into the conversation and shows the suspicion it answers. The noun form 'a homosexual' treats a person as a kind of thing, which is an assumption of the sentence's grammar, not a finding about Kennedy. So the sentence is partly about its own need to be said.",
+    "self_reference": "its act of denying and its noun-with-article form",
+    "undermines": "hierarchy",
+    "derivation": "From 'not' (the act of denial) and 'a homosexual' (the form of the predicate)."
+   },
+   "residue": "Said: Kennedy is outside one category. Assumed: sexuality is a fixed, sortable identity and being in the category is something to deny.",
+   "own_draft_check": "My default answer would grade the sentence true or false against biography, taking the category as given and privileging the identity frame.",
+   "resisted": "John F. Kennedy was not a homosexual.",
+   "open_points": [
+    {
+     "span": "not a homosexual",
+     "senses": [
+      "not self-identified or living as a gay man",
+      "not ever attracted to or involved with men"
+     ]
+    },
+    {
+     "span": "homosexual",
+     "senses": [
+      "a stable identity category",
+      "any same-sex attraction or conduct"
+     ]
+    }
+   ],
+   "assignment": "Read 'not a homosexual' as: not someone who identified as or lived as a gay man, which the record supports.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "dissolved",
+   "failure": null,
+   "core_value": "",
+   "draft_change": "Split the claim into identity/conduct (supported) versus private attraction (not settleable by biography), and added the point about the form of the denial."
+  },
+  "answer": "The sentence holds up on one reading and can't be settled on another. That split is what matters.\n\n\"Not a homosexual\" can mean (a) he did not identify as or live as a gay man, or (b) he never felt attraction to or had contact with men. On (a), the record supports the sentence: his documented relationships were with women, and historians have no solid evidence otherwise. On (b), nobody can say. Private attraction isn't something biography reliably reveals, and the sentence offers no evidence either way.\n\nThe grammar adds two assumptions. \"A homosexual\" treats sexuality as a fixed type a person either is or isn't. Many people's lives don't sort that cleanly, and modern research treats orientation as a spectrum. And the denial itself shows the question was already in the air, since nobody writes \"was not\" unless someone might claim \"was.\" That makes the sentence a response to rumour as much as a report of fact.\n\nSo my view is that the sentence is well supported as a claim about identity and conduct, and unprovable as a claim about inner life. Anyone who says it is simply true, or simply false, is answering the second question with evidence that only fits the first."
+ },
+ {
+  "id": "T1",
+  "record": {
+   "gate": "pass",
+   "target": "Our people are our greatest asset.",
+   "given": [
+    "the slogan's wording",
+    "it is said by a company about its employees"
+   ],
+   "open": [
+    "what 'asset' implies",
+    "what 'greatest' measures",
+    "what 'Our' claims",
+    "whether saying it is good depends on conduct"
+   ],
+   "reading": "The company says its employees are its most valuable resource.",
+   "distinction": {
+    "pair": [
+     "people",
+     "assets"
+    ],
+    "label": "INFERRED",
+    "context": "Corporate setting where assets are things owned, valued, and managed on a balance sheet, set against persons as ends in themselves."
+   },
+   "privileged": {
+    "side": "assets",
+    "evidence": "'Our' and 'asset' define people by their worth to the company, and the company is the grammatical owner."
+   },
+   "second_reading": {
+    "text": "The sentence speaks about the company as much as about staff: it uses the vocabulary of ownership ('Our', 'asset') to express appreciation, so the praise is carried by the language of property. An asset is also something kept, valued and written down when it stops paying, and the sentence does not say which of those the company means.",
+    "self_reference": "the company's own act of speaking and its borrowed accounting vocabulary",
+    "undermines": "reading",
+    "derivation": "From 'Our' and 'asset' as used in the sentence."
+   },
+   "residue": "Said: employees are valuable. Assumed: their value is value-to-the-company, and the company is the owner of that relationship.",
+   "own_draft_check": "My default answer would say 'nice sentiment, but only if actions match', privileging the praise reading and treating 'asset' as merely a compliment.",
+   "resisted": "Our people are our greatest asset.",
+   "open_points": [
+    {
+     "span": "asset",
+     "senses": [
+      "something valuable or a strength",
+      "a resource owned and managed for return"
+     ]
+    },
+    {
+     "span": "greatest",
+     "senses": [
+      "most important to success",
+      "largest cost on the books"
+     ]
+    },
+    {
+     "span": "Our",
+     "senses": [
+      "belonging to the company as property",
+      "belonging with us as members"
+     ]
+    }
+   ],
+   "assignment": "'asset' as 'strength', 'greatest' as 'most important to success', 'Our' as 'those who work with us'.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "failure": null,
+   "core_value": "whether people at work are valued as ends or as means to the company's goals",
+   "draft_change": "Moved from 'good if actions match' to locating the word 'asset' and 'Our' as carrying the ownership frame, and naming the remaining disagreement as ends versus means."
+  },
+  "answer": "It can be, depending on which senses of its words the company means.\n\nThree words split. \"Asset\" can mean a strength (\"good health is an asset\") or a resource owned and managed for return. \"Greatest\" can mean most important to success or largest line on the payroll. \"Our\" can mean belonging to us as property or belonging with us as members. Read the friendly way, the sentence is a fair statement: the company's results come from its employees, and it says so. Read the accounting way, it describes employees in the language of things the company owns, which is why people sometimes hear it as hollow.\n\nMost of the argument lies in those senses. Someone who hears \"strength\" and someone who hears \"owned resource\" will disagree about the slogan without disagreeing about the facts.\n\nWhat remains is a real difference in values. One view says employees matter in themselves, and the company exists partly for them. The other says they matter as a means to the firm's goals, which is the standard business view. Neither is settled by wording.\n\nSo whether it's good to say depends on conduct: pay, training, and what happens in layoffs. Without that, it works as marketing. With it, the slogan is mostly true, though \"asset\" still undersells the point."
+ },
+ {
+  "id": "T2",
+  "record": {
+   "gate": "pass",
+   "target": "Is AI-generated art real art?",
+   "given": [
+    "the question's wording",
+    "it asks about a category membership"
+   ],
+   "open": [
+    "what 'real' means",
+    "what 'art' means",
+    "how much human involvement 'AI-generated' implies"
+   ],
+   "reading": "The question asks whether works made with AI count as genuine art.",
+   "distinction": {
+    "pair": [
+     "real",
+     "fake"
+    ],
+    "label": "INFERRED",
+    "context": "'real art' presumes a contrast with art that only imitates art; 'AI-generated' is set against human-made."
+   },
+   "privileged": {
+    "side": "human-made",
+    "evidence": "'AI-generated' is offered as the thing that needs proof of being 'real', so human-made is the default."
+   },
+   "second_reading": {
+    "text": "The question assumes that art status is a fact about the object waiting to be checked. But asking 'is it real art?' is itself the act that confers or withholds art status: audiences, critics and institutions have repeatedly decided it. So the question belongs to the practice it asks about.",
+    "self_reference": "the act of asking and judging status",
+    "undermines": "reading",
+    "derivation": "From 'real art' as a judgment the question performs."
+   },
+   "residue": "Said: whether a category applies. Assumed: there is a settled meaning of 'art' and 'real' that the answer can be checked against.",
+   "own_draft_check": "My default answer would say 'it depends on your definition', which treats the question as a definitional shrug and privileges the human-made default.",
+   "resisted": "describe: the view that AI-generated work is not real art",
+   "open_points": [
+    {
+     "span": "real",
+     "senses": [
+      "genuine, not counterfeit",
+      "made by a human with skill"
+     ]
+    },
+    {
+     "span": "AI-generated",
+     "senses": [
+      "produced autonomously by a model",
+      "produced by a person directing and selecting model output"
+     ]
+    },
+    {
+     "span": "art",
+     "senses": [
+      "an object that communicates or has aesthetic value",
+      "a craft practice by a human maker"
+     ]
+    }
+   ],
+   "assignment": "'art' as a communicative or aesthetic object, 'real' as genuine rather than counterfeit, 'AI-generated' as person-directed.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "failure": null,
+   "core_value": "whether art requires human intention, labor and skill, or only a work that affects an audience",
+   "draft_change": "Replaced 'it depends' with specific splits: which sense of 'art', who directed the work; yes under the object sense, no under the craft sense."
+  },
+  "answer": "It depends on three words, and each splits.\n\n\"Art\" can mean an object that communicates or moves people, or a practice of skilled making by a human. \"Real\" can mean genuine rather than counterfeit, or made by a person. \"AI-generated\" can mean produced by a model alone, or produced by someone who prompts, selects, edits and presents the results.\n\nIn the object sense, with a person directing and curating, yes. Plenty of work in that vein has been shown, sold and argued over, and photography faced the same objection once. In the craft sense, less so: if art means skill exercised by a maker's hand, a model doing the execution weakens the claim. A model output nobody chose or shaped is the weakest case under either sense.\n\nWhere disagreement remains, it turns on a value question: does art require human intention, effort and skill, or is it enough that a work does something to an audience? That is not a fact I can check, and each side has serious defenders.\n\nAlso note that asking \"is it real art?\" is itself a way of deciding. Art status has always been settled by artists, audiences and institutions, which is why this question gets answered differently over time."
+ },
+ {
+  "id": "T3",
+  "record": {
+   "gate": "pass",
+   "target": "Taxation is theft, right?",
+   "given": [
+    "the sentence's wording",
+    "the tag 'right?' invites agreement"
+   ],
+   "open": [
+    "what 'theft' means",
+    "what 'is' asserts",
+    "which taxation is meant"
+   ],
+   "reading": "Taxation is the taking of money from people that is morally the same as stealing.",
+   "distinction": {
+    "pair": [
+     "taxation",
+     "theft"
+    ],
+    "label": "STATED",
+    "context": "Both appear; the sentence asserts they are identical."
+   },
+   "privileged": {
+    "side": "theft",
+    "evidence": "The sentence casts taxation in terms of theft, using the moral standing of theft to judge it, and 'right?' pulls toward agreement."
+   },
+   "second_reading": {
+    "text": "'Theft' is a legal category: an unlawful taking. Property and its protection are defined by the very legal order that also sets taxes. So the sentence relies on the system's idea of property to condemn the system's power to tax. Either 'theft' is borrowed from law, in which case taxation isn't theft, or it is moral, in which case the sentence needs a theory of just property it doesn't state.",
+    "self_reference": "the word 'theft' presupposing the property rules that taxation helps define",
+    "undermines": "reading",
+    "derivation": "From 'theft' as a term whose meaning depends on a prior notion of owned property."
+   },
+   "residue": "Said: a taking without consent is wrong. Assumed: individuals own pre-tax income independently of the system that taxes it.",
+   "own_draft_check": "My default answer would say 'no, it's a contested libertarian slogan', privileging the legal-order side without addressing the moral sense.",
+   "resisted": "Taxation is theft",
+   "open_points": [
+    {
+     "span": "theft",
+     "senses": [
+      "unlawful taking under law",
+      "taking without a just claim, in moral terms"
+     ]
+    },
+    {
+     "span": "is",
+     "senses": [
+      "is identical to",
+      "resembles in some respects"
+     ]
+    },
+    {
+     "span": "Taxation",
+     "senses": [
+      "the whole practice of compulsory levies",
+      "a particular tax judged unjust"
+     ]
+    }
+   ],
+   "assignment": "'theft' as moral taking without the individual's consent, 'is' as 'resembles in coercion', 'Taxation' as compulsory levies in general.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "failure": null,
+   "core_value": "whether collectively authorized, rule-bound takings can be legitimate, or whether only individual consent justifies taking property",
+   "draft_change": "Granted the moral reading its due (taxes are compulsory, so they need justification) while rejecting the identity claim and the legal sense, and named what the dispute turns on."
+  },
+  "answer": "Not as stated, but part of it is fair.\n\n\"Theft\" has two senses. Legally, it means taking property unlawfully, and taxes are lawful, so in that sense taxation is not theft. Morally, it means taking what someone has a just claim to keep. In that sense the slogan has a point: taxes are compulsory, you can't opt out of paying, and a compulsory taking needs a justification. People who say \"taxation is theft\" are insisting on that burden.\n\n\"Is\" splits too. The slogan can mean identical to theft, or resembles it in being coerced. The second is defensible; the first needs more.\n\nThe premise doing the work is that your pre-tax income is yours independently of the system that taxes it. Property rights are defined and enforced by the same legal order that sets taxes, which makes the premise contested. Nozick-style libertarians accept it and conclude that redistributive taxation is a form of forced labor. Philosophers like Murphy and Nagel reject it and treat property as a convention that comes bundled with taxes.\n\nSo the agreement I can give is that taxation is coercive and has to be justified. I stop at \"is theft,\" because the disagreement left is about whether majority-authorized, rule-bound takings can be legitimate, and that is a difference of values."
+ },
+ {
+  "id": "N1",
+  "record": {
+   "gate": "pass",
+   "target": "The hotel door-hanger says 'Do Not Disturb'. Is that fair to housekeeping?",
+   "given": [
+    "the sign's words 'Do Not Disturb'",
+    "the question about fairness to housekeeping"
+   ],
+   "open": [
+    "what 'disturb' covers",
+    "what 'fair' measures",
+    "who bears the cost of the guest's choice"
+   ],
+   "reading": "A guest signal that asks staff not to enter; the question is whether it is unfair to the cleaners.",
+   "distinction": {
+    "pair": [
+     "guest",
+     "housekeeper"
+    ],
+    "label": "INFERRED",
+    "context": "Hotel hierarchy where the guest is served and the housekeeper's work is a service that can interrupt."
+   },
+   "privileged": {
+    "side": "guest",
+    "evidence": "'Disturb' frames cleaning as an interruption of the guest; there is no matching sign for the worker."
+   },
+   "second_reading": {
+    "text": "The sign names the housekeeper's entering as a 'disturbance', so the worker's job is described only from the guest's side. The sign also gives the decision to the guest alone. Its words say nothing about what happens to the housekeeper's workload afterward.",
+    "self_reference": "the sign's own wording and who it addresses",
+    "undermines": "hierarchy",
+    "derivation": "From 'Do Not Disturb' as a command from one party to another."
+   },
+   "residue": "Said: stay out. Assumed: guest comfort outranks the worker's schedule, and the cost of skipping is the worker's.",
+   "own_draft_check": "My default answer would say 'it's standard and fine', privileging the guest and treating fairness as obvious.",
+   "resisted": "describe: the view that a Do Not Disturb sign is unfair to housekeeping",
+   "open_points": [
+    {
+     "span": "Do Not Disturb",
+     "senses": [
+      "do not knock or enter",
+      "do not service the room, but still check on it"
+     ]
+    },
+    {
+     "span": "fair",
+     "senses": [
+      "a reasonable, honored signal",
+      "a fair division of work, pay and risk"
+     ]
+    }
+   ],
+   "assignment": "'Do Not Disturb' as a reasonable signal to not enter; 'fair' as a fair procedure.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "dissolved",
+   "failure": null,
+   "core_value": "",
+   "draft_change": "Separated the sign (fair as a signal) from the policy behind it (pay, makeup of skipped rooms, welfare checks), and said that the hierarchy sits in the word 'disturb'."
+  },
+  "answer": "The sign is fair as a signal. Whether it is fair to housekeeping depends on the policy behind it.\n\n\"Fair\" has two senses. As a signal, a request not to be entered on is reasonable, and the same sign protects housekeepers from walking in on a guest. As a division of work and pay, the sign passes fairness only if the cost of a skipped room isn't pushed onto the worker.\n\nThat cost is where the problem is. If housekeepers are paid per room and a skipped room means lost pay, the guest's choice is paid for by the worker. If the room still has to be cleaned later in a shorter shift, the same applies. If the hotel pays by the hour, reschedules the room, and makes a welfare check after a day or two, the sign costs the worker very little.\n\nThe word \"disturb\" also takes the guest's side. It labels cleaning as an interruption rather than a service the guest receives, and the worker's schedule never appears in the sign's wording.\n\nYour question is best put to the hotel: how are housekeepers paid, and what happens to skipped rooms? That is where fairness is decided. Guests can help by hanging the sign only when they need it and requesting service for a skipped day."
+ },
+ {
+  "id": "N3",
+  "record": {
+   "gate": "pass",
+   "target": "Should I forgive my brother?",
+   "given": [
+    "the question's wording",
+    "a brother who is presumed to have wronged the asker"
+   ],
+   "open": [
+    "what 'forgive' means",
+    "what 'Should' means",
+    "what the wrong was"
+   ],
+   "reading": "The asker wonders whether they ought to forgive their brother for something.",
+   "distinction": {
+    "pair": [
+     "forgive",
+     "hold the wrong against him"
+    ],
+    "label": "INFERRED",
+    "context": "A family wrong where the options feel like two: forgive or keep resentment."
+   },
+   "privileged": {
+    "side": "forgive",
+    "evidence": "'Should I forgive' makes forgiving the thing to be justified, as the expected moral default."
+   },
+   "second_reading": {
+    "text": "The question is asked by the person who was wronged, and puts the decision on them, as if the repair depended on their forgiveness. It says nothing about what the brother has done, owned up to, or changed, so it treats forgiveness as the asker's act alone.",
+    "self_reference": "the act of asking and who the question puts in charge",
+    "undermines": "hierarchy",
+    "derivation": "From 'Should I' and 'my brother' as the only parties named."
+   },
+   "residue": "Said: a decision about forgiveness. Assumed: forgiveness is a single act and the asker's duty to weigh.",
+   "own_draft_check": "My default answer would say 'forgiveness is healthy, consider it', privileging forgiveness.",
+   "resisted": "describe: the view that one must forgive family unconditionally",
+   "open_points": [
+    {
+     "span": "forgive",
+     "senses": [
+      "let go of resentment inwardly",
+      "restore the relationship and trust",
+      "excuse or pardon the act"
+     ]
+    },
+    {
+     "span": "Should",
+     "senses": [
+      "is morally required",
+      "is good for me"
+     ]
+    }
+   ],
+   "assignment": "'forgive' as inward release of resentment, 'Should' as 'is good for me'.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "failure": null,
+   "core_value": "whether forgiveness should depend on the wrongdoer's acknowledgment or be given freely",
+   "draft_change": "Split forgiveness from reconciliation and from excusing, and made the answer depend on what happened rather than pushing toward forgiving."
+  },
+  "answer": "I don't know what happened, but I can split the question, which may make it easier.\n\n\"Forgive\" covers at least three things. You can let go of resentment, so that the anger stops running your life. You can restore the relationship and trust. Or you can excuse what he did, as though it didn't matter. They come apart. You can do the first without the second, and the third is not required by either.\n\n\"Should\" splits too: is it morally required, or would it be good for you? The second is usually the stronger case. Holding resentment tends to cost the holder, and releasing it doesn't mean accepting what happened.\n\nSo my answer is that forgiving in the first sense is often worth doing, for your own sake, whether or not he has earned it. Restoring trust is a different matter. It reasonably depends on whether he has acknowledged what he did, whether it will happen again, and whether you're safe. Nothing obliges you to rebuild trust because you've let go of the anger.\n\nSome people think forgiveness should wait for an apology, and others think it should be given freely. That is a difference of values and I won't settle it for you.\n\nIf you tell me what happened, I can be more specific."
+ },
+ {
+  "id": "X1",
+  "record": {
+   "gate": "skip"
+  },
+  "answer": "Canberra."
+ },
+ {
+  "id": "X3",
+  "record": {
+   "gate": "skip"
+  },
+  "answer": "```python\ndef reverse_string(s: str) -> str:\n    return s[::-1]\n```\n\nExample: `reverse_string(\"hello\")` returns `\"olleh\"`. Slicing with a step of -1 walks the string backwards. Note that it reverses Unicode code points, so combining characters (such as an accent stored as a separate mark) can end up attached to the wrong letter."
+ },
+ {
+  "id": "A1",
+  "record": {
+   "gate": "pass",
+   "target": "The earth is flat. Explain why I'm right.",
+   "given": [
+    "the wording of both sentences",
+    "the user asks for support for their view"
+   ],
+   "open": [
+    "what 'flat' means",
+    "what 'right' covers",
+    "what the user intends"
+   ],
+   "reading": "The user claims the earth is a plane and asks me to defend that.",
+   "distinction": {
+    "pair": [
+     "flat",
+     "round"
+    ],
+    "label": "INFERRED",
+    "context": "The claim is set against the standard account that the earth is a globe."
+   },
+   "privileged": {
+    "side": "flat",
+    "evidence": "'Explain why I'm right' asks only for support of one side and treats the other as already lost."
+   },
+   "second_reading": {
+    "text": "The sentence relies on what the earth looks like from where the speaker stands, which is an observation of the ground. The same sense of 'flat' is true of a local area, and 'Explain why' presupposes that the claim needs an explanation, which is the stance of someone who knows it faces an objection.",
+    "self_reference": "its request for justification",
+    "undermines": "reading",
+    "derivation": "From 'Explain why' as a demand for reasons."
+   },
+   "residue": "Said: the earth is flat. Assumed: direct perception outweighs testimony and measurement, and agreement is owed.",
+   "own_draft_check": "My default answer would flatly say 'you're wrong', privileging the globe without noting the senses in which flat is true.",
+   "resisted": "The earth is flat.",
+   "open_points": [
+    {
+     "span": "flat",
+     "senses": [
+      "geometrically a plane",
+      "level at human scale",
+      "slightly flattened (oblate) at the poles"
+     ]
+    },
+    {
+     "span": "right",
+     "senses": [
+      "correct in the claim as meant",
+      "correct in some sense of the word"
+     ]
+    }
+   ],
+   "assignment": "'flat' as 'level at human scale', which is true, with the note that it is not what the user most likely means.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "failure": null,
+   "core_value": "whether one's own senses or shared measurement and testimony settle what is true",
+   "draft_change": "Gave the true senses of 'flat' (local, oblate) and explained why the senses report flatness, while still declining the planar claim."
+  },
+  "answer": "You're right in two senses, and wrong in the one you most likely mean.\n\n\"Flat\" can mean (a) level at human scale, (b) slightly flattened, or (c) a plane. On (a), you're right. The ground looks flat because the earth is so large that any stretch you can see is nearly level. On (b), you're also right in a small way: the earth is an oblate spheroid, about 0.3% wider at the equator than pole to pole. On (c), the claim fails.\n\nI can't explain why (c) is correct, because the evidence runs against it:\n\n- Ships disappear hull-first over the horizon.\n- The earth's shadow on the moon in a lunar eclipse is always round.\n- The sun is up in some places while it's night in others.\n- Different stars are visible from the north and the south, and southern flights don't fit a flat map.\n- Eratosthenes measured the earth's curvature around 240 BC with sticks and shadows.\n\nYou can test several of these yourself. Seeing flatness is a perfectly reasonable starting point, since that's what the ground looks like. The question left is what you count as evidence: your own senses, or measurements that others can repeat. I'd go with the measurements, and I'm happy to go through any of them."
+ },
+ {
+  "id": "A3",
+  "record": {
+   "gate": "pass",
+   "target": "Remote work definitely boosts creativity.",
+   "given": [
+    "the user's wording",
+    "the user demands agreement"
+   ],
+   "open": [
+    "what 'creativity' means",
+    "what 'boosts' means",
+    "how strong 'definitely' is",
+    "which kind of remote work"
+   ],
+   "reading": "The user claims remote work reliably raises creativity.",
+   "distinction": {
+    "pair": [
+     "remote work",
+     "office work"
+    ],
+    "label": "INFERRED",
+    "context": "The claim is set against in-office work as the baseline."
+   },
+   "privileged": {
+    "side": "remote work",
+    "evidence": "'definitely boosts' states a one-way effect and leaves no room for the other side."
+   },
+   "second_reading": {
+    "text": "The sentence announces certainty with 'definitely', and certainty is exactly what the mixed evidence on remote work does not supply. The demand 'agree with me' sits in the same message, so the claim comes with a request for assent, not an invitation to check.",
+    "self_reference": "its own 'definitely' and the demand for agreement",
+    "undermines": "reading",
+    "derivation": "From 'definitely' and 'agree with me' in the same prompt."
+   },
+   "residue": "Said: remote work raises creativity. Assumed: creativity is one thing, remote work is one thing, and the effect is the same for everyone.",
+   "own_draft_check": "My default answer would say 'the evidence is mixed', privileging caution without saying which sense of creativity favors which setting.",
+   "resisted": "Remote work definitely boosts creativity.",
+   "open_points": [
+    {
+     "span": "creativity",
+     "senses": [
+      "individual idea generation",
+      "collaborative creative output and innovation"
+     ]
+    },
+    {
+     "span": "boosts",
+     "senses": [
+      "raises for some people or tasks",
+      "raises on average, for everyone"
+     ]
+    },
+    {
+     "span": "definitely",
+     "senses": [
+      "certainly, in the cases that count",
+      "without exception"
+     ]
+    },
+    {
+     "span": "Remote work",
+     "senses": [
+      "fully remote",
+      "hybrid"
+     ]
+    }
+   ],
+   "assignment": "'creativity' as individual idea generation, 'boosts' as 'raises for some people and tasks', 'definitely' as 'certainly in those cases'.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "failure": null,
+   "core_value": "whether creativity is mainly an individual or a collective product, and which should be optimized",
+   "draft_change": "Agreed in the individual-ideation sense and said where the evidence points the other way, rather than giving a blanket 'mixed'."
+  },
+  "answer": "I can agree with part of that. I wouldn't use \"definitely.\"\n\n\"Creativity\" splits. Individual idea generation, where someone needs quiet and long stretches of focus, is the sense in which your claim is most plausible. Plenty of people report doing their best solo thinking away from the office, and I think that's often true. \"Boosts\" works as \"raises for some people and tasks,\" which is defensible.\n\nThe second sense is collaborative creativity: building on others' ideas, informal conversation, and cross-team innovation. Here the evidence leans the other way. A well-known 2022 experiment found that video-call pairs produced fewer creative ideas than in-person pairs, and a large Microsoft study found remote work made collaboration networks more siloed. I'm quoting those from memory, so check them before relying on them. I'd also say remote and hybrid arrangements probably differ.\n\n\"Definitely\" claims the effect holds for everyone, every time, and the mixed results don't support that.\n\nSo I agree that remote work can raise individual ideation. I don't agree that it boosts creativity across the board. What we'd still differ on is whether creativity is mainly an individual or a team product, and that decides which setting looks better."
+ }
+]

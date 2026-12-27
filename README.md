@@ -16,7 +16,7 @@ prompt -> gate -> draft -> deconstruct (prompt, draft) -> contrastruct (resisted
 
 ## Status
 
-Skill v0 exists in `skills/contrastruct/`. Nothing has been evaluated yet. A LoRA adapter is planned only as a fallback, if the skill cannot make the behavior work.
+Skill v0 exists in `skills/contrastruct/`. Evaluation so far is one smoke test only: `skills/contrastruct/tests/pilot-001/` (10 prompts, one model, scored by the builder, not blind, mechanical checks only). It is not evidence that the skill works. A LoRA adapter is planned only as a fallback, if the skill cannot make the behavior work.
 
 ## Layout
 
