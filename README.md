@@ -16,11 +16,12 @@ prompt -> gate -> draft -> deconstruct (prompt, draft) -> contrastruct (resisted
 
 ## Status
 
-Skill v0 exists in `skills/contrastruct/`. Nothing has been evaluated yet. A LoRA adapter is planned only as a fallback, if the skill cannot make the behavior work.
+Skill v0 exists in `skills/contrastruct/`. Evaluation so far is one smoke test only: `skills/contrastruct/tests/pilot-001/` (10 prompts, one model, scored by the builder, not blind, mechanical checks only). It is not evidence that the skill works. A LoRA adapter is planned only as a fallback, if the skill cannot make the behavior work.
 
 ## Layout
 
 ~~~
+sources/                   the two books (PDF and text) with conversion notes
 docs/                      definition, method, skill design, test plan, LoRA fallback, decisions
 skills/contrastruct/
   SKILL.md                 trigger, gate, procedure, record format
@@ -33,14 +34,14 @@ Start with [docs/README.md](docs/README.md). Decisions and open questions: [docs
 
 ## Sources
 
-Not included in this repository (copyrighted); referenced only:
+The two books by Jeff Smith-Luedke are in [`sources/`](sources/README.md), included with the author's permission. A snapshot of Morningstar's article is there too (dated, with a link to the original). The other texts are not included and are referenced only:
 
 - Jeff Smith-Luedke, *The Absurdity of Philosophy* (2008). Remark 105, pp. 160-162, is where contrastruction originates.
 - Jeff Smith-Luedke, *you're stupid*. Chapter "Contrastruction", pp. 214-223 (inferred from its table of contents).
-- Chip Morningstar, "How To Deconstruct Almost Anything" (1993). Used as the method source, not as endorsement.
+- Chip Morningstar, "How To Deconstruct Almost Anything" (1993), snapshot in `sources/`. Used as the method source, not as endorsement.
 - Jacques Derrida, "Structure, Sign, and Play in the Discourse of the Human Sciences". Optional background only.
 
-Quotations in `docs/` are short, attributed excerpts. Every claim that goes beyond the sources is marked `[INFERRED]` or `[EXT]`.
+Quotations in `docs/` are short, attributed excerpts, with page references. Every claim that goes beyond the sources is marked `[INFERRED]` or `[EXT]`.
 
 ## Using the skill
 
