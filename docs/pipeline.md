@@ -142,7 +142,7 @@ plausible. Baseline before and after: `evals/long/baseline-structural-step1.json
 
 # What was and was not tested
 
-- Tested (`python3 -m unittest discover -s tests -t .`, 85 tests): every step's validators, retry with feedback, every failure
+- Tested (`python3 -m unittest discover -s tests -t .`, 117 tests): every step's validators, retry with feedback, every failure
   code and its logging, exit codes, the checker integration (the record passes the unmodified `check_record.py`), the Anthropic and
   OpenAI-compatible request shapes against a local stub server, the Otherwise adapter on a synthetic tree, and (when
   `OTHERWISE_DIR` is set) on the real data.
@@ -156,3 +156,31 @@ plausible. Baseline before and after: `evals/long/baseline-structural-step1.json
 
 Prompts live in `contrastruct/steps.py`, versioned by `PROMPT_VERSION`. `--trace FILE` writes every prompt sent, every raw
 reply, and every rejection, so a run is auditable and a replay script can be cut from it.
+
+## Whole-text reading (`--two-pass`, `contrastruct/twopass.py`)
+
+Off by default; the single-pass procedure is unchanged without the flag. With it, and when the input has at least 120 words and two or more
+passages, the run adds three model steps and one code step before step 3. A shorter or single-passage input skips them (the trace says so).
+
+~~~
+global   one call over the whole text      thesis, claims (exact quotes, with a role), terms (exact quotes, two or more readings each)
+local    one call per passage              for each listed term in the passage: which listed reading it has HERE, or "other" with a stated context change
+reconcile  code (twopass.term_table)       the sense of each term per passage; a shift with no stated context change is listed as an issue
+whole    one call, in place of the span-only C4   whole text + the reading under test + the retrieval digest; returns contradictions as exact-quote pairs
+~~~
+
+Passages are paragraphs, with a heading-sized paragraph (under eight words) joined to the one it heads; one long paragraph is cut into runs of six
+sentences. The digest shows, beside each claim, the two sentences of the text most similar to it (`textgraph.nearest`, TF-IDF cosine, the one
+graph edge type that beat its baseline). It is a search aid: the model reads the whole text and judges every pair.
+
+What goes into the record: `reading_state` (thesis, claims, terms, passage offsets), `term_table`, `term_issues`, `contradictions`. The term table
+is also shown to the `open` and `assign` steps. A contradiction found by `whole` sets C4 false and is quoted into the retry feedback. A failed
+global or local pass logs `FAIL_WHOLE_READ` and the single-pass procedure carries on without the state.
+
+With the flag, `revise` also asks for `changed`: one or more of term_split, disagreement_located, premise_surfaced, position_changed, each with an exact
+quote from the new answer that the plain answer does not contain. That check replaces the 0.97 similarity ratio (which rejects a one-word edit
+that reverses the claim) with one the code can verify. Without the flag the ratio stays.
+
+Not yet shown: that any of this makes a model read a long text better. The replay tests prove the mechanics (offsets, digest, table, quote
+checks, failure paths). The prompts are untested drafts until a live run. The live comparison is `python3 -m evals.long.baseline --live` against
+the same fixtures with and without `--two-pass`; it reports NOT RUN without a key.
