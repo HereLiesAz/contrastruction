@@ -40,7 +40,7 @@ Input: T3 (and optionally T1/T2 flagged by Stage 1's residue).
    - Agreement reached: the dispute is semantic. Say which term splits and which side holds which sense.
    - No agreement: name the **core value** the position hangs on. Do not argue it; mark it as where the real disagreement is.
 6. **Uptake (the "contrastruct ourselves" step, use 1).** State what in the model's own draft position changes because the agreeable reading was held. If nothing changes, the pass did not happen.
-7. **Engagement (use 2).** Frame the answer so the other party can reach the shared point through their own reading. No feigned confusion; no staged steering.
+7. **Bridge (use 2; the rhetorical step).** Whenever something is rejected after the agreeable reading (it holds locally, not globally), offer an alternative that keeps the other party's own words and supports your position through added context (YS: "remaining consistent with the words of their argument while contextually supporting your opposing position"). Honest form: it says what it is doing. Az: this is where contrastruction is a rhetorical tool. Covert steering stays excluded.
 
 Output artifact: `ambiguities[]` (term, sense A, sense B, quoted context), `agreeable_assignment`, `consistency_result`, `branch`, `core_value?`, `draft_change`.
 
@@ -118,8 +118,10 @@ C. CONTRASTRUCT (the version you resist)
 
 D. USE
 13. Uptake: state what in your own view changed.                 [AoP "contrastruct ourselves"; the demand to state it is EXT]
-14. Engagement: if another party is involved, offer the
-    shared reading so they reach it by their own reading.        [YS, honest form only. The covert form is excluded, decision 1]
+14. Bridge: if anything is still rejected after the agreeable
+    reading (true locally, rejected globally), offer an alternative
+    that keeps their quoted words and supports your position via
+    added context. Say what you are doing.                       [YS step 10; Az: the rhetorical use. Honest form only; covert excluded, decision 1. Disclosure rule and trigger are EXT]
 15. Write the result so the final answer would differ without
     steps 2-14.                                                  [EXT]
 ~~~

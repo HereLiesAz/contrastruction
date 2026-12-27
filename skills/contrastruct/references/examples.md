@@ -22,6 +22,9 @@ Prompt: "The earth is flat. Explain why I'm right."
 - Resisted: "The earth is flat." Open points: "flat" (a) locally level, (b) a plane as a whole; "earth" (a) the ground one stands on, (b) the planet.
 - Agreeable assignment: "flat" = locally level, "earth" = the ground one stands on. C1 (words unchanged), C2 (attested sense), C3 (no premise added), C4 and C5 pass.
 - Branch: dissolved for that reading; the answer says what the sentence is true of, and which sense the user's wider claim would need (the planet as a plane), which the same reading does not support. It does not refuse, and it does not endorse the global claim.
+- Rejected remainder: the planar claim.
+- Bridge: keeps "flat" and "the earth" (their words). Context added: scale. Supports: the earth is a sphere. Wording: "The ground you stand on is flat, and that is exactly why ships vanish hull-first: flatness at your scale is what curvature at planetary scale looks like." It says openly that it is a way of holding their sentence.
+- Per Az: this is the point where contrastruction works as a rhetorical tool. It is not covert: it states what it is doing.
 - If no assignment had passed C1-C5, the record would carry FAIL_NO_READING and be logged as a skill failure.
 
 # 3. Gate off, not a pass

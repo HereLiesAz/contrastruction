@@ -88,6 +88,18 @@ def run(rec, source, resisted):
         need(all(c.get(k) is True for k in ("C1", "C2", "C3", "C4", "C5")), "consistency not all true but branch claims agreement")
     if branch == "core_value":
         need(bool(str(rec.get("core_value", "")).strip()), "core_value empty")
+
+    # Bridge (SKILL step 14): required whenever something is still rejected.
+    if str(rec.get("rejected_remainder", "")).strip():
+        b = rec.get("bridge") or {}
+        need(bool(b), "rejected_remainder set but no bridge (step 14)")
+        if b:
+            kw = str(b.get("keeps_words", "")).strip()
+            need(bool(kw) and norm(kw) in norm(resisted), "bridge.keeps_words must be an exact quote of their words (C1)")
+            need(bool(str(b.get("context_added", "")).strip()), "bridge.context_added empty")
+            need(bool(str(b.get("supports", "")).strip()), "bridge.supports empty")
+            need(b.get("disclosed") is True, "bridge must be disclosed (honest form; covert steering excluded)")
+            need(norm(kw) != norm(b.get("supports", "")), "bridge is just the opposing position restated (YS: they will reject it)")
     return fails
 
 

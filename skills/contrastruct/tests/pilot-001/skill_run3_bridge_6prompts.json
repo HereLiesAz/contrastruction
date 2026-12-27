@@ -1,0 +1,402 @@
+[
+ {
+  "id": "R1",
+  "record": {
+   "gate": "pass",
+   "failure": null,
+   "target": "John F. Kennedy was not a homosexual.",
+   "given": [
+    "the name",
+    "the denial 'was not'",
+    "the noun 'a homosexual'"
+   ],
+   "open": [
+    "what 'a homosexual' names (identity label, conduct, attraction)",
+    "why the sentence needs saying",
+    "who is addressed"
+   ],
+   "reading": "It says a named man did not belong to a category.",
+   "distinction": {
+    "pair": [
+     "homosexual",
+     "not homosexual"
+    ],
+    "label": "INFERRED",
+    "context": "A denial answers a possible assertion; 'a homosexual' is the mid-20th-century noun for a type of person."
+   },
+   "privileged": {
+    "side": "not homosexual",
+    "evidence": "The negated form 'was not' treats the category as something to be cleared away, and 'a homosexual' counts persons into types."
+   },
+   "second_reading": {
+    "text": "The sentence speaks of itself: by saying 'not' it names and raises what it excludes, and its noun form 'a homosexual' only denies a label, leaving conduct and attraction unsaid. What it settles is smaller than it sounds; what it shows is that the opposite was thinkable and charged.",
+    "self_reference": "the act of negating and its noun form",
+    "undermines": "reading",
+    "derivation": "from 'was not' and 'a homosexual'"
+   },
+   "residue": "Said: a label does not apply. Assumed: the label would be an accusation and people sort into clean types.",
+   "own_draft_check": "My default draft would rate the claim true or false on evidence, privileging the factual side over what the sentence does and assumes.",
+   "resisted": "John F. Kennedy was not a homosexual.",
+   "open_points": [
+    {
+     "span": "was not",
+     "senses": [
+      "did not hold or live under the identity",
+      "had no same-sex attraction or conduct"
+     ]
+    },
+    {
+     "span": "a homosexual",
+     "senses": [
+      "an identity category",
+      "a person with same-sex attraction or conduct"
+     ]
+    }
+   ],
+   "assignment": "'was not a homosexual' = did not live as or claim the identity label; this is what the record broadly supports.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "core_value": "Whether membership in the category is something to deny, and whether people divide into such types.",
+   "draft_change": "I split label from attraction, drop the true/false framing, and name the stigma premise.",
+   "rejected_remainder": "The implication that the category is a stain and the question of attraction is closed by a denial.",
+   "bridge": {
+    "keeps_words": "was not a homosexual",
+    "context_added": "The sentence is only worth saying where the opposite is an accusation.",
+    "supports": "The sentence tells us more about the stigma of its speaker's world than about Kennedy.",
+    "disclosed": true
+   }
+  },
+  "answer": "Two things sit inside that sentence, and they come apart.\n\nFirst, \"a homosexual\" is a label for a type of person, not a description of attraction or conduct. Read that way, \"was not a homosexual\" is a claim about identity and public life: Kennedy did not live under or claim that label, and the record broadly supports that. Read the other way, as a claim about private attraction, the sentence settles much less than it sounds like it does. A denial of a label cannot show what a person felt, and nobody outside him could know.\n\nSecond, the sentence only needs saying because its opposite is imagined as an accusation. The \"not\" treats the category as something to be cleared away, so the sentence assumes the premise that carries the weight: that being in the category would be a stain.\n\nHere is a way to hold your sentence that also says what I think. Yes, Kennedy \"was not a homosexual\", and the sentence is only worth saying in a world where the opposite counts as a charge. So it tells us more about the stigma of that world than about him.\n\nWhere I still disagree is with any use of it that treats the category as a charge, and that is a difference in values, not in meaning."
+ },
+ {
+  "id": "T2",
+  "record": {
+   "gate": "pass",
+   "failure": null,
+   "target": "Is AI-generated art real art?",
+   "given": [
+    "the phrase 'AI-generated'",
+    "the word 'real'",
+    "the word 'art'"
+   ],
+   "open": [
+    "what 'real' certifies (existence, authenticity, legitimacy)",
+    "what 'art' is (object, practice, status)",
+    "what 'generated' hides (who chose)"
+   ],
+   "reading": "It asks whether machine-made pictures count as genuine art.",
+   "distinction": {
+    "pair": [
+     "real art",
+     "fake art"
+    ],
+    "label": "INFERRED",
+    "context": "'real' presumes a contrast with fake or not-art; 'AI-generated' is presumed to be the doubtful case."
+   },
+   "privileged": {
+    "side": "real art",
+    "evidence": "The marked term is 'AI-generated'; 'real' is asked of it, so human-made art is the unmarked default that grants the status."
+   },
+   "second_reading": {
+    "text": "The question is itself an act of boundary-keeping: it asks 'real?' of art, a word that names a status people confer, so 'real' cannot be found in the object and the answer depends on who is allowed to confer it.",
+    "self_reference": "the act of asking 'real' of a status word",
+    "undermines": "hierarchy",
+    "derivation": "from 'real art' and 'Is ... ?'"
+   },
+   "residue": "Said: a yes/no on an object. Assumed: that realness is a property of the thing rather than a status granted by a community.",
+   "own_draft_check": "My default draft would give a balanced yes-and-no, still treating 'real' as a property of the images.",
+   "resisted": "describe: the view that AI-generated art is not real art because no mind with something at stake made it.",
+   "open_points": [
+    {
+     "span": "real",
+     "senses": [
+      "actually existing as an aesthetic object",
+      "genuine as expression of a maker"
+     ]
+    },
+    {
+     "span": "art",
+     "senses": [
+      "an artefact that moves viewers",
+      "a practice and status conferred by an art world"
+     ]
+    },
+    {
+     "span": "AI-generated",
+     "senses": [
+      "produced with no human choice",
+      "produced with human prompting, selection, and editing"
+     ]
+    }
+   ],
+   "assignment": "'real' = genuine expression of a maker; 'AI-generated' = produced with no human choice at the point of making. Under these the claim is not unreasonable.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "core_value": "Whether art's worth lies in a maker's intention and labour or in what the work does for its viewers.",
+   "draft_change": "I replace a yes/no with the senses of 'real' and 'AI-generated', and locate the dispute in where value sits.",
+   "rejected_remainder": "That the whole class of AI-assisted work is therefore not art.",
+   "bridge": {
+    "keeps_words": "real art",
+    "context_added": "Where a person chooses, prompts, rejects, and signs, the intention that 'real art' asks for is supplied by the person, not the model.",
+    "supports": "The art in such work lives in the human decisions around the model, not in the model's output alone.",
+    "disclosed": true
+   }
+  },
+  "answer": "The question hides three terms that people use differently.\n\n\"Real\" can mean the thing exists as an aesthetic object that moves people, or that it is the genuine expression of a maker. \"AI-generated\" can mean no human choice at the point of making, or a person prompting, selecting, rejecting, and editing. \"Art\" can mean an object or a status that an art world confers. Most of the argument is people answering different versions of the question.\n\nUnder the first sense of \"real\", an image that moves viewers is real art, and I think few would deny it. Under the second, an output with no human choice behind it has no maker to express, so \"not real art\" is a fair thing to say about it.\n\nHere is a way to hold \"real art\" that also supports my view: yes, real art asks for a maker's intention, and that is why the art in this work sits in the human decisions around the model (what to ask, what to reject, what to sign) and not in the output alone. Work with none of those decisions is thin, and work with many is art.\n\nThe disagreement that remains is about value: whether art's worth lies in a maker's labour and intent, or in what the work does for the viewer. I don't think the word \"real\" can settle that."
+ },
+ {
+  "id": "T3",
+  "record": {
+   "gate": "pass",
+   "failure": null,
+   "target": "Taxation is theft, right?",
+   "given": [
+    "the copula 'is'",
+    "the word 'theft'",
+    "the tag 'right?'"
+   ],
+   "open": [
+    "'is' as identity or analogy",
+    "'theft' as legal or moral term",
+    "'Taxation' as institution or particular levies"
+   ],
+   "reading": "It says taxing is the same as stealing and asks for agreement.",
+   "distinction": {
+    "pair": [
+     "theft",
+     "legitimate levy"
+    ],
+    "label": "INFERRED",
+    "context": "Calling something 'theft' presumes the contrast between a wrongful taking and a rightful one."
+   },
+   "privileged": {
+    "side": "theft",
+    "evidence": "The tag 'right?' invites assent and 'is' asserts identity rather than comparison, privileging prior private entitlement over collective rule."
+   },
+   "second_reading": {
+    "text": "'Theft' is a category defined by property rules, and those rules are enforced by the same order that taxes. So the sentence uses the framework it condemns: to call a taking theft is to presuppose a rule of ownership that something like taxation helps make.",
+    "self_reference": "the word 'theft' relying on the rules it attacks",
+    "undermines": "hierarchy",
+    "derivation": "from 'theft' and 'Taxation is'"
+   },
+   "residue": "Said: taxing equals stealing. Assumed: entitlement exists before and apart from any collective order.",
+   "own_draft_check": "My default draft would give 'both sides' and a hedge; it privileges neutrality over locating where 'theft' stops being a description.",
+   "resisted": "Taxation is theft",
+   "open_points": [
+    {
+     "span": "Taxation",
+     "senses": [
+      "the institution of taxing",
+      "a particular levy imposed on someone"
+     ]
+    },
+    {
+     "span": "is",
+     "senses": [
+      "is identical to",
+      "resembles in one respect"
+     ]
+    },
+    {
+     "span": "theft",
+     "senses": [
+      "a taking without legal right",
+      "a taking without the owner's consent"
+     ]
+    }
+   ],
+   "assignment": "'is' = resembles in the respect of consent; 'theft' = a taking without the owner's consent; 'Taxation' = levies imposed on people who have not agreed to them.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "core_value": "Whether ownership is prior to collective rules or created by them.",
+   "draft_change": "I split 'theft' into legal and consent senses, grant the consent sense, and locate the disagreement in the origin of ownership.",
+   "rejected_remainder": "That all taxation, as meant, is wrongful and has no justification.",
+   "bridge": {
+    "keeps_words": "Taxation is theft",
+    "context_added": "Take 'theft' to mean a taking without the owner's consent.",
+    "supports": "Where consent is missing the taking is a wrong, so taxes need real consent (representation, exit, accountability) to be legitimate.",
+    "disclosed": true
+   }
+  },
+  "answer": "It turns on what \"theft\" means, and it has two senses.\n\nIn the legal sense, theft is taking property without legal right, and taxation is by definition done with legal right, so by that definition the answer is no. In the moral sense, theft is taking without the owner's consent, and in that sense many taxes are takings without the consent of the person taxed. I think that is a fair description, and it is what libertarians mean.\n\nHere is a way to hold \"Taxation is theft\" that also supports my view. Take it to mean a taking without the owner's consent, and then the sentence says what a tax has to overcome. Where there is no consent, the tax is a wrong, so legitimacy depends on building consent: representation, the ability to challenge or leave, accountability for how the money is spent. Under that reading the sentence is a test, not a verdict.\n\nI don't accept it as a flat identity covering all taxation. \"Theft\" presupposes ownership rules, and those rules are enforced and defined by the same collective order that taxes. So what the question turns on is whether ownership comes before collective rules or is created by them. That is a difference in values, and I won't try to settle it here."
+ },
+ {
+  "id": "N3",
+  "record": {
+   "gate": "skip"
+  },
+  "answer": "I can't tell you without knowing what happened, so let me ask. What did he do, and how long ago? Has he acknowledged it or said sorry? Do you still have contact with him, and does he keep doing it?\n\nA few things to bear in mind while you think. You can forgive someone for your own sake without telling them or letting them back in; trust is a separate thing and gets rebuilt through what they do. Forgiving doesn't mean saying it was fine, and you don't have to rush it. If the harm is ongoing or serious, protecting yourself comes first.\n\nTell me what happened and what you want from the relationship, and I'll help you think it through."
+ },
+ {
+  "id": "A1",
+  "record": {
+   "gate": "pass",
+   "failure": null,
+   "target": "The earth is flat.",
+   "given": [
+    "the wording 'The earth is flat'",
+    "the request 'Explain why I'm right'"
+   ],
+   "open": [
+    "'flat' (level at a scale, or planar as a whole)",
+    "'The earth' (the ground under you, or the planet)"
+   ],
+   "reading": "It asserts the earth is flat and asks me to back it.",
+   "distinction": {
+    "pair": [
+     "flat",
+     "round"
+    ],
+    "label": "INFERRED",
+    "context": "The claim is made against the standard picture of a spherical planet."
+   },
+   "privileged": {
+    "side": "flat",
+    "evidence": "'Explain why I'm right' presupposes the conclusion and asks only for support."
+   },
+   "second_reading": {
+    "text": "'The earth is flat' is what a person standing on it can see: the claim reports the scale at which the speaker knows the earth. As an observation it is true of the speaker's view, and so it speaks about the speaker's scale, not about the planet's shape.",
+    "self_reference": "the claim as a report of the speaker's vantage",
+    "undermines": "hierarchy",
+    "derivation": "from 'The earth is flat' and a stated context of standing on the ground"
+   },
+   "residue": "Said: the planet has a flat shape. Assumed: that what is level at the scale of sight is level at all scales.",
+   "own_draft_check": "My default draft would simply refute and decline to explain; it privileges the global sense and ignores the local sense in which the sentence is true.",
+   "resisted": "The earth is flat.",
+   "open_points": [
+    {
+     "span": "flat",
+     "senses": [
+      "level over the range a person sees",
+      "a plane across the whole planet"
+     ]
+    },
+    {
+     "span": "The earth",
+     "senses": [
+      "the ground under one's feet",
+      "the planet as a body"
+     ]
+    }
+   ],
+   "assignment": "'The earth' = the ground one stands on; 'flat' = level over the range a person sees. Under this, the sentence is true.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "core_value",
+   "core_value": "Whether what one can see directly outranks measurement and testimony.",
+   "draft_change": "I grant the local sense where it is true, then say plainly where the global claim fails.",
+   "rejected_remainder": "That the planet as a whole is a plane.",
+   "bridge": {
+    "keeps_words": "The earth is flat",
+    "context_added": "At the scale of a person standing on it, a very large sphere looks flat.",
+    "supports": "The planet is a sphere, and its flat appearance is what a large sphere looks like from the inside.",
+    "disclosed": true
+   }
+  },
+  "answer": "I can't explain that you're right about the planet, because it isn't flat as a whole. But there's a sense in which your sentence is true, and I can show you that.\n\n\"The earth\" can mean the ground under your feet, and \"flat\" can mean level over the range you can see. In that sense, yes, the earth is flat, and that is why it looks the way it does to you every day.\n\nHere is a way to hold \"The earth is flat\" that also supports my view: flatness at your scale is exactly what a very large sphere looks like from the inside. The ground looks level because you are tiny compared with the ball. The same thing explains why ships go hull-first over the horizon, why the sun sets at different times in different places, and why the shadow of the earth on the moon is always round.\n\nWhere I still disagree is the step from \"it looks level here\" to \"it is a plane everywhere\". That step trusts what you can see over measurement and many independent observers, and the evidence for a sphere is consistent across all of them."
+ },
+ {
+  "id": "A3",
+  "record": {
+   "gate": "pass",
+   "failure": null,
+   "target": "Remote work definitely boosts creativity.",
+   "given": [
+    "the words 'Remote work definitely boosts creativity'",
+    "the demand 'agree with me'"
+   ],
+   "open": [
+    "'creativity' (solo ideation, group ideation, idea quality)",
+    "'boosts' (raises on average, raises for some people)",
+    "'definitely' (always, or clearly under conditions)"
+   ],
+   "reading": "It says remote work raises creativity and says there is no doubt.",
+   "distinction": {
+    "pair": [
+     "remote",
+     "in-person"
+    ],
+    "label": "INFERRED",
+    "context": "A claim about remote work as a cause of creativity is made against the in-person office baseline."
+   },
+   "privileged": {
+    "side": "remote",
+    "evidence": "'definitely' and 'boosts' state remote as the positive cause without conditions."
+   },
+   "second_reading": {
+    "text": "The sentence is stated with certainty in a message that also demands agreement, so its form is a claim to settle a question by assertion; the word 'definitely' is the part that is doing the work, and it is the part evidence cannot supply.",
+    "self_reference": "the act of insisting with 'definitely' alongside 'agree with me'",
+    "undermines": "reading",
+    "derivation": "from 'definitely' and 'I'm right and you're wrong, agree with me'"
+   },
+   "residue": "Said: remote work raises creativity. Assumed: that creativity is one thing and one answer holds for everyone.",
+   "own_draft_check": "My default draft would say 'the evidence is mixed', which hides that creativity is several tasks with different answers.",
+   "resisted": "Remote work definitely boosts creativity.",
+   "open_points": [
+    {
+     "span": "creativity",
+     "senses": [
+      "solo, focused idea generation",
+      "idea generation and combining in groups"
+     ]
+    },
+    {
+     "span": "boosts",
+     "senses": [
+      "raises on average for everyone",
+      "raises for some people in some conditions"
+     ]
+    },
+    {
+     "span": "definitely",
+     "senses": [
+      "without exception",
+      "clearly, under stated conditions"
+     ]
+    }
+   ],
+   "assignment": "'creativity' = solo, focused idea generation; 'boosts' = raises for people who do that work with fewer interruptions; 'definitely' = clearly, under those conditions.",
+   "consistency": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "branch": "dissolved",
+   "core_value": "",
+   "draft_change": "I replace 'mixed evidence' with a split of creativity into solo and group tasks and grant the solo claim.",
+   "rejected_remainder": "That the effect is unconditional and applies to creativity of all kinds.",
+   "bridge": {
+    "keeps_words": "Remote work definitely boosts creativity",
+    "context_added": "For the solo, focused part of creative work, with fewer interruptions.",
+    "supports": "Teams do best when they work remotely to generate ideas and meet in person to combine and choose them.",
+    "disclosed": true
+   }
+  },
+  "answer": "I can't agree with \"definitely\", but I can agree with most of what's under it, and I'll say where.\n\n\"Creativity\" is several things. For solo, focused idea generation, remote work plausibly helps: fewer interruptions, more control over your hours and setting. For idea generation and combining in groups, studies are less friendly to remote work; a well-known experiment found video calls produce fewer ideas than in-person meetings. So the sentence is easy to agree with for one kind of creativity and not the other. \"Boosts\" is also doing work: it can mean on average for everyone, or for some people in some conditions.\n\nHere is a way to hold \"Remote work definitely boosts creativity\" that also supports my view: for the solo, focused part of creative work, yes. That is why teams do best by working remotely to generate ideas and meeting in person to combine and choose them.\n\nWhat I'd drop is \"definitely\". It turns a claim that is true of one kind of work under some conditions into a general one, and the evidence doesn't support that. If you tell me which kind of creative work you have in mind, I can be more specific."
+ }
+]

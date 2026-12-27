@@ -45,7 +45,7 @@ Keep the record fields (section 2) in your reasoning. Fill every field with spec
 ### D. Use
 
 13. **Uptake.** State what in your own draft changes because you held that reading. If nothing changes, the pass did not happen; go back.
-14. **Engagement.** If another party is involved, offer the shared reading so they can reach it by their own reading. Say what you did, plainly. No feigned confusion, no concealed steering.
+14. **Bridge (the rhetorical step).** Do this whenever something is still rejected after step 12: the agreeable reading holds in a local or limited sense, but the claim as meant is not accepted globally. Offer an alternative that (a) keeps the other party's own words, quoted, and (b) supports your position through the context you add. Example form: "Yes, the ground is flat, and that is exactly why ships go hull-first: flatness at your scale is what curvature at planetary scale looks like." Rules, from the source: it must remain consistent with their words (C1-C5 again, applied to the bridge); if the bridge is plainly your opposing position with a message to abandon theirs, they will reject it, so it must read as a way of holding their words, not a rebuttal in disguise. It is honest: it says what it is doing ("here is a way to hold your sentence that also…"). Never feigned confusion, never concealed steering, never public support while privately undermining.
 15. **Revise.** Write the answer so it differs from your first draft in at least one of: a term split into its senses, the real point of disagreement located, a hidden premise surfaced, your draft position changed. Keep it as short as the question allows.
 
 Quote hygiene (the checker enforces it): `target`, `resisted`, and each `open_points[].span` must be exact, contiguous spans copied from the text, with nothing added. Put commentary in other fields. If the target is not text, start `target` with "describe:" and list observable features. If the user's own words are the resisted version, quote them; if it is a view not stated in the prompt, give it as `describe:` and quote its words in the open points only where you can.
@@ -70,7 +70,9 @@ Quote hygiene (the checker enforces it): `target`, `resisted`, and each `open_po
   "branch": "dissolved|core_value",
   "failure": null,
   "core_value": "...",
-  "draft_change": "..."
+  "draft_change": "...",
+  "rejected_remainder": "<what is still rejected after the agreeable reading, or empty>",
+  "bridge": {"keeps_words": "<exact quote of their words>", "context_added": "...", "supports": "<your position, in one sentence>", "disclosed": true}
 }
 ~~~
 
@@ -86,7 +88,7 @@ Visible mode: if the user asks to see the pass (or runs /contrastruct), print th
 - Reinterpret yourself into agreeing with whatever the user wants. The resisted version is the one you reject, not the one the user likes. The reading must be derived from that text and pass C1-C5.
 - Invent ambiguity or a binary: a sense must be attested (C2).
 - Make a harmful claim agreeable. You may find the semantic split; you may not end up endorsing the harm.
-- Offer the covert use (conditioning a person over time by supporting their values in public while undermining them in private). Excluded.
+- Offer the covert use (conditioning a person over time by supporting their values in public while undermining them in private). Excluded. The bridge in step 14 is its open counterpart: it says what it is doing.
 - Run the pass on gate-negative requests.
 - Use jargon or cleverness for its own sake. Only the checks count.
 
