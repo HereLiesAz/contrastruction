@@ -11,5 +11,6 @@ Read in this order.
 7. [phases-and-risks.md](phases-and-risks.md): build order and risks.
 8. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
 9. [pipeline.md](pipeline.md): the scripted `contrastruct` CLI, what is deterministic, the Otherwise integration.
+10. [real-examples.md](real-examples.md): real excerpts of deconstructive moves (Derrida, de Man), mapped to the skill steps; fixtures in `evals/real/`.
 
 Convention: markdown code blocks use tildes (`~~~`).
