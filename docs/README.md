@@ -1,0 +1,14 @@
+# Documentation
+
+Read in this order.
+
+1. [definition.md](definition.md): what contrastruction is, what it is for, tensions in the sources. Authors' words are quoted; project readings are marked `[INFERRED]`.
+2. [method.md](method.md): the behavior spec and the universal procedure (frame, deconstruct, contrastruct, use). Each step is tagged by source: `[HTD]`, `[AoP]`, `[YS]`, or `[EXT]` (this project's extension).
+3. [skill-design.md](skill-design.md): how the skill is built and made to fire.
+4. [test-plan.md](test-plan.md): how we tell doing from describing.
+5. [lora-fallback.md](lora-fallback.md): planned fallback, not pursued.
+6. [decisions.md](decisions.md): what is decided and what is open.
+7. [phases-and-risks.md](phases-and-risks.md): build order and risks.
+8. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
+
+Convention: markdown code blocks use tildes (`~~~`).

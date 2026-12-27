@@ -1,26 +1,47 @@
-# HereLiesAz Repository Starter
+# Contrastruction
 
-General-purpose starter for new HereLiesAz repositories.
+An AI skill that makes a language model actually perform deconstruction, then contrastruction, as a normal part of producing an answer. Not explain them. Do them.
 
-This template deliberately contains **no executable GitHub Actions implementation**. Repository automation is selected from the central `HereLiesAz/workflows` catalog.
+LLMs describe methods fluently and then answer exactly as they always did. This project builds the method so that its effects show up in the answer: a term split into its senses, the real point of disagreement located, a hidden premise surfaced, a draft position changed.
 
-## Start here
+## The method, briefly
 
-1. Rename/update the repository metadata and this README.
-2. Choose automation in `.github/workflow-request.yml`.
-3. Reuse existing central workflows and secrets whenever possible.
-4. If a capability is missing, submit a generalized workflow to `HereLiesAz/workflows`; do not create a one-off local implementation other than target CI.
-5. Keep `version.properties` as the canonical project version state unless the repository has an established compatible version contract.
+- **Deconstruction** (philosophical sense, per Derrida) is run as the Morningstar step list: read, find the distinction, find the privileged side, derive a second reading that undermines the first, record the residue. It is also run on the model's own first draft.
+- **Contrastruction** (Jeff Smith-Luedke) takes a position you resist and re-reads it, without changing its words, under an ambiguous sense or context that makes it agreeable. One method, two uses: reshaping yourself, and engaging another party.
+- Failing to find an agreeable reading is a logged skill failure, not an accepted outcome.
 
-For framework-specific projects, prefer one of the dedicated templates:
+~~~
+prompt -> gate -> draft -> deconstruct (prompt, draft) -> contrastruct (resisted view) -> revise -> answer
+~~~
 
-- `HereLiesAz/android-app-template`
-- `HereLiesAz/compose-multiplatform-template`
-- `HereLiesAz/react-app-template`
-- `HereLiesAz/gradle-library-template`
+## Status
 
-## Workflows
+Skill v0 exists in `skills/contrastruct/`. Nothing has been evaluated yet. A LoRA adapter is planned only as a fallback, if the skill cannot make the behavior work.
 
-`.github/workflow-request.yml` records desired automation, not active bindings. Submit new non-CI implementations for [central review and onboarding](https://github.com/HereLiesAz/workflows/blob/main/docs/REPOSITORY_ONBOARDING.md). Ordinary CI runs in this repository; when adding CI, use the optional `HereLiesAz/workflows/.github/actions/ci-report@main` report step with `id-token: write`. The Worker routes admitted central workflows directly; reviewed CodeQL alone may overflow to the secondary executor. Releases and credentials stay primary. Do not add dispatch proxies or copy central secrets.
+## Layout
 
-Read [workflow outcomes](.github/workflows/README.md) and [live progress](https://github.com/HereLiesAz/workflows/blob/main/docs/WORKFLOW_OUTCOMES.md#live-progress-subscriptions); use badge JSON for the exact execution and attempt, not the hand-off tracker. After cloning, verify the badge URL uses the new repository ID. Central archives follow the origin; local CI logs remain in native Actions.
+~~~
+docs/                      definition, method, skill design, test plan, LoRA fallback, decisions
+skills/contrastruct/
+  SKILL.md                 trigger, gate, procedure, record format
+  references/              method sources and worked examples
+  scripts/check_record.py  mechanical checks on a reasoning record
+  tests/cases.json         seed test targets with expected outcomes
+~~~
+
+Start with [docs/README.md](docs/README.md). Decisions and open questions: [docs/decisions.md](docs/decisions.md).
+
+## Sources
+
+Not included in this repository (copyrighted); referenced only:
+
+- Jeff Smith-Luedke, *The Absurdity of Philosophy* (2008). Remark 105, pp. 160-162, is where contrastruction originates.
+- Jeff Smith-Luedke, *you're stupid*. Chapter "Contrastruction", pp. 214-223 (inferred from its table of contents).
+- Chip Morningstar, "How To Deconstruct Almost Anything" (1993). Used as the method source, not as endorsement.
+- Jacques Derrida, "Structure, Sign, and Play in the Discourse of the Human Sciences". Optional background only.
+
+Quotations in `docs/` are short, attributed excerpts. Every claim that goes beyond the sources is marked `[INFERRED]` or `[EXT]`.
+
+## Using the skill
+
+Copy `skills/contrastruct/` into a Claude skills directory. To check a record: `python3 skills/contrastruct/scripts/check_record.py record.json source.txt`.
