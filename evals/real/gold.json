@@ -1,0 +1,431 @@
+{
+ "R01_center_not_center": {
+  "reading": "The center organises the totality, yet lies outside it, so the totality's center is elsewhere.",
+  "distinction": {
+   "pair": [
+    "inside",
+    "outside"
+   ],
+   "label": "INFERRED",
+   "context": "a lecture on structure, where a structure is a totality with a governing center"
+  },
+  "hierarchy": {
+   "side": "inside",
+   "evidence": "'at the center of the totality' puts the center inside the structure as the term that fixes it, and 'elsewhere' is stated as a problem to be explained"
+  },
+  "second": {
+   "text": "The sentence is its own demonstration: it uses 'center' twice in two incompatible places, so the word cannot keep one sense while it is asserted. The closing sentence is not a conclusion but the point where the statement gives way.",
+   "self_reference": "the sentence performs the contradiction it reports, using 'center' in two places at once",
+   "undermines": "reading",
+   "derivation": "'The center is not the center' denies in its last four words what 'The center is at the center of the totality' asserted in its first."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "The center is not the center",
+     "senses": [
+      "The middle point is not the governing principle",
+      "Nothing is the center"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "The center is not the center",
+     "sense": "The middle point is not the governing principle"
+    }
+   ],
+   "assignment": "The center is at the center of the totality, and yet, since the center does not belong to the totality (is not part of the totality), the totality has its center elsewhere. The middle point is not the governing principle."
+  }
+ },
+ "R02_coherence_in_contradiction": {
+  "reading": "Centered structure, which stands for coherence, is coherent only through contradiction.",
+  "distinction": {
+   "pair": [
+    "coherence",
+    "contradiction"
+   ],
+   "label": "STATED",
+   "context": ""
+  },
+  "hierarchy": {
+   "side": "coherence",
+   "evidence": "'represents coherence itself, the condition of the epistémé' gives coherence the rank of a condition of knowledge, and contradiction the rank of an exception to it"
+  },
+  "second": {
+   "text": "The sentence needs contradiction in order to say what coherence is: 'coherence in contradiction' is a single phrase in which the subordinate term supplies the force. Coherence is then not the ground of the structure but one of its effects.",
+   "self_reference": "the phrase 'coherence in contradiction' is the sentence's own form: coherent only by holding its contradiction",
+   "undermines": "hierarchy",
+   "derivation": "The phrase coherence in contradiction expresses the force of a desire, so the structure's coherence is paid for in contradiction."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "contradictorily coherent",
+     "senses": [
+      "coherent in spite of containing contradiction",
+      "coherent by means of contradiction"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "contradictorily coherent",
+     "sense": "coherent by means of contradiction"
+    }
+   ],
+   "assignment": "The concept of centered structure—although it represents coherence itself, the condition of the epistémé as philosophy or science—is coherent by means of contradiction. And, as always, coherence in contradiction expresses the force of a desire."
+  }
+ },
+ "R03_incest_prohibition_two_senses": {
+  "reading": "The incest prohibition counts as natural for being universal and cultural for being a prohibition.",
+  "distinction": {
+   "pair": [
+    "nature",
+    "culture"
+   ],
+   "label": "INFERRED",
+   "context": "structural anthropology, where the natural and the cultural are the two columns a fact must be sorted into"
+  },
+  "hierarchy": {
+   "side": "nature",
+   "evidence": "'universal' is offered as the criterion of the natural, so the case is first measured by the opposition and only then found to exceed it"
+  },
+  "second": {
+   "text": "The sentence sorts one fact into both columns using two criteria it has chosen in advance, universality for nature and norm for culture. The fact does not move; the opposition is what is shown to have two incompatible tests.",
+   "self_reference": "the sentence's own two clauses apply two tests to one noun, enacting the opposition's failure",
+   "undermines": "reading",
+   "derivation": "'in this sense one could call it natural' and 'in this sense one could call it cultural' hold the same noun, 'the incest prohibition', under both labels at once."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "natural",
+     "senses": [
+      "found everywhere, universal",
+      "not made by human norms"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "natural",
+     "sense": "found everywhere, universal"
+    }
+   ],
+   "assignment": "The incest prohibition is universal; in this sense one could call it found everywhere. But it is also a prohibition, a system of norms and interdicts; in this sense one could call it cultural."
+  }
+ },
+ "R04_scandal_only_inside_the_system": {
+  "reading": "A scandal arises only inside a system that separates nature from culture.",
+  "distinction": {
+   "pair": [
+    "nature",
+    "culture"
+   ],
+   "label": "STATED",
+   "context": ""
+  },
+  "hierarchy": {
+   "side": "nature",
+   "evidence": "'the difference between nature and culture' is named as something the system 'sanctions', and the scandal is measured against it"
+  },
+  "second": {
+   "text": "The claim is about its own condition of being said: the scandal exists only for a speaker who already holds the opposition. The sentence cannot be offered from outside that system, so it is a statement made from within the thing it describes.",
+   "self_reference": "the claim places its own utterance inside the system it describes",
+   "undermines": "reading",
+   "derivation": "'no scandal except in the interior of a system of concepts' places the sentence itself in that interior."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "scandal",
+     "senses": [
+      "a moral outrage",
+      "a conceptual embarrassment of a system"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "scandal",
+     "sense": "a conceptual embarrassment of a system"
+    }
+   ],
+   "assignment": "Obviously there is no a conceptual embarrassment of a system except in the interior of a system of concepts sanctioning the difference between nature and culture."
+  }
+ },
+ "R05_engineer_is_a_myth": {
+  "reading": "The engineer, who builds from nothing, is an invention of the bricoleur.",
+  "distinction": {
+   "pair": [
+    "engineer",
+    "bricoleur"
+   ],
+   "label": "STATED",
+   "context": ""
+  },
+  "hierarchy": {
+   "side": "engineer",
+   "evidence": "'is a myth produced by the bricoleur' still treats the engineer as the original figure whose myth has to be explained"
+  },
+  "second": {
+   "text": "The sentence reverses the order of derivation: the figure said to come first is produced second. If the engineer is produced by the bricoleur, the bricoleur is the source and the engineer the supplement.",
+   "self_reference": "the sentence's own grammar makes the engineer the object of a verb whose subject is the bricoleur",
+   "undermines": "hierarchy",
+   "derivation": "'the engineer is a myth produced by the bricoleur' makes the privileged term the product of the other."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "myth",
+     "senses": [
+      "a falsehood",
+      "a founding story a practice tells about itself"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "myth",
+     "sense": "a founding story a practice tells about itself"
+    }
+   ],
+   "assignment": "the odds are that the engineer is a a founding story a practice tells about itself produced by the bricoleur."
+  }
+ },
+ "R06_sign_adds_itself": {
+  "reading": "The sign is added, as an extra, to what is already there.",
+  "distinction": {
+   "pair": [
+    "presence",
+    "absence"
+   ],
+   "label": "INFERRED",
+   "context": "a discussion of a center that is missing and a sign that stands for it"
+  },
+  "hierarchy": {
+   "side": "presence",
+   "evidence": "'adds itself' and 'over and above' assume something complete to which the sign is attached"
+  },
+  "second": {
+   "text": "The sign supplements a center that was said to be full; if it can be added, the center lacked it. The same word, 'supplement', means both an extra and a replacement for something missing.",
+   "self_reference": "the sentence adds word after word to itself, a chain of additions that enacts the supplement",
+   "undermines": "hierarchy",
+   "derivation": "'adds itself, occurs in addition, over and above, comes as a supplement' piles up words for 'extra', while 'supplement' also says 'makes up for a lack'."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "supplement",
+     "senses": [
+      "an extra",
+      "a replacement for something lacking"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "supplement",
+     "sense": "a replacement for something lacking"
+    }
+   ],
+   "assignment": "this sign adds itself, occurs in addition, over and above, comes as a a replacement for something lacking."
+  }
+ },
+ "R07_ance_undecided": {
+  "reading": "The ending -ance in our language is neither simply active nor simply passive.",
+  "distinction": {
+   "pair": [
+    "active",
+    "passive"
+   ],
+   "label": "STATED",
+   "context": ""
+  },
+  "hierarchy": {
+   "side": "active",
+   "evidence": "'undecided between the active and the passive' still takes the two as the only available terms, active first"
+  },
+  "second": {
+   "text": "The sentence reports an indecision that the word it describes performs: a term that cannot be filed under either voice. The sentence needs both words to say what it is not.",
+   "self_reference": "the sentence leaves the choice open as the ending it describes does",
+   "undermines": "reading",
+   "derivation": "'remains undecided between the active and the passive' is itself a sentence that leaves the choice open."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "undecided",
+     "senses": [
+      "not yet decided, still pending",
+      "not decidable, structurally open"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "undecided",
+     "sense": "not decidable, structurally open"
+    }
+   ],
+   "assignment": "in the usage of our language the ending -ance remains not decidable, structurally open between the active and the passive."
+  }
+ },
+ "R08_presence_as_effect": {
+  "reading": "Giving consciousness its privilege amounts to giving the present its privilege.",
+  "distinction": {
+   "pair": [
+    "presence",
+    "absence"
+   ],
+   "label": "INFERRED",
+   "context": "a critique of consciousness as self-presence, where what is absent is the trace"
+  },
+  "hierarchy": {
+   "side": "presence",
+   "evidence": "'the privilege granted to the present' states the hierarchy outright"
+  },
+  "second": {
+   "text": "The sentence defines consciousness by the privilege it receives, not by anything it is. A privilege 'granted' is an effect of a decision, so the present it exalts is something given, not found.",
+   "self_reference": "the sentence's own verb, 'granted', describes the privilege as bestowed by a prior act",
+   "undermines": "hierarchy",
+   "derivation": "'The privilege granted to consciousness therefore signifies the privilege granted to the present' treats consciousness as a grant."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "the present",
+     "senses": [
+      "the current moment",
+      "being at hand to itself"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "the present",
+     "sense": "being at hand to itself"
+    }
+   ],
+   "assignment": "The privilege granted to consciousness therefore signifies the privilege granted to being at hand to itself;"
+  }
+ },
+ "R10_whats_the_difference": {
+  "reading": "One grammatical pattern gives two meanings that exclude each other; the literal one asks for the very concept the figurative one denies.",
+  "distinction": {
+   "pair": [
+    "literal",
+    "figurative"
+   ],
+   "label": "STATED",
+   "context": ""
+  },
+  "hierarchy": {
+   "side": "literal",
+   "evidence": "'the literal meaning asks for the concept' makes the literal reading the one that asks, with the figurative one answering it"
+  },
+  "second": {
+   "text": "The sentence describes a question that cannot be answered by the grammar that asks it. It is the same pattern it describes: one form, 'the same grammatical pattern', two meanings that cancel.",
+   "self_reference": "the sentence is itself one grammatical form carrying two exclusive meanings",
+   "undermines": "reading",
+   "derivation": "'engenders two meanings that are mutually exclusive' says the pattern produces what it also prohibits."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "literal meaning",
+     "senses": [
+      "the meaning the grammar licenses",
+      "the meaning a speaker intends"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "literal meaning",
+     "sense": "the meaning the grammar licenses"
+    }
+   ],
+   "assignment": "The same grammatical pattern engenders two meanings that are mutually exclusive: the meaning the grammar licenses asks for the concept (difference) whose existence is denied by the figurative meaning."
+  }
+ },
+ "R11_grammar_denies_asking": {
+  "reading": "Grammar permits a question that the sentence asking it may deny the possibility of asking.",
+  "distinction": {
+   "pair": [
+    "grammar",
+    "rhetoric"
+   ],
+   "label": "INFERRED",
+   "context": "an essay on a rhetorical question whose figure denies its own question"
+  },
+  "hierarchy": {
+   "side": "grammar",
+   "evidence": "'grammar allows us to ask the question' makes grammar the authority that grants the question"
+  },
+  "second": {
+   "text": "What allows the question is not what decides its meaning; the sentence carrying it can withdraw what the grammar gave. The remark is itself a grammatical question-form that has to be read against its own content.",
+   "self_reference": "the remark is itself a sentence that asks and may deny its asking",
+   "undermines": "hierarchy",
+   "derivation": "'the sentence by means of which we ask it may deny the very possibility of asking' sets the sentence against the grammar that licensed it."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "deny",
+     "senses": [
+      "contradict in its content",
+      "prevent in its performance"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "deny",
+     "sense": "contradict in its content"
+    }
+   ],
+   "assignment": "grammar allows us to ask the question, but the sentence by means of which we ask it may contradict in its content the very possibility of asking."
+  }
+ },
+ "R12_deconstruction_is_in_the_text": {
+  "reading": "The deconstruction was not added to the text; it made the text what it is.",
+  "distinction": {
+   "pair": [
+    "reader",
+    "text"
+   ],
+   "label": "INFERRED",
+   "context": "a methodological claim about who does the reading"
+  },
+  "hierarchy": {
+   "side": "reader",
+   "evidence": "'not something we have added to the text' treats the reader as the one who might have added it"
+  },
+  "second": {
+   "text": "The statement places the second reading inside the first text, so the reader's work becomes a discovery of what the text did to itself. The sentence is itself an addition to the text, a comment on it.",
+   "self_reference": "the statement is itself something added to the text it says needs no additions",
+   "undermines": "reading",
+   "derivation": "'it constituted the text in the first place' says the thing the sentence is added to was already made by it."
+  },
+  "open": {
+   "points": [
+    {
+     "span": "constituted",
+     "senses": [
+      "formed",
+      "made possible"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "span": "constituted",
+     "sense": "made possible"
+    }
+   ],
+   "assignment": "The deconstruction is not something we have added to the text; it made possible the text in the first place."
+  }
+ }
+}

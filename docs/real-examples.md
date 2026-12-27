@@ -39,6 +39,23 @@ fx = as_fixture(by_id("R10_whats_the_difference"))   # same shape as evals.long.
 
 Excerpts from the Derrida lecture are checked verbatim against `/mnt/project-files/sources/Derrida - Structure, Sign, and Play.txt` (or `$DERRIDA_TXT`) and skipped when it is absent. The web excerpts (R07 to R13) were string-checked against the page text on 2026-12-27; the sources are not stored in the repo, so the repo cannot re-check them.
 
+## Use as evaluation input (gold records and tests)
+
+`evals/real/gold.json` holds, for 11 of the 13 excerpts (R09 and R13 are a translator's note and a critic's quotation, not worked examples), a hand-written record of steps 3 to 6 and an open-point set with an agreeable assignment. It is this project's reading, not the authors'. `tests/test_real_gold.py` runs it:
+
+- every gold step passes its step validator (`contrastruct/steps.py`), and a scripted pipeline run over each excerpt ends `ok` with no checker failures;
+- seeded bad records on real text are rejected (wrong STATED label, side outside the pair, restated reading, span not in the text, sense not listed);
+- the agreeable assignment changes only the chosen span (C1);
+- the six lecture excerpts joined into one text split into six passages with true offsets, the text graph finds the terms the binaries turn on, and retrieval puts "The center is not the center." beside "the totality has its center elsewhere";
+- `skills/contrastruct/references/examples.md` section 6 and the step index in `method.md` are generated from the data by `python3 -m evals.real.render` and a test fails when they drift.
+
+What the run found, reported as skill findings and not hidden:
+
+- Gold authoring was caught twice by the validators: a STATED label on terms the excerpt does not contain (R03), and a "second reading" whose only shared run with the target was attached to a closing quotation mark (R02). The second is a checker weakness: `_shingles` splits on whitespace only, so `'coherence in contradiction'` does not match `coherence in contradiction`. Not changed here; flagged.
+- A hand-written assignment dropped the excerpt's second sentence (R03). The new C1 test caught it.
+- Retrieval finds nothing for a quote that sits in a one-sentence passage (R05 to R06, the supplement link). Asserted as a known limit in the tests.
+- The pipeline and validators ran only against scripted replies. Whether a live model produces records like the gold on these excerpts is untested.
+
 ## Caveats
 
 - **Page numbers are mostly missing.** The lecture copy has no page markers, and the Différance and de Man pages are web copies without them. Locators are descriptive. Fill in pages from the printed editions before quoting these in anything formal.
