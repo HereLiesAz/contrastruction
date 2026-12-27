@@ -1,0 +1,12 @@
+[project]
+name = "contrastruct"
+version = "0.1.0"
+description = "Scripted contrastruct pipeline: deconstruction then contrastruction, one model call per judgment step."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+contrastruct = "contrastruct.cli:main"
+
+[tool.setuptools]
+packages = ["contrastruct"]

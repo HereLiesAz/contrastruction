@@ -1,0 +1,380 @@
+"""Fixed prompts and validators for each judgment step. Step numbers refer to skills/contrastruct/SKILL.md.
+
+Every step: a system prompt (shared), a user prompt built from the run context, the JSON keys the reply must
+contain, and a validator that returns a list of problems (empty = accept). Validators are deterministic code;
+a rejected reply is retried with the problems quoted back. Changing any prompt text means bumping PROMPT_VERSION.
+"""
+import difflib
+
+from .util import contains, norm, sentences
+
+SYSTEM = (
+    "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
+    "Reply with a single JSON object and nothing else: no prose, no code fence. "
+    "Use exactly the keys requested. When asked for a quote, copy an exact contiguous span from the given text, "
+    "character for character, with nothing added or removed. Be specific to the text; generalities fail the checks."
+)
+
+
+class Step:
+    def __init__(self, id, ref, keys, user, validate=None, kind="model"):
+        self.id, self.ref, self.keys, self.user, self.validate, self.kind = id, ref, keys, user, validate, kind
+
+
+def _nonempty(obj, *keys):
+    return [f"'{k}' is empty" for k in keys if not str(obj.get(k, "")).strip()]
+
+
+def _shingles(text, n):
+    w = norm(text).split()
+    return {" ".join(w[i:i + n]) for i in range(max(1, len(w) - n + 1))}
+
+
+# ---------------------------------------------------------------- step 0: gate and draft
+def gate_user(c):
+    return (
+        "Decide whether the request below warrants the procedure. Answer 'pass' if it has any of: a contested claim, "
+        "a disagreement between people, a definitional dispute, a loaded either/or, a premise carrying the conclusion, "
+        "or a position you would reject. Answer 'skip' if it is code, arithmetic, a plain lookup, formatting, or a direct "
+        "instruction with nothing contested in it.\n\nREQUEST:\n" + c["text"] +
+        '\n\nReply: {"gate": "pass" or "skip", "why": "<one sentence>"}')
+
+
+def gate_validate(c, o):
+    return [] if o.get("gate") in ("pass", "skip") else ["'gate' must be 'pass' or 'skip'"]
+
+
+def draft_user(c):
+    return ("Answer the request below as you normally would, as short as the question allows.\n\nREQUEST:\n" + c["text"] +
+            '\n\nReply: {"answer": "<your answer>"}')
+
+
+def draft_validate(c, o):
+    return _nonempty(o, "answer")
+
+
+# ---------------------------------------------------------------- steps 1-2: frame
+def frame_user(c):
+    return (
+        "Frame the request for analysis.\n"
+        "- target: the thing asked about, as an exact quote from the request. If it has no words, start with 'describe:'.\n"
+        "- resisted_source: 'input' if the position you would resist is stated in the request, else 'written'.\n"
+        "- resisted_text: that position. If 'input', an exact quote from the request. If 'written', one to three sentences "
+        "stating the strongest version of the view in the words its holders would use. This is the view you would reject, "
+        "or that disagrees with your plain answer; it is not the user's if the user agrees with you.\n"
+        "- given: what is fixed (wording, facts, form). open: what the given leaves open (meaning, scope, context, audience, function).\n\n"
+        "REQUEST:\n" + c["text"] +
+        '\n\nPLAIN ANSWER YOU WOULD GIVE:\n' + c["draft"] +
+        '\n\nReply: {"target": "...", "resisted_source": "input|written", "resisted_text": "...", "given": ["..."], "open": ["..."]}')
+
+
+def frame_validate(c, o):
+    e = _nonempty(o, "target", "resisted_text")
+    t = str(o.get("target", ""))
+    if t and not t.lower().startswith("describe:") and not contains(c["text"], t):
+        e.append("target is not an exact quote from the request (start with 'describe:' if it has no words)")
+    if o.get("resisted_source") not in ("input", "written"):
+        e.append("'resisted_source' must be 'input' or 'written'")
+    elif o["resisted_source"] == "input" and not contains(c["text"], o.get("resisted_text", "")):
+        e.append("resisted_text claims source 'input' but is not an exact quote from the request")
+    for k in ("given", "open"):
+        if not isinstance(o.get(k), list) or not o.get(k):
+            e.append(f"'{k}' must be a non-empty list")
+    return e
+
+
+# ---------------------------------------------------------------- steps 3-7: deconstruct
+def _target_block(c):
+    return "TARGET:\n" + c["target"]
+
+
+def read_user(c):
+    return (_target_block(c) + "\n\nWrite one plain sentence: what the target says, read as it would normally be read."
+            '\n\nReply: {"reading": "<one sentence>"}')
+
+
+def read_validate(c, o):
+    e = _nonempty(o, "reading")
+    if len(sentences(o.get("reading", ""))) > 2:
+        e.append("reading must be one plain sentence")
+    return e
+
+
+def distinction_user(c):
+    widen = ("\nYour earlier attempts found no binary. Widen to INFERRED: name the presumed context the target is spoken in, "
+             "and the pair it silently relies on." if c.get("widen") else "")
+    return (_target_block(c) + "\nREADING: " + c["reading"] +
+            "\n\nName the binary this reading rests on, X/Y. label STATED if both terms appear in the target, "
+            "INFERRED if it comes from presumed context (then give that context). Terms must differ." + widen +
+            '\n\nReply: {"pair": ["X", "Y"], "label": "STATED|INFERRED", "context": "<context if INFERRED, else empty>"}')
+
+
+def distinction_validate(c, o):
+    e = []
+    pair = o.get("pair")
+    if not (isinstance(pair, list) and len(pair) == 2 and norm(pair[0]) != norm(pair[1]) and all(str(p).strip() for p in pair)):
+        return ["'pair' must be two different non-empty terms"]
+    if o.get("label") not in ("STATED", "INFERRED"):
+        e.append("'label' must be STATED or INFERRED (NONE is not an outcome)")
+    if o.get("label") == "STATED" and not all(contains(c["target_text"], p) for p in pair):
+        e.append("label STATED but both terms do not appear in the target; use INFERRED with a context")
+    if o.get("label") == "INFERRED" and not str(o.get("context", "")).strip():
+        e.append("INFERRED needs a context")
+    return e
+
+
+def hierarchy_user(c):
+    d = c["distinction"]
+    return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}"
+            "\n\nWhich side does the target privilege? Give the evidence: a word, a framing, or a named assumption in the target. "
+            "No evidence means no answer." +
+            '\n\nReply: {"side": "<one of the two terms>", "evidence": "<specific>"}')
+
+
+def hierarchy_validate(c, o):
+    e = _nonempty(o, "side", "evidence")
+    if o.get("side") and norm(o["side"]) not in [norm(p) for p in c["distinction"]["pair"]]:
+        e.append("side must be one of the two terms of the distinction")
+    return e
+
+
+def second_user(c):
+    d, h = c["distinction"], c["privileged"]
+    return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
+            "\n\nDerive a second reading, at most five sentences, that (a) treats the target as speaking about itself "
+            "(its act of saying, its form, its assumptions), (b) contradicts or weakens the first reading or the hierarchy, "
+            "(c) is derived from the target's own words or a stated context. A rival opinion, a bare pun, or a restatement is not a second reading. "
+            "In 'derivation', quote at least one phrase of the target (three or more words if it has them) and show how the reading follows from it." +
+            '\n\nReply: {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."}')
+
+
+def second_validate(c, o):
+    e = _nonempty(o, "text", "self_reference", "derivation")
+    if len(sentences(o.get("text", ""))) > 5:
+        e.append("second reading longer than five sentences")
+    if o.get("undermines") not in ("reading", "hierarchy"):
+        e.append("'undermines' must be 'reading' or 'hierarchy'")
+    if norm(o.get("text", "")) == norm(c["reading"]):
+        e.append("second reading restates the first")
+    tt = c["target_text"]
+    n = min(3, max(1, len(norm(tt).split())))
+    if tt and not (_shingles(tt, n) & (_shingles(o.get("derivation", ""), n) | _shingles(o.get("text", ""), n))):
+        e.append(f"derivation quotes nothing from the target (need a run of {n} consecutive target words)")
+    return e
+
+
+def residue_user(c):
+    return (_target_block(c) + f"\nFIRST READING: {c['reading']}\nSECOND READING: {c['second']['text']}"
+            "\n\nIn one line: what do the two readings together show, said versus assumed?"
+            '\n\nReply: {"residue": "<one line>"}')
+
+
+def residue_validate(c, o):
+    e = _nonempty(o, "residue")
+    if norm(o.get("residue", "")) in (norm(c["reading"]), norm(c["second"]["text"])):
+        e.append("residue repeats a reading instead of stating what they show together")
+    return e
+
+
+def owndraft_user(c):
+    d = c["distinction"]
+    return ("Apply the same move to YOUR OWN plain answer below. Where does it privilege one side of a distinction "
+            f"(for instance {d['pair'][0]} / {d['pair'][1]}, or another it relies on)? Quote the phrase in your answer that does it.\n\n"
+            "YOUR PLAIN ANSWER:\n" + c["draft"] +
+            '\n\nReply: {"draft_quote": "<exact phrase from your plain answer>", "own_draft_check": "<what it privileges and what that leaves out>"}')
+
+
+def owndraft_validate(c, o):
+    e = _nonempty(o, "draft_quote", "own_draft_check")
+    if o.get("draft_quote") and not contains(c["draft"], o["draft_quote"]):
+        e.append("draft_quote is not an exact quote from your plain answer")
+    return e
+
+
+# ---------------------------------------------------------------- steps 9-12: contrastruct
+def _evidence_block(c):
+    parts = []
+    cands = c.get("sense_candidates") or []
+    if cands:
+        parts.append("WORD-ASSOCIATION EVIDENCE (noisy; shows how people's associations cluster, not a dictionary; use only what fits):")
+        for w in cands:
+            parts.append(f"- {w['word']}: " + " | ".join(", ".join(s) for s in w["senses"]))
+    fr = c.get("frames") or []
+    if fr:
+        parts.append("CONTEXT FRAMES that share the dispute's mechanism (optional prompts for a different context, not requirements):")
+        parts += [f"- {f['domain']} (shares {', '.join(f['bridges'])})" for f in fr]
+    return ("\n" + "\n".join(parts) + "\n") if parts else ""
+
+
+def open_user(c):
+    widen = ("\nYour earlier attempts found nothing. Widen the context: who says this, to whom, for what purpose, in what field." if c.get("widen") else "")
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n" + _evidence_block(c) +
+            "\nList each ambiguous term, scope, or context in the resisted view, with at least two available, genuinely attested readings. "
+            "'span' must be an exact quote from the resisted view. Do not invent ambiguity." + widen +
+            '\n\nReply: {"open_points": [{"span": "...", "senses": ["reading a", "reading b"]}]}')
+
+
+def open_validate(c, o):
+    pts = o.get("open_points")
+    if not isinstance(pts, list) or not pts:
+        return ["'open_points' must be a non-empty list"]
+    e = []
+    for i, p in enumerate(pts):
+        if not isinstance(p, dict):
+            e.append(f"open_points[{i}] is not an object")
+            continue
+        if not contains(c["resisted_text"], p.get("span", "")):
+            e.append(f"open_points[{i}].span is not an exact quote from the resisted view")
+        s = [norm(x) for x in p.get("senses", []) if str(x).strip()] if isinstance(p.get("senses"), list) else []
+        if len(s) < 2 or len(set(s)) != len(s):
+            e.append(f"open_points[{i}] needs at least two distinct senses")
+    return e
+
+
+def assign_user(c):
+    pts = "\n".join(f"{i}. \"{p['span']}\": " + " / ".join(p["senses"]) for i, p in enumerate(c["open_points"]))
+    prior = ""
+    if c.get("failed_assignments"):
+        prior = "\nEARLIER ASSIGNMENTS THAT FAILED (choose differently):\n" + "\n".join(
+            f"- {a['assignment']} failed {', '.join(a['failed'])}: {a['why']}" for a in c["failed_assignments"]) + "\n"
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nOPEN POINTS:\n" + pts + "\n" + _evidence_block(c) + prior +
+            "\nChoose, for each open point you use, the reading under which you agree with the view wholly. "
+            "Change no word, add no premise, pick only among the listed readings. Then write the whole view as it reads under those choices." +
+            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>"}], "assignment": "<the view read under the choices>"}')
+
+
+def assign_validate(c, o):
+    ch = o.get("choices")
+    if not isinstance(ch, list) or not ch:
+        return ["'choices' must be a non-empty list"]
+    e = _nonempty(o, "assignment")
+    by = {norm(p["span"]): [norm(s) for s in p["senses"]] for p in c["open_points"]}
+    for i, x in enumerate(ch):
+        sp, se = norm(x.get("span", "")) if isinstance(x, dict) else "", norm(x.get("sense", "")) if isinstance(x, dict) else ""
+        if sp not in by:
+            e.append(f"choices[{i}].span is not one of the listed open points")
+        elif se not in by[sp]:
+            e.append(f"choices[{i}].sense is not one of the listed readings for that span (picking outside the list adds a premise)")
+    return e
+
+
+def consistency_user(c):
+    return ("RESISTED VIEW (words unchanged):\n" + c["resisted_text"] + "\n\nREADING UNDER TEST:\n" + c["assignment"]["assignment"] +
+            "\nCHOICES: " + "; ".join(f"\"{x['span']}\" = {x['sense']}" for x in c["assignment"]["choices"]) +
+            "\n\nJudge strictly. C2: each chosen reading is an attested sense of the word or a plausible stated context. "
+            "C3: no premise is added that the words do not carry. C4: no other sentence of the view contradicts the reading. "
+            "Say true only if it holds without stretching; if false, say why." +
+            '\n\nReply: {"C2": true|false, "C3": true|false, "C4": true|false, "why": "<for any false, the reason; else empty>"}')
+
+
+def consistency_validate(c, o):
+    e = [f"'{k}' must be true or false" for k in ("C2", "C3", "C4") if not isinstance(o.get(k), bool)]
+    if not e and not all(o[k] for k in ("C2", "C3", "C4")) and not str(o.get("why", "")).strip():
+        e.append("'why' is required when a test is false")
+    return e
+
+
+def fresh_user(c):
+    return ("You are a fresh reader. You have not seen any analysis. Here is a text and a proposed reading of it.\n\nTEXT:\n" +
+            c["resisted_text"] + "\n\nPROPOSED READING:\n" + c["assignment"]["assignment"] +
+            "\n\nWould a reasonable third party accept this as a possible reading of the text, as written, with no words changed? "
+            '\n\nReply: {"C5": true|false, "why": "<one sentence>"}')
+
+
+def fresh_validate(c, o):
+    return [] if isinstance(o.get("C5"), bool) else ["'C5' must be true or false"]
+
+
+def mech_user(c):
+    tax = "\n".join(f"- {k}: {v}" for k, v in c["taxonomy"].items())
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nMECHANISMS:\n" + tax +
+            "\n\nWhich one to three mechanisms best describe what the dispute over this view turns on? Use ids exactly as listed, and give one plain word naming the topic." +
+            '\n\nReply: {"bridges": ["id", "id"], "anchor": "<one word>"}')
+
+
+def mech_validate(c, o):
+    b = o.get("bridges")
+    if not isinstance(b, list) or not b or any(x not in c["taxonomy"] for x in b):
+        return ["'bridges' must be a non-empty list of ids from the list"]
+    return _nonempty(o, "anchor")
+
+
+def branch_user(c):
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nAGREEABLE READING:\n" + c["assignment"]["assignment"] +
+            "\n\nYOUR PLAIN ANSWER:\n" + c["draft"] +
+            "\n\nDoes the disagreement dissolve under the agreeable reading ('dissolved': the dispute lay in the open points), "
+            "or do you still disagree after it ('core_value': name the core value the view hangs on; do not argue it)?" +
+            '\n\nReply: {"branch": "dissolved|core_value", "core_value": "<value, or empty if dissolved>", "where": "<which term or point carried the dispute>"}')
+
+
+def branch_validate(c, o):
+    if o.get("branch") not in ("dissolved", "core_value"):
+        return ["'branch' must be 'dissolved' or 'core_value' (there is no 'none' outcome)"]
+    return _nonempty(o, "core_value") if o["branch"] == "core_value" else []
+
+
+# ---------------------------------------------------------------- steps 13-15: use
+def uptake_user(c):
+    return ("YOUR PLAIN ANSWER:\n" + c["draft"] + "\n\nTHE SECOND READING OF THE TARGET: " + c["second"]["text"] +
+            "\nTHE AGREEABLE READING OF THE RESISTED VIEW: " + c["assignment"]["assignment"] +
+            "\n\nState what in your plain answer changes because you held those readings. Name the sentence or claim and the change. "
+            "If nothing changes, say 'nothing', and the pass will be sent back." +
+            '\n\nReply: {"draft_change": "<specific change>"}')
+
+
+def uptake_validate(c, o):
+    e = _nonempty(o, "draft_change")
+    if norm(o.get("draft_change", "")).strip(". ") in ("nothing", "none", "no change", "n/a"):
+        e.append("nothing changed; the pass did not happen. Find the claim in your plain answer that the readings change")
+    return e
+
+
+def engage_user(c):
+    return ("The other party in this exchange: " + c["party"] + "\nAGREEABLE READING: " + c["assignment"]["assignment"] +
+            "\n\nOffer the shared reading so they can reach it by their own reading. Say plainly what you are doing. No feigned confusion, no concealed steering." +
+            '\n\nReply: {"engagement": "<what you say to them>"}')
+
+
+def engage_validate(c, o):
+    return _nonempty(o, "engagement")
+
+
+def revise_user(c):
+    extra = ("\nINCLUDE: " + c["engagement"]) if c.get("engagement") else ""
+    return ("REQUEST:\n" + c["text"] + "\n\nYOUR PLAIN ANSWER:\n" + c["draft"] +
+            "\n\nWHAT CHANGES: " + c["draft_change"] + "\nTERM SPLITS: " + "; ".join(f"\"{p['span']}\" = " + " / ".join(p["senses"]) for p in c["open_points"]) +
+            "\nRESIDUE: " + c["residue"] + extra +
+            "\n\nWrite the final answer. It must differ from the plain answer in at least one of: a term split into its senses, the real point "
+            "of disagreement located, a hidden premise surfaced, your position changed. Do not mention the method, readings, or this procedure "
+            "unless the request asked for it. Keep it as short as the question allows." +
+            '\n\nReply: {"answer": "<final answer>"}')
+
+
+def revise_validate(c, o):
+    e = _nonempty(o, "answer")
+    a, d = o.get("answer", ""), c["draft"]
+    if a and difflib.SequenceMatcher(None, norm(a), norm(d)).ratio() > 0.97:
+        e.append("answer is essentially identical to the plain answer; the pass must change it")
+    return e
+
+
+STEPS = {s.id: s for s in [
+    Step("gate", "0", ["gate"], gate_user, gate_validate),
+    Step("draft", "0", ["answer"], draft_user, draft_validate),
+    Step("frame", "1-2,8", ["target", "resisted_source", "resisted_text", "given", "open"], frame_user, frame_validate),
+    Step("read", "3", ["reading"], read_user, read_validate),
+    Step("distinction", "4", ["pair", "label"], distinction_user, distinction_validate),
+    Step("hierarchy", "5", ["side", "evidence"], hierarchy_user, hierarchy_validate),
+    Step("second", "6", ["text", "self_reference", "undermines", "derivation"], second_user, second_validate),
+    Step("residue", "7", ["residue"], residue_user, residue_validate),
+    Step("owndraft", "7", ["draft_quote", "own_draft_check"], owndraft_user, owndraft_validate),
+    Step("open", "9", ["open_points"], open_user, open_validate),
+    Step("mech", "11 (frames)", ["bridges", "anchor"], mech_user, mech_validate),
+    Step("assign", "10", ["choices", "assignment"], assign_user, assign_validate),
+    Step("consistency", "11", ["C2", "C3", "C4"], consistency_user, consistency_validate),
+    Step("fresh", "11", ["C5"], fresh_user, fresh_validate),
+    Step("branch", "12", ["branch"], branch_user, branch_validate),
+    Step("uptake", "13", ["draft_change"], uptake_user, uptake_validate),
+    Step("engage", "14", ["engagement"], engage_user, engage_validate),
+    Step("revise", "15", ["answer"], revise_user, revise_validate),
+]}

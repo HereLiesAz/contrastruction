@@ -20,6 +20,7 @@ status: living record
 2. **Visible versus hidden.** Proposed: hidden reasoning with effects shown in the answer, plus a visible mode (`/contrastruct`). Unconfirmed.
 3. **Quotation rights.** Short attributed excerpts only until the rights position on the books is confirmed.
 4. **Compute and base model** for the LoRA path, if ever triggered. No paid runs without go-ahead.
-5. **Role of the `otherwise` skill** (generating candidate readings, or finding shared core values). Hypothesis, untested.
+5. **Role of the `otherwise` skill.** Prototype reading (to confirm): deterministic evidence for open points (association-cluster sense candidates) and optional context frames when widening. See [pipeline.md](pipeline.md). Untested for effect; frames off by default.
+6. **Scripted pipeline.** Prototype exists (`contrastruct/`). Open: a different model for C2-C5, and whether a scripted run beats the skill-in-context pilot.
 
 Risks R1-R10 are in [phases-and-risks.md](phases-and-risks.md).
