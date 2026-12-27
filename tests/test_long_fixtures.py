@@ -32,11 +32,15 @@ class Gold(unittest.TestCase):
 
 
 class Baseline(unittest.TestCase):
-    def test_structural_probes_record_the_known_limits(self):
+    def test_structural_probes_after_the_typed_record(self):
         res = baseline.structural(load_all())
         fx = res["fixtures"]
-        self.assertTrue(fx["f3_shift"]["occurrence_identity"]["two_senses_for_one_span_accepted"])
-        self.assertFalse(fx["f3_shift"]["occurrence_identity"]["can_say_which_occurrence"])
+        oi = fx["f3_shift"]["occurrence_identity"]
+        self.assertFalse(oi["two_senses_for_one_span_accepted"])                         # step 2: no longer silently accepted
+        self.assertTrue(oi["two_senses_with_occurrence_ids_and_context_accepted"])
+        for n in NAMES:
+            for t in fx[n]["substring"]:
+                self.assertEqual(t["occurrences_found_by_record_module"], t["gold_occurrences"], n)
         self.assertTrue(fx["f5_chapter"]["revise_similarity"]["one_word_edit_rejected_as_identical"])
         sizes = [fx[n]["prompt_size"]["chars_per_pass"] for n in NAMES]
         self.assertEqual(sizes, sorted(sizes))

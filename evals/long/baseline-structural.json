@@ -29,11 +29,12 @@
             "term": "asset",
             "gold_occurrences": 1,
             "substring_hits": 1,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 1,
+            "offsets_recorded": true
           }
         ],
         "prompt_size": {
-          "chars_per_pass": 6225,
+          "chars_per_pass": 6816,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {
@@ -51,11 +52,12 @@
             "term": "asset",
             "gold_occurrences": 3,
             "substring_hits": 3,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 3,
+            "offsets_recorded": true
           }
         ],
         "prompt_size": {
-          "chars_per_pass": 13710,
+          "chars_per_pass": 14301,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {
@@ -74,20 +76,21 @@
             "river",
             "safekeeping"
           ],
-          "open_point_keys_available": 1,
-          "two_senses_for_one_span_accepted": true,
-          "can_say_which_occurrence": false
+          "two_senses_for_one_span_accepted": false,
+          "two_senses_with_occurrence_ids_and_context_accepted": true,
+          "can_say_which_occurrence": true
         },
         "substring": [
           {
             "term": "bank",
             "gold_occurrences": 7,
             "substring_hits": 7,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 7,
+            "offsets_recorded": true
           }
         ],
         "prompt_size": {
-          "chars_per_pass": 15540,
+          "chars_per_pass": 16131,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {
@@ -102,7 +105,7 @@
         },
         "substring": [],
         "prompt_size": {
-          "chars_per_pass": 40230,
+          "chars_per_pass": 40876,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {
@@ -120,26 +123,28 @@
             "balance",
             "valuable"
           ],
-          "open_point_keys_available": 1,
-          "two_senses_for_one_span_accepted": true,
-          "can_say_which_occurrence": false
+          "two_senses_for_one_span_accepted": false,
+          "two_senses_with_occurrence_ids_and_context_accepted": true,
+          "can_say_which_occurrence": true
         },
         "substring": [
           {
             "term": "asset",
             "gold_occurrences": 5,
             "substring_hits": 5,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 5,
+            "offsets_recorded": true
           },
           {
             "term": "charge",
             "gold_occurrences": 5,
             "substring_hits": 5,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 5,
+            "offsets_recorded": true
           }
         ],
         "prompt_size": {
-          "chars_per_pass": 62370,
+          "chars_per_pass": 63016,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {
@@ -157,11 +162,12 @@
             "term": "homosexual",
             "gold_occurrences": 1,
             "substring_hits": 1,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 1,
+            "offsets_recorded": true
           }
         ],
         "prompt_size": {
-          "chars_per_pass": 6270,
+          "chars_per_pass": 6861,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {
@@ -179,20 +185,21 @@
             "location",
             "principle"
           ],
-          "open_point_keys_available": 1,
-          "two_senses_for_one_span_accepted": true,
-          "can_say_which_occurrence": false
+          "two_senses_for_one_span_accepted": false,
+          "two_senses_with_occurrence_ids_and_context_accepted": true,
+          "can_say_which_occurrence": true
         },
         "substring": [
           {
             "term": "center",
             "gold_occurrences": 8,
             "substring_hits": 8,
-            "offsets_recorded": false
+            "occurrences_found_by_record_module": 8,
+            "offsets_recorded": true
           }
         ],
         "prompt_size": {
-          "chars_per_pass": 13530,
+          "chars_per_pass": 14121,
           "steps_embedding_full_text": 15
         },
         "revise_similarity": {

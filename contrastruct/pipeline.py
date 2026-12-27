@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import PROMPT_VERSION, __version__
 from .backends import BackendError
+from . import record as typed
 from .steps import STEPS, SYSTEM
 from .util import contains, extract_json, load_checker, norm
 
@@ -210,20 +211,22 @@ class Pipeline:
             res.trace.append({"step": "consistency_result", "attempt": attempt, "tests": tests,
                               "c2_evidence": self._c2_evidence(ctx, a["choices"])})
             if all(tests.values()):
-                rec["consistency"], rec["assignment"] = tests, a["assignment"]
+                rec["consistency"], rec["assignment"], rec["assignment_choices"] = tests, a["assignment"], a["choices"]
                 break
             ctx["failed_assignments"].append({"assignment": a["assignment"], "failed": [k for k, v in tests.items() if not v],
                                               "why": (cons.get("why") or "") + " " + (fresh.get("why") or "")})
             last_tests = tests
         if "consistency" not in rec:
             if best:    # SKILL step 11: give the best reading and say which test it fails
-                rec["assignment"], rec["consistency"] = best["assignment"], last_tests
+                rec["assignment"], rec["consistency"], rec["assignment_choices"] = best["assignment"], last_tests, best["choices"]
             return self.fail(res, "FAIL_NO_READING", json.dumps(ctx["failed_assignments"]), text)
 
         b, errs = self.call("branch", ctx, res)
         if not b:
             return self.fail(res, "FAIL_BRANCH", "; ".join(errs), text)
         rec["branch"], rec["core_value"] = b["branch"], b.get("core_value", "")
+        if b.get("value_kind"):
+            rec["value_kind"] = b["value_kind"]
         if b["branch"] == "core_value":
             ctx["rejected_remainder"] = rec["rejected_remainder"] = b["rejected_remainder"]
             self._bridge(ctx, res, text)
@@ -295,12 +298,24 @@ class Pipeline:
         else:
             self.fail(res, "FAIL_NO_UPTAKE", "; ".join(errs), text)
         res.answer = answer
+        self._typed_rows(res, text)
         if res.failure:
             res.status = "skill_failure"
         res.checker_fails = self.checker.run(self._checker_view(rec), text, resisted_src)
         if res.checker_fails and res.status == "ok":
             res.status = "checks_failed"
         return res
+
+    @staticmethod
+    def _typed_rows(res, text):
+        """Typed rows (contrastruct/record.py) for the trace and record. Built by code, so errors here are code or data bugs: logged, not fatal."""
+        try:
+            rows = typed.build(text, res.record)
+            errs = typed.validate(rows, text)
+        except (KeyError, TypeError, ValueError) as e:
+            rows, errs = [], [f"could not build rows: {e}"]
+        res.record["rows"] = [r.dumps() for r in rows]
+        res.trace.append({"step": "record.validate", "rows": len(rows), "errors": errs})
 
     @staticmethod
     def _checker_view(rec):
