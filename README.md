@@ -34,11 +34,11 @@ Start with [docs/README.md](docs/README.md). Decisions and open questions: [docs
 
 ## Sources
 
-The two books by Jeff Smith-Luedke are in [`sources/`](sources/README.md), included with the author's permission. The other two are not included (not ours to distribute) and are referenced only:
+The two books by Jeff Smith-Luedke are in [`sources/`](sources/README.md), included with the author's permission. A snapshot of Morningstar's article is there too (dated, with a link to the original). The other texts are not included and are referenced only:
 
 - Jeff Smith-Luedke, *The Absurdity of Philosophy* (2008). Remark 105, pp. 160-162, is where contrastruction originates.
 - Jeff Smith-Luedke, *you're stupid*. Chapter "Contrastruction", pp. 214-223 (inferred from its table of contents).
-- Chip Morningstar, "How To Deconstruct Almost Anything" (1993). Used as the method source, not as endorsement.
+- Chip Morningstar, "How To Deconstruct Almost Anything" (1993), snapshot in `sources/`. Used as the method source, not as endorsement.
 - Jacques Derrida, "Structure, Sign, and Play in the Discourse of the Human Sciences". Optional background only.
 
 Quotations in `docs/` are short, attributed excerpts, with page references. Every claim that goes beyond the sources is marked `[INFERRED]` or `[EXT]`.
