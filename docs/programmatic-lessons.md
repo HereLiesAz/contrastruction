@@ -186,6 +186,18 @@ should not be built until a held-out text shows the stdlib gap matters. What the
 build the digest for the whole-text consistency call (step 4), and leave sense identity to the model with the typed record
 (step 2) as the place it is stored and checked. The determinism of the build is tested across hash seeds.
 
+## Result of the two-pass build (step 4, `contrastruct/twopass.py`)
+
+Built as section 0.1 proposed, behind `--two-pass`: global pass, per-passage local passes, code reconcile, one whole-text C4 call over a retrieval
+digest, and a declared-axes check on `revise` (docs/pipeline.md, "Whole-text reading"). Two departures from the proposal, both forced by the
+step 3 result: the digest comes from sentence retrieval only (sense clusters were dropped), and sense identity is left to the model, with code
+checking only that a term's sense does not change between passages unless the model states a context change.
+
+Status: mechanics tested by replay (117 tests); effect on a real model not measured, because no model key exists here. The first live comparison
+to run, on f3 to f7 with and without the flag: does C4 name the planted c1/c2 pair on f4 and f5, does the term table flag the f3 and f5 shifts
+without flagging f2, and how often does the whole-text call report a contradiction that is not there (the decoy pairs d1/d2 are the check).
+Decide keep or drop each of the three steps on that, by the same rule as step 3.
+
 ## Recommendation on G
 
 Yes, as an evidence layer, built in this order: typed record with occurrence ids (G's nodes are that table), then the stdlib graph

@@ -21,6 +21,7 @@ def build_parser():
     p.add_argument("--otherwise-dir", help="checkout or unpacked skill of HereLiesAz/otherwise (default: $OTHERWISE_DIR)")
     p.add_argument("--no-otherwise", action="store_true", help="ignore Otherwise even if configured")
     p.add_argument("--frames", action="store_true", help="when widening, add Otherwise context frames (experimental, unproven)")
+    p.add_argument("--two-pass", action="store_true", help="long input: read the whole text first, then passage by passage, and test C4 over the whole text")
     p.add_argument("--party", help="another party is involved: describe them; enables step 14 (honest engagement)")
     p.add_argument("--retries", type=int, default=2, help="re-asks per step after a rejected reply (default 2)")
     p.add_argument("--max-assignments", type=int, default=3, help="agreeable-reading attempts before FAIL_NO_READING (default 3)")
@@ -55,7 +56,7 @@ def main(argv=None, out=None, err=None, stdin=None):
     try:
         backend = make_backend(args.backend, args.script)
         res = Pipeline(backend, ow, max_retries=args.retries, max_assignments=args.max_assignments, use_frames=args.frames,
-                       party=args.party, failure_log=args.failure_log).run(text)
+                       party=args.party, failure_log=args.failure_log, two_pass=args.two_pass).run(text)
     except BackendError as e:
         print(f"contrastruct: {e}", file=err)
         return 3

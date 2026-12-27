@@ -7,6 +7,7 @@ a rejected reply is retried with the problems quoted back. Changing any prompt t
 import difflib
 
 from .record import OPEN_KINDS, VALUE_KINDS, occurrences
+from . import twopass
 from .util import contains, norm, sentences
 
 SYSTEM = (
@@ -200,6 +201,10 @@ def _evidence_block(c):
         parts.append("WORD-ASSOCIATION EVIDENCE (noisy; shows how people's associations cluster, not a dictionary; use only what fits):")
         for w in cands:
             parts.append(f"- {w['word']}: " + " | ".join(", ".join(s) for s in w["senses"]))
+    tt = c.get("term_table")
+    if tt:
+        parts.append("TERM TABLE (the sense each repeated term has in each passage of the whole text, as read; a shift is listed with the passage):")
+        parts += [f"- {k}: " + ", ".join(f"{pid}={se}" for pid, se in v.items()) for k, v in tt.items()]
     fr = c.get("frames") or []
     if fr:
         parts.append("CONTEXT FRAMES that share the dispute's mechanism (optional prompts for a different context, not requirements):")
@@ -439,15 +444,133 @@ def revise_user(c):
             "\nRESIDUE: " + c["residue"] + extra +
             "\n\nWrite the final answer. It must differ from the plain answer in at least one of: a term split into its senses, the real point "
             "of disagreement located, a hidden premise surfaced, your position changed. Do not mention the method, readings, or this procedure "
-            "unless the request asked for it. Keep it as short as the question allows." +
-            '\n\nReply: {"answer": "<final answer>"}')
+            "unless the request asked for it. Keep it as short as the question allows." + _axes_ask(c))
+
+
+def _axes_ask(c):
+    if not c.get("two_pass"):
+        return '\n\nReply: {"answer": "<final answer>"}'
+    return ("\nIn 'changed', name each way the answer now differs, with an exact quote from your NEW answer that shows it. Axes: "
+            "term_split (a term is split into its senses), disagreement_located (the real point of disagreement is named), "
+            "premise_surfaced (a hidden premise is stated), position_changed (your position differs from the plain answer). "
+            'The quote must be text that the plain answer does not contain.\n\nReply: {"answer": "<final answer>", "changed": [{"axis": "...", "evidence": "<exact quote from the new answer>"}]}')
+
+
+def _revise_axes(c, o):
+    ch, a, d = o.get("changed"), str(o.get("answer", "")), c["draft"]
+    if not isinstance(ch, list) or not ch:
+        return ["'changed' must list at least one way the answer differs from the plain answer"]
+    e = []
+    for i, x in enumerate(ch):
+        if not isinstance(x, dict) or x.get("axis") not in twopass.AXES:
+            e.append(f"changed[{i}].axis must be one of: " + ", ".join(twopass.AXES))
+        elif not contains(a, x.get("evidence", "")):
+            e.append(f"changed[{i}].evidence is not an exact quote from your new answer")
+        elif contains(d, x["evidence"]):
+            e.append(f"changed[{i}].evidence also appears in the plain answer, so it shows no change")
+    return e
 
 
 def revise_validate(c, o):
     e = _nonempty(o, "answer")
     a, d = o.get("answer", ""), c["draft"]
+    if c.get("two_pass"):
+        # declared, quote-checked change replaces the similarity ratio, which rejects a one-word edit that changes the meaning
+        if a and norm(a) == norm(d):
+            e.append("answer is identical to the plain answer; the pass must change it")
+        return e + (_revise_axes(c, o) if a else [])
     if a and difflib.SequenceMatcher(None, norm(a), norm(d)).ratio() > 0.97:
         e.append("answer is essentially identical to the plain answer; the pass must change it")
+    return e
+
+
+# ---------------------------------------------------------------- whole-text reading (two-pass; docs/programmatic-lessons.md 0.1)
+def global_user(c):
+    return ("Read the WHOLE text below once, as a reader who has not yet decided what any sentence means. Report only what the text itself shows.\n\n"
+            "TEXT:\n" + c["text"] + "\n\n"
+            "thesis: what the text as a whole is doing, in one sentence. "
+            "claims: the claims that carry its argument, each an exact quote, with a role from: " + ", ".join(twopass.CLAIM_ROLES) + ". "
+            "terms: words or phrases the text uses more than once or leans on, each an exact quote with at least two readings the text could support."
+            '\n\nReply: {"thesis": "...", "claims": [{"quote": "...", "role": "..."}], "terms": [{"span": "...", "senses": ["...", "..."]}]}')
+
+
+def global_validate(c, o):
+    e = _nonempty(o, "thesis")
+    claims, terms = o.get("claims"), o.get("terms")
+    if not isinstance(claims, list) or not claims:
+        e.append("'claims' must be a non-empty list")
+    else:
+        for i, x in enumerate(claims):
+            if not isinstance(x, dict) or not contains(c["text"], x.get("quote", "")):
+                e.append(f"claims[{i}].quote is not an exact quote from the text")
+            elif x.get("role") not in twopass.CLAIM_ROLES:
+                e.append(f"claims[{i}].role must be one of: " + ", ".join(twopass.CLAIM_ROLES))
+    if not isinstance(terms, list):
+        e.append("'terms' must be a list (empty if the text has no repeated or load-bearing term)")
+    else:
+        for i, x in enumerate(terms):
+            s = [norm(v) for v in x.get("senses", []) if str(v).strip()] if isinstance(x, dict) and isinstance(x.get("senses"), list) else []
+            if not isinstance(x, dict) or not contains(c["text"], x.get("span", "")):
+                e.append(f"terms[{i}].span is not an exact quote from the text")
+            elif len(s) < 2 or len(set(s)) != len(s):
+                e.append(f"terms[{i}] needs at least two distinct senses")
+    return e
+
+
+def local_user(c):
+    terms = "\n".join(f"- \"{t['span']}\": " + " / ".join(t["senses"]) for t in c["state"]["terms"])
+    return ("THE WHOLE TEXT'S READING SO FAR:\n" + c["state"]["thesis"] + "\n\nTERMS AND THEIR READINGS:\n" + terms +
+            f"\n\nPASSAGE {c['passage']['id']} (read only this passage; the rest of the text is context you have already been given):\n" + c["passage"]["text"] +
+            "\n\nFor every listed term that appears in this passage, say which reading it has HERE. Use one of the listed readings. "
+            "If the passage uses the term in a way none of them covers, set sense to \"other\" and describe it in context_change. "
+            "If the passage changes context (new speaker, new setting, new purpose) and so changes what the term means, say so in context_change; otherwise leave it empty. "
+            "Do not choose a reading because you want the text to be consistent."
+            '\n\nReply: {"uses": [{"span": "<listed term>", "sense": "<listed reading or other>", "context_change": "<empty, or what changed>"}]}')
+
+
+def local_validate(c, o):
+    uses, e = o.get("uses"), []
+    if not isinstance(uses, list):
+        return ["'uses' must be a list"]
+    by = {norm(t["span"]): [norm(s) for s in t["senses"]] for t in c["state"]["terms"]}
+    for i, u in enumerate(uses):
+        if not isinstance(u, dict) or norm(u.get("span", "")) not in by:
+            e.append(f"uses[{i}].span is not one of the listed terms")
+            continue
+        se = norm(u.get("sense", ""))
+        if se != "other" and se not in by[norm(u["span"])]:
+            e.append(f"uses[{i}].sense must be a listed reading or 'other'")
+        if se == "other" and not str(u.get("context_change", "")).strip():
+            e.append(f"uses[{i}]: 'other' needs context_change saying what this passage does with the term")
+    e += [f"term '{m}' occurs in this passage and is not reported in 'uses'" for m in twopass.missing_terms(c["state"]["terms"], c["passage"]["text"], [u for u in uses if isinstance(u, dict) and "span" in u])]
+    return e
+
+
+def whole_user(c):
+    dg = "\n".join(f"- \"{d['quote']}\"\n    similar elsewhere: " + " || ".join(d["near"]) for d in c["digest"])
+    return ("TEXT:\n" + c["text"] + "\n\nTHE VIEW UNDER TEST: " + c["resisted_text"] + "\nREAD AS: " + c["assignment"]["assignment"] +
+            "\n\nTERM TABLE (code-checked; problems listed): " + (("; ".join(c["term_issues"])) or "none") +
+            "\n\nCLAIMS WITH THE SENTENCES MOST SIMILAR TO EACH (a search aid; the contradiction may be elsewhere):\n" + dg +
+            "\n\nRead the WHOLE text. Under the reading above, does any other part of the text contradict the view, or contradict another part that the reading relies on? "
+            "A contradiction is two exact quotes that cannot both stand under the reading, and a reason. A tension that a stated change of context resolves is not one. "
+            'Report none if there is none. Do not invent one.\n\nReply: {"contradictions": [{"a": "<exact quote>", "b": "<exact quote>", "why": "..."}]}')
+
+
+def whole_validate(c, o):
+    x, e = o.get("contradictions"), []
+    if not isinstance(x, list):
+        return ["'contradictions' must be a list (empty if none)"]
+    for i, k in enumerate(x):
+        if not isinstance(k, dict):
+            e.append(f"contradictions[{i}] is not an object")
+            continue
+        for side in ("a", "b"):
+            if not contains(c["text"], k.get(side, "")):
+                e.append(f"contradictions[{i}].{side} is not an exact quote from the text")
+        if norm(k.get("a", "")) == norm(k.get("b", "")):
+            e.append(f"contradictions[{i}]: a and b are the same quote")
+        if not str(k.get("why", "")).strip():
+            e.append(f"contradictions[{i}].why is empty")
     return e
 
 
@@ -473,4 +596,7 @@ STEPS = {s.id: s for s in [
     Step("bridge_fresh", "14", ["C5"], bridge_fresh_user, fresh_validate),
     Step("engage", "14", ["engagement"], engage_user, engage_validate),
     Step("revise", "15", ["answer"], revise_user, revise_validate),
+    Step("global", "3 (whole text)", ["thesis", "claims", "terms"], global_user, global_validate),
+    Step("local", "3 (passage)", ["uses"], local_user, local_validate),
+    Step("whole", "11 (C4, whole text)", ["contradictions"], whole_user, whole_validate),
 ]}

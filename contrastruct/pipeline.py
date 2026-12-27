@@ -13,6 +13,7 @@ from pathlib import Path
 from . import PROMPT_VERSION, __version__
 from .backends import BackendError
 from . import record as typed
+from . import twopass
 from .steps import STEPS, SYSTEM
 from .util import contains, extract_json, load_checker, norm
 
@@ -47,11 +48,12 @@ def pre_gate(text):
 
 class Pipeline:
     def __init__(self, backend, otherwise=None, max_retries=2, max_assignments=3, use_frames=False,
-                 party=None, failure_log=None, checker=None):
+                 party=None, failure_log=None, checker=None, two_pass=False):
         self.backend, self.ow = backend, otherwise
         self.max_retries, self.max_assignments = max_retries, max_assignments
         self.use_frames = use_frames and otherwise is not None
         self.party, self.failure_log = party, failure_log
+        self.two_pass = two_pass
         self.checker = checker or load_checker()
 
     # ------------------------------------------------------------------ one model call with validation and retry
@@ -130,12 +132,39 @@ class Pipeline:
             res.otherwise = "used"
             res.trace.append({"step": "otherwise.sense_candidates", "words": ctx["sense_candidates"]})
 
+        if self.two_pass:
+            self._read_whole(ctx, res, text)
         # steps 3-7: deconstruct
         self._deconstruct(ctx, res, text)
         # steps 9-12: contrastruct
         self._contrastruct(ctx, res, text)
         # steps 13-15: use
         return self._finish(res, ctx, text, resisted_src)
+
+    # ------------------------------------------------------------------ whole-text reading (docs/programmatic-lessons.md 0.1)
+    def _read_whole(self, ctx, res, text):
+        """Global pass, then one local pass per passage, then a code-side reconcile of each term's sense. Short text: no-op.
+        Failures are logged (FAIL_WHOLE_READ) and the single-pass procedure carries on without the state."""
+        rec = res.record
+        ps = twopass.passages(text)
+        if len(ps) < 2:
+            res.trace.append({"step": "twopass", "source": "code", "skipped": "short text or one passage"})
+            return
+        o, errs = self.call("global", ctx, res)
+        if not o:
+            return self.fail(res, "FAIL_WHOLE_READ", "global pass: " + "; ".join(errs), text)
+        state = {"thesis": o["thesis"], "claims": o["claims"], "terms": o["terms"]}
+        locals_ = {}
+        for p in ps:
+            lo, errs = self.call("local", {**ctx, "state": state, "passage": p}, res)
+            if not lo:
+                return self.fail(res, "FAIL_WHOLE_READ", f"local pass {p['id']}: " + "; ".join(errs), text)
+            locals_[p["id"]] = lo["uses"]
+        table, issues = twopass.term_table(state["terms"], locals_)
+        ctx.update(state=state, term_table=table, term_issues=issues, two_pass=True)
+        rec["reading_state"] = {**state, "passages": [{k: p[k] for k in ("id", "start", "end")} for p in ps]}
+        rec["term_table"], rec["term_issues"] = table, issues
+        res.trace.append({"step": "twopass.reconcile", "source": "code", "passages": len(ps), "terms": len(table), "issues": issues})
 
     # ------------------------------------------------------------------ steps 3-7
     def _deconstruct(self, ctx, res, text):
@@ -208,6 +237,15 @@ class Pipeline:
             if not cons or not fresh:
                 break
             tests = {"C1": c1, "C2": cons["C2"], "C3": cons["C3"], "C4": cons["C4"], "C5": fresh["C5"]}
+            if ctx.get("state"):      # C4 over the whole text, not the resisted span only
+                w, _ = self.call("whole", {**ctx, "digest": twopass.digest(text, [x["quote"] for x in ctx["state"]["claims"]])}, res)
+                if not w:
+                    break
+                res.record["contradictions"] = w["contradictions"]
+                if w["contradictions"]:
+                    tests["C4"] = False
+                    cons["why"] = (cons.get("why") or "") + " Whole text contradicts the reading: " + "; ".join(
+                        f"\"{k['a']}\" vs \"{k['b']}\" ({k['why']})" for k in w["contradictions"])
             res.trace.append({"step": "consistency_result", "attempt": attempt, "tests": tests,
                               "c2_evidence": self._c2_evidence(ctx, a["choices"])})
             if all(tests.values()):
