@@ -34,3 +34,12 @@ def norm(s):
 def as_fixture(entry):
     text = entry.get("fixture_text", entry["excerpt"])
     return {"name": entry["id"], "text": text, "occurrences": [], "claims": [], "conflicts": []}
+
+
+GOLD_PATH = Path(__file__).resolve().parent / "gold.json"
+
+
+def gold():
+    """{example id: hand-written step 3-6 record (reading, distinction, hierarchy, second) and, where the excerpt is step 9 material, an open-point set with an agreeable assignment}.
+    This project's reading of the excerpt, not the author's. Tests feed it to the step validators and the pipeline."""
+    return json.loads(GOLD_PATH.read_text(encoding="utf-8"))

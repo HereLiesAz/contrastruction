@@ -95,6 +95,6 @@ Visible mode: if the user asks to see the pass (or runs /contrastruct), print th
 ## 5. Files
 
 - `references/method.md`: sources, tags, flags where the procedure goes beyond the books.
-- `references/examples.md`: worked examples including gate-off and adversarial cases.
+- `references/examples.md`: worked examples including gate-off and adversarial cases, then (section 6) verbatim real excerpts from Derrida and de Man mapped to steps 4 to 10.
 - `tests/cases.json`: test targets with expected outcomes.
 - `scripts/check_record.py`: mechanical checks on a record against its source text.
