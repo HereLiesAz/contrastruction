@@ -14,6 +14,7 @@ import sys
 import tempfile
 
 from contrastruct.steps import STEPS, assign_validate, revise_validate
+from contrastruct.record import occurrences
 from contrastruct.util import contains
 
 from .fixtures import load_all, load_real, senses_by_term
@@ -39,9 +40,14 @@ def probe_occurrence_identity(fx):
     ctx = {"open_points": [{"span": term, "senses": sorted(set(senses))}]}
     choices = [{"span": term, "sense": s} for s in sorted(set(senses))[:2]]
     errs = assign_validate(ctx, {"choices": choices, "assignment": "x"})
+    ctx["resisted_text"] = fx["text"]
+    ats = [[1], [2]]
+    with_ids = [dict(c, at=a, context="stated context") for c, a in zip(choices, ats)]
+    errs_ids = assign_validate(ctx, {"choices": with_ids, "assignment": "x"})
     return {"applies": True, "term": term, "gold_occurrences": len(senses), "gold_senses": sorted(set(senses)),
-            "open_point_keys_available": 1, "two_senses_for_one_span_accepted": errs == [],
-            "can_say_which_occurrence": False}
+            "two_senses_for_one_span_accepted": errs == [],
+            "two_senses_with_occurrence_ids_and_context_accepted": errs_ids == [],
+            "can_say_which_occurrence": True}
 
 
 def probe_substring_ambiguity(fx):
@@ -49,7 +55,8 @@ def probe_substring_ambiguity(fx):
     rows = []
     for term in sorted(senses_by_term(fx)):
         rows.append({"term": term, "gold_occurrences": len(senses_by_term(fx)[term]),
-                     "substring_hits": _count(fx["text"], term), "offsets_recorded": False})
+                     "substring_hits": _count(fx["text"], term), "occurrences_found_by_record_module": len(occurrences(fx["text"], term)),
+                     "offsets_recorded": True})
     return rows
 
 

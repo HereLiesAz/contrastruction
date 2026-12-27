@@ -6,6 +6,7 @@ a rejected reply is retried with the problems quoted back. Changing any prompt t
 """
 import difflib
 
+from .record import OPEN_KINDS, VALUE_KINDS, occurrences
 from .util import contains, norm, sentences
 
 SYSTEM = (
@@ -210,8 +211,9 @@ def open_user(c):
     widen = ("\nYour earlier attempts found nothing. Widen the context: who says this, to whom, for what purpose, in what field." if c.get("widen") else "")
     return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n" + _evidence_block(c) +
             "\nList each ambiguous term, scope, or context in the resisted view, with at least two available, genuinely attested readings. "
-            "'span' must be an exact quote from the resisted view. Do not invent ambiguity." + widen +
-            '\n\nReply: {"open_points": [{"span": "...", "senses": ["reading a", "reading b"]}]}')
+            "'span' must be an exact quote from the resisted view. Do not invent ambiguity. 'kind' says what sort of ambiguity: one of " +
+            ", ".join(OPEN_KINDS) + "." + widen +
+            '\n\nReply: {"open_points": [{"span": "...", "kind": "<one of the kinds>", "senses": ["reading a", "reading b"]}]}')
 
 
 def open_validate(c, o):
@@ -228,19 +230,26 @@ def open_validate(c, o):
         s = [norm(x) for x in p.get("senses", []) if str(x).strip()] if isinstance(p.get("senses"), list) else []
         if len(s) < 2 or len(set(s)) != len(s):
             e.append(f"open_points[{i}] needs at least two distinct senses")
+        if p.get("kind") not in (None, "") and p["kind"] not in OPEN_KINDS:
+            e.append(f"open_points[{i}].kind must be one of: " + ", ".join(OPEN_KINDS))
     return e
 
 
 def assign_user(c):
-    pts = "\n".join(f"{i}. \"{p['span']}\": " + " / ".join(p["senses"]) for i, p in enumerate(c["open_points"]))
+    def _n(p):
+        n = len(occurrences(c["resisted_text"], p["span"]))
+        return f" [appears {n} times; number them 1 to {n} in reading order]" if n > 1 else ""
+    pts = "\n".join(f"{i}. \"{p['span']}\"{_n(p)}: " + " / ".join(p["senses"]) for i, p in enumerate(c["open_points"]))
     prior = ""
     if c.get("failed_assignments"):
         prior = "\nEARLIER ASSIGNMENTS THAT FAILED (choose differently):\n" + "\n".join(
             f"- {a['assignment']} failed {', '.join(a['failed'])}: {a['why']}" for a in c["failed_assignments"]) + "\n"
     return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nOPEN POINTS:\n" + pts + "\n" + _evidence_block(c) + prior +
             "\nChoose, for each open point you use, the reading under which you agree with the view wholly. "
-            "Change no word, add no premise, pick only among the listed readings. Then write the whole view as it reads under those choices." +
-            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>"}], "assignment": "<the view read under the choices>"}')
+            "Change no word, add no premise, pick only among the listed readings. If a span appears more than once, one reading for all of them is the default; "
+            "to read different occurrences differently, give each choice 'at' (the occurrence numbers) and 'context' (the stated context that makes that reading hold there). "
+            "Then write the whole view as it reads under those choices." +
+            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>", "at": [optional occurrence numbers], "context": "<optional stated context>"}], "assignment": "<the view read under the choices>"}')
 
 
 def assign_validate(c, o):
@@ -249,18 +258,43 @@ def assign_validate(c, o):
         return ["'choices' must be a non-empty list"]
     e = _nonempty(o, "assignment")
     by = {norm(p["span"]): [norm(s) for s in p["senses"]] for p in c["open_points"]}
+    text = c.get("resisted_text")
+    per = {}
     for i, x in enumerate(ch):
-        sp, se = norm(x.get("span", "")) if isinstance(x, dict) else "", norm(x.get("sense", "")) if isinstance(x, dict) else ""
+        if not isinstance(x, dict):
+            e.append(f"choices[{i}] is not an object")
+            continue
+        sp, se = norm(x.get("span", "")), norm(x.get("sense", ""))
         if sp not in by:
             e.append(f"choices[{i}].span is not one of the listed open points")
-        elif se not in by[sp]:
+            continue
+        if se not in by[sp]:
             e.append(f"choices[{i}].sense is not one of the listed readings for that span (picking outside the list adds a premise)")
+        at = x.get("at")
+        if at not in (None, []):
+            n = len(occurrences(text, x["span"])) if text else None
+            if not isinstance(at, list) or not all(isinstance(k, int) and not isinstance(k, bool) and k >= 1 and (n is None or k <= n) for k in at):
+                e.append(f"choices[{i}].at must list occurrence numbers from 1 to {n}")
+                continue
+        per.setdefault(sp, []).append((se, set(at or []), str(x.get("context", "")).strip(), i))
+    for sp, items in per.items():
+        if len({se for se, _, _, _ in items}) < 2:
+            continue
+        seen = set()
+        for se, at, ctxt, i in items:
+            if not at:
+                e.append(f"choices[{i}]: '{sp}' is read in more than one sense, so each choice needs 'at' (which occurrences)")
+            elif at & seen:
+                e.append(f"choices[{i}]: occurrence numbers overlap another choice for '{sp}'")
+            if not ctxt:
+                e.append(f"choices[{i}]: reading '{sp}' in different senses needs a stated 'context' for each (without one, a different sense is an added premise)")
+            seen |= at
     return e
 
 
 def consistency_user(c):
     return ("RESISTED VIEW (words unchanged):\n" + c["resisted_text"] + "\n\nREADING UNDER TEST:\n" + c["assignment"]["assignment"] +
-            "\nCHOICES: " + "; ".join(f"\"{x['span']}\" = {x['sense']}" for x in c["assignment"]["choices"]) +
+            "\nCHOICES: " + "; ".join(f"\"{x['span']}\"" + (f" at {x['at']}" if x.get("at") else "") + f" = {x['sense']}" + (f" (context: {x['context']})" if x.get("context") else "") for x in c["assignment"]["choices"]) +
             "\n\nJudge strictly. C2: each chosen reading is an attested sense of the word or a plausible stated context. "
             "C3: no premise is added that the words do not carry. C4: no other sentence of the view contradicts the reading. "
             "Say true only if it holds without stretching; if false, say why." +
@@ -305,13 +339,16 @@ def branch_user(c):
             "\n\nDoes the disagreement dissolve under the agreeable reading ('dissolved': the dispute lay in the open points), "
             "or do you still disagree after it ('core_value': name the core value the view hangs on; do not argue it, and say in "
             "'rejected_remainder' what you still reject about the view as meant, globally, though the agreeable reading holds locally)?" +
-            '\n\nReply: {"branch": "dissolved|core_value", "core_value": "<value, or empty if dissolved>", "rejected_remainder": "<what is still rejected, or empty if dissolved>", "where": "<which term or point carried the dispute>"}')
+            '\n\nReply: {"branch": "dissolved|core_value", "core_value": "<value, or empty if dissolved>", "value_kind": "<one of: ' + "|".join(VALUE_KINDS) + ', or empty if dissolved>", "rejected_remainder": "<what is still rejected, or empty if dissolved>", "where": "<which term or point carried the dispute>"}')
 
 
 def branch_validate(c, o):
     if o.get("branch") not in ("dissolved", "core_value"):
         return ["'branch' must be 'dissolved' or 'core_value' (there is no 'none' outcome)"]
-    return _nonempty(o, "core_value", "rejected_remainder") if o["branch"] == "core_value" else []
+    e = _nonempty(o, "core_value", "rejected_remainder") if o["branch"] == "core_value" else []
+    if o.get("value_kind") not in (None, "") and o["value_kind"] not in VALUE_KINDS:
+        e.append("value_kind must be one of: " + ", ".join(VALUE_KINDS))
+    return e
 
 
 # ---------------------------------------------------------------- steps 13-15: use

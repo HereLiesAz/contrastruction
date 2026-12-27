@@ -117,6 +117,17 @@ written, with `vehicle: null`. The sense clustering and `--frames` described abo
 are kept unchanged as ablation arms (Az's choice); they are not the engine's intended use. Not yet measured: bridge acceptability with
 vs without vehicles. Intent discovery (Otherwise's other half) is not used; see `plan/otherwise-integration-proposal.md`.
 
+## Typed record (`contrastruct/record.py`)
+
+Every run builds typed rows (`TARGET`, `VIEW`, `OPEN_POINT`, `OCCURRENCE`, `SENSE`, `CHOICE`), one per fact, with ids and character
+offsets, and validates them in code: unique ids, right parent kinds, offsets that give the stated text, choices that name a listed
+sense, one choice per occurrence, and a stated context whenever one span is read in more than one sense. Rows are in `record.rows`
+and a `record.validate` trace entry; the skill's JSON record is otherwise unchanged. Assignments may now say which occurrences
+(`at`) and why (`context`), so a term that shifts sense can be recorded (a span read in two senses without `at` and `context` is
+rejected, where it was silently accepted before). Open points and core values take optional `kind` / `value_kind` from closed
+lists (`OPEN_KINDS`, `VALUE_KINDS`; the value list is provisional). Not checked by code: whether a sense is attested or a context is
+plausible. Baseline before and after: `evals/long/baseline-structural-step1.json` and `evals/long/baseline-structural.json`.
+
 # Honest limits
 
 - Association clusters are noisy. They can split by polarity rather than sense ("real": authentic ... | fake ...), and miss
@@ -131,7 +142,7 @@ vs without vehicles. Intent discovery (Otherwise's other half) is not used; see 
 
 # What was and was not tested
 
-- Tested (`python3 -m unittest discover -s tests -t .`, 63 tests): every step's validators, retry with feedback, every failure
+- Tested (`python3 -m unittest discover -s tests -t .`, 85 tests): every step's validators, retry with feedback, every failure
   code and its logging, exit codes, the checker integration (the record passes the unmodified `check_record.py`), the Anthropic and
   OpenAI-compatible request shapes against a local stub server, the Otherwise adapter on a synthetic tree, and (when
   `OTHERWISE_DIR` is set) on the real data.
