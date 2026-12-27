@@ -1,0 +1,153 @@
+{
+  "structural": {
+    "single_slots": {
+      "distinction_keys": [
+        "pair",
+        "label"
+      ],
+      "hierarchy_keys": [
+        "side",
+        "evidence"
+      ],
+      "second_keys": [
+        "text",
+        "self_reference",
+        "undermines",
+        "derivation"
+      ],
+      "binaries_per_record": 1,
+      "positions_per_record": 1
+    },
+    "fixtures": {
+      "f1_sentence": {
+        "words": 6,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [
+          {
+            "term": "asset",
+            "gold_occurrences": 1,
+            "substring_hits": 1,
+            "offsets_recorded": false
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 6225,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 6,
+          "one_word_edit_rejected_as_identical": false
+        }
+      },
+      "f2_paragraph": {
+        "words": 99,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [
+          {
+            "term": "asset",
+            "gold_occurrences": 3,
+            "substring_hits": 3,
+            "offsets_recorded": false
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 13710,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 99,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f3_shift": {
+        "words": 130,
+        "occurrence_identity": {
+          "applies": true,
+          "term": "bank",
+          "gold_occurrences": 7,
+          "gold_senses": [
+            "money",
+            "river",
+            "safekeeping"
+          ],
+          "open_point_keys_available": 1,
+          "two_senses_for_one_span_accepted": true,
+          "can_say_which_occurrence": false
+        },
+        "substring": [
+          {
+            "term": "bank",
+            "gold_occurrences": 7,
+            "substring_hits": 7,
+            "offsets_recorded": false
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 15540,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 130,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f4_contradiction": {
+        "words": 421,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [],
+        "prompt_size": {
+          "chars_per_pass": 40230,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 421,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f5_chapter": {
+        "words": 709,
+        "occurrence_identity": {
+          "applies": true,
+          "term": "asset",
+          "gold_occurrences": 5,
+          "gold_senses": [
+            "balance",
+            "valuable"
+          ],
+          "open_point_keys_available": 1,
+          "two_senses_for_one_span_accepted": true,
+          "can_say_which_occurrence": false
+        },
+        "substring": [
+          {
+            "term": "asset",
+            "gold_occurrences": 5,
+            "substring_hits": 5,
+            "offsets_recorded": false
+          },
+          {
+            "term": "charge",
+            "gold_occurrences": 5,
+            "substring_hits": 5,
+            "offsets_recorded": false
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 62370,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 709,
+          "one_word_edit_rejected_as_identical": true
+        }
+      }
+    }
+  },
+  "live": "NOT RUN: --live not given"
+}
