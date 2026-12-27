@@ -37,6 +37,13 @@ Read from `steps.py` and `pipeline.py`; none of this has been run on a long inpu
    paragraph that changes nothing of substance also passes it.
 8. **Cost and retries.** Each step re-sends the whole text. A full pass, with retries, grows linearly in text length per call.
 
+## Baseline status (step 1 of the plan)
+
+Fixtures and a baseline harness are in `evals/long/` (see its README). Structural probes confirm points 1, 4, 5, 7 and 8 above from the
+code, deterministically: no occurrence identity, substring spans without offsets, one slot per binary and position, 6.2k to 62k characters sent per
+pass, and a one-word meaning-changing edit rejected by the similarity check on every fixture from 99 words up. Points 2, 3 and 6 need a
+live model and are not measured: the live baseline was NOT RUN (no model key).
+
 # 0.1 Proposal for long inputs
 
 Two passes, one persistent state:
