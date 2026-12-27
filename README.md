@@ -28,6 +28,8 @@ skills/contrastruct/
   references/              method sources and worked examples
   scripts/check_record.py  mechanical checks on a reasoning record
   tests/cases.json         seed test targets with expected outcomes
+contrastruct/              scripted pipeline (CLI, backends, Otherwise adapter, prompts)
+tests/                     unit tests for the pipeline: python3 -m unittest discover -s tests -t .
 ~~~
 
 Start with [docs/README.md](docs/README.md). Decisions and open questions: [docs/decisions.md](docs/decisions.md).
@@ -42,6 +44,10 @@ The two books by Jeff Smith-Luedke are in [`sources/`](sources/README.md), inclu
 - Jacques Derrida, "Structure, Sign, and Play in the Discourse of the Human Sciences". Optional background only.
 
 Quotations in `docs/` are short, attributed excerpts, with page references. Every claim that goes beyond the sources is marked `[INFERRED]` or `[EXT]`.
+
+## Scripted pipeline
+
+`python3 -m contrastruct "<text>"` runs the whole procedure as code, with one model call per judgment step, validators between steps, retry, failure logging, and the final `check_record.py`. Backends are pluggable (Claude API via `ANTHROPIC_API_KEY`, any OpenAI-compatible server, or replay). The Otherwise engine is an optional evidence source. See [docs/pipeline.md](docs/pipeline.md). Prototype: mechanics tested, not yet run against a live model.
 
 ## Using the skill
 

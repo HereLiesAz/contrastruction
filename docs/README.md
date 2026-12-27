@@ -10,5 +10,6 @@ Read in this order.
 6. [decisions.md](decisions.md): what is decided and what is open.
 7. [phases-and-risks.md](phases-and-risks.md): build order and risks.
 8. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
+9. [pipeline.md](pipeline.md): the scripted `contrastruct` CLI, what is deterministic, the Otherwise integration.
 
 Convention: markdown code blocks use tildes (`~~~`).
