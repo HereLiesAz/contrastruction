@@ -21,7 +21,7 @@ Step  Source
 11    YS "wholly consistent with the original"; C1-C5 and FAIL_NO_READING logging: EXT
 12    YS "avoid unnecessary arguments"; core value ("seminal value")
 13    AoP "contrastruct ourselves"; the demand to state the change: EXT
-14    YS, honest form only. The covert form is excluded.
+14    YS "remaining consistent with the words of their argument while contextually supporting your opposing position"; honest form only (Az: bridge = rhetorical use after the agreeable reading; covert form excluded). Disclosure requirement and the rejected_remainder trigger: EXT
 15    EXT
 ~~~
 
