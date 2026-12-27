@@ -35,3 +35,32 @@ python3 -m evals.long.baseline --live --backend anthropic      # needs ANTHROPIC
   are still to be measured. Until they are, nothing here says how a real model behaves on long input.
 - Scores for the live run are heuristics: the late conflict counts as surfaced if five consecutive words of the late claim appear in the
   answer or record. It is a cheap detector, not a judgment.
+
+## Real deconstructive writing (added at Az's request)
+
+~~~
+f6_real_morningstar_jfk   Morningstar's own example sentence, "John F. Kennedy was not a homosexual."
+f7_real_derrida_center    a 100-word excerpt of Derrida, "Structure, Sign, and Play" (1970 translation), on the center
+~~~
+
+`references.json` holds what a deconstruction stage should find, as verbatim strings:
+- f6: Morningstar's worked example is the only complete deconstruction we hold: distinction (homosexual/heterosexual), privileged side
+  (heterosexuality), and the second reading ("the text can be read as questioning the very assertion that it is making"), with his argument.
+  `tests/test_long_fixtures.py` checks each string against `sources/How To Deconstruct Almost Anything.txt`.
+- f7: the excerpt contains the self-undermining statement ("The center is not the center.") and the paradox the passage names. The
+  gold senses of "center" (principle, which governs the structure; location, the middle of the totality) are **this project's hand
+  labels, not Derrida's**. The Derrida text lives in project files, not the repo; the test checks the excerpt against it when present
+  (`DERRIDA_TXT` or `/mnt/project-files/sources/`) and skips otherwise.
+
+### What is still needed from Az (not held, so not quoted)
+
+~~~
+- A second Derrida passage with a worked reading of a text (for example the Rousseau reading in Of Grammatology, or "Plato's Pharmacy"),
+  with title and the passage, so the second-reading stage has a reference that is Derrida's own reading of another text, not only a statement
+  of his own thesis.
+- Any published deconstructive reading of a short text (Culler, On Deconstruction, was named earlier and is unavailable): title, page, passage.
+- Any one passage of a real deconstruction that Az trusts as good, to calibrate the stage against.
+~~~
+
+The text-graph step (step 3) is to be tested on f6 and f7 as well: for f7, the two senses of "center" in one 100-word passage are the
+hard case of sense clustering (shared topic, different sense).

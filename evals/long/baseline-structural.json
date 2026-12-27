@@ -146,6 +146,59 @@
           "words": 709,
           "one_word_edit_rejected_as_identical": true
         }
+      },
+      "f6_real_morningstar_jfk": {
+        "words": 7,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [
+          {
+            "term": "homosexual",
+            "gold_occurrences": 1,
+            "substring_hits": 1,
+            "offsets_recorded": false
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 6270,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 7,
+          "one_word_edit_rejected_as_identical": false
+        }
+      },
+      "f7_real_derrida_center": {
+        "words": 86,
+        "occurrence_identity": {
+          "applies": true,
+          "term": "center",
+          "gold_occurrences": 8,
+          "gold_senses": [
+            "location",
+            "principle"
+          ],
+          "open_point_keys_available": 1,
+          "two_senses_for_one_span_accepted": true,
+          "can_say_which_occurrence": false
+        },
+        "substring": [
+          {
+            "term": "center",
+            "gold_occurrences": 8,
+            "substring_hits": 8,
+            "offsets_recorded": false
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 13530,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 86,
+          "one_word_edit_rejected_as_identical": true
+        }
       }
     }
   },

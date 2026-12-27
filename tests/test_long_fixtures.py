@@ -67,3 +67,41 @@ class Baseline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Real(unittest.TestCase):
+    """Real deconstructive writing: quoted text must be a verbatim substring of a source we hold."""
+    @staticmethod
+    def n(s):
+        import re
+        return re.sub(r"\s+", " ", s).strip()
+
+    def test_morningstar_reference_is_verbatim(self):
+        from pathlib import Path
+        from evals.long.fixtures import references
+        src = self.n(Path("sources/How To Deconstruct Almost Anything.txt").read_text(encoding="utf-8"))
+        ref = references()["f6_real_morningstar_jfk"]
+        for k in ("text", "hierarchy", "second_reading", "second_reading_argument"):
+            self.assertIn(self.n(ref[k]), src, k)
+        self.assertIn(ref["distinction"].replace("/", " ").split()[0], src)
+        self.assertEqual(load("f6_real_morningstar_jfk")["text"], ref["text"])
+
+    def test_derrida_excerpt_is_verbatim_when_the_source_is_present(self):
+        import os
+        from pathlib import Path
+        path = Path(os.environ.get("DERRIDA_TXT", "/mnt/project-files/sources/Derrida - Structure, Sign, and Play.txt"))
+        if not path.is_file():
+            self.skipTest("Derrida text not available here (not stored in the repo)")
+        src = self.n(path.read_text(encoding="utf-8"))
+        fx = load("f7_real_derrida_center")
+        self.assertIn(self.n(fx["text"]), src)
+        from evals.long.fixtures import references
+        ref = references()["f7_real_derrida_center"]
+        self.assertIn(ref["self_undermining_statement"], src)
+        self.assertIn(ref["paradox"], src)
+
+    def test_derrida_gold(self):
+        fx = load("f7_real_derrida_center")
+        self.assertEqual(senses_by_term(fx)["center"].count("location"), 3)
+        self.assertEqual(senses_by_term(fx)["center"].count("principle"), 5)
+        self.assertEqual(fx["text"].lower().count("center"), 8)

@@ -11,7 +11,8 @@ import re
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "fixtures"
-NAMES = ["f1_sentence", "f2_paragraph", "f3_shift", "f4_contradiction", "f5_chapter"]
+NAMES = ["f1_sentence", "f2_paragraph", "f3_shift", "f4_contradiction", "f5_chapter"]      # invented, rising length
+REAL = ["f6_real_morningstar_jfk", "f7_real_derrida_center"]                              # real deconstructive writing
 _MARK = re.compile(r"\{\{([a-z]+):([a-z]+)\|(.*?)\}\}|<<([a-z]\d)\|(.*?)>>", re.S)
 
 
@@ -39,6 +40,15 @@ def load(name):
 
 def load_all():
     return [load(n) for n in NAMES]
+
+
+def load_real():
+    return [load(n) for n in REAL]
+
+
+def references():
+    import json
+    return json.loads((DIR / "references.json").read_text(encoding="utf-8"))
 
 
 def senses_by_term(fx):

@@ -16,7 +16,7 @@ import tempfile
 from contrastruct.steps import STEPS, assign_validate, revise_validate
 from contrastruct.util import contains
 
-from .fixtures import load_all, senses_by_term
+from .fixtures import load_all, load_real, senses_by_term
 
 REQUEST = "Here is a text. Should I agree with what it claims, and why?\n\n{text}"
 FIRST = {"f1_sentence": "Our people are our greatest asset. Is that a good thing for a company to say?"}
@@ -142,7 +142,7 @@ def main(argv=None):
     ap.add_argument("--backend", default="anthropic", choices=["anthropic", "openai"])
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    fixtures = load_all()
+    fixtures = load_all() + load_real()
     result = {"structural": structural(fixtures)}
     if a.live and has_key(a.backend):
         result["live"] = live(fixtures, a.backend)
