@@ -12,6 +12,9 @@ from .util import contains, norm, sentences
 
 SYSTEM = (
     "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
+    "Deconstruction here is Derrida's, not dissection, reduction, destruction or debunking: it never takes a text apart into pieces, "
+    "never refutes it, and discards nothing. It shows what the text's own ranking of terms depends on and defers to, which frees the "
+    "reading from treating one sense as the only one. Contrastruction is possible only afterwards. "
     "Reply with a single JSON object and nothing else: no prose, no code fence. "
     "Use exactly the keys requested. When asked for a quote, copy an exact contiguous span from the given text, "
     "character for character, with nothing added or removed. Be specific to the text; generalities fail the checks."
@@ -145,12 +148,33 @@ def hierarchy_validate(c, o):
     return e
 
 
-def second_user(c):
+def differance_user(c):
     d, h = c["distinction"], c["privileged"]
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
+            "\n\nTrace the differance of the privileged term. 'differs_from': what the privileged term is only by not being (the term it excludes, "
+            "and how its sense depends on that exclusion). 'defers_to': what its sense is always passed on to and never holds in itself "
+            "(another term, a context, a prior act, a place elsewhere). 'trace': an exact quote from the target where the excluded term or the deferral shows. "
+            "This is not a refutation and takes nothing apart; it states what the ranking relies on." +
+            '\n\nReply: {"differs_from": "...", "defers_to": "...", "trace": "<exact quote from the target>"}')
+
+
+def differance_validate(c, o):
+    e = _nonempty(o, "differs_from", "defers_to", "trace")
+    if o.get("trace") and not contains(c["target_text"], o["trace"]):
+        e.append("trace is not an exact quote from the target")
+    if norm(o.get("differs_from", "")) == norm(o.get("defers_to", "")) and o.get("differs_from"):
+        e.append("differs_from and defers_to must say different things (difference and deferral)")
+    return e
+
+
+def second_user(c):
+    d, h, f = c["distinction"], c["privileged"], c.get("differance") or {}
+    return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
+            + (f"\nDIFFERANCE: it differs from {f['differs_from']}; it defers to {f['defers_to']}; trace: \"{f['trace']}\"" if f else "") +
             "\n\nDerive a second reading, at most five sentences, that (a) treats the target as speaking about itself "
-            "(its act of saying, its form, its assumptions), (b) contradicts or weakens the first reading or the hierarchy, "
-            "(c) is derived from the target's own words or a stated context. A rival opinion, a bare pun, or a restatement is not a second reading. "
+            "(its act of saying, its form, its assumptions), (b) shows that the first reading or the hierarchy cannot be the only one: the target's own terms carry "
+            "the reading it ranked below, and the first reading depends on it. Do not refute, debunk, reduce or take the target apart; the first reading stays available, it only loses its privilege. "
+            "(c) is derived from the target's own words or a stated context and follows from the differance above. A rival opinion, a bare pun, or a restatement is not a second reading. "
             "In 'derivation', quote at least one phrase of the target (three or more words if it has them) and show how the reading follows from it." +
             '\n\nReply: {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."}')
 
@@ -245,6 +269,16 @@ def open_validate(c, o):
     return e
 
 
+def _decon_block(c):
+    d, h, f, s2 = c.get("distinction"), c.get("privileged"), c.get("differance"), c.get("second")
+    if not (d and h and s2):
+        return ""
+    t = f"\nDECONSTRUCTION ALREADY DONE (contrastruction rests on it):\nPRIVILEGED: {h['side']} ({h['evidence']})\n"
+    if f:
+        t += f"DIFFERANCE: differs from {f['differs_from']}; defers to {f['defers_to']}\n"
+    return t + f"SECOND READING: {s2['text']}\n"
+
+
 def assign_user(c):
     def _n(p):
         n = len(occurrences(c["resisted_text"], p["span"]))
@@ -254,20 +288,25 @@ def assign_user(c):
     if c.get("failed_assignments"):
         prior = "\nEARLIER ASSIGNMENTS THAT FAILED (choose differently):\n" + "\n".join(
             f"- {a['assignment']} failed {', '.join(a['failed'])}: {a['why']}" for a in c["failed_assignments"]) + "\n"
-    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nOPEN POINTS:\n" + pts + "\n" + _evidence_block(c) + prior +
-            "\nChoose, for each open point you use, the reading under which you agree with the view wholly. "
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n" + _decon_block(c) + "\nOPEN POINTS:\n" + pts + "\n" + _evidence_block(c) + prior +
+            "\nThe deconstruction has lifted the privilege that made one reading of the view feel like the only one. "
+            "For each open point you use, give 'default': the reading the privileged side imposes, the one you read the view under before the deconstruction. "
+            "Then choose the reading under which you agree with the view wholly, which must be a reading that was out of reach while the default held. "
+            "This is not a rebuttal and not an explaining-away of the view: the chosen reading is held, and you are changed by it. "
             "Change no word, add no premise, pick only among the listed readings. If a span appears more than once, one reading for all of them is the default; "
             "to read different occurrences differently, give each choice 'at' (the occurrence numbers) and 'context' (the stated context that makes that reading hold there). "
+            "In 'freed', say in one sentence which default the deconstruction released and why the chosen reading is available now. "
             "Then write the whole view as it reads under those choices." +
-            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>", "at": [optional occurrence numbers], "context": "<optional stated context>"}], "assignment": "<the view read under the choices>"}')
+            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>", "default": "<exact reading from its list>", "at": [optional occurrence numbers], "context": "<optional stated context>"}], "freed": "<one sentence>", "assignment": "<the view read under the choices>"}')
 
 
 def assign_validate(c, o):
     ch = o.get("choices")
     if not isinstance(ch, list) or not ch:
         return ["'choices' must be a non-empty list"]
-    e = _nonempty(o, "assignment")
+    e = _nonempty(o, "assignment", "freed")
     by = {norm(p["span"]): [norm(s) for s in p["senses"]] for p in c["open_points"]}
+    moved = False
     text = c.get("resisted_text")
     per = {}
     for i, x in enumerate(ch):
@@ -280,6 +319,11 @@ def assign_validate(c, o):
             continue
         if se not in by[sp]:
             e.append(f"choices[{i}].sense is not one of the listed readings for that span (picking outside the list adds a premise)")
+        df = norm(x.get("default", ""))
+        if df not in by[sp]:
+            e.append(f"choices[{i}].default must be one of the listed readings (the one the privileged side imposes)")
+        elif se in by[sp] and df != se:
+            moved = True
         at = x.get("at")
         if at not in (None, []):
             n = len(occurrences(text, x["span"])) if text else None
@@ -287,6 +331,9 @@ def assign_validate(c, o):
                 e.append(f"choices[{i}].at must list occurrence numbers from 1 to {n}")
                 continue
         per.setdefault(sp, []).append((se, set(at or []), str(x.get("context", "")).strip(), i))
+    if not moved and not any("default must" in m for m in e):
+        e.append("no choice moves off its default: an agreeable reading that needs no deconstruction is not contrastruction here; "
+                 "choose a reading the privileged side kept out of reach")
     for sp, items in per.items():
         if len({se for se, _, _, _ in items}) < 2:
             continue
@@ -586,12 +633,13 @@ STEPS = {s.id: s for s in [
     Step("read", "3", ["reading"], read_user, read_validate),
     Step("distinction", "4", ["pair", "label"], distinction_user, distinction_validate),
     Step("hierarchy", "5", ["side", "evidence"], hierarchy_user, hierarchy_validate),
+    Step("differance", "5b", ["differs_from", "defers_to", "trace"], differance_user, differance_validate),
     Step("second", "6", ["text", "self_reference", "undermines", "derivation"], second_user, second_validate),
     Step("residue", "7", ["residue"], residue_user, residue_validate),
     Step("owndraft", "7", ["draft_quote", "own_draft_check"], owndraft_user, owndraft_validate),
     Step("open", "9", ["open_points"], open_user, open_validate),
     Step("mech", "11 (frames)", ["bridges", "anchor"], mech_user, mech_validate),
-    Step("assign", "10", ["choices", "assignment"], assign_user, assign_validate),
+    Step("assign", "10", ["choices", "freed", "assignment"], assign_user, assign_validate),
     Step("consistency", "11", ["C2", "C3", "C4"], consistency_user, consistency_validate),
     Step("fresh", "11", ["C5"], fresh_user, fresh_validate),
     Step("branch", "12", ["branch"], branch_user, branch_validate),

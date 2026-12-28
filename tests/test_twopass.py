@@ -21,7 +21,10 @@ def long_script(whole=None, local=None, **kw):
     s = script(**kw)
     s["frame"] = {"target": C1, "resisted_source": "input", "resisted_text": C1, "given": ["the rule"], "open": ["what counts as a service"]}
     s["open"] = {"open_points": [{"span": "service", "senses": ["a program the library offers", "a favour"]}]}
-    s["assign"] = {"choices": [{"span": "service", "sense": "a program the library offers"}], "assignment": "We never cut a program without asking."}
+    s["assign"] = {"choices": [{"span": "service", "sense": "a program the library offers", "default": "a favour"}],
+                "freed": "the board's ranking made 'service' a favour; its own exception shows that ranking is not the only reading", "assignment": "We never cut a program without asking."}
+    s["differance"] = {"differs_from": "a service differs from the exception the board carves out of it", "defers_to": "what counts as a service is deferred to the board",
+                       "trace": "We never cut a service"}
     s["second"] = {**HAPPY["second"], "derivation": "'We never cut a service' predicates a promise of itself while the board is the one deciding what counts as a service."}
     s["global"] = {"thesis": STATE["thesis"], "claims": STATE["claims"], "terms": TERMS}
     s["local"] = local or {"uses": [{"span": "rule", "sense": "a standing commitment", "context_change": ""}]}

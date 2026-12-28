@@ -38,12 +38,13 @@ def probe_occurrence_identity(fx):
         return {"applies": False}
     term, senses = next(iter(multi.items()))
     ctx = {"open_points": [{"span": term, "senses": sorted(set(senses))}]}
-    choices = [{"span": term, "sense": s} for s in sorted(set(senses))[:2]]
-    errs = assign_validate(ctx, {"choices": choices, "assignment": "x"})
+    pair = sorted(set(senses))[:2]
+    choices = [{"span": term, "sense": s, "default": [d for d in pair if d != s][0]} for s in pair]
+    errs = assign_validate(ctx, {"choices": choices, "freed": "x", "assignment": "x"})
     ctx["resisted_text"] = fx["text"]
     ats = [[1], [2]]
     with_ids = [dict(c, at=a, context="stated context") for c, a in zip(choices, ats)]
-    errs_ids = assign_validate(ctx, {"choices": with_ids, "assignment": "x"})
+    errs_ids = assign_validate(ctx, {"choices": with_ids, "freed": "x", "assignment": "x"})
     return {"applies": True, "term": term, "gold_occurrences": len(senses), "gold_senses": sorted(set(senses)),
             "two_senses_for_one_span_accepted": errs == [],
             "two_senses_with_occurrence_ids_and_context_accepted": errs_ids == [],
@@ -72,6 +73,7 @@ def probe_prompt_size(fx):
     ctx = {"text": t, "target": t, "target_text": t, "resisted_text": t, "draft": "d", "reading": "r", "widen": False,
            "distinction": {"pair": ["a", "b"], "label": "STATED", "context": ""}, "privileged": {"side": "a", "evidence": "e"},
            "second": {"text": "s", "self_reference": "x", "undermines": "reading", "derivation": "d"}, "residue": "r",
+           "differance": {"differs_from": "p", "defers_to": "q", "trace": "t"},
            "open_points": [{"span": "x", "senses": ["a", "b"]}], "failed_assignments": [], "party": None,
            "assignment": {"assignment": "a", "choices": [{"span": "x", "sense": "a"}]}, "draft_change": "c", "taxonomy": {}}
     total, steps = 0, 0

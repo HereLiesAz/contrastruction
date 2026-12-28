@@ -41,7 +41,7 @@ Excerpts from the Derrida lecture are checked verbatim against `/mnt/project-fil
 
 ## Use as evaluation input (gold records and tests)
 
-`evals/real/gold.json` holds, for 11 of the 13 excerpts (R09 and R13 are a translator's note and a critic's quotation, not worked examples), a hand-written record of steps 3 to 6 and an open-point set with an agreeable assignment. It is this project's reading, not the authors'. `tests/test_real_gold.py` runs it:
+`evals/real/gold.json` holds, for 11 of the 13 excerpts (R09 and R13 are a translator's note and a critic's quotation, not worked examples), a hand-written record of steps 3 to 6 (including differance, 5b, traced to a quote in the excerpt) and an open-point set with, per choice, the default the privileged side imposes, the agreeable sense that leaves it, and a `freed` sentence. It is this project's reading, not the authors'. `tests/test_real_gold.py` runs it:
 
 - every gold step passes its step validator (`contrastruct/steps.py`), and a scripted pipeline run over each excerpt ends `ok` with no checker failures;
 - seeded bad records on real text are rejected (wrong STATED label, side outside the pair, restated reading, span not in the text, sense not listed);

@@ -17,7 +17,7 @@ from tests.helpers import script
 GOLD = gold()
 PRIMARY = [e for e in examples() if e["tier"] == "primary"]
 LECTURE = [e["id"] for e in examples() if "Structure, Sign" in e["work"]]
-STEP_KEY = {4: "distinction", 5: "hierarchy", 6: "second", 9: "open", 10: "open"}
+STEP_KEY = {4: "distinction", 5: "hierarchy", "5b": "differance", 6: "second", 9: "open", 10: "open"}
 
 
 def ctx_for(e, g):
@@ -25,6 +25,7 @@ def ctx_for(e, g):
     c = {"target": t, "target_text": t, "resisted_text": t, "reading": g["reading"], "draft": "x"}
     c["distinction"] = g["distinction"]
     c["privileged"] = g["hierarchy"]
+    c["differance"] = g["differance"]
     c["second"] = g["second"]
     if "open" in g:
         c["open_points"] = g["open"]["points"]
@@ -34,8 +35,8 @@ def ctx_for(e, g):
 def run(e, g):
     t = e["excerpt"]
     s = script(frame={"target": t, "resisted_source": "input", "resisted_text": t, "given": ["the words"], "open": ["its terms"]},
-               read={"reading": g["reading"]}, distinction=g["distinction"], hierarchy=g["hierarchy"], second=g["second"],
-               open={"open_points": g["open"]["points"]}, assign={"choices": g["open"]["choices"], "assignment": g["open"]["assignment"]})
+               read={"reading": g["reading"]}, distinction=g["distinction"], hierarchy=g["hierarchy"], differance=g["differance"], second=g["second"],
+               open={"open_points": g["open"]["points"]}, assign={"choices": g["open"]["choices"], "freed": g["open"]["freed"], "assignment": g["open"]["assignment"]})
     return Pipeline(ReplayBackend(s), failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(t)
 
 
@@ -54,9 +55,9 @@ class Gold(unittest.TestCase):
     def test_step_validators_accept_the_gold(self):
         for id, g in GOLD.items():
             c = ctx_for(by_id(id), g)
-            for sid, key in (("read", {"reading": g["reading"]}), ("distinction", g["distinction"]), ("hierarchy", g["hierarchy"]),
+            for sid, key in (("read", {"reading": g["reading"]}), ("distinction", g["distinction"]), ("hierarchy", g["hierarchy"]), ("differance", g["differance"]),
                              ("second", g["second"]), ("open", {"open_points": g["open"]["points"]}),
-                             ("assign", {"choices": g["open"]["choices"], "assignment": g["open"]["assignment"]})):
+                             ("assign", {"choices": g["open"]["choices"], "freed": g["open"]["freed"], "assignment": g["open"]["assignment"]})):
                 self.assertEqual(STEPS[sid].validate(c, key), [], (id, sid))
 
     def test_gold_quotes_are_in_the_excerpt(self):

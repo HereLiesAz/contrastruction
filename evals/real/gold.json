@@ -32,10 +32,17 @@
    "choices": [
     {
      "span": "The center is not the center",
-     "sense": "The middle point is not the governing principle"
+     "sense": "The middle point is not the governing principle",
+     "default": "Nothing is the center"
     }
    ],
-   "assignment": "The center is at the center of the totality, and yet, since the center does not belong to the totality (is not part of the totality), the totality has its center elsewhere. The middle point is not the governing principle."
+   "assignment": "The center is at the center of the totality, and yet, since the center does not belong to the totality (is not part of the totality), the totality has its center elsewhere. The middle point is not the governing principle.",
+   "freed": "With 'inside' no longer the only place a center can be, 'the center is not the center' is not mere self-contradiction: the center can fail to be the governing principle while still being where it is named."
+  },
+  "differance": {
+   "differs_from": "the center is what the totality is not (outside it) and what organises it (inside)",
+   "defers_to": "the center's place is always elsewhere than where it is named",
+   "trace": "the totality has its center elsewhere"
   }
  },
  "R02_coherence_in_contradiction": {
@@ -71,10 +78,17 @@
    "choices": [
     {
      "span": "contradictorily coherent",
-     "sense": "coherent by means of contradiction"
+     "sense": "coherent by means of contradiction",
+     "default": "coherent in spite of containing contradiction"
     }
    ],
-   "assignment": "The concept of centered structure—although it represents coherence itself, the condition of the epistémé as philosophy or science—is coherent by means of contradiction. And, as always, coherence in contradiction expresses the force of a desire."
+   "assignment": "The concept of centered structure—although it represents coherence itself, the condition of the epistémé as philosophy or science—is coherent by means of contradiction. And, as always, coherence in contradiction expresses the force of a desire.",
+   "freed": "The privilege of coherence made contradiction only an exception to it; once coherence is shown to be named through contradiction, 'contradictorily coherent' can mean coherent by means of contradiction."
+  },
+  "differance": {
+   "differs_from": "coherence is what contradiction is not, and is named only against it",
+   "defers_to": "coherence is deferred to the contradiction it is said to hold",
+   "trace": "coherence in contradiction"
   }
  },
  "R03_incest_prohibition_two_senses": {
@@ -110,10 +124,17 @@
    "choices": [
     {
      "span": "natural",
-     "sense": "found everywhere, universal"
+     "sense": "found everywhere, universal",
+     "default": "not made by human norms"
     }
    ],
-   "assignment": "The incest prohibition is universal; in this sense one could call it found everywhere. But it is also a prohibition, a system of norms and interdicts; in this sense one could call it cultural."
+   "assignment": "The incest prohibition is universal; in this sense one could call it found everywhere. But it is also a prohibition, a system of norms and interdicts; in this sense one could call it cultural.",
+   "freed": "While 'nature' ranked first, 'natural' meant what norms do not make; once 'natural' is seen to be defined against 'cultural', it can mean what is found everywhere."
+  },
+  "differance": {
+   "differs_from": "'natural' has its sense only against 'cultural'",
+   "defers_to": "the fact stays unplaced while two incompatible tests are applied in turn",
+   "trace": "in this sense one could call it"
   }
  },
  "R04_scandal_only_inside_the_system": {
@@ -149,10 +170,17 @@
    "choices": [
     {
      "span": "scandal",
-     "sense": "a conceptual embarrassment of a system"
+     "sense": "a conceptual embarrassment of a system",
+     "default": "a moral outrage"
     }
    ],
-   "assignment": "Obviously there is no a conceptual embarrassment of a system except in the interior of a system of concepts sanctioning the difference between nature and culture."
+   "assignment": "Obviously there is no a conceptual embarrassment of a system except in the interior of a system of concepts sanctioning the difference between nature and culture.",
+   "freed": "The nature/culture ranking made 'scandal' a moral outrage at a violation of nature; once the ranking is seen as the system's own, 'scandal' can name that system's embarrassment."
+  },
+  "differance": {
+   "differs_from": "'scandal' has its sense only through the difference between nature and culture",
+   "defers_to": "the scandal's meaning is deferred to the system that sanctions the difference",
+   "trace": "the difference between nature and culture"
   }
  },
  "R05_engineer_is_a_myth": {
@@ -188,10 +216,17 @@
    "choices": [
     {
      "span": "myth",
-     "sense": "a founding story a practice tells about itself"
+     "sense": "a founding story a practice tells about itself",
+     "default": "a falsehood"
     }
    ],
-   "assignment": "the odds are that the engineer is a a founding story a practice tells about itself produced by the bricoleur."
+   "assignment": "the odds are that the engineer is a a founding story a practice tells about itself produced by the bricoleur.",
+   "freed": "The privilege of the engineer made 'myth' a falsehood about the engineer; once the engineer's origin is deferred to the bricoleur, 'myth' can mean the founding story a practice tells about itself."
+  },
+  "differance": {
+   "differs_from": "the engineer is what the bricoleur is not",
+   "defers_to": "the engineer's claimed origin is deferred to the bricoleur who produces the figure",
+   "trace": "a myth produced by the bricoleur"
   }
  },
  "R06_sign_adds_itself": {
@@ -227,10 +262,17 @@
    "choices": [
     {
      "span": "supplement",
-     "sense": "a replacement for something lacking"
+     "sense": "a replacement for something lacking",
+     "default": "an extra"
     }
    ],
-   "assignment": "this sign adds itself, occurs in addition, over and above, comes as a a replacement for something lacking."
+   "assignment": "this sign adds itself, occurs in addition, over and above, comes as a a replacement for something lacking.",
+   "freed": "The privilege of presence made 'supplement' an optional extra; once the center is shown never to be present, the supplement can be what replaces what was lacking."
+  },
+  "differance": {
+   "differs_from": "the sign is defined against the center it stands in for",
+   "defers_to": "the center is never present; the sign takes its place and the meaning waits on it",
+   "trace": "comes as a supplement"
   }
  },
  "R07_ance_undecided": {
@@ -266,10 +308,17 @@
    "choices": [
     {
      "span": "undecided",
-     "sense": "not decidable, structurally open"
+     "sense": "not decidable, structurally open",
+     "default": "not yet decided, still pending"
     }
    ],
-   "assignment": "in the usage of our language the ending -ance remains not decidable, structurally open between the active and the passive."
+   "assignment": "in the usage of our language the ending -ance remains not decidable, structurally open between the active and the passive.",
+   "freed": "With 'active' ranked first, 'undecided' meant a decision still pending; once the voice is seen as never settled, 'undecided' can mean structurally open."
+  },
+  "differance": {
+   "differs_from": "the ending differs from both the active and the passive",
+   "defers_to": "the voice is never settled; its decision is always deferred",
+   "trace": "undecided between the active and the passive"
   }
  },
  "R08_presence_as_effect": {
@@ -305,10 +354,17 @@
    "choices": [
     {
      "span": "the present",
-     "sense": "being at hand to itself"
+     "sense": "being at hand to itself",
+     "default": "the current moment"
     }
    ],
-   "assignment": "The privilege granted to consciousness therefore signifies the privilege granted to being at hand to itself;"
+   "assignment": "The privilege granted to consciousness therefore signifies the privilege granted to being at hand to itself;",
+   "freed": "The privilege of presence made 'the present' the current moment; once presence is shown to be an effect of a grant, 'the present' can mean being at hand to itself."
+  },
+  "differance": {
+   "differs_from": "the present is what it is only by not being the absent",
+   "defers_to": "presence is deferred to a prior grant of privilege",
+   "trace": "the privilege granted to the present"
   }
  },
  "R10_whats_the_difference": {
@@ -344,10 +400,17 @@
    "choices": [
     {
      "span": "literal meaning",
-     "sense": "the meaning the grammar licenses"
+     "sense": "the meaning a speaker intends",
+     "default": "the meaning the grammar licenses"
     }
    ],
-   "assignment": "The same grammatical pattern engenders two meanings that are mutually exclusive: the meaning the grammar licenses asks for the concept (difference) whose existence is denied by the figurative meaning."
+   "assignment": "The same grammatical pattern engenders two meanings that are mutually exclusive: the meaning a speaker intends asks for the concept (difference) whose existence is denied by the figurative meaning.",
+   "freed": "The privilege of the literal made 'literal meaning' what the grammar licenses; once the literal is deferred to the figurative that denies it, the sentence can be read as asking for what a speaker intends."
+  },
+  "differance": {
+   "differs_from": "the literal meaning differs from the figurative meaning it excludes",
+   "defers_to": "the literal meaning is deferred to the figurative meaning that denies it",
+   "trace": "the concept (difference) whose existence is denied"
   }
  },
  "R11_grammar_denies_asking": {
@@ -383,10 +446,17 @@
    "choices": [
     {
      "span": "deny",
-     "sense": "contradict in its content"
+     "sense": "prevent in its performance",
+     "default": "contradict in its content"
     }
    ],
-   "assignment": "grammar allows us to ask the question, but the sentence by means of which we ask it may contradict in its content the very possibility of asking."
+   "assignment": "grammar allows us to ask the question, but the sentence by means of which we ask it may prevent in its performance the very possibility of asking.",
+   "freed": "The privilege of grammar made 'deny' a contradiction in what is said; once grammar's permission is shown to depend on what the sentence does, 'deny' can mean preventing in performance."
+  },
+  "differance": {
+   "differs_from": "asking differs from denying asking",
+   "defers_to": "the question's possibility is deferred to a sentence that may deny it",
+   "trace": "may deny the very possibility of asking"
   }
  },
  "R12_deconstruction_is_in_the_text": {
@@ -422,10 +492,17 @@
    "choices": [
     {
      "span": "constituted",
-     "sense": "made possible"
+     "sense": "made possible",
+     "default": "formed"
     }
    ],
-   "assignment": "The deconstruction is not something we have added to the text; it made possible the text in the first place."
+   "assignment": "The deconstruction is not something we have added to the text; it made possible the text in the first place.",
+   "freed": "The privilege of the reader made 'constituted' something a reader forms; once the text is shown to hold its own deconstruction, 'constituted' can mean made possible."
+  },
+  "differance": {
+   "differs_from": "the text differs from what a reader adds to it",
+   "defers_to": "the text's identity is deferred to a deconstruction already in it",
+   "trace": "it constituted the text in the first place"
   }
  }
 }

@@ -38,7 +38,18 @@ Extension to people:
 
 Motive, set up two remarks earlier (r. 103, p. 160): semantic debates reveal "a difference of metaphysics, and this is useful in formulating methods to convince someone."
 
-AoP summary [INFERRED]: contrastruction is deconstruction turned around. Deconstruction reads twice so the readings cancel. Contrastruction reads twice so the second reading is agreeable, and the change lands in the reader. "Contra" and "construct": build the opposed text into something you can stand inside.
+AoP summary [INFERRED]: contrastruction is what becomes possible after deconstruction, not a replacement for it and not deconstruction turned around. In the author's own foil, deconstruction reads twice and the readings juxtapose; the project follows Derrida instead (see 1.3), where the result is the loss of one reading's privilege, not meaninglessness or destruction. Contrastruction then reads the freed text a second time so that the reading is agreeable, and the change lands in the reader. "Contra" and "construct": build the opposed text into something you can stand inside.
+
+## 1.3 The dependency, restated (Az's correction, 2026-12-28)
+
+Contrastruction is not a way of explaining the other view away, rebutting it, or reconciling it by shrinking it. It is a step that can be taken only after deconstruction, because deconstruction is what frees the reader from an unjust semantic bias.
+
+- **The bias.** In a binary, "one part of the binary is usually unjustly considered better" (AoP r.17, p.35), and "it is only through unjust human abstraction that these binaries appear to stand on their own" (r.17). In reading, that ranking shows up as one sense of each ambiguous term being treated as the meaning of the words, and every other sense as a mistake or an evasion. This is the semantic bias: not a fact about the words, a privilege granted to one reading.
+- **What deconstruction does about it.** It names the binary and the privileged side with evidence (steps 4 and 5), traces how the privileged term's sense differs from what it excludes and defers to what it never holds (differance, step 5b), and derives a second reading from the text's own terms that shows the first cannot be the only one (step 6). Nothing is dissected, refuted or discarded; the first reading stays available, it only loses its privilege. This is Derrida's sense, not "take apart" and not the author's cancel-to-meaningless foil.
+- **What contrastruction then makes possible.** AoP r.105 sets contrastruction up as the sequel: after deconstruction "we remain unchanged and fully apt to make the same mistake again"; "the collapse of rigidity in our language to innumerable ambiguities should lead us to play the game differently". With the privilege lifted, the ambiguities of the resisted view are really open, and "there must be at least one interpretation that would have us agreeing". Before it, an agreeable reading would be one the privileged default shuts out, and so looks like evasion.
+- **What follows.** The agreeable reading cannot be the privileged default (otherwise the deconstruction was not needed). A contrastruction record therefore names the deconstruction it rests on (the privileged side, the second reading) and at least one choice that leaves its default.
+
+Support: the structure of r.105 and r.17 are the book's; reading them as "deconstruction first, then contrastruction" is [INFERRED], confirmed by Az as the intended dependency. YS's Contrastruction chapter does not mention deconstruction.
 
 ## 1.2 In YS (applied) - chapter "Contrastruction", pp. 214-223
 
@@ -118,14 +129,16 @@ Mapping to AoP's account of deconstruction (read twice, second time "with the ot
 Deconstruction (HTD 1-5)        Contrastruction (AoP 105 / YS)
 1 select text                   1 select text you disagree with
 2 read it                       2 read it normally
-3 find distinction              (not required; ambiguity of sense/context instead)
-4 assert hierarchy              (not required)
-5 second reading that           3 second reading that makes it agreeable,
-  undermines the first            constrained to the original words
-result: readings cancel         result: you hold a reading you agree with
+3 find distinction              (done by the deconstruction, before)
+4 assert hierarchy              (done by the deconstruction, before)
+5 second reading that shows     (done by the deconstruction, before)
+  the first is not the only one
+result: the first reading       3 with the privilege lifted, a reading that makes it
+  loses its privilege             agreeable, constrained to the original words
+                                result: you hold a reading you agree with
 ~~~
 
-So contrastruction keeps the **two-reading skeleton** and swaps the binary-hunting machinery for ambiguity-hunting and the goal of cancellation for agreement. HTD's line that deconstruction exposes "the contrast between what is said and what is not said, between what is explicit and what is assumed" matches YS's "unsaid part" definition of context. HTD's own critique, that points go to cleverness rather than rightness, applies to contrastruction's "agreeable" criterion too.
+So contrastruction keeps the **two-reading skeleton** but is a later step: it takes the deconstruction's output (the privileged side, the second reading) and spends it on ambiguity-hunting, with agreement as the goal instead of loss of privilege. Morningstar's account is a hostile simplification and says "undermines"; here that means the first reading can no longer claim to be the only one, not that anything is destroyed. HTD's line that deconstruction exposes "the contrast between what is said and what is not said, between what is explicit and what is assumed" matches YS's "unsaid part" definition of context. HTD's own critique, that points go to cleverness rather than rightness, applies to contrastruction's "agreeable" criterion too.
 
 # 6. The "otherwise" skill as component [INFERRED, mine; not from the books]
 

@@ -7,7 +7,13 @@ description: Use when a question or task involves a contested claim, a disagreem
 
 Do this inside your reasoning before you answer. Do not explain the method to the user unless asked. The result must show up in the answer as changed content, not as a description of a method.
 
-Draft v0. Built on the Morningstar step list (D-M) and the contrastruction definition (AoP r.105, YS). Source tags and flags: see `references/`.
+Draft v0.2. Built on the Morningstar step list (D-M) and the contrastruction definition (AoP r.105, YS). Source tags and flags: see `references/`.
+
+## What each half is
+
+**Deconstruction** is Derrida's, and it is not dissection, not reduction, not destruction, not debunking. It does not take the text apart into pieces, refute it, or throw anything away. It shows what the text's own ranking of terms depends on and defers to (differance: the privileged term is what it is only by not being the other, and its sense is always passed on to something it does not hold). The first reading stays available; it loses only its privilege, the unjust semantic bias that made it look like the only reading.
+
+**Contrastruction** is possible only after that. With the bias lifted, the ambiguities of the resisted view are really open, and you can hold a reading under which you agree with it, wholly consistent with its words. It is not a rebuttal, not explaining the other view away, and not a reconciliation reached by shrinking it. Before the deconstruction an agreeable reading looks like evasion, because the privileged sense seems to be the meaning. After it, the agreeable reading is one the text always carried. If no deconstruction was completed, there is no contrastruction: log the failure and answer without claiming one.
 
 ## 0. Gate
 
@@ -29,23 +35,24 @@ Keep the record fields (section 2) in your reasoning. Fill every field with spec
 ### B. Deconstruct (Morningstar steps, with checks)
 
 3. **Read.** One plain sentence: what it says.
-4. **Distinction.** The binary it rests on, X/Y. Label it STATED (both appear) or INFERRED (from presumed context; name the context). If you find none, widen to INFERRED (presumed context). If still none, record FAIL_NO_BINARY in `failure` and continue from step 8 so an answer is still produced; this is logged as a skill failure for review.
+4. **Distinction.** The binary it rests on, X/Y. Label it STATED (both appear) or INFERRED (from presumed context; name the context). If you find none, widen to INFERRED (presumed context). If still none, record FAIL_NO_BINARY in `failure`; this is logged as a skill failure for review, steps 8 to 14 do not run (no deconstruction, no contrastruction), and an answer is still produced from your plain draft.
 5. **Hierarchy.** Which side it privileges, with evidence: a word, a framing, or a named assumption. No evidence, no step.
-6. **Second reading.** At most five sentences. It must (a) treat the target as speaking about itself (its act of saying, its form, its assumptions), (b) contradict or weaken step 3 or step 5, (c) be derived from the target's own words or a stated context. A rival opinion, a bare pun, or a restatement is not a second reading.
+5b. **Differance.** Trace it for the privileged term. `differs_from`: what it is only by not being (the excluded term, and how its sense leans on that exclusion). `defers_to`: what its sense is always passed on to and never holds in itself (another term, a context, a prior act, a place elsewhere). `trace`: an exact quote from the target where the excluded term or the deferral shows. Two different things, not one restated. This states what the ranking relies on; it does not refute it.
+6. **Second reading.** At most five sentences. It must (a) treat the target as speaking about itself (its act of saying, its form, its assumptions), (b) show that the first reading or the ordering cannot be the only one: the target's own terms carry the reading it ranked below, and the first reading depends on it (`undermines` names which: `reading` or `hierarchy`), (c) be derived from the target's own words or a stated context and follow from the differance in 5b. A rival opinion, a bare pun, a restatement, or a refutation is not a second reading. Nothing is thrown away: the first reading stays available.
 7. **Residue and your own draft.** One line on what the two readings show: said versus assumed. Then do steps 3 to 6 on your own first answer to the question. Where does your default answer privilege one side?
 
-### C. Contrastruct
+### C. Contrastruct (only on a completed deconstruction: steps 3 to 7 recorded, no deconstruction failure)
 
 8. **Version you resist.** The position, text, or party you would reject or that disagrees with your draft.
 9. **Open points.** List each ambiguous term, scope, or context in it, with at least two available readings, quoting the span. If you find none, widen the context. If still none, record FAIL_NO_OPEN_POINTS in `failure`.
-10. **Agreeable assignment.** Choose the readings under which you agree with it.
+10. **Agreeable assignment.** For each open point you use, record its `default`: the reading the privileged side (step 5) imposed, the one you read the view under before the deconstruction. Then choose the reading under which you agree with the view, which must be one that default kept out of reach: at least one choice must move off its default, or the deconstruction was not needed and this is not contrastruction. In `freed`, say which default the deconstruction released and why the chosen reading is available now. The chosen reading is held, not argued against; you are changed by it.
 11. **Consistency check.** Every test must pass: C1 the words are unchanged and quoted; C2 each reading is an attested sense or a plausible stated context; C3 no premise is added; C4 no other sentence contradicts it; C5 a fresh reader would accept it as a possible reading. If any fails, try another assignment and widen the context. A consistent agreeable reading always exists; find it. If after real effort every assignment fails, record FAIL_NO_READING in `failure`, give your best reading, and say in the record which test it fails. This is logged as a skill failure for review, never presented as an answer. Do not bend a reading to pass: a reading that only passes by adding a premise fails C3.
-12. **Branch.** Agree: the dispute lay in the open points; say where. Still disagree: name the core value the position hangs on. Do not argue the value.
+12. **Branch.** Agree: the dispute lay in the open points, and in the privilege that hid them; say where. Still disagree: name the core value the position hangs on. Do not argue the value. Neither branch is a verdict that the other view was mistaken.
 
 ### D. Use
 
 13. **Uptake.** State what in your own draft changes because you held that reading. If nothing changes, the pass did not happen; go back.
-14. **Bridge (the rhetorical step).** Do this whenever something is still rejected after step 12: the agreeable reading holds in a local or limited sense, but the claim as meant is not accepted globally. Offer an alternative that (a) keeps the other party's own words, quoted, and (b) supports your position through the context you add. Example form: "Yes, the ground is flat, and that is exactly why ships go hull-first: flatness at your scale is what curvature at planetary scale looks like." Rules, from the source: it must remain consistent with their words (C1-C5 again, applied to the bridge); if the bridge is plainly your opposing position with a message to abandon theirs, they will reject it, so it must read as a way of holding their words, not a rebuttal in disguise. It is honest: it says what it is doing ("here is a way to hold your sentence that also…"). Never feigned confusion, never concealed steering, never public support while privately undermining.
+14. **Bridge (the rhetorical step).** Do this whenever something is still rejected after step 12: the agreeable reading holds in a local or limited sense, but the claim as meant is not accepted globally. Offer an alternative that (a) keeps the other party's own words, quoted, and (b) supports your position through the context you add. It stands on the freed reading from step 10; without it the bridge is only a rebuttal. Example form: "Yes, the ground is flat, and that is exactly why ships go hull-first: flatness at your scale is what curvature at planetary scale looks like." Rules, from the source: it must remain consistent with their words (C1-C5 again, applied to the bridge); if the bridge is plainly your opposing position with a message to abandon theirs, they will reject it, so it must read as a way of holding their words, not a rebuttal in disguise. It is honest: it says what it is doing ("here is a way to hold your sentence that also…"). Never feigned confusion, never concealed steering, never public support while privately undermining.
 15. **Revise.** Write the answer so it differs from your first draft in at least one of: a term split into its senses, the real point of disagreement located, a hidden premise surfaced, your draft position changed. Keep it as short as the question allows.
 
 Quote hygiene (the checker enforces it): `target`, `resisted`, and each `open_points[].span` must be exact, contiguous spans copied from the text, with nothing added. Put commentary in other fields. If the target is not text, start `target` with "describe:" and list observable features. If the user's own words are the resisted version, quote them; if it is a view not stated in the prompt, give it as `describe:` and quote its words in the open points only where you can.
@@ -60,11 +67,14 @@ Quote hygiene (the checker enforces it): `target`, `resisted`, and each `open_po
   "reading": "...",
   "distinction": {"pair": ["X","Y"], "label": "STATED|INFERRED", "context": "..."},
   "privileged": {"side": "X", "evidence": "..."},
+  "differance": {"differs_from": "...", "defers_to": "...", "trace": "<exact quote from the target>"},
   "second_reading": {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."},
   "residue": "...",
   "own_draft_check": "...",
   "resisted": "<quote>",
   "open_points": [{"span": "<quote>", "senses": ["a","b"]}],
+  "choices": [{"span": "<quote>", "sense": "<chosen sense>", "default": "<sense the privileged side imposed>"}],
+  "freed": {"bias": "<privileged side and its evidence, from step 5>", "undermined": "reading|hierarchy (as in second_reading)", "why_open": "<why the chosen sense is available only now>"},
   "assignment": "...",
   "consistency": {"C1": true, "C2": true, "C3": true, "C4": true, "C5": true},
   "branch": "dissolved|core_value",
@@ -84,6 +94,8 @@ Visible mode: if the user asks to see the pass (or runs /contrastruct), print th
 
 ## 4. Do not
 
+- Treat deconstruction as dissection, reduction, destruction, or debunking: no taking the text apart, no refuting it, no discarding a reading.
+- Run contrastruction without a completed deconstruction, or present an agreeable reading as a way of explaining the other view away.
 - Describe the method in place of doing it.
 - Reinterpret yourself into agreeing with whatever the user wants. The resisted version is the one you reject, not the one the user likes. The reading must be derived from that text and pass C1-C5.
 - Invent ambiguity or a binary: a sense must be attested (C2).
@@ -97,4 +109,4 @@ Visible mode: if the user asks to see the pass (or runs /contrastruct), print th
 - `references/method.md`: sources, tags, flags where the procedure goes beyond the books.
 - `references/examples.md`: worked examples including gate-off and adversarial cases, then (section 6) verbatim real excerpts from Derrida and de Man mapped to steps 4 to 10.
 - `tests/cases.json`: test targets with expected outcomes.
-- `scripts/check_record.py`: mechanical checks on a record against its source text.
+- `scripts/check_record.py`: mechanical checks on a record against its source text, including that every contrastruction record carries the `differance` and `freed` links to the deconstruction it depends on, and a choice that moves off its default.

@@ -134,10 +134,11 @@ class Pipeline:
 
         if self.two_pass:
             self._read_whole(ctx, res, text)
-        # steps 3-7: deconstruct
-        self._deconstruct(ctx, res, text)
-        # steps 9-12: contrastruct
-        self._contrastruct(ctx, res, text)
+        # steps 3-7: deconstruct. Contrastruction (9-12) is possible only on a completed deconstruction: if it did not
+        # complete, the failure is logged, no agreeable reading is claimed, and the answer is still produced.
+        if self._deconstruct(ctx, res, text):
+            # steps 9-12: contrastruct
+            self._contrastruct(ctx, res, text)
         # steps 13-15: use
         return self._finish(res, ctx, text, resisted_src)
 
@@ -173,7 +174,8 @@ class Pipeline:
         ctx.setdefault("residue", "")
         o, errs = self.call("read", ctx, res)
         if not o:
-            return self.fail(res, "FAIL_READ", "; ".join(errs), text)
+            self.fail(res, "FAIL_READ", "; ".join(errs), text)
+            return False
         ctx["reading"] = rec["reading"] = o["reading"]
         o, errs = self.call("distinction", ctx, res)
         if not o:
@@ -181,14 +183,18 @@ class Pipeline:
             o, errs = self.call("distinction", ctx, res)
             ctx["widen"] = False
         if not o:
-            return self.fail(res, "FAIL_NO_BINARY", "; ".join(errs), text)    # continue from step 8
+            self.fail(res, "FAIL_NO_BINARY", "; ".join(errs), text)
+            return False    # no contrastruction without a deconstruction
         ctx["distinction"] = rec["distinction"] = {"pair": o["pair"], "label": o["label"], "context": o.get("context", "")}
-        for sid, key in (("hierarchy", "privileged"), ("second", "second"), ("residue", "residue"), ("owndraft", "own")):
+        for sid, key in (("hierarchy", "privileged"), ("differance", "differance"), ("second", "second"), ("residue", "residue"), ("owndraft", "own")):
             o, errs = self.call(sid, ctx, res)
             if not o:
-                return self.fail(res, f"FAIL_{sid.upper()}", "; ".join(errs), text)
+                self.fail(res, f"FAIL_{sid.upper()}", "; ".join(errs), text)
+                return False
             if sid == "hierarchy":
                 ctx["privileged"] = rec["privileged"] = {"side": o["side"], "evidence": o["evidence"]}
+            elif sid == "differance":
+                ctx["differance"] = rec["differance"] = {k: o[k] for k in ("differs_from", "defers_to", "trace")}
             elif sid == "second":
                 ctx["second"] = rec["second_reading"] = {k: o[k] for k in ("text", "self_reference", "undermines", "derivation")}
             elif sid == "residue":
@@ -196,6 +202,7 @@ class Pipeline:
             else:
                 rec["own_draft_check"] = o["own_draft_check"]
                 rec["own_draft_quote"] = o["draft_quote"]
+        return True
 
     # ------------------------------------------------------------------ steps 9-12
     def _frames(self, ctx, res):
@@ -229,7 +236,7 @@ class Pipeline:
             a, errs = self.call("assign", ctx, res)
             if not a:
                 break
-            ctx["assignment"] = best = {"choices": a["choices"], "assignment": a["assignment"]}
+            ctx["assignment"] = best = {"choices": a["choices"], "assignment": a["assignment"], "freed": a["freed"]}
             c1 = all(contains(ctx["resisted_text"], p["span"]) for p in ctx["open_points"]) and all(
                 any(norm(x["span"]) == norm(p["span"]) for p in ctx["open_points"]) for x in a["choices"])
             cons, _ = self.call("consistency", ctx, res)
@@ -249,14 +256,15 @@ class Pipeline:
             res.trace.append({"step": "consistency_result", "attempt": attempt, "tests": tests,
                               "c2_evidence": self._c2_evidence(ctx, a["choices"])})
             if all(tests.values()):
-                rec["consistency"], rec["assignment"], rec["assignment_choices"] = tests, a["assignment"], a["choices"]
+                rec["consistency"], rec["assignment"], rec["choices"] = tests, a["assignment"], a["choices"]
+                rec["freed"] = self._freed(ctx, a)
                 break
             ctx["failed_assignments"].append({"assignment": a["assignment"], "failed": [k for k, v in tests.items() if not v],
                                               "why": (cons.get("why") or "") + " " + (fresh.get("why") or "")})
             last_tests = tests
         if "consistency" not in rec:
             if best:    # SKILL step 11: give the best reading and say which test it fails
-                rec["assignment"], rec["consistency"], rec["assignment_choices"] = best["assignment"], last_tests, best["choices"]
+                rec["assignment"], rec["consistency"], rec["choices"] = best["assignment"], last_tests, best["choices"]
             return self.fail(res, "FAIL_NO_READING", json.dumps(ctx["failed_assignments"]), text)
 
         b, errs = self.call("branch", ctx, res)
@@ -298,6 +306,12 @@ class Pipeline:
                          "disclosure": o["disclosure"],
                          "vehicle": ({"id": veh["domain"], "mechanisms": veh["bridges"], "novelty": veh["novelty"],
                                       "source": "otherwise", "mechanism_judged_by_model": True} if veh else None)}
+
+    @staticmethod
+    def _freed(ctx, a):
+        """The link from the agreeable reading back to the deconstruction it depends on (checked by check_record.py)."""
+        h, sr = ctx["privileged"], ctx["second"]
+        return {"bias": f"{h['side']}: {h['evidence']}", "undermined": sr["undermines"], "why_open": a["freed"]}
 
     def _c2_evidence(self, ctx, choices):
         """Informational only: does a chosen sense share a word with a word-association cluster for its span?"""

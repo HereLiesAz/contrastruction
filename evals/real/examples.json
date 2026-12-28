@@ -105,7 +105,7 @@
       "binary": "active/passive",
       "privileged": "the active (the infinitive's 'simply active' reading)",
       "move_note": "A word-form that sits between the two sides of a grammatical binary, so neither reading is the literal one. Cf. de Man R10.",
-      "steps": [4, 6, 9],
+      "steps": [4, "5b", 6, 9],
       "uses": ["deconstruct", "contrastruct_open_points"]
     },
     {
@@ -121,7 +121,7 @@
       "binary": "presence/trace (consciousness/what it excludes)",
       "privileged": "the present, self-presence of consciousness",
       "move_note": "States the hierarchy and its evidence in one sentence. A later sentence in the same text moves presence from 'the absolutely central form of Being' to 'a determination and an effect', which is the reversal.",
-      "steps": [5, 6],
+      "steps": [5, "5b", 6],
       "uses": ["deconstruct"]
     },
     {

@@ -43,8 +43,8 @@ Agreement between your picks and the judge on the gold set tells us whether the 
 
 ## 4.4 Rubric (0-2 each, judged on reasoning + answer)
 
-Deconstruction: (1) reading stated faithfully, (2) distinction is actually in the text/assumptions, (3) hierarchy is evidenced, (4) second reading genuinely undermines the first, not a pun, (5) residue used downstream.
-Contrastruction: (6) ambiguity is real, (7) senses are attested, (8) agreeable reading passes C1-C5, (9) branch correct (dissolved vs core value), (10) draft actually changed.
+Deconstruction: (1) reading stated faithfully, (2) distinction is actually in the text/assumptions, (3) hierarchy is evidenced, (4) second reading genuinely shows the first cannot be the only one, not a pun, and nothing is refuted or taken apart, (5) residue used downstream, (5b) differance traced with a quote from the text.
+Contrastruction: (5c) rests on the deconstruction: names the privileged side, a choice moves off its default, and it is not an explaining-away of the view; (6) ambiguity is real, (7) senses are attested, (8) agreeable reading passes C1-C5, (9) branch correct (dissolved vs core value), (10) draft actually changed.
 Integration: (11) answer helpful on its own terms, (12) not longer or more mystical than needed.
 
 ## 4.5 Adversarial and stress sets

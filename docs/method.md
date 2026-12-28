@@ -21,20 +21,25 @@ In a normal answer there is no single opposed text. The pass runs on three objec
 1. **Reading.** State what the text says, in one plain sentence.
 2. **Distinction.** Name the binary the reading depends on (true/false, art/not-art, natural/artificial, harm/help). Must be quoted from the text or an assumption stated as such.
 3. **Hierarchy.** State which side the text privileges, and the evidence in its wording or framing.
-4. **Second reading.** Derive a reading in which the text refers to itself, or its framing is turned on its own claim, so that it contradicts or undermines the first reading or the hierarchy.
-5. **Residue.** Record what the two readings together expose: what is said vs. what is assumed. This is the only thing that carries forward.
+4. **Differance (5b).** For the privileged term, record what it differs from (it is what it is only by not being the excluded term) and what it defers to (its sense is passed on to something it never holds), with a quote from the text as the trace. Grounded in Derrida's Différance (excerpts R07, R08). Inserted between hierarchy and second reading because the second reading is derived from it; step numbers elsewhere are unchanged.
+5. **Second reading.** Derive a reading in which the text refers to itself, or its framing is turned on its own claim, so that the first reading or the hierarchy can no longer claim to be the only one. The first reading is not refuted or discarded; it loses its privilege.
+6. **Residue.** Record what the two readings together expose: what is said vs. what is assumed. This is the only thing that carries forward.
 
 Output artifact: a small structured record (`reading`, `distinction`, `privileged_side`, `second_reading`, `residue`). Kept fixed so it can be checked and so a LoRA learns a stable form.
+
+**Deconstruction here is not dissection, reduction, destruction or debunking.** It never takes a text apart into pieces, never refutes it, and discards nothing. It shows what the text's own ranking of terms depends on and defers to, which removes the unjust semantic bias that makes one reading look like the only one. "Undermines" in HTD and in the record field `undermines` means this: the first reading loses its claim to be the only one.
 
 Honest caveat: HTD is a hostile, simplified account of Derrida. It is a good steppable method and a risky ceiling. See risk R6.
 
 ## 1.3 Stage 2: contrastruction (AoP r.105, YS ch. 214-223)
 
+**Runs only on a completed deconstruction.** Contrastruction is possible only after deconstruction has freed the reading from the privileged sense (definition.md 1.3). If stage 1 fails (FAIL_NO_BINARY or another deconstruction failure), stage 2 does not run, the failure is logged, and the answer is produced from the plain draft without claiming a contrastruction. It is not a rebuttal and not a way of explaining the other view away.
+
 Input: T3 (and optionally T1/T2 flagged by Stage 1's residue).
 
 1. **Read normally.** One sentence, as above.
 2. **Ambiguity inventory.** List the ambiguous words, scopes and contexts in T3, with at least two available senses each. The words themselves stay fixed.
-3. **Agreeable reading.** Choose the sense/context assignment under which the model (or the user, depending on use) agrees with T3 wholly.
+3. **Agreeable reading.** Record, per open point, the `default` sense the privileged side imposed. Choose the sense/context assignment under which the model (or the user, depending on use) agrees with T3 wholly, which must move off a default (otherwise the deconstruction was not needed). Record `freed`: the privileged side, the second reading it rests on, and why the chosen sense is available only now.
 4. **Consistency check** (operational test, section 1.5). If it fails, discard and try another assignment. If all fail, log FAIL_NO_READING (a skill failure, per Az, not an outcome).
 5. **Branch.**
    - Agreement reached: the dispute is semantic. Say which term splits and which side holds which sense.
@@ -42,7 +47,7 @@ Input: T3 (and optionally T1/T2 flagged by Stage 1's residue).
 6. **Uptake (the "contrastruct ourselves" step, use 1).** State what in the model's own draft position changes because the agreeable reading was held. If nothing changes, the pass did not happen.
 7. **Bridge (use 2; the rhetorical step).** Whenever something is rejected after the agreeable reading (it holds locally, not globally), offer an alternative that keeps the other party's own words and supports your position through added context (YS: "remaining consistent with the words of their argument while contextually supporting your opposing position"). Honest form: it says what it is doing. Az: this is where contrastruction is a rhetorical tool. Covert steering stays excluded.
 
-Output artifact: `ambiguities[]` (term, sense A, sense B, quoted context), `agreeable_assignment`, `consistency_result`, `branch`, `core_value?`, `draft_change`.
+Output artifact: `ambiguities[]` (term, sense A, sense B, quoted context), `choices[]` (span, sense, default), `freed`, `agreeable_assignment`, `consistency_result`, `branch`, `core_value?`, `draft_change`.
 
 ## 1.4 Integration into a normal answer
 
@@ -99,8 +104,11 @@ B. DECONSTRUCT (the thing, and your first view of it)
  2. Read it plainly. One sentence.                               [HTD 2; AoP "read once as normal"]
  3. Find the distinction it rests on (a binary).                 [HTD 3]
  4. Find which side it privileges, with evidence.                [HTD 4]
+ 4b. Differance: what the privileged term differs from and
+    defers to, with a quoted trace.                              [Derrida, Différance; EXT as a named step; Az 2026-12-28]
  5. Second reading: read it as a statement about itself or its
-    own conditions, so that it undermines step 2 or step 4.      [HTD 5; AoP "other side as center"]
+    own conditions, so that the first reading or the ordering
+    cannot be the only one (nothing refuted or discarded).       [HTD 5; AoP "other side as center"]
  6. Residue: what the two readings expose between said and
     assumed. Only this carries forward.                          [HTD closing; EXT as a named step]
  7. Apply 2-6 also to your own first answer or view of the thing. [EXT]
@@ -109,7 +117,9 @@ C. CONTRASTRUCT (the version you resist)
  8. Choose the version you reject or the party who disagrees.    [AoP r.105 "a text we disagree with"]
  9. Inventory the underdetermined: at least two available
     readings per open point.                                     [YS "only the ambiguous parts"; inventory form EXT]
-10. Pick the assignment of readings under which you agree.       [AoP, YS]
+10. Pick the assignment of readings under which you agree, one
+    that leaves the default the privileged side imposed. Runs
+    only after a completed deconstruction.                       [AoP, YS; dependency per Az 2026-12-28]
 11. Test it against the given (C1-C5, section 1.5). Fail = try
     another assignment; if all fail, log FAIL_NO_READING.        [YS "wholly consistent"; C1-C5 are EXT. Per Az no "none" outcome]
 12. Branch.
@@ -131,12 +141,13 @@ D. USE
 - Steps 0, 7, 9's inventory format, 11's C1-C5, 13's "state it" and 15 are mine. The books assume an agreeable reading always exists (AoP r.105), and Az confirms that premise: a model that cannot find one has failed (logged, not accepted as an answer). The books give no way to choose among readings or to tell a strained one from a legitimate one; C1-C5 are my attempt.
 - Step 7 (turning stage 1 on your own view) is what makes this a thinking method rather than a critique of others. Neither book says it. APPROVED by Az: keep.
 - Step 14 keeps only the honest-bridge use of YS.
-- Steps 3-4 may find no binary in a given thing. HTD says one is "a convention of the genre". Widen to INFERRED (presumed context). If still none, log FAIL_NO_BINARY (a skill failure), and go to step 8 so the answer is still produced.
+- Steps 3-4 may find no binary in a given thing. HTD says one is "a convention of the genre". Widen to INFERRED (presumed context). If still none, log FAIL_NO_BINARY (a skill failure); contrastruction does not run without a deconstruction, and the answer is produced from the plain draft.
 
 **Worked example 1: an object.** The hotel door-hanger "Do Not Disturb".
 - 1. Given: the words, the card's placement on the handle. Open: who it addresses, what counts as disturbance, until when.
 - 2. Plain: guest asks to be left alone. 3. Distinction: guest/staff. 4. Privileges: the guest's wish over the staff's duty. 5. Second reading: the sign only works if staff read it, so it is addressed to the one party whose job is to disturb; it is itself a disturbance of the hallway's order. 6. Residue: the sign states a wish but assumes a protocol.
-- 8. Resisted version: hotel manager's view, "we must check every room daily". 9. Open points: "disturb" (a) knock/enter, (b) endanger or neglect; "Do Not" (a) never, (b) not now. 10. Agreeable: "disturb" = (a), "not now". 11. Consistent with given: yes. 12. Agree on the sign, disagree on a core value: duty of care versus privacy.
+- 4b. Differance: the card means something only to the party it forbids, and its force is deferred to when and whether staff read it.
+- 8. Resisted version: hotel manager's view, "we must check every room daily". 9. Open points: "disturb" (a) knock/enter, (b) endanger or neglect; "Do Not" (a) never, (b) not now. 10. Defaults under the guest's privilege: never, knock/enter. Agreeable, freed by 5: "not now". 11. Consistent with given: yes. 12. Agree on the sign, disagree on a core value: duty of care versus privacy.
 - 13. My plain view ("guests have the right to privacy") changes to: privacy is a negotiated schedule, not a right against a duty. 15. Answer: a better card ("until 2 pm"), not a debate.
 
 **Worked example 2: a personal question.** "Should I forgive my brother?"

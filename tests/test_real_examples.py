@@ -27,7 +27,7 @@ class Schema(unittest.TestCase):
     def test_steps_exist_in_the_skill(self):
         for e in examples():
             for s in e["steps"]:
-                self.assertTrue(1 <= s <= 15, e["id"])
+                self.assertTrue(s == "5b" or 1 <= s <= 15, e["id"])
             if "contrastruct_open_points" in e["uses"]:
                 self.assertTrue({9} & set(e["steps"]), e["id"])
 

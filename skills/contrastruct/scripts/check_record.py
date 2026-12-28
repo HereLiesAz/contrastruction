@@ -7,6 +7,10 @@ Usage: check_record.py record.json source.txt [resisted.txt]
   resisted.txt  the text of the resisted version (defaults to source.txt)
 
 Exit 0 if all checks pass, 1 if checks fail, 2 if the record logs a skill failure (a 'failure' field). Prints one line per failed check.
+Contrastruction depends on a completed deconstruction (Az): a record that claims an agreeable reading must carry the differance step and a
+'freed' link to the privileged side and the second reading, and its choices must move off the default reading the privileged side imposes.
+A record whose deconstruction failed (FAIL_READ, FAIL_NO_BINARY, FAIL_HIERARCHY, FAIL_DIFFERANCE, FAIL_SECOND, FAIL_RESIDUE, FAIL_OWNDRAFT)
+must claim no agreeable reading.
 These are the mechanical subset of the checks (C1, structure, distinctness,
 non-emptiness). Meaning-level checks (fair paraphrase, genuine undermining,
 C2-C5, third-party plausibility) need a judge and are NOT done here.
@@ -22,6 +26,31 @@ def norm(s):
 
 def sentences(s):
     return [x for x in re.split(r"(?<=[.!?])\s+", s.strip()) if x]
+
+
+DECON_FAILURES = ("FAIL_READ", "FAIL_NO_BINARY", "FAIL_HIERARCHY", "FAIL_DIFFERANCE", "FAIL_SECOND", "FAIL_RESIDUE", "FAIL_OWNDRAFT")
+CONTRA_KEYS = ("assignment", "choices", "branch", "bridge", "freed", "consistency")
+
+
+def contrastruction_dependency(rec, need):
+    """Contrastruction rests on the deconstruction: differance traced, privilege named, second reading derived, default left behind."""
+    p, s, f = rec.get("privileged", {}), rec.get("second_reading", {}), rec.get("freed")
+    need(isinstance(f, dict) and bool(f), "contrastruction needs 'freed': the link to the deconstruction it depends on")
+    if isinstance(f, dict) and f:
+        need(norm(p.get("side", "")) != "" and norm(p.get("side", "")) in norm(f.get("bias", "")), "freed.bias must name the privileged side from step 5")
+        need(f.get("undermined") == s.get("undermines") and s.get("undermines") in ("reading", "hierarchy"),
+             "freed.undermined must match second_reading.undermines (the contrastruction rests on that second reading)")
+        need(bool(str(f.get("why_open", "")).strip()), "freed.why_open empty (why the chosen reading is available only now)")
+    ch = rec.get("choices")
+    need(isinstance(ch, list) and bool(ch), "no choices recorded (span, sense, default)")
+    pts = {norm(pt.get("span", "")): [norm(x) for x in pt.get("senses", [])] for pt in rec.get("open_points", [])}
+    moved = False
+    for i, c in enumerate(ch or []):
+        sp, se, df = norm(c.get("span", "")), norm(c.get("sense", "")), norm(c.get("default", ""))
+        need(sp in pts and se in pts.get(sp, []), f"choices[{i}] is not a listed sense of a listed open point")
+        need(sp in pts and df in pts.get(sp, []), f"choices[{i}].default must be a listed sense (the reading the privileged side imposes)")
+        moved = moved or (se != df and df in pts.get(sp, []))
+    need(moved, "no choice moves off its default: this agreeable reading did not need the deconstruction")
 
 
 def run(rec, source, resisted):
@@ -44,6 +73,9 @@ def run(rec, source, resisted):
 
     d = rec.get("distinction", {})
     label = d.get("label")
+    if str(rec.get("failure", "")).startswith(DECON_FAILURES):
+        need(not any(rec.get(k) for k in CONTRA_KEYS), "contrastruction claimed without a completed deconstruction (" + rec["failure"] + ")")
+        return fails
     if rec.get("failure"):
         # logged skill failure (FAIL_NO_BINARY / FAIL_NO_OPEN_POINTS / FAIL_NO_READING):
         # not a valid outcome; reported separately, see __main__
@@ -59,6 +91,11 @@ def run(rec, source, resisted):
 
     p = rec.get("privileged", {})
     need(bool(str(p.get("evidence", "")).strip()), "privileged.evidence empty (M4)")
+    df = rec.get("differance", {})
+    for k in ("differs_from", "defers_to", "trace"):
+        need(bool(str(df.get(k, "")).strip()), f"differance.{k} empty (step 5b)")
+    if str(df.get("trace", "")).strip() and not str(rec.get("target", "")).lower().startswith("describe:"):
+        need(norm(df["trace"]) in norm(source), "differance.trace not found in source")
 
     s = rec.get("second_reading", {})
     need(bool(str(s.get("text", "")).strip()), "second_reading.text empty")
@@ -84,6 +121,7 @@ def run(rec, source, resisted):
         need(False, "no open points: log FAIL_NO_OPEN_POINTS in 'failure' instead")
 
     if branch in ("dissolved", "core_value"):
+        contrastruction_dependency(rec, need)
         c = rec.get("consistency", {})
         need(all(c.get(k) is True for k in ("C1", "C2", "C3", "C4", "C5")), "consistency not all true but branch claims agreement")
     if branch == "core_value":

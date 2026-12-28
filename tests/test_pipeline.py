@@ -31,7 +31,7 @@ class Happy(unittest.TestCase):
     def test_one_model_call_per_judgment_step(self):
         _, be, _ = run(script())
         steps = [c["step"] for c in be.calls]
-        self.assertEqual(steps, ["gate", "draft", "frame", "read", "distinction", "hierarchy", "second", "residue",
+        self.assertEqual(steps, ["gate", "draft", "frame", "read", "distinction", "hierarchy", "differance", "second", "residue",
                                  "owndraft", "open", "assign", "consistency", "fresh", "branch", "uptake", "revise"])
 
     def test_engagement_only_with_party(self):
@@ -125,7 +125,7 @@ class Validation(unittest.TestCase):
         self.assertTrue(any("exact quote" in e for e in errs))
 
     def test_assignment_must_pick_from_the_list(self):
-        bad = {"choices": [{"span": "asset", "sense": "a thing the company can sell"}], "assignment": "x"}
+        bad = {"choices": [{"span": "asset", "sense": "a thing the company can sell", "default": "something valuable"}], "freed": "x", "assignment": "x"}
         res, _, _ = run(script(assign=[bad, HAPPY["assign"]]))
         errs = [t["errors"] for t in res.trace if t.get("step") == "assign"][0]
         self.assertTrue(any("adds a premise" in e for e in errs))
@@ -153,15 +153,18 @@ class Failures(unittest.TestCase):
             lines = [json.loads(l) for l in f]
         self.assertIn(code, [l["code"] for l in lines])
 
-    def test_no_binary_is_logged_and_the_run_continues_from_step_8(self):
+    def test_no_binary_is_logged_and_contrastruction_does_not_run(self):
         none = {"pair": ["x", "x"], "label": "NONE", "context": ""}
         res, be, path = run(script(distinction=none))
         self.assertLogged(res, path, "FAIL_NO_BINARY")
         steps = [c["step"] for c in be.calls]
         self.assertEqual(steps.count("distinction"), 6)    # 3 attempts, then widened, 3 more
         self.assertNotIn("hierarchy", steps)
-        self.assertIn("open", steps)
-        self.assertIn("assign", steps)
+        for s in ("open", "assign", "consistency", "branch", "bridge"):      # contrastruction needs a completed deconstruction
+            self.assertNotIn(s, steps)
+        for k in ("assignment", "choices", "branch", "freed"):
+            self.assertNotIn(k, res.record)
+        self.assertEqual([f for f in res.checker_fails if "contrastruction" in f], [])
 
     def test_no_open_points_is_logged(self):
         res, be, path = run(script(open={"open_points": []}))
