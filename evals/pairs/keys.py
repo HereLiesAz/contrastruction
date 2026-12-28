@@ -6,7 +6,7 @@ pair from each kind where possible, so the split is not luck on a catalog this s
 ALIASES = {
     "within the structure": "inside", "outside the structure": "outside",
     "male": "man", "female": "woman", "text": "writing", "truth": "true", "falsity": "false",
-    "metaphorical": "figurative", "sign": "signifier", "origin (arché)": "origin", "end (telos)": "end", "center / organizing principle": "center", "supplement": "supplement",
+    "metaphorical": "figurative", "sign": "signifier", "origin (arché)": "origin", "end (telos)": "end", "center / organizing principle": "center", "supplement": "supplement", "consistency": "coherence",
 }
 
 

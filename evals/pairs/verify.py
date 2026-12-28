@@ -14,6 +14,7 @@ SOURCES = {
     "derrida_ssp": os.environ.get("DERRIDA_TXT", "/mnt/project-files/sources/Derrida - Structure, Sign, and Play.txt"),
     "aop": os.environ.get("AOP_TXT", "/mnt/project-files/sources/The Absurdity of Philosophy.txt"),
     "ys": os.environ.get("YS_TXT", "/mnt/project-files/you're stupid.txt"),
+    "culler": os.environ.get("CULLER_TXT", "/mnt/project-files/sources/Culler - On Deconstruction.txt"),
 }
 
 
@@ -31,6 +32,11 @@ def flags():
     return json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("flags", [])
 
 
+def moves():
+    """Culler's statements of the moves (reversal, displacement, supplement, undecidable): quotes only, no pair."""
+    return json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("moves", [])
+
+
 def quotes(entry):
     return [entry["quote"]] + [entry[k] for k in ("signified_quote", "sign_quote", "betrayal_quote") if entry.get(k)]
 
@@ -39,7 +45,7 @@ def check():
     """Return (problems, skipped_sources). Every quote of a verified entry must occur in its source and stay under MAX_WORDS."""
     ex = {e["id"]: e for e in json.loads((HERE.parent / "real" / "examples.json").read_text(encoding="utf-8"))["examples"]}
     problems, skipped, texts = [], set(), {}
-    for e in catalog() + flags():
+    for e in catalog() + flags() + moves():
         if e["status"] != "verified":
             if e.get("quote"):
                 problems.append(f"{e['id']}: unverified entry must carry no quote")
@@ -85,7 +91,7 @@ def rows():
 if __name__ == "__main__":
     probs, skipped = check()
     cat = catalog()
-    print(f"{len(flags())} flagged passages")
+    print(f"{len(flags())} flagged passages, {len(moves())} Culler statements of the moves")
     print(f"{len(cat)} entries, {sum(e['status'] == 'verified' for e in cat)} verified; skipped sources: {skipped or 'none'}")
     from .keys import HELD_OUT, key
     keys = {key(e["pair"]) for e in cat}

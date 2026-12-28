@@ -33,6 +33,43 @@ class Books(unittest.TestCase):
             self.assertIn(f["fit"], ("dissection_or_destruction", "debunking"), f["id"])
 
 
+class Unannounced(unittest.TestCase):
+    def test_marked_and_bounded(self):
+        u = [e for e in verify.catalog() if e["id"].startswith("U")]
+        self.assertEqual(len(u), 36)
+        for e in u:
+            self.assertIs(e["announced"], False, e["id"])
+            self.assertTrue(e["author_own"], e["id"])
+            self.assertIn(e["fit"], ("derrida", "partial"), e["id"])
+            self.assertLessEqual(len(e["quote"].split()), 40, e["id"])
+
+    def test_betrayal_kind_named(self):
+        for e in verify.catalog():
+            if e["id"].startswith("U") and "betrayal_quote" in e:
+                self.assertIn(e["betrayal_kind"], ("stated_openly", "project_reading"), e["id"])
+
+    def test_consistency_joins_coherence(self):
+        from evals.pairs import keys
+        self.assertEqual(keys.key(["consistency", "contradiction"]), keys.key(["coherence", "contradiction"]))
+
+
+class Culler(unittest.TestCase):
+    def test_secondary_entries_marked(self):
+        c = [e for e in verify.catalog() if e["source"] == "culler"]
+        self.assertEqual(len(c), 22)
+        for e in c:
+            self.assertIs(e["secondary"], True, e["id"])
+            self.assertEqual(e["fit"], "derrida", e["id"])
+            self.assertRegex(e["locator"], r"^p\.\d+$")
+
+    def test_moves_are_quotes_only(self):
+        m = verify.moves()
+        self.assertEqual(len(m), 12)
+        for e in m:
+            self.assertNotIn("pair", e)
+            self.assertLessEqual(len(e["quote"].split()), 40, e["id"])
+
+
 class Split(unittest.TestCase):
     def test_a_pair_has_one_split(self):
         from evals.pairs.keys import HELD_OUT, key, split_of
