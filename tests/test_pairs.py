@@ -53,6 +53,23 @@ class Unannounced(unittest.TestCase):
         self.assertEqual(keys.key(["consistency", "contradiction"]), keys.key(["coherence", "contradiction"]))
 
 
+class Culler(unittest.TestCase):
+    def test_secondary_entries_marked(self):
+        c = [e for e in verify.catalog() if e["source"] == "culler"]
+        self.assertEqual(len(c), 22)
+        for e in c:
+            self.assertIs(e["secondary"], True, e["id"])
+            self.assertEqual(e["fit"], "derrida", e["id"])
+            self.assertRegex(e["locator"], r"^p\.\d+$")
+
+    def test_moves_are_quotes_only(self):
+        m = verify.moves()
+        self.assertEqual(len(m), 12)
+        for e in m:
+            self.assertNotIn("pair", e)
+            self.assertLessEqual(len(e["quote"].split()), 40, e["id"])
+
+
 class Split(unittest.TestCase):
     def test_a_pair_has_one_split(self):
         from evals.pairs.keys import HELD_OUT, key, split_of
