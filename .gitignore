@@ -10,3 +10,4 @@ out/
 __pycache__/
 *.pyc
 contrastruct-failures.jsonl
+wayback_out/
