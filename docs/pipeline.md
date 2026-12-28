@@ -41,10 +41,13 @@ SKILL step                  how                                   deterministic 
 3  read                     model                                 at most two sentences
 4  distinction              model, retry, widen, retry            two different terms; STATED terms both in target; INFERRED has context; else FAIL_NO_BINARY
 5  hierarchy                model                                 side is one of the pair; evidence non-empty
-6  second reading           model                                 five sentences max; not a restatement; derivation shares a run of target words
-7  residue, own-draft       model                                 residue is not a repeat; own-draft quote verbatim in the draft
+5b differance               model                                 signified, sign, unjustified_trust, betrayal, shows non-empty; signified differs from sign; betrayal is an exact quote of the target; else FAIL_DIFFERANCE
+6  second reading           model                                 five sentences max; not a restatement; derivation shares a run of target words; prompt carries the differance
+7  residue                  model                                 residue is not a repeat
+7a own position (5 calls)   model                                 own_read, own_distinction, own_hierarchy, own_differance, own_second: the same validators on the own text (input quote or draft), with its own context; betrayal quoted from the own text; else FAIL_OWN_*
+7b joint reading            model                                 against, with, common_ground, from_opposing, from_own, shows non-empty; the quotes are exact in each text; against differs from with; else FAIL_NO_COMMON_GROUND
 9  open points              Otherwise candidates, model           spans verbatim; two or more distinct senses; else widen, then FAIL_NO_OPEN_POINTS
-10 assignment               model                                 each choice is a listed span with a listed sense (picking outside the list adds a premise)
+10 assignment               model                                 each choice is a listed span with a listed sense (picking outside the list adds a premise), a listed default, and at least one choice moves off its default; 'freed' non-empty; prompt carries the deconstruction. Runs only if steps 3-7, 7a and 7b completed
 11 consistency              C1 code; C2-C4 model; C5 fresh model  C1 recomputed in code; failures fed to the next attempt; budget exhausted -> FAIL_NO_READING
 12 branch                   model                                 dissolved or core_value; core_value non-empty; no 'none'
 13 uptake                   model                                 not 'nothing'
@@ -54,10 +57,10 @@ SKILL step                  how                                   deterministic 
 end record                  code                                  unchanged check_record.py
 ~~~
 
-Failures follow the no-decline rule. Every failure is a code in `record.failure`, a line in the failure log
+A failure in steps 3-7, 7a or 7b stops the run before contrastruction (it needs the three completed deconstructions); the record then carries no agreeable reading and the checker rejects one if present. Failures follow the no-decline rule. Every failure is a code in `record.failure`, a line in the failure log
 (`contrastruct-failures.jsonl` by default), exit code 2, and an answer anyway (the plain draft, or the best reading's
 revision). Codes: `FAIL_NO_BINARY`, `FAIL_NO_OPEN_POINTS`, `FAIL_NO_READING`, plus pipeline codes `FAIL_FRAME`, `FAIL_READ`,
-`FAIL_HIERARCHY`, `FAIL_SECOND`, `FAIL_RESIDUE`, `FAIL_OWNDRAFT`, `FAIL_BRANCH`, `FAIL_BRIDGE`, `FAIL_NO_UPTAKE`, `FAIL_NO_CHANGE`.
+`FAIL_HIERARCHY`, `FAIL_DIFFERANCE`, `FAIL_SECOND`, `FAIL_RESIDUE`, `FAIL_OWN_READ`, `FAIL_OWN_NO_BINARY`, `FAIL_OWN_HIERARCHY`, `FAIL_OWN_DIFFERANCE`, `FAIL_OWN_SECOND`, `FAIL_NO_COMMON_GROUND`, `FAIL_BRANCH`, `FAIL_BRIDGE`, `FAIL_NO_UPTAKE`, `FAIL_NO_CHANGE`.
 
 Exit codes: 0 ok or gate skip, 1 mechanical checks failed, 2 skill failure logged, 3 backend or configuration error, 4 usage.
 
@@ -142,7 +145,7 @@ plausible. Baseline before and after: `evals/long/baseline-structural-step1.json
 
 # What was and was not tested
 
-- Tested (`python3 -m unittest discover -s tests -t .`, 117 tests): every step's validators, retry with feedback, every failure
+- Tested (`python3 -m unittest discover -s tests -t .`, 146 tests): every step's validators, retry with feedback, every failure
   code and its logging, exit codes, the checker integration (the record passes the unmodified `check_record.py`), the Anthropic and
   OpenAI-compatible request shapes against a local stub server, the Otherwise adapter on a synthetic tree, and (when
   `OTHERWISE_DIR` is set) on the real data.
@@ -171,7 +174,7 @@ whole    one call, in place of the span-only C4   whole text + the reading under
 
 Passages are paragraphs, with a heading-sized paragraph (under eight words) joined to the one it heads; one long paragraph is cut into runs of six
 sentences. The digest shows, beside each claim, the two sentences of the text most similar to it (`textgraph.nearest`, TF-IDF cosine, the one
-graph edge type that beat its baseline). It is a search aid: the model reads the whole text and judges every pair.
+graph edge type that beat its baseline; when fewer than two share words with the claim, the sentences adjacent to it fill the slots). It is a search aid: the model reads the whole text and judges every pair.
 
 What goes into the record: `reading_state` (thesis, claims, terms, passage offsets), `term_table`, `term_issues`, `contradictions`. The term table
 is also shown to the `open` and `assign` steps. A contradiction found by `whole` sets C4 false and is quoted into the retry feedback. A failed

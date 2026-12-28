@@ -43,3 +43,11 @@ def gold():
     """{example id: hand-written step 3-6 record (reading, distinction, hierarchy, second) and, where the excerpt is step 9 material, an open-point set with an agreeable assignment}.
     This project's reading of the excerpt, not the author's. Tests feed it to the step validators and the pipeline."""
     return json.loads(GOLD_PATH.read_text(encoding="utf-8"))
+
+
+OWN_PATH = Path(__file__).resolve().parent / "own.json"
+
+
+def own():
+    """The shared own position every gold excerpt is read against (Az: your own text is deconstructed separately, then the two are read against and with each other)."""
+    return json.loads(OWN_PATH.read_text(encoding="utf-8"))

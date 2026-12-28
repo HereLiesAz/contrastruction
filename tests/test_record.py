@@ -17,7 +17,8 @@ CTX = {"open_points": OPEN, "resisted_text": F3["text"]}
 
 
 def choices(*items):
-    return {"choices": list(items), "assignment": "x"}
+    """Each item gets the other sense as its default (the one the privileged side imposed), so a choice always moves off it."""
+    return {"choices": [{"default": [s for s in SENSES if s != i["sense"]][0], **i} for i in items], "freed": "the privilege is lifted", "assignment": "x"}
 
 
 class Occurrences(unittest.TestCase):
@@ -63,13 +64,13 @@ class AssignRules(unittest.TestCase):
 
 
 def _rec(choice_rows):
-    return {"target": F3["text"][:20], "resisted": F3["text"], "resisted_source": "input", "open_points": OPEN, "assignment_choices": choice_rows}
+    return {"target": F3["text"][:20], "resisted": F3["text"], "resisted_source": "input", "open_points": OPEN, "choices": choice_rows}
 
 
 class Rows(unittest.TestCase):
-    CH = [{"span": "bank", "sense": SENSES[0], "at": [1, 2, 7], "context": "river"},
-          {"span": "bank", "sense": SENSES[1], "at": [3, 4, 5], "context": "Court Street"},
-          {"span": "bank", "sense": SENSES[2], "at": [6], "context": "Marrow's usage"}]
+    CH = [{"span": "bank", "sense": SENSES[0], "at": [1, 2, 7], "context": "river", "default": SENSES[0]},
+          {"span": "bank", "sense": SENSES[1], "at": [3, 4, 5], "context": "Court Street", "default": SENSES[0]},
+          {"span": "bank", "sense": SENSES[2], "at": [6], "context": "Marrow's usage", "default": SENSES[0]}]
 
     def test_build_validates_and_round_trips(self):
         rows = record.build(F3["text"], dict(_rec(self.CH), target=F3["text"][:10]))
@@ -103,12 +104,14 @@ class PipelineRun(unittest.TestCase):
             frame={"target": first, "resisted_source": "input", "resisted_text": text, "given": ["the words"], "open": ["what 'bank' means"]},
             distinction={"pair": ["river", "money"], "label": "INFERRED", "context": "a town where both are called bank"},
             hierarchy={"side": "river", "evidence": "the town 'grew up on the bank of the Ash' before any money"},
+            differance={"signified": "the town's place", "sign": "bank", "unjustified_trust": "the town is trusted as a plain place before asking what 'bank' names",
+                        "betrayal": "bank of the Ash", "shows": "The town's ground is named by the same word the sentence later uses for money."},
             second={"text": "The town grew up on the bank of the Ash, and the sentence says what the town keeps at the bank.",
                     "self_reference": "the word bank names the place and the practice", "undermines": "reading",
                     "derivation": "The town of Marrow grew up on the bank of the Ash, where the ground is soft."},
-            owndraft={"draft_quote": "signals that you value them", "own_draft_check": "my draft privileges one sense"},
+            joint={**HAPPY["joint"], "from_opposing": "bank of the Ash"},
             open={"open_points": OPEN},
-            assign={"choices": Rows.CH, "assignment": "the town on the river, with a vault bank on Court Street"})
+            assign={"choices": Rows.CH, "freed": "the river sense no longer rules out the others", "assignment": "the town on the river, with a vault bank on Court Street"})
         be = ReplayBackend(s)
         p = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl"))
         res = p.run(text)

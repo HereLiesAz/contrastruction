@@ -14,7 +14,9 @@ Step  Source
 4     HTD Step 3 (the "duality"); STATED/INFERRED labels and FAIL_NO_BINARY logging: EXT
 5     HTD Step 4; the evidence requirement: EXT (HTD says no justification needed)
 6     HTD Step 5; conditions (a)(b)(c): EXT, (a) and (b) follow HTD's wording
-7     HTD closing ("contrast between what is said and not said"); own-draft step: EXT (Az approved)
+7     HTD closing ("contrast between what is said and not said")
+7a    deconstruction of your own position, separately: Az, 2026-12-28 (replaces the own-draft step, EXT, Az approved)
+7b    third deconstruction, the two read against and with each other, result at least common ground: Az, 2026-12-28
 8     AoP r.105 "a text we disagree with"
 9     YS "only the ambiguous parts"; the list format: EXT
 10    AoP/YS "wholly agreeable"
@@ -30,6 +32,7 @@ Step  Source
 - The books assume an agreeable reading always exists (AoP r.105). Az confirms the premise: this skill has no "none" outcome. A reading that cannot be found is logged as a skill failure (FAIL_NO_*), counted as a metric, never presented as an answer.
 - HTD is a critic's account. It says points go to "style and wit". This skill rewards only the checks, and requires the derivation to be shown rather than saying "the text deconstructs itself".
 - Applying the method to non-text targets goes beyond AoP and YS. HTD alone supports treating non-text as "text".
+- Deconstruction here is Derrida's, not dissection, reduction, destruction or debunking (Az, 2026-12-28). Step 5b (differance: the signified trusted without justification, its sign, the quoted betrayal) is added between hierarchy and second reading, grounded in the Derrida excerpts (R07, R08 from Différance among them); it is this project's addition to the Morningstar list [EXT]. Contrastruction (steps 8 to 14) depends on a completed deconstruction: the `freed` link and the default-leaving choice are enforced by `check_record.py` [EXT, from Az's ruling and AoP r.105 and r.17].
 - Derrida denies deconstruction is a method. This skill is an explicit operational reduction. See plan section 1.8.
 - Az's ruling: HTD is the working deconstruction procedure; primary-source versions are optional background.
 
@@ -42,8 +45,9 @@ Which real excerpt illustrates which step. Text and readings: `examples.md` sect
 ~~~
 Step 4  Distinction            R01, R03, R04, R05, R06, R07, R10
 Step 5  Hierarchy              R01, R02, R05, R06, R08, R10
+Step 5b Differance             R07, R08
 Step 6  Second reading         R01, R02, R03, R04, R05, R06, R07, R08, R10, R11, R12, R13
-Step 7  Residue and own draft  R02, R04
+Step 7  Residue                R02, R04
 Step 9  Open points            R03, R07, R09, R10
 Step 10 Agreeable assignment   R03, R10
 ~~~

@@ -7,6 +7,10 @@ Usage: check_record.py record.json source.txt [resisted.txt]
   resisted.txt  the text of the resisted version (defaults to source.txt)
 
 Exit 0 if all checks pass, 1 if checks fail, 2 if the record logs a skill failure (a 'failure' field). Prints one line per failed check.
+Contrastruction depends on a completed deconstruction (Az): a record that claims an agreeable reading must carry the differance step and a
+'freed' link to the privileged side and the second reading, and its choices must move off the default reading the privileged side imposes.
+A record whose deconstruction failed (FAIL_READ, FAIL_NO_BINARY, FAIL_HIERARCHY, FAIL_DIFFERANCE, FAIL_SECOND, FAIL_RESIDUE, FAIL_OWNDRAFT)
+must claim no agreeable reading.
 These are the mechanical subset of the checks (C1, structure, distinctness,
 non-emptiness). Meaning-level checks (fair paraphrase, genuine undermining,
 C2-C5, third-party plausibility) need a judge and are NOT done here.
@@ -24,6 +28,80 @@ def sentences(s):
     return [x for x in re.split(r"(?<=[.!?])\s+", s.strip()) if x]
 
 
+DECON_FAILURES = ("FAIL_READ", "FAIL_NO_BINARY", "FAIL_HIERARCHY", "FAIL_DIFFERANCE", "FAIL_SECOND", "FAIL_RESIDUE",
+                  "FAIL_OWN", "FAIL_NO_COMMON_GROUND")     # FAIL_OWN* : the separate deconstruction of one's own position
+CONTRA_KEYS = ("assignment", "choices", "branch", "bridge", "freed", "consistency")
+OWN_FIELDS = ("signified", "sign", "unjustified_trust", "betrayal", "shows")
+
+
+def own_and_joint(rec, resisted, need):
+    """Contrastruction needs three deconstructions (Az): the opposing text, your own position separately, and a third reading of the two
+    against and with each other, whose required output is common ground. The opposing one is the flat fields of the record."""
+    own, j = rec.get("own"), rec.get("joint")
+    need(isinstance(own, dict) and bool(own), "missing 'own': your own position must be deconstructed separately from the opposing text")
+    need(isinstance(j, dict) and bool(j), "missing 'joint': the two deconstructions must be read against and with each other")
+    if isinstance(own, dict) and own:
+        txt = str(own.get("text", ""))
+        need(bool(txt.strip()), "own.text empty")
+        need(own.get("source") in ("input", "draft"), "own.source must be 'input' or 'draft'")
+        need(norm(txt) != norm(resisted), "own position is the opposing text: they must be two texts")
+        need(bool(str(own.get("reading", "")).strip()), "own.reading empty")
+        d = own.get("distinction", {}) or {}
+        pair = d.get("pair", [])
+        need(d.get("label") in ("STATED", "INFERRED") and len(pair) == 2 and norm(pair[0]) != norm(pair[1]), "own.distinction needs two different terms and a STATED or INFERRED label")
+        if d.get("label") == "STATED" and len(pair) == 2:
+            need(all(norm(x) in norm(txt) for x in pair), "own.distinction STATED terms not both in own text")
+        if d.get("label") == "INFERRED":
+            need(bool(str(d.get("context", "")).strip()), "own.distinction INFERRED needs a context")
+        need(bool(str((own.get("privileged") or {}).get("evidence", "")).strip()) and bool(str((own.get("privileged") or {}).get("side", "")).strip()), "own.privileged needs side and evidence")
+        df = own.get("differance") or {}
+        for k in OWN_FIELDS:
+            need(bool(str(df.get(k, "")).strip()), f"own.differance.{k} empty")
+        need(norm(df.get("betrayal", "")) in norm(txt) if str(df.get("betrayal", "")).strip() else True, "own.differance.betrayal not found in own text")
+        need(norm(df.get("signified", "")) != norm(df.get("sign", "")) or not df, "own.differance: signified and sign must differ")
+        o2 = rec.get("differance") or {}
+        need(not (df and all(norm(df.get(k, "")) == norm(o2.get(k, "")) for k in OWN_FIELDS)), "own.differance repeats the opposing one: deconstruct your own position separately")
+        sr = own.get("second_reading") or {}
+        for k in ("text", "self_reference", "derivation"):
+            need(bool(str(sr.get(k, "")).strip()), f"own.second_reading.{k} empty")
+        need(len(sentences(sr.get("text", ""))) <= 5, "own.second_reading longer than 5 sentences")
+        need(sr.get("undermines") in ("reading", "hierarchy"), "own.second_reading.undermines invalid")
+        need(norm(sr.get("text", "")) != norm(own.get("reading", "")), "own second reading restates its reading")
+        if own.get("source") == "input":
+            need(True, "")
+    if isinstance(j, dict) and j:
+        for k in ("against", "with", "common_ground", "from_opposing", "from_own", "shows"):
+            need(bool(str(j.get(k, "")).strip()), f"joint.{k} empty (common ground is a required output)")
+        need(norm(j.get("against", "")) != norm(j.get("with", "")) or not j.get("against"), "joint.against and joint.with must differ")
+        need(norm((rec.get("privileged") or {}).get("side", "")) != "" and norm(j.get("a_side", "")) == norm((rec.get("privileged") or {}).get("side", "")),
+             "joint.a_side must be the privileged side of the opposing text's deconstruction")
+        need(isinstance(own, dict) and norm(j.get("b_side", "")) == norm((own.get("privileged") or {}).get("side", "")) and norm(j.get("b_side", "")) != "",
+             "joint.b_side must be the privileged side of your own deconstruction")
+        need(bool(str(j.get("from_opposing", "")).strip()) and norm(j.get("from_opposing", "")) in norm(resisted), "joint.from_opposing not found in the opposing text")
+        need(isinstance(own, dict) and bool(str(j.get("from_own", "")).strip()) and norm(j.get("from_own", "")) in norm(own.get("text", "")), "joint.from_own not found in own text")
+
+
+def contrastruction_dependency(rec, need):
+    """Contrastruction rests on the deconstruction: differance (the trusted signified, its sign, the quoted betrayal), privilege named, second reading derived, default left behind."""
+    p, s, f = rec.get("privileged", {}), rec.get("second_reading", {}), rec.get("freed")
+    need(isinstance(f, dict) and bool(f), "contrastruction needs 'freed': the link to the deconstruction it depends on")
+    if isinstance(f, dict) and f:
+        need(norm(p.get("side", "")) != "" and norm(p.get("side", "")) in norm(f.get("bias", "")), "freed.bias must name the privileged side from step 5")
+        need(f.get("undermined") == s.get("undermines") and s.get("undermines") in ("reading", "hierarchy"),
+             "freed.undermined must match second_reading.undermines (the contrastruction rests on that second reading)")
+        need(bool(str(f.get("why_open", "")).strip()), "freed.why_open empty (why the chosen reading is available only now)")
+    ch = rec.get("choices")
+    need(isinstance(ch, list) and bool(ch), "no choices recorded (span, sense, default)")
+    pts = {norm(pt.get("span", "")): [norm(x) for x in pt.get("senses", [])] for pt in rec.get("open_points", [])}
+    moved = False
+    for i, c in enumerate(ch or []):
+        sp, se, df = norm(c.get("span", "")), norm(c.get("sense", "")), norm(c.get("default", ""))
+        need(sp in pts and se in pts.get(sp, []), f"choices[{i}] is not a listed sense of a listed open point")
+        need(sp in pts and df in pts.get(sp, []), f"choices[{i}].default must be a listed sense (the reading the privileged side imposes)")
+        moved = moved or (se != df and df in pts.get(sp, []))
+    need(moved, "no choice moves off its default: this agreeable reading did not need the deconstruction")
+
+
 def run(rec, source, resisted):
     fails = []
 
@@ -35,7 +113,7 @@ def run(rec, source, resisted):
         return fails
     need(rec.get("gate") == "pass", "gate must be 'pass' or 'skip'")
 
-    for k in ("target", "reading", "residue", "own_draft_check", "draft_change"):
+    for k in ("target", "reading", "residue", "draft_change"):
         need(bool(str(rec.get(k, "")).strip()), f"missing or empty: {k}")
 
     tgt = rec.get("target", "")
@@ -44,6 +122,9 @@ def run(rec, source, resisted):
 
     d = rec.get("distinction", {})
     label = d.get("label")
+    if str(rec.get("failure", "")).startswith(DECON_FAILURES):
+        need(not any(rec.get(k) for k in CONTRA_KEYS), "contrastruction claimed without a completed deconstruction (" + rec["failure"] + ")")
+        return fails
     if rec.get("failure"):
         # logged skill failure (FAIL_NO_BINARY / FAIL_NO_OPEN_POINTS / FAIL_NO_READING):
         # not a valid outcome; reported separately, see __main__
@@ -59,6 +140,12 @@ def run(rec, source, resisted):
 
     p = rec.get("privileged", {})
     need(bool(str(p.get("evidence", "")).strip()), "privileged.evidence empty (M4)")
+    df = rec.get("differance", {})
+    for k in ("signified", "sign", "unjustified_trust", "betrayal", "shows"):
+        need(bool(str(df.get(k, "")).strip()), f"differance.{k} empty (step 5b)")
+    need(norm(df.get("signified", "")) != norm(df.get("sign", "")) or not df, "differance: signified and sign must differ")
+    if str(df.get("betrayal", "")).strip() and not str(rec.get("target", "")).lower().startswith("describe:"):
+        need(norm(df["betrayal"]) in norm(resisted), "differance.betrayal not found in the opposing text")
 
     s = rec.get("second_reading", {})
     need(bool(str(s.get("text", "")).strip()), "second_reading.text empty")
@@ -84,6 +171,8 @@ def run(rec, source, resisted):
         need(False, "no open points: log FAIL_NO_OPEN_POINTS in 'failure' instead")
 
     if branch in ("dissolved", "core_value"):
+        own_and_joint(rec, resisted, need)
+        contrastruction_dependency(rec, need)
         c = rec.get("consistency", {})
         need(all(c.get(k) is True for k in ("C1", "C2", "C3", "C4", "C5")), "consistency not all true but branch claims agreement")
     if branch == "core_value":

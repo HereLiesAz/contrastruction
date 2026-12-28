@@ -84,3 +84,22 @@ class Evaluation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Adjacency(unittest.TestCase):
+    T = "Alpha beta gamma. Delta epsilon zeta. Eta theta iota. Kappa lambda mu."
+
+    def test_no_shared_word_falls_back_to_neighbours_before_then_after(self):
+        q = (self.T.index("Delta"), self.T.index("zeta") + 4)
+        got = [self.T[a:b] for a, b, c in tg.nearest(self.T, q, k=2)]
+        self.assertEqual(got, ["Alpha beta gamma.", "Eta theta iota."])
+        self.assertTrue(all(c == 0.0 for _, _, c in tg.nearest(self.T, q, k=2)))
+
+    def test_edges_have_one_neighbour_and_k_caps_the_fallback(self):
+        self.assertEqual([self.T[a:b] for a, b, _ in tg.nearest(self.T, (0, 5), k=3)], ["Delta epsilon zeta."])
+        self.assertEqual(len(tg.nearest(self.T, (self.T.index("Delta"), self.T.index("Delta") + 5), k=1)), 1)
+
+    def test_word_matches_come_first_and_are_not_duplicated(self):
+        t = "One sun. Two moon. Three sun rises."
+        got = tg.nearest(t, (0, 8), k=3)
+        self.assertEqual([t[a:b] for a, b, _ in got], ["Three sun rises.", "Two moon."])

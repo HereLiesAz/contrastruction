@@ -11,13 +11,21 @@ from contrastruct.backends import ReplayBackend
 from contrastruct.pipeline import Pipeline
 from contrastruct.steps import STEPS
 from evals.real import render
-from evals.real.loader import as_fixture, by_id, examples, gold, norm
+from evals.real.loader import as_fixture, by_id, examples, gold, norm, own
 from tests.helpers import script
 
 GOLD = gold()
 PRIMARY = [e for e in examples() if e["tier"] == "primary"]
 LECTURE = [e["id"] for e in examples() if "Structure, Sign" in e["work"]]
-STEP_KEY = {4: "distinction", 5: "hierarchy", 6: "second", 9: "open", 10: "open"}
+STEP_KEY = {4: "distinction", 5: "hierarchy", "5b": "differance", 6: "second", 9: "open", 10: "open"}
+
+
+OWN = own()
+
+
+def own_script():
+    o = OWN
+    return dict(own_read={"reading": o["reading"]}, own_distinction=o["distinction"], own_hierarchy=o["hierarchy"], own_differance=o["differance"], own_second=o["second"])
 
 
 def ctx_for(e, g):
@@ -25,6 +33,7 @@ def ctx_for(e, g):
     c = {"target": t, "target_text": t, "resisted_text": t, "reading": g["reading"], "draft": "x"}
     c["distinction"] = g["distinction"]
     c["privileged"] = g["hierarchy"]
+    c["differance"] = g["differance"]
     c["second"] = g["second"]
     if "open" in g:
         c["open_points"] = g["open"]["points"]
@@ -33,9 +42,10 @@ def ctx_for(e, g):
 
 def run(e, g):
     t = e["excerpt"]
-    s = script(frame={"target": t, "resisted_source": "input", "resisted_text": t, "given": ["the words"], "open": ["its terms"]},
-               read={"reading": g["reading"]}, distinction=g["distinction"], hierarchy=g["hierarchy"], second=g["second"],
-               open={"open_points": g["open"]["points"]}, assign={"choices": g["open"]["choices"], "assignment": g["open"]["assignment"]})
+    s = script(draft={"answer": OWN["text"]}, joint=g["joint"], **own_script(),
+               frame={"target": t, "resisted_source": "input", "resisted_text": t, "given": ["the words"], "open": ["its terms"]},
+               read={"reading": g["reading"]}, distinction=g["distinction"], hierarchy=g["hierarchy"], differance=g["differance"], second=g["second"],
+               open={"open_points": g["open"]["points"]}, assign={"choices": g["open"]["choices"], "freed": g["open"]["freed"], "assignment": g["open"]["assignment"]})
     return Pipeline(ReplayBackend(s), failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(t)
 
 
@@ -54,10 +64,23 @@ class Gold(unittest.TestCase):
     def test_step_validators_accept_the_gold(self):
         for id, g in GOLD.items():
             c = ctx_for(by_id(id), g)
-            for sid, key in (("read", {"reading": g["reading"]}), ("distinction", g["distinction"]), ("hierarchy", g["hierarchy"]),
+            for sid, key in (("read", {"reading": g["reading"]}), ("distinction", g["distinction"]), ("hierarchy", g["hierarchy"]), ("differance", g["differance"]),
                              ("second", g["second"]), ("open", {"open_points": g["open"]["points"]}),
-                             ("assign", {"choices": g["open"]["choices"], "assignment": g["open"]["assignment"]})):
+                             ("assign", {"choices": g["open"]["choices"], "freed": g["open"]["freed"], "assignment": g["open"]["assignment"]})):
                 self.assertEqual(STEPS[sid].validate(c, key), [], (id, sid))
+
+    def test_own_position_validators_accept_the_shared_own_deconstruction(self):
+        c = {"own_text": OWN["text"], "own_reading": OWN["reading"], "own_distinction": OWN["distinction"], "own_privileged": OWN["hierarchy"],
+             "own_differance": OWN["differance"], "own_second": OWN["second"]}
+        for sid, o in (("own_read", {"reading": OWN["reading"]}), ("own_distinction", OWN["distinction"]), ("own_hierarchy", OWN["hierarchy"]),
+                       ("own_differance", OWN["differance"]), ("own_second", OWN["second"])):
+            self.assertEqual(STEPS[sid].validate(c, o), [], sid)
+
+    def test_every_gold_joint_reading_has_common_ground_and_quotes_both_texts(self):
+        for id, g in GOLD.items():
+            c = {"target_text": by_id(id)["excerpt"], "own_text": OWN["text"]}
+            self.assertEqual(STEPS["joint"].validate(c, g["joint"]), [], id)
+            self.assertTrue(g["joint"]["common_ground"].strip(), id)
 
     def test_gold_quotes_are_in_the_excerpt(self):
         for id, g in GOLD.items():
@@ -119,9 +142,14 @@ class WholeText(unittest.TestCase):
         self.assertEqual(len(d), 1)
         self.assertIn("the totality has its center elsewhere", " ".join(d[0]["near"]))
 
-    def test_known_limit_a_one_sentence_passage_has_no_neighbour_to_retrieve(self):
+    def test_a_quote_in_a_one_sentence_passage_still_reaches_the_supplement_sentence(self):
         d = twopass.digest(self.TEXT, ["the engineer is a myth produced by the bricoleur"])
-        self.assertEqual(d[0]["near"], [])        # skill failure to report: retrieval cannot surface the R05 / R06 supplement link
+        self.assertIn("this sign adds itself", " ".join(d[0]["near"]))     # R05 to R06: no shared word, adjacent
+
+    def test_adjacency_tops_up_but_never_displaces_word_matches(self):
+        d = twopass.digest(self.TEXT, ["The center is not the center."], k=2)
+        self.assertIn("the totality has its center elsewhere", " ".join(d[0]["near"]))
+        self.assertEqual(len(d[0]["near"]), 2)
 
 
 class Docs(unittest.TestCase):

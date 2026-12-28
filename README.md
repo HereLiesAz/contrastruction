@@ -6,12 +6,13 @@ LLMs describe methods fluently and then answer exactly as they always did. This 
 
 ## The method, briefly
 
-- **Deconstruction** (philosophical sense, per Derrida) is run as the Morningstar step list: read, find the distinction, find the privileged side, derive a second reading that undermines the first, record the residue. It is also run on the model's own first draft.
-- **Contrastruction** (Jeff Smith-Luedke) takes a position you resist and re-reads it, without changing its words, under an ambiguous sense or context that makes it agreeable. One method, two uses: reshaping yourself, and engaging another party.
-- Failing to find an agreeable reading is a logged skill failure, not an accepted outcome.
+- **Deconstruction** (philosophical sense, per Derrida; not dissection, reduction, destruction or debunking) is run as the Morningstar step list with differance added: read, find the distinction, find the privileged side, find the signified it trusts without justification, the sign it depends on, and the passage that betrays the dependence (differance), derive a second reading that shows the first is not the only one, record the residue. Nothing is refuted or discarded. It is run on the opposing text and, separately, on the model's own position.
+- **Contrastruction** (Jeff Smith-Luedke) is possible only after deconstruction, which frees the reading from an unjust semantic bias. It takes three deconstructions: of the opposing text, of your own text separately, and a third that reads the two against and with each other, whose result is at least common ground. It then re-reads the position you resist, without changing its words, under an ambiguous sense or context that makes it agreeable, rooted in that common ground. One method, two uses: reshaping yourself, and engaging another party.
+- Failing to find common ground or an agreeable reading is a logged skill failure, not an accepted outcome.
+- The three stages are coarse placeholders. Each will be broken into granular steps; open questions are in [docs/method.md](docs/method.md).
 
 ~~~
-prompt -> gate -> draft -> deconstruct (prompt, draft) -> contrastruct (resisted view) -> revise -> answer
+prompt -> gate -> draft -> deconstruct (opposing text) -> deconstruct (own position) -> third deconstruction (common ground) -> contrastruct -> revise -> answer
 ~~~
 
 ## Status

@@ -41,7 +41,7 @@ Excerpts from the Derrida lecture are checked verbatim against `/mnt/project-fil
 
 ## Use as evaluation input (gold records and tests)
 
-`evals/real/gold.json` holds, for 11 of the 13 excerpts (R09 and R13 are a translator's note and a critic's quotation, not worked examples), a hand-written record of steps 3 to 6 and an open-point set with an agreeable assignment. It is this project's reading, not the authors'. `tests/test_real_gold.py` runs it:
+`evals/real/gold.json` holds, for 11 of the 13 excerpts (R09 and R13 are a translator's note and a critic's quotation, not worked examples), a hand-written record of steps 3 to 6 (including differance, 5b, traced to a quote in the excerpt) and an open-point set with, per choice, the default the privileged side imposes, the agreeable sense that leaves it, and a `freed` sentence. It is this project's reading, not the authors'. `tests/test_real_gold.py` runs it:
 
 - every gold step passes its step validator (`contrastruct/steps.py`), and a scripted pipeline run over each excerpt ends `ok` with no checker failures;
 - seeded bad records on real text are rejected (wrong STATED label, side outside the pair, restated reading, span not in the text, sense not listed);
@@ -51,9 +51,9 @@ Excerpts from the Derrida lecture are checked verbatim against `/mnt/project-fil
 
 What the run found, reported as skill findings and not hidden:
 
-- Gold authoring was caught twice by the validators: a STATED label on terms the excerpt does not contain (R03), and a "second reading" whose only shared run with the target was attached to a closing quotation mark (R02). The second is a checker weakness: `_shingles` splits on whitespace only, so `'coherence in contradiction'` does not match `coherence in contradiction`. Not changed here; flagged.
+- Gold authoring was caught twice by the validators: a STATED label on terms the excerpt does not contain (R03), and a "second reading" whose only shared run with the target was attached to a closing quotation mark (R02). The second was a checker weakness: `_shingles` split on whitespace only, so `'coherence in contradiction'` did not match `coherence in contradiction`. **Fixed:** `_shingles` now strips edge punctuation and quotation marks (inner hyphens and apostrophes stay); regression test in `tests/test_pipeline.py`.
 - A hand-written assignment dropped the excerpt's second sentence (R03). The new C1 test caught it.
-- Retrieval finds nothing for a quote that sits in a one-sentence passage (R05 to R06, the supplement link). Asserted as a known limit in the tests.
+- Retrieval finds nothing for a quote that sits in a one-sentence passage (R05 to R06, the supplement link). **Fixed:** `textgraph.nearest` tops up too-few word matches with the sentences adjacent to the quote (cosine 0.0), so the supplement sentence now appears beside R05's quote. Word matches still come first and are never displaced. The tests assert the fix.
 - The pipeline and validators ran only against scripted replies. Whether a live model produces records like the gold on these excerpts is untested.
 
 ## Caveats

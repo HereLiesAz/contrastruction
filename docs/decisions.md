@@ -14,6 +14,12 @@ status: living record
 7. **"Deconstruction" means the philosophical sense** (Derrida), not a general "take apart".
 8. **Covert conditioning excluded.** YS's long-term "recondition that person" use is not built. Step 14 keeps only the honest bridge.
 
+9. **Contrastruction depends on deconstruction (Az, 2026-12-28).** Contrastruction is not a way of explaining away the other view. It is possible only after deconstruction, because deconstruction frees the reading from an unjust semantic bias (the privilege of one sense). A contrastruction record must carry the `freed` link and a choice that moves off its default; checked by `check_record.py`. Without a completed deconstruction, no contrastruction runs and the failure is logged. Supersedes the earlier examples that only found a reading.
+10. **Deconstruction is not dissection, reduction, destruction or debunking (Az, 2026-12-28).** It is Derrida's: it shows what a text's ranking of terms depends on and defers to, discards nothing, and refutes nothing. Stated in SKILL.md, the system prompt and the method docs; a test fails if skill docs or prompts describe it as taking apart.
+11. **Differance is a named step, 5b (Az, 2026-12-28; spelling read as différance, to confirm).** Between hierarchy (5) and second reading (6), because the second reading is derived from it. It is one step: the signified trusted without justification, the sign it depends on, and the quoted passage that betrays the dependence (Az's later description of the step; no separate signified step). Grounded in the Derrida excerpts, R07 and R08 from Différance among them. Numbered 5b so step numbers elsewhere do not shift.
+
+12. **Contrastruction is three deconstructions (Az, 2026-12-28).** Deconstruct the opposing text; separately deconstruct your own; read the two against and with each other in a third deconstruction, whose result is, at the least, common ground (required, checked). Supersedes the "freed reading" framing where they differ and replaces the earlier own-draft step (7) with the own-position deconstruction (7a). The no-decline rule stands: no common ground is a logged skill failure. The three stages are coarse placeholders; granular steps come later and their open questions are listed in method.md.
+
 # Open
 
 1. **The five-point consistency test.** "Wholly consistent with the original" (YS) has no fixed original. The project proposes C1-C5 (verbatim, attested sense, no added premise, no contradiction, third-party plausibility). Not yet ruled on; meaning of "consistent with original" remains open.

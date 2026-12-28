@@ -12,6 +12,9 @@ from .util import contains, norm, sentences
 
 SYSTEM = (
     "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
+    "Deconstruction here is Derrida's, not dissection, reduction, destruction or debunking: it never takes a text apart into pieces, "
+    "never refutes it, and discards nothing. It shows what the text's own ranking of terms depends on, including a signified it trusts without noticing how much it relies on its sign, which frees the "
+    "reading from treating one sense as the only one. Contrastruction is possible only afterwards: both the opposing text and your own position are deconstructed, separately, and a third deconstruction reads the two against and with each other. "
     "Reply with a single JSON object and nothing else: no prose, no code fence. "
     "Use exactly the keys requested. When asked for a quote, copy an exact contiguous span from the given text, "
     "character for character, with nothing added or removed. Be specific to the text; generalities fail the checks."
@@ -27,8 +30,13 @@ def _nonempty(obj, *keys):
     return [f"'{k}' is empty" for k in keys if not str(obj.get(k, "")).strip()]
 
 
+_EDGE = "'\"`\u2018\u2019\u201c\u201d\u00ab\u00bb.,;:!?()[]{}\u2026\u2014\u2013-"
+
+
 def _shingles(text, n):
-    w = norm(text).split()
+    """Runs of n consecutive words, compared without edge punctuation: a quote's closing quotation mark, comma or
+    full stop does not make 'coherence' differ from 'coherence'. Inner punctuation (hyphens, apostrophes) stays."""
+    w = [x for x in (t.strip(_EDGE) for t in norm(text).split()) if x]
     return {" ".join(w[i:i + n]) for i in range(max(1, len(w) - n + 1))}
 
 
@@ -64,10 +72,12 @@ def frame_user(c):
         "- resisted_text: that position. If 'input', an exact quote from the request. If 'written', one to three sentences "
         "stating the strongest version of the view in the words its holders would use. This is the view you would reject, "
         "or that disagrees with your plain answer; it is not the user's if the user agrees with you.\n"
+        "- own_text (optional): if the request states YOUR side, the position that opposes the resisted view (for example the user's own view), an exact quote of it; "
+        "otherwise leave it empty and your plain answer is taken as your own position. Your own position is deconstructed separately from the resisted view.\n"
         "- given: what is fixed (wording, facts, form). open: what the given leaves open (meaning, scope, context, audience, function).\n\n"
         "REQUEST:\n" + c["text"] +
         '\n\nPLAIN ANSWER YOU WOULD GIVE:\n' + c["draft"] +
-        '\n\nReply: {"target": "...", "resisted_source": "input|written", "resisted_text": "...", "given": ["..."], "open": ["..."]}')
+        '\n\nReply: {"target": "...", "resisted_source": "input|written", "resisted_text": "...", "own_text": "<optional exact quote, else empty>", "given": ["..."], "open": ["..."]}')
 
 
 def frame_validate(c, o):
@@ -79,6 +89,9 @@ def frame_validate(c, o):
         e.append("'resisted_source' must be 'input' or 'written'")
     elif o["resisted_source"] == "input" and not contains(c["text"], o.get("resisted_text", "")):
         e.append("resisted_text claims source 'input' but is not an exact quote from the request")
+    ot = o.get("own_text")
+    if ot not in (None, "") and not contains(c["text"], ot):
+        e.append("own_text is not an exact quote from the request (leave it empty to use your plain answer)")
     for k in ("given", "open"):
         if not isinstance(o.get(k), list) or not o.get(k):
             e.append(f"'{k}' must be a non-empty list")
@@ -140,12 +153,35 @@ def hierarchy_validate(c, o):
     return e
 
 
-def second_user(c):
+def differance_user(c):
     d, h = c["distinction"], c["privileged"]
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
+            "\n\nDifferance. Find a signified the target uses without asking what it would be apart from the sign that pointed it out: it is given weighted trust without justification. "
+            "'signified': what is trusted. 'sign': the sign (word, phrase, form) it depends on and is never separated from. "
+            "'unjustified_trust': how the target gives it weight without justifying it (quote or name the framing). "
+            "'betrayal': an exact quote from the target where the author betrays that trust by not having recognized how much the signified relies on the sign. "
+            "'shows': one or two sentences on how that passage shows the dependence. "
+            "This is not a refutation and takes nothing apart; it states what the privileged reading relies on without noticing." +
+            '\n\nReply: {"signified": "...", "sign": "...", "unjustified_trust": "...", "betrayal": "<exact quote from the target>", "shows": "..."}')
+
+
+def differance_validate(c, o):
+    e = _nonempty(o, "signified", "sign", "unjustified_trust", "betrayal", "shows")
+    if o.get("betrayal") and not contains(c["target_text"], o["betrayal"]):
+        e.append("betrayal is not an exact quote from the target")
+    if o.get("signified") and norm(o["signified"]) == norm(o.get("sign", "")):
+        e.append("signified and sign must differ (the signified is what the sign points at)")
+    return e
+
+
+def second_user(c):
+    d, h, f = c["distinction"], c["privileged"], c.get("differance") or {}
+    return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
+            + (f"\nDIFFERANCE: the signified \"{f['signified']}\" is trusted without justification ({f['unjustified_trust']}) and depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"" if f else "") +
             "\n\nDerive a second reading, at most five sentences, that (a) treats the target as speaking about itself "
-            "(its act of saying, its form, its assumptions), (b) contradicts or weakens the first reading or the hierarchy, "
-            "(c) is derived from the target's own words or a stated context. A rival opinion, a bare pun, or a restatement is not a second reading. "
+            "(its act of saying, its form, its assumptions), (b) shows that the first reading or the hierarchy cannot be the only one, and overturns the ranking: the target's own terms carry "
+            "the reading it ranked below, and the first reading depends on it. Do not refute, debunk, reduce or take the target apart; the first reading stays available, it only loses its privilege. "
+            "(c) is derived from the target's own words or a stated context and follows from the differance above. A rival opinion, a bare pun, or a restatement is not a second reading. "
             "In 'derivation', quote at least one phrase of the target (three or more words if it has them) and show how the reading follows from it." +
             '\n\nReply: {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."}')
 
@@ -178,18 +214,52 @@ def residue_validate(c, o):
     return e
 
 
-def owndraft_user(c):
-    d = c["distinction"]
-    return ("Apply the same move to YOUR OWN plain answer below. Where does it privilege one side of a distinction "
-            f"(for instance {d['pair'][0]} / {d['pair'][1]}, or another it relies on)? Quote the phrase in your answer that does it.\n\n"
-            "YOUR PLAIN ANSWER:\n" + c["draft"] +
-            '\n\nReply: {"draft_quote": "<exact phrase from your plain answer>", "own_draft_check": "<what it privileges and what that leaves out>"}')
+OWN_PREFIX = ("YOUR OWN POSITION. Deconstruct it separately from the opposing text, in the same way, as if it were someone else's; "
+              "do not reuse what you found in the opposing text.\n\n")
 
 
-def owndraft_validate(c, o):
-    e = _nonempty(o, "draft_quote", "own_draft_check")
-    if o.get("draft_quote") and not contains(c["draft"], o["draft_quote"]):
-        e.append("draft_quote is not an exact quote from your plain answer")
+def _as_own(c):
+    """The run context seen as the deconstruction of one's own position: the same step functions, pointed at the own text."""
+    d = dict(c)
+    d.update(target=c["own_text"], target_text=c["own_text"], reading=c.get("own_reading"), distinction=c.get("own_distinction"),
+             privileged=c.get("own_privileged"), differance=c.get("own_differance"), second=c.get("own_second"))
+    return d
+
+
+def _own(user, validate):
+    return (lambda c: OWN_PREFIX + user(_as_own(c))), (lambda c, o: validate(_as_own(c), o))
+
+
+own_read_user, own_read_validate = _own(read_user, read_validate)
+own_distinction_user, own_distinction_validate = _own(distinction_user, distinction_validate)
+own_hierarchy_user, own_hierarchy_validate = _own(hierarchy_user, hierarchy_validate)
+own_differance_user, own_differance_validate = _own(differance_user, differance_validate)
+own_second_user, own_second_validate = _own(second_user, second_validate)
+
+
+def joint_user(c):
+    def side(p, d, f, s2, label):
+        return (f"{label}\n  PRIVILEGES: {p['side']} ({p['evidence']})\n  DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"\n"
+                f"  SECOND READING: {s2['text']}\n")
+    return ("OPPOSING TEXT:\n" + c["target_text"] + "\n\nYOUR OWN POSITION:\n" + c["own_text"] + "\n\n" +
+            side(c["privileged"], c["distinction"], c["differance"], c["second"], "DECONSTRUCTION OF THE OPPOSING TEXT") +
+            side(c["own_privileged"], c["own_distinction"], c["own_differance"], c["own_second"], "DECONSTRUCTION OF YOUR OWN POSITION") +
+            "\nThird deconstruction: read the two deconstructions against AND with each other. Each position opposes the other, and each has had its own ranking undermined and overturned, "
+            "so the two readings meet. 'against': where they oppose (which privileged side faces which). 'with': what the two second readings share. "
+            "'common_ground': what the two positions hold in common once both rankings are lifted. It exists whenever each side opposes the other; find it, do not report that there is none. "
+            "'from_opposing' and 'from_own': an exact quote from each text where the common ground shows. 'shows': one or two sentences saying how. "
+            "This does not refute either position and does not explain either away." +
+            '\n\nReply: {"against": "...", "with": "...", "common_ground": "...", "from_opposing": "<exact quote from the opposing text>", "from_own": "<exact quote from your own position>", "shows": "..."}')
+
+
+def joint_validate(c, o):
+    e = _nonempty(o, "against", "with", "common_ground", "from_opposing", "from_own", "shows")
+    if o.get("from_opposing") and not contains(c["target_text"], o["from_opposing"]):
+        e.append("from_opposing is not an exact quote from the opposing text")
+    if o.get("from_own") and not contains(c["own_text"], o["from_own"]):
+        e.append("from_own is not an exact quote from your own position")
+    if o.get("against") and norm(o["against"]) == norm(o.get("with", "")):
+        e.append("'against' and 'with' must say different things")
     return e
 
 
@@ -240,6 +310,21 @@ def open_validate(c, o):
     return e
 
 
+def _decon_block(c):
+    d, h, f, s2 = c.get("distinction"), c.get("privileged"), c.get("differance"), c.get("second")
+    if not (d and h and s2):
+        return ""
+    t = f"\nDECONSTRUCTION ALREADY DONE (contrastruction rests on it):\nPRIVILEGED: {h['side']} ({h['evidence']})\n"
+    if f:
+        t += f"DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"\n"
+    t += f"SECOND READING: {s2['text']}\n"
+    j, op = c.get("joint"), c.get("own_privileged")
+    if j and op:
+        t += (f"YOUR OWN POSITION, deconstructed separately, privileges: {op['side']} ({op['evidence']})\n"
+              f"THIRD READING, the two against and with each other, COMMON GROUND: {j['common_ground']}\n")
+    return t
+
+
 def assign_user(c):
     def _n(p):
         n = len(occurrences(c["resisted_text"], p["span"]))
@@ -249,20 +334,25 @@ def assign_user(c):
     if c.get("failed_assignments"):
         prior = "\nEARLIER ASSIGNMENTS THAT FAILED (choose differently):\n" + "\n".join(
             f"- {a['assignment']} failed {', '.join(a['failed'])}: {a['why']}" for a in c["failed_assignments"]) + "\n"
-    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n\nOPEN POINTS:\n" + pts + "\n" + _evidence_block(c) + prior +
-            "\nChoose, for each open point you use, the reading under which you agree with the view wholly. "
+    return ("RESISTED VIEW:\n" + c["resisted_text"] + "\n" + _decon_block(c) + "\nOPEN POINTS:\n" + pts + "\n" + _evidence_block(c) + prior +
+            "\nThe deconstruction has lifted the privilege that made one reading of the view feel like the only one. "
+            "For each open point you use, give 'default': the reading the privileged side imposes, the one you read the view under before the deconstruction. "
+            "Then choose the reading under which you agree with the view wholly, which must be a reading that was out of reach while the default held. "
+            "This is not a rebuttal and not an explaining-away of the view: the chosen reading is held, and you are changed by it. "
             "Change no word, add no premise, pick only among the listed readings. If a span appears more than once, one reading for all of them is the default; "
             "to read different occurrences differently, give each choice 'at' (the occurrence numbers) and 'context' (the stated context that makes that reading hold there). "
+            "In 'freed', say in one sentence which default the deconstruction released and how the common ground makes the chosen reading available now. "
             "Then write the whole view as it reads under those choices." +
-            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>", "at": [optional occurrence numbers], "context": "<optional stated context>"}], "assignment": "<the view read under the choices>"}')
+            '\n\nReply: {"choices": [{"span": "<exact span from the list>", "sense": "<exact reading from its list>", "default": "<exact reading from its list>", "at": [optional occurrence numbers], "context": "<optional stated context>"}], "freed": "<one sentence>", "assignment": "<the view read under the choices>"}')
 
 
 def assign_validate(c, o):
     ch = o.get("choices")
     if not isinstance(ch, list) or not ch:
         return ["'choices' must be a non-empty list"]
-    e = _nonempty(o, "assignment")
+    e = _nonempty(o, "assignment", "freed")
     by = {norm(p["span"]): [norm(s) for s in p["senses"]] for p in c["open_points"]}
+    moved = False
     text = c.get("resisted_text")
     per = {}
     for i, x in enumerate(ch):
@@ -275,6 +365,11 @@ def assign_validate(c, o):
             continue
         if se not in by[sp]:
             e.append(f"choices[{i}].sense is not one of the listed readings for that span (picking outside the list adds a premise)")
+        df = norm(x.get("default", ""))
+        if df not in by[sp]:
+            e.append(f"choices[{i}].default must be one of the listed readings (the one the privileged side imposes)")
+        elif se in by[sp] and df != se:
+            moved = True
         at = x.get("at")
         if at not in (None, []):
             n = len(occurrences(text, x["span"])) if text else None
@@ -282,6 +377,9 @@ def assign_validate(c, o):
                 e.append(f"choices[{i}].at must list occurrence numbers from 1 to {n}")
                 continue
         per.setdefault(sp, []).append((se, set(at or []), str(x.get("context", "")).strip(), i))
+    if not moved and not any("default must" in m for m in e):
+        e.append("no choice moves off its default: an agreeable reading that needs no deconstruction is not contrastruction here; "
+                 "choose a reading the privileged side kept out of reach")
     for sp, items in per.items():
         if len({se for se, _, _, _ in items}) < 2:
             continue
@@ -360,6 +458,7 @@ def branch_validate(c, o):
 def uptake_user(c):
     return ("YOUR PLAIN ANSWER:\n" + c["draft"] + "\n\nTHE SECOND READING OF THE TARGET: " + c["second"]["text"] +
             "\nTHE AGREEABLE READING OF THE RESISTED VIEW: " + c["assignment"]["assignment"] +
+            ("\nTHE COMMON GROUND FROM THE THIRD READING: " + c["joint"]["common_ground"] if c.get("joint") else "") +
             "\n\nState what in your plain answer changes because you held those readings. Name the sentence or claim and the change. "
             "If nothing changes, say 'nothing', and the pass will be sent back." +
             '\n\nReply: {"draft_change": "<specific change>"}')
@@ -581,12 +680,18 @@ STEPS = {s.id: s for s in [
     Step("read", "3", ["reading"], read_user, read_validate),
     Step("distinction", "4", ["pair", "label"], distinction_user, distinction_validate),
     Step("hierarchy", "5", ["side", "evidence"], hierarchy_user, hierarchy_validate),
+    Step("differance", "5b", ["signified", "sign", "unjustified_trust", "betrayal", "shows"], differance_user, differance_validate),
     Step("second", "6", ["text", "self_reference", "undermines", "derivation"], second_user, second_validate),
     Step("residue", "7", ["residue"], residue_user, residue_validate),
-    Step("owndraft", "7", ["draft_quote", "own_draft_check"], owndraft_user, owndraft_validate),
+    Step("own_read", "7a (own)", ["reading"], own_read_user, own_read_validate),
+    Step("own_distinction", "7a (own)", ["pair", "label"], own_distinction_user, own_distinction_validate),
+    Step("own_hierarchy", "7a (own)", ["side", "evidence"], own_hierarchy_user, own_hierarchy_validate),
+    Step("own_differance", "7a (own)", ["signified", "sign", "unjustified_trust", "betrayal", "shows"], own_differance_user, own_differance_validate),
+    Step("own_second", "7a (own)", ["text", "self_reference", "undermines", "derivation"], own_second_user, own_second_validate),
+    Step("joint", "7b", ["against", "with", "common_ground", "from_opposing", "from_own", "shows"], joint_user, joint_validate),
     Step("open", "9", ["open_points"], open_user, open_validate),
     Step("mech", "11 (frames)", ["bridges", "anchor"], mech_user, mech_validate),
-    Step("assign", "10", ["choices", "assignment"], assign_user, assign_validate),
+    Step("assign", "10", ["choices", "freed", "assignment"], assign_user, assign_validate),
     Step("consistency", "11", ["C2", "C3", "C4"], consistency_user, consistency_validate),
     Step("fresh", "11", ["C5"], fresh_user, fresh_validate),
     Step("branch", "12", ["branch"], branch_user, branch_validate),

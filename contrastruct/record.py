@@ -70,7 +70,7 @@ def build(request, rec):
             rows.append(Row(f"{oid}.{j}", "OCCURRENCE", oid, a, b, view[a:b]))
         for k, s in enumerate(p["senses"], 1):
             rows.append(Row(f"{oid}s{k}", "SENSE", oid, -1, -1, s))
-    asg = rec.get("assignment_choices") or []
+    asg = rec.get("choices") or []
     by_span = {r.text.lower(): r for r in rows if r.kind == "OPEN_POINT"}
     for ch in asg:
         op = by_span.get(str(ch["span"]).lower())
