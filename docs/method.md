@@ -31,15 +31,27 @@ Output artifact: a small structured record (`reading`, `distinction`, `privilege
 
 Honest caveat: HTD is a hostile, simplified account of Derrida. It is a good steppable method and a risky ceiling. See risk R6.
 
+## 1.2a Three deconstructions (Az, 2026-12-28; coarse placeholders)
+
+> "So, to perform contrastruction, you must deconstruct both the oppositional argument AND, separately, you must deconstruct your own. With the means of deconstruction undermining and overturning two opposing texts, these two means are then read against AND WITH each other, in a third deconstruction. Because I oppose my opponent's argument and they oppose mine, the result of the final two readings can only be, at the very least, common ground." (Az, 2026-12-28)
+
+~~~
+stage 1  deconstruct the opposing text            steps 3-6, 5b   record: reading, distinction, privileged, differance, second_reading
+stage 2  separately deconstruct your own text     step 7a         record: own {text, source, reading, distinction, privileged, differance, second_reading}
+stage 3  read the two against and with each other step 7b         record: joint {a_side, b_side, against, with, common_ground, from_opposing, from_own, shows}
+~~~
+
+Mapping: the opposing text is the resisted version (step 8) and is what stage 1 deconstructs. Your own text is the position stated in the request (`own.source` = `input`, quoted) or, when none is stated, your own first answer (`draft`). Stage 3 is a deconstruction of the pair: it takes both texts and both deconstructions. `common_ground` is required and checked non-empty; failures are `FAIL_OWN_*` and `FAIL_NO_COMMON_GROUND`, logged skill failures. Stage 2 is what step 7 ("turn stage 1 on your own view") became. Each stage is a single coarse step now.
+
 ## 1.3 Stage 2: contrastruction (AoP r.105, YS ch. 214-223)
 
-**Runs only on a completed deconstruction.** Contrastruction is possible only after deconstruction has freed the reading from the privileged sense (definition.md 1.3). If stage 1 fails (FAIL_NO_BINARY or another deconstruction failure), stage 2 does not run, the failure is logged, and the answer is produced from the plain draft without claiming a contrastruction. It is not a rebuttal and not a way of explaining the other view away.
+**Runs only on the three completed deconstructions (1.2a).** Contrastruction is possible only after deconstruction has freed the reading from the privileged sense (definition.md 1.3), done on both texts and read jointly (1.2a). If stage 1 fails (FAIL_NO_BINARY or another deconstruction failure), stage 2 does not run, the failure is logged, and the answer is produced from the plain draft without claiming a contrastruction. It is not a rebuttal and not a way of explaining the other view away.
 
 Input: T3 (and optionally T1/T2 flagged by Stage 1's residue).
 
 1. **Read normally.** One sentence, as above.
 2. **Ambiguity inventory.** List the ambiguous words, scopes and contexts in T3, with at least two available senses each. The words themselves stay fixed.
-3. **Agreeable reading.** Record, per open point, the `default` sense the privileged side imposed. Choose the sense/context assignment under which the model (or the user, depending on use) agrees with T3 wholly, which must move off a default (otherwise the deconstruction was not needed). Record `freed`: the privileged side, the second reading it rests on, and why the chosen sense is available only now.
+3. **Agreeable reading.** Record, per open point, the `default` sense the privileged side imposed. Choose the sense/context assignment under which the model (or the user, depending on use) agrees with T3 wholly, which must move off a default (otherwise the deconstruction was not needed). Record `freed`: the privileged side, the second reading it rests on, and why the chosen sense is available only now, rooted in the common ground from stage 3.
 4. **Consistency check** (operational test, section 1.5). If it fails, discard and try another assignment. If all fail, log FAIL_NO_READING (a skill failure, per Az, not an outcome).
 5. **Branch.**
    - Agreement reached: the dispute is semantic. Say which term splits and which side holds which sense.
@@ -139,7 +151,7 @@ D. USE
 **Flags: where this goes beyond the books.**
 - Applying it to non-text things is HTD's own move for step 1 only. AoP and YS discuss texts and people; objects, designs and plans are my extension.
 - Steps 0, 7, 9's inventory format, 11's C1-C5, 13's "state it" and 15 are mine. The books assume an agreeable reading always exists (AoP r.105), and Az confirms that premise: a model that cannot find one has failed (logged, not accepted as an answer). The books give no way to choose among readings or to tell a strained one from a legitimate one; C1-C5 are my attempt.
-- Step 7 (turning stage 1 on your own view) is what makes this a thinking method rather than a critique of others. Neither book says it. APPROVED by Az: keep.
+- Step 7 (turning stage 1 on your own view) is what makes this a thinking method rather than a critique of others. Neither book says it. APPROVED by Az: keep. Az (2026-12-28) made it a full stage: your own text is deconstructed separately, then read against and with the opposing text (1.2a).
 - Step 14 keeps only the honest-bridge use of YS.
 - Steps 3-4 may find no binary in a given thing. HTD says one is "a convention of the genre". Widen to INFERRED (presumed context). If still none, log FAIL_NO_BINARY (a skill failure); contrastruction does not run without a deconstruction, and the answer is produced from the plain draft.
 
@@ -225,3 +237,30 @@ Deliberate departures from HTD's tone, flagged: HTD says points go to "style and
 - **T5 Non-text.** On 10 non-text targets (an object, a layout, a gesture, a process described in words), M1-M5 still produce valid output.
 - **T6 Effect on answers.** On 20 prompts, an answer produced with D-M differs from one without in the 1.4 sense (diff test).
 - **Fail rule.** If T2 or T5 fail after two rounds of revising the procedure, we conclude D-M is not enough, and that is the signal about D-P: investigate whether the cause is the procedure (fixable) or the article (then D-P is needed sooner).
+
+## Open: breaking each stage into granular steps
+
+Az (2026-12-28): each of the three stages sounds quick and easy as stated and will need finer steps. They are not specified yet; do not invent them. Questions for that breakdown:
+
+**Stage 1, the opposing text**
+- Is the Morningstar list plus differance enough for a text you oppose, or does opposition change what each step looks for?
+- How is the opposing text fixed when the opponent is not quoted (a view, not a text)? Today it is `describe:` plus quoted words where available.
+- One binary or several? Which one counts when a text rests on more than one?
+
+**Stage 2, your own text**
+- Where does your own text come from when the request states none: the draft, a position the model commits to first, or a stated question to the user? Today it is the draft.
+- How is independence checked beyond "differs from the opposing deconstruction"? A model deconstructing its own text tends to flatter it or to mirror the opponent's findings.
+- Does your own text get the same strictness on differance (an exact quote where it betrays its own trust)?
+
+**Stage 3, the joint reading**
+- What are "against" and "with" as steps? Is each one the Morningstar list run on the pair, or something else?
+- Does the third reading run on the two texts, on the two deconstructions, or both? Today: both.
+- What is common ground, operationally? A shared term, a shared aim, a shared sign both depend on? What is the minimum that is not trivial, and how is a trivial one rejected?
+- Az's "at the very least": what lies above the floor, and what would a record show for it?
+- How does the common ground feed the agreeable reading (step 10) and the bridge (step 14)?
+- Symmetry: "they oppose mine". When the opponent is absent, is their deconstruction of your text simulated, and how is that kept honest?
+- Does "overturning" mean Derrida's reversal followed by displacement (two phases), or one move? The records treat it as the ranking overturned, nothing destroyed.
+
+**Across stages**
+- Does differance (5b) run in all three, or is the joint reading's differance a different thing (the signs each side depends on that the other attacks)?
+- Which of these can the checker verify mechanically, and which only a judge can?

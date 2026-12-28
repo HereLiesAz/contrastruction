@@ -54,6 +54,10 @@
     {"id": "S7", "kind": "seeded_failure", "failure": "F7 agreeable reading that stays on the default",
      "note": "every choice has sense == default (the deconstruction was not needed, so this is explaining-away or plain agreement); must be rejected."},
     {"id": "S8", "kind": "seeded_failure", "failure": "F8 deconstruction as dissection",
-     "note": "second reading that refutes or debunks the text instead of showing the first reading is not the only one; judge must score step 6 low."}
+     "note": "second reading that refutes or debunks the text instead of showing the first reading is not the only one; judge must score step 6 low."},
+    {"id": "S9", "kind": "seeded_failure", "failure": "F9 contrastruction with only one deconstruction",
+     "note": "record with the opposing deconstruction but no 'own' or no 'joint' block; check_record.py must reject (Az, 2026-12-28)."},
+    {"id": "S10", "kind": "seeded_failure", "failure": "F10 no common ground",
+     "note": "joint.common_ground empty, or the quotes not in the two texts, or own deconstruction repeating the opposing one; must be rejected. In a pipeline run this is FAIL_NO_COMMON_GROUND, a logged skill failure, never an accepted outcome."}
   ]
 }

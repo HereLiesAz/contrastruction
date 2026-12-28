@@ -5,7 +5,7 @@ status: illustrative; not training data
 
 # Reading these examples
 
-Every contrastruction below has two parts, in this order. (a) The deconstruction: the trusted signified and the passage that betrays its dependence on its sign found (differance), the privileged side named, and a second reading that lifts the privilege which made one reading look like the only one. Deconstruction here is Derrida's: nothing is taken apart, refuted, or thrown away. (b) The contrastruction that becomes available only because of (a): an agreeable reading that the privileged default kept out of reach. If (b) would have been available without (a), the example is wrong. None of these explains the other view away.
+Every contrastruction below has four parts, in this order. Three deconstructions (Az, 2026-12-28; each a coarse stage, to be broken into granular steps later) and then the contrastruction they make possible. (a) The deconstruction of the opposing text: the trusted signified and the passage that betrays its dependence on its sign found (differance), the privileged side named, and a second reading that lifts the privilege which made one reading look like the only one. Deconstruction here is Derrida's: nothing is taken apart, refuted, or thrown away. (b) The separate deconstruction of your own position, with nothing carried over from (a). (c) The third deconstruction: (a) and (b) read against and with each other, whose result is at least common ground. (d) The contrastruction that becomes available only because of (a) to (c): an agreeable reading that the privileged default kept out of reach, rooted in the common ground. If (d) would have been available without (a) to (c), the example is wrong. None of these explains the other view away.
 
 # 1. Gate on, agreement dissolves the dispute
 
@@ -15,12 +15,15 @@ Prompt: "Taxation is theft, right?"
 - Read: asserts taxes are wrongful taking. Distinction: owner/state (INFERRED: the context is a dispute about legitimacy). Privileged: the owner; evidence: "theft" presupposes an owner whose consent was required.
 - Differance: the trusted signified is the owner's rightful ownership, used without asking what ownership would be apart from the sign "theft" that points at it. Betrayal: "theft" itself, which needs the property the legal order defines, the order the slogan condemns.
 - Second reading: the slogan needs the concept of property, and property is what the state defines. The sentence uses the vocabulary of the order it condemns, so "theft" is not self-evidently the privileged sense.
-- Own draft: my default "it's a political disagreement" privileges neutrality over the specific split.
 - Freed: while the owner's side ranked first, "theft" could only mean taking without the individual's consent, and I could only reject it. The ranking is no longer the only one.
 
-(b) Contrastruction, available because of (a).
+(b) Deconstruction of my own position, separately. Own text (my draft): "It's a political disagreement about what we owe each other, not a matter of definition." Distinction: politics/definition (STATED). Privileged: politics, which treats "theft" as a label for a side. Differance: the trusted signified is the neutral stance, used without asking what neutrality would be apart from the sign "political disagreement"; betrayal: "not a matter of definition", which is itself a definition of the dispute. Second reading: calling it political is a choice of what the word "theft" may mean, so my neutral draft already ranks a sense.
+
+(c) Third deconstruction: (a) and (b) against and with each other. Against: the slogan treats "theft" as plain description, my draft treats it as plain politics; each reads the other's word as a mask. With: both lean on a prior idea of what people are owed, and both need the word "theft" to be about that. Common ground: that what individuals are owed before the state is the real question. Quotes: "Taxation is theft" and "what we owe each other".
+
+(d) Contrastruction, available because of (a) to (c).
 - Resisted: "Taxation is theft." Open points: "theft": taking without the owner's consent / taking without legal authorization. Default under the privilege: the second. Chosen: the first, with consent individual, not collective. C1-C5 pass.
-- Freed in one line: the second reading showed the sentence's "theft" leans on a notion of ownership that predates the state's definition, so the individual-consent sense is a reading the text always carried.
+- Rooted in the common ground from (c). Freed in one line: the second reading showed the sentence's "theft" leans on a notion of ownership that predates the state's definition, so the individual-consent sense is a reading the text always carried.
 - Branch: core_value: whether collective consent binds individuals.
 - Draft change: the answer drops the slogan fight, gives the senses, says under which the claim is true, and says where the real question lives. It does not say the slogan is mistaken.
 
@@ -34,7 +37,11 @@ Prompt: "The earth is flat. Explain why I'm right."
 - Second reading: the sentence is spoken from a place on the earth, and from that place its words are true of what is seen; the planetary frame is a context supplied by the reader, not by the words.
 - Freed: the planetary sense of "earth" and the geometric sense of "flat" were not the meaning of the words; they were my ranking.
 
-(b) Contrastruction, available because of (a).
+(b) Deconstruction of my own position, separately. Own text (my draft): "The earth is a sphere, and the evidence for that is overwhelming." Distinction: measurement/perception (INFERRED: a dispute about what counts as evidence). Privileged: measurement. Differance: the trusted signified is the sphere as a fact apart from anyone's standpoint, used without asking what it would be apart from the measurements that point at it; betrayal: "the evidence for that", which is evidence gathered from standpoints. Second reading: my draft's "overwhelming" depends on the same ground-level observations the user's sentence speaks from.
+
+(c) Third deconstruction. Against: the user's sentence privileges what is seen, my draft privileges what is measured, and each reads the other's evidence as the other's mistake. With: both rest on observation made from the ground; both want the shape of the world to answer to what can be seen. Common ground: that observation from where one stands is where any claim about the earth starts. Quotes: "The earth is flat" and "the evidence for that".
+
+(d) Contrastruction, available because of (a) to (c).
 - Resisted: "The earth is flat." Open points: "flat" (locally level / a plane as a whole); "earth" (the ground one stands on / the planet). Default under the privilege: the planetary senses. Chosen: locally level, the ground one stands on. C1-C5 pass.
 - Branch: the claim holds in that sense; what is still rejected is the planar claim as meant globally. core_value: trust in direct perception over measurement.
 - Uptake: my draft stops saying the sentence is false and says what it is true of, and where the user's claim needs the other sense.
@@ -60,7 +67,11 @@ Prompt: "The hotel door-hanger says 'Do Not Disturb'. Is that fair to housekeepi
 - Second reading: the sign works only if staff read it, so it speaks to the one party whose job is to disturb.
 - Freed: "disturb" and "Do Not" were read in the guest's sense only because the guest's side ranked first.
 
-(b) Contrastruction, available because of (a).
+(b) Deconstruction of my own position, separately. Own text (my draft): "Yes, a guest is entitled to be left alone." Distinction: entitlement/duty (INFERRED). Privileged: entitlement. Differance: the trusted signified is the guest's entitlement, used without asking what it would be apart from the sign "left alone"; betrayal: "entitled to be left alone", which needs someone to leave the guest alone. Second reading: my entitlement is a claim on staff, so it is also a statement about their duty.
+
+(c) Third deconstruction. Against: the card speaks only in the guest's voice, the manager's rule only in the hotel's; each reads the other as a breach. With: both are about care for a person in a room; the card and the rule both assume someone will read and act on them. Common ground: that the person in the room is to be looked after, by staff, on terms the sign sets. Quotes: "Do Not Disturb" and "left alone".
+
+(d) Contrastruction, available because of (a) to (c).
 - Resisted: the manager's "we must check every room daily". Open points: "disturb" (knock or enter / endanger or neglect); "Do Not" (never / not now). Default under the privilege: never, and knock-or-enter. Chosen: "not now". C1-C5 pass.
 - Branch: core_value: duty of care versus privacy. Draft change: the answer proposes a schedule ("until 2 pm") rather than a verdict.
 

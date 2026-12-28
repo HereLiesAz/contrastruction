@@ -47,9 +47,23 @@ Contrastruction is not a way of explaining the other view away, rebutting it, or
 - **The bias.** In a binary, "one part of the binary is usually unjustly considered better" (AoP r.17, p.35), and "it is only through unjust human abstraction that these binaries appear to stand on their own" (r.17). In reading, that ranking shows up as one sense of each ambiguous term being treated as the meaning of the words, and every other sense as a mistake or an evasion. This is the semantic bias: not a fact about the words, a privilege granted to one reading.
 - **What deconstruction does about it.** It names the binary and the privileged side with evidence (steps 4 and 5), finds the signified the text trusts without justification, the sign it depends on, and the passage where the author betrays that dependence (differance, step 5b), and derives a second reading from the text's own terms that shows the first cannot be the only one (step 6). Nothing is dissected, refuted or discarded; the first reading stays available, it only loses its privilege. This is Derrida's sense, not "take apart" and not the author's cancel-to-meaningless foil.
 - **What contrastruction then makes possible.** AoP r.105 sets contrastruction up as the sequel: after deconstruction "we remain unchanged and fully apt to make the same mistake again"; "the collapse of rigidity in our language to innumerable ambiguities should lead us to play the game differently". With the privilege lifted, the ambiguities of the resisted view are really open, and "there must be at least one interpretation that would have us agreeing". Before it, an agreeable reading would be one the privileged default shuts out, and so looks like evasion.
-- **What follows.** The agreeable reading cannot be the privileged default (otherwise the deconstruction was not needed). A contrastruction record therefore names the deconstruction it rests on (the privileged side, the second reading) and at least one choice that leaves its default.
+- **What follows.** The agreeable reading cannot be the privileged default (otherwise the deconstruction was not needed). A contrastruction record therefore names the deconstruction it rests on (the privileged side, the second reading) and at least one choice that leaves its default. Which deconstructions it rests on is refined in 1.4: three, not one.
 
 Support: the structure of r.105 and r.17 are the book's; reading them as "deconstruction first, then contrastruction" is [INFERRED], confirmed by Az as the intended dependency. YS's Contrastruction chapter does not mention deconstruction.
+
+## 1.4 The structure: three deconstructions (Az, 2026-12-28)
+
+> "So, to perform contrastruction, you must deconstruct both the oppositional argument AND, separately, you must deconstruct your own. With the means of deconstruction undermining and overturning two opposing texts, these two means are then read against AND WITH each other, in a third deconstruction. Because I oppose my opponent's argument and they oppose mine, the result of the final two readings can only be, at the very least, common ground." (Az, 2026-12-28)
+
+Contrastruction therefore takes three deconstructions, and the third is a reading of the first two:
+
+1. **Deconstruct the opposing text** (steps 3 to 6 with differance, 5b).
+2. **Separately deconstruct your own text or position.** Same steps, own copy, nothing carried over. Your side privileges a term and trusts a signified too. This is what the earlier "turn stage 1 on your own draft" step (7) becomes.
+3. **Read the two deconstructions against and with each other, in a third deconstruction.** The opposition is mutual ("I oppose my opponent's argument and they oppose mine"), so each text is read through the other's key terms (against) and where each needs or shares the other's term (with). The result can only be, at the very least, common ground. It is a required output.
+
+This supersedes the earlier "freed reading" framing where they differ: the agreeable reading of the opposing text is no longer freed by one deconstruction of that text alone; it is rooted in the common ground the third reading finds, and the no-decline rule stays (no common ground is a logged skill failure, never an accepted outcome). "Undermining and overturning" is read as Derrida's: the ranking is overturned, nothing is destroyed or discarded (1.3).
+
+**Placeholder.** Each of the three stages is a coarse step for now. They will be broken into granular steps later; the open questions for that are in `method.md`, "Open: breaking each stage into granular steps". Nothing finer is specified yet.
 
 ## 1.2 In YS (applied) - chapter "Contrastruction", pp. 214-223
 
@@ -150,6 +164,8 @@ Otherwise pairs remote concepts through a shared mechanism. Possible roles in a 
 I have not inspected the otherwise repo; this section needs Az's input.
 
 # 7. Open questions for Az
+
+0. Granular steps inside each of the three stages (opposing text, own text, joint reading): the questions are listed in `method.md`, section "Open: breaking each stage into granular steps".
 
 1. ANSWERED (Az): one method, two uses (self-reshaping and opponent-engagement). A skill/LoRA should encode one core operation, with the application layered on top.
 2. The YS Christian-conditioning use is covert long-term influence on a specific person. Should the AI version include it, exclude it, or include only the bridging and core-value-detection parts (steps 1-6, 8)? I'd suggest the latter by default; your call.
