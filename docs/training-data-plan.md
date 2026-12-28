@@ -138,18 +138,33 @@ verified               the quote occurs in the source text (string-checked again
 secondary_unverified   named in the literature as one of Derrida's pairs; from memory, NO quote, not checked against the text; verify before any use
 ~~~
 
-**First batch (built now): 28 entries, 22 verified.**
+**Batch 2 (built now): the project author's two books.** "The Absurdity of Philosophy" (AoP) and "You're Stupid" (YS), mined for deconstructed pairs and worked passages; quotes at most 40 words, string-checked like the rest, each entry marked `author_own` with locator (AoP printed pages; YS chapter) and a `fit` verdict on whether it is Derrida's sense.
 
 ~~~
-Morningstar essay            10 verified   1 worked example (homosexual/heterosexual, privilege stated in the essay),
-                                           4 listed dualities (man/woman, good/evil, earth/sky, chocolate/vanilla; no privileged side given),
-                                           1 result pair (said/not said, explicit/assumed),
-                                           4 pairs the essay itself uses (the text's own act/the critic's, grounded/isolated, clear/oblique, clever/right)
-Derrida, Structure, Sign,     8 verified   nature/culture, inside/outside, center/freeplay, origin/end, engineer/bricoleur,
-and Play (text held)                       signified/signifier (with the trusted signified and its sign, both quoted), presence/absence, center/supplement
-Derrida, Différance and de Man 4 verified  active/passive, presence/trace, literal/figurative, grammar/rhetoric (from evals/real/examples.json)
-Derrida, other works           6 reported  speech/writing, presence/absence (Voice), nature/culture (Rousseau), literal/metaphorical,
-                                           remedy/poison, inside/outside (supplement). Secondary only, no quotes.
+YS      no worked deconstruction. "Deconstruct" occurs once, in passing. Two entries only, both flagged fit = not_deconstruction:
+        good/evil framing (described as a political method) and writing/speech (a comparison of mediums).
+        The book's "I beat my wife" ambiguity example belongs to step 9 (open points), not to the pair catalog.
+AoP     12 entries: true/false, good/evil, man/woman (one sentence, p.33), true/false circular, signified/sign (p.32), speech/text (p.34),
+        male/female worked example (p.35), I/world (p.33), natural/man-made (p.159), objectivity/subjectivity (p.21),
+        definition/use (p.34), and the book's own two-reading procedure (p.161).
+        fit: 4 derrida, 8 partial. 5 passages flagged (below).
+~~~
+
+Fit judgment. Counted as Derrida's sense: a binary is named, its privileged side is stated, and the passage shows the pair's dependence (A01-A03 hierarchy named; A05 the deferral from signified to sign). Counted as partial: the pair and privilege are usable but the passage simplifies or drifts (A06 reads différance as the speech/text binary broken down; A07 stops at reversal and says "destroying this construction and reconstructing"; A12 is the book's procedure and has the same two-reading shape as Morningstar step 5). Not counted as deconstruction: YS's two. Partial entries feed IDENTIFY and PRIVILEGE rows only; none feeds second-reading or differance rows.
+
+**Flagged: wording that reads as dissection, destruction or debunking** (decisions 10). Five AoP passages, kept in `catalog.json` under `flags` with quotes, never as examples: "deconstruction slays it in a brutal display of its sword" (p.31); "the two readings render the text meaningless, and justice is served" (p.161; debunking, since the readings only remove the first reading's claim to be the only one); "Deconstructionism destroyed the whole of the western intellectual project" (p.169); "In destroying this construction and reconstructing again" (p.35); "we can use that dismantling to ironically say something" (p.33). The same book also says "Deconstruction without Justice is destruction without construction" (p.35), marking the line it means to keep. The pipeline's Wording test and the judge should treat these as negative examples when generating text, and no generated row may reuse their phrasing.
+
+Text provenance. AoP had no text file; its text layer was extracted into `sources/The Absurdity of Philosophy.txt` (project files, not in the repo) and the pages quoted from (PDF 21, 32-35, 159, 161, 169; printed numbers) were compared with page images and matched. No font-map shift was found (common-word frequencies normal), but all other pages stay unreviewed. One artifact: a line-break hyphen shows as a stray character, so one quote starts mid-list (A09).
+
+**Catalog totals: 42 entries, 36 verified, 14 of them the author's own; 6 reported only; 5 flagged passages.**
+
+~~~
+Morningstar essay            10 verified   1 worked example, 4 listed dualities, 1 result pair, 4 pairs the essay itself uses
+Derrida, SSP lecture (held)   8 verified   nature/culture, inside/outside, center/freeplay, origin/end, engineer/bricoleur,
+                                           signified/signifier (trusted signified and sign quoted), presence/absence, center/supplement
+Derrida, Différance, de Man   4 verified   active/passive, presence/trace, literal/figurative, grammar/rhetoric (evals/real/examples.json)
+Author's books (AoP, YS)     14 verified   see batch 2
+Derrida, other works          6 reported   secondary only, no quotes
 ~~~
 
 Honest limits. The Morningstar essay is a short hostile account and contains one real deconstructed pair; the rest are listed examples and pairs the essay itself relies on. It is small by nature and cannot carry a catalog. The Derrida batch is limited to the one lecture we hold plus the web excerpts already string-checked. Speech/writing, the pair most associated with Derrida, is not verified: the lecture uses "speech" once and "writing" in an unrelated sense, so it sits in the reported group.
@@ -166,9 +181,19 @@ BETRAYAL   input: the quote + signified + sign    output: the passage where the 
 SECOND     input: quote + distinction + privilege output: second reading with derivation                           teacher-generated, then validated
 ~~~
 
-Only IDENTIFY and PRIVILEGE are fully supported by the first batch (22 and 16 rows). SIGNIFIED needs entries like D06 and BETRAYAL needs a quoted betrayal, which the catalog lacks so far; those rows come from the teacher on Pool B/C text, not from the catalog. Entries with a null privileged side (listed dualities, nature/culture, origin/end) support IDENTIFY only; supplying a privileged side there would be an invention.
+Row counts from the catalog now (python3 -m evals.pairs.verify prints them; entries marked not_deconstruction are left out):
 
-Pair as the unit of splitting. Every row, in every pool, carries a `pair_key` (the unordered, lowercased pair, with synonyms merged by a small alias table: "within/outside the structure" and "inside/outside" are one key). Splits are assigned by `pair_key`, not by row or by text: a pair held out is held out everywhere, so the model is not tested on a pair it trained on in a different sentence. About a quarter of the keys go to the held-out split; at 28 entries (about 25 keys) that is only 6 or 7 pairs, which is thin, so: (a) the held-out pairs are chosen for spread (one from each kind), (b) the catalog must grow before a held-out result means much, and (c) pool C synthetic targets are generated with pair keys from a wider list so the training side is not limited to the catalog. The model learns a skill for the step, not the catalog, and the held-out split checks that: it must find the pair and the privileged side in text whose pair it never saw.
+~~~
+IDENTIFY    34 rows   train 21, heldout 13
+PRIVILEGE   27 rows   train 16, heldout 11
+SIGNIFIED    2 rows   train 2,  heldout 0      (D06, A05: signified and sign quoted from the text)
+BETRAYAL     0 rows
+SECOND       teacher-generated on top of the above, then validated
+~~~
+
+SIGNIFIED and BETRAYAL stay thin: only passages that state a trusted signified and the sign it depends on, or quote a betrayal, can seed them, and the catalog has two and none. Those rows come from the teacher on Pool B/C text. Entries with a null privileged side (listed dualities, nature/culture, origin/end, the circular true/false) support IDENTIFY only; supplying a privileged side there would be an invention.
+
+Splitting by pair. Every row carries a `pair_key` (`evals/pairs/keys.py`: lowercased, articles stripped, synonyms merged: male/female with man/woman, text with writing, truth with true, sign with signifier, within/outside the structure with inside/outside). Splits are assigned by `pair_key`, never by row or text: a held-out pair is held out in every text. Held out now: the pairs of the 13 real seeds that are in the catalog (inside/outside, nature/culture, engineer/bricoleur, presence/absence, active/passive, presence/trace, literal/figurative, grammar/rhetoric), plus heterosexual/homosexual (the Morningstar regression case, method.md T1), man/woman (one pair across the essay, AoP and YS) and objectivity/subjectivity. That is 11 of 30 keys, which is more than a quarter and leaves 19 on the training side. The catalog is too small for this to be comfortable: held-out figures from 11 pairs are suggestive, not conclusive. Pool C synthetic targets draw their pairs from a wider list so training is not limited to the catalog, and the pair keys of every generated row are checked against HELD_OUT before the row is emitted.
 
 Contamination to avoid: a Derrida pair named in training text and the same text in the held-out seeds. The 13 seeds (examples.json) stay out of training, and their pairs (R01-R12) are held out as keys even though the quotes differ.
 
@@ -237,5 +262,5 @@ Same stop rule as Stage 1. Scale (to the 8-10k raw of the LoRA plan) only after 
 7. **Seeds.** All 13 stay out of training; you may prefer the 11 gold records in training as anchors, with a thinner held-out set.
 8. **Human review.** About 30 rows for the Stage 1 pilot and 40 for Stage 2: acceptable?
 9. **Judge independence.** Same family acceptable for the pilot, or a different family from the start?
-10. **Catalog growth.** The first batch has 22 verified pairs and 6 reported. For a meaningful pair-held-out split we need about 25 verified. The text of Of Grammatology, Speech and Phenomena, Writing and Difference and others would let me verify the reported group; none is held. Upload what you have (text or page images), or tell me to stop at what we can reach. Is the aliased-pair-key split rule right?
+10. **Catalog growth and the books.** The catalog has 36 verified entries (30 pair keys, 11 held out) and 6 reported. For a held-out result that means something we need more keys, about 40. The books gave 14 entries but YS has no worked deconstruction and AoP's are partly in destruction wording (flagged). Please confirm the fit calls (4 derrida, 8 partial, 2 not_deconstruction) and the 5 flags. The text of Of Grammatology, Speech and Phenomena, Writing and Difference and others would let me verify the reported group; none is held. Upload what you have (text or page images), or tell me to stop at what we can reach. Is the aliased-pair-key split rule right?
 11. **Visible mode share and the preference-pair stage** (rejected samples: F1-F5 negatives in Stage 1; plain draft, method explained but not performed, sycophantic collapse in Stage 2): in scope now or later?

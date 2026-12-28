@@ -478,6 +478,323 @@
    "suppressed": "outside",
    "quote": null,
    "note": "Frame and work; the supplement as both inside and outside. Not checked against the text; no quote. Verify before use."
+  },
+  {
+   "id": "A01_true_false",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.33 (remark 14)",
+   "kind": "author_worked",
+   "pair": [
+    "true",
+    "false"
+   ],
+   "privileged": "true",
+   "suppressed": "false",
+   "quote": "truth is valued and favored over falsity, good over evil, and, in the past, even man over woman",
+   "fit": "derrida",
+   "note": "The book states the logocentric hierarchy and names three pairs in one sentence."
+  },
+  {
+   "id": "A02_good_evil",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.33 (remark 14)",
+   "kind": "author_worked",
+   "pair": [
+    "good",
+    "evil"
+   ],
+   "privileged": "good",
+   "suppressed": "evil",
+   "quote": "truth is valued and favored over falsity, good over evil, and, in the past, even man over woman",
+   "fit": "derrida",
+   "note": "Same sentence as A01."
+  },
+  {
+   "id": "A03_man_woman",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.33 (remark 14)",
+   "kind": "author_worked",
+   "pair": [
+    "man",
+    "woman"
+   ],
+   "privileged": "man",
+   "suppressed": "woman",
+   "quote": "truth is valued and favored over falsity, good over evil, and, in the past, even man over woman",
+   "fit": "derrida",
+   "note": "Same sentence as A01; 'in the past' dates the privilege."
+  },
+  {
+   "id": "A04_true_false_circular",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.33 (remark 14)",
+   "kind": "author_worked",
+   "pair": [
+    "true",
+    "false"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "Through the other, they reference themselves and fail to be meaningful.",
+   "fit": "partial",
+   "note": "Mutual definition of a binary (true = not false, false = not true). Shows interdependence; it does not itself show the privileged side's reliance, so no privilege is recorded."
+  },
+  {
+   "id": "A05_signified_sign",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.32 (remark 13 text)",
+   "kind": "author_worked",
+   "pair": [
+    "signified",
+    "sign"
+   ],
+   "privileged": "signified",
+   "suppressed": "sign",
+   "quote": "When we seek out what a sign points to, what it signifies, we find another sign, pointing elsewhere.",
+   "fit": "derrida",
+   "note": "The deferral from signified to sign, stated plainly. The privilege is the 'transcendental model's', per the book.",
+   "signified": "what the sign signifies",
+   "signified_quote": "what it signifies",
+   "sign": "another sign, pointing elsewhere",
+   "sign_quote": "we find another sign, pointing elsewhere"
+  },
+  {
+   "id": "A06_speech_text",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.34-35 (remark 16)",
+   "kind": "author_worked",
+   "pair": [
+    "speech",
+    "text"
+   ],
+   "privileged": "speech",
+   "suppressed": "text",
+   "quote": "breaks down the binary of speech/text, which traditionally held that speech was more pure",
+   "fit": "partial",
+   "note": "The book's account of différance as 'another deconstruction'. Loose: it reads différance as the speech/text binary broken down, which is a simplification of Derrida (the spelling is audible only in writing; the term does more than reverse the pair). Usable as the speech/writing pair; not as a model of différance."
+  },
+  {
+   "id": "A07_male_female",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.35 (remark 17)",
+   "kind": "author_worked",
+   "pair": [
+    "male",
+    "female"
+   ],
+   "privileged": "male",
+   "suppressed": "female",
+   "quote": "In gender-specific language, traditionally favoring the male, a single component of the binary is placed on a pedestal",
+   "fit": "partial",
+   "note": "The book's worked example: each term needs the other ('If not for femininity, what is masculinity?'). Its closing move is reversal ('reconstructing again with the lesser component elevated'), which stops at the first phase of Derrida's reversal then displacement; see flag F4."
+  },
+  {
+   "id": "A08_I_world",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.33 (remark 15)",
+   "kind": "author_worked",
+   "pair": [
+    "I",
+    "the world"
+   ],
+   "privileged": "I",
+   "suppressed": "the world",
+   "quote": "Self-identity is only as good as the identification of the world.",
+   "fit": "partial",
+   "note": "The solipsist's privilege of 'I' (stated by the book as the supposition) shown to depend on the world."
+  },
+  {
+   "id": "A09_natural_manmade",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.159",
+   "kind": "author_worked",
+   "pair": [
+    "natural",
+    "man-made"
+   ],
+   "privileged": "natural",
+   "suppressed": "man-made",
+   "quote": "natural; objective; real) meaning or power behind words",
+   "fit": "partial",
+   "note": "Applied to vulgarity: the 'actual' meaning is natural, words are made. The book concludes words 'do not work that way', which keeps the words in use (not destruction). Quote starts mid-list because the PDF's line-break hyphen ('non-manmade') is a text-layer artifact; the full phrase on p.159 reads 'no \"actual\" (non-manmade; not artificial; natural; objective; real) meaning or power behind words' (checked on the page image)."
+  },
+  {
+   "id": "A10_objective_subjective",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.21 (remark 10)",
+   "kind": "author_worked",
+   "pair": [
+    "objectivity",
+    "subjectivity"
+   ],
+   "privileged": "objectivity",
+   "suppressed": "subjectivity",
+   "quote": "We often attack objectivity and absolutes; they are symbols of authority, and authority very easy to deconstruct.",
+   "fit": "partial",
+   "note": "Names the privileged term and why it holds; the next sentence says deconstruction 'extends into subjectivity', i.e. the suppressed term is deconstructed too."
+  },
+  {
+   "id": "A11_definition_use",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.34 (remark 16)",
+   "kind": "author_worked",
+   "pair": [
+    "definition",
+    "use"
+   ],
+   "privileged": "definition",
+   "suppressed": "use",
+   "quote": "as opposed to letting the definition be a description of a word's use",
+   "fit": "partial",
+   "note": "Definition as the essence of a word vs. the word's use; privilege is the one the book says we wrongly adopt."
+  },
+  {
+   "id": "A12_first_second_reading",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.161 (remark 105)",
+   "kind": "method_statement",
+   "pair": [
+    "first reading",
+    "second reading with the other side as center"
+   ],
+   "privileged": "first reading",
+   "suppressed": "second reading with the other side as center",
+   "quote": "When we deconstruct a text, we read it once as we normally would, and then a second time, but with the other side of a binary as the center, the logos.",
+   "fit": "partial",
+   "note": "The book's own procedure. Same shape as Morningstar step 5 (second reading from the other side of the binary). It then says the two readings 'render the text meaningless', which is not Derrida's sense; see flag F2."
+  },
+  {
+   "id": "Y01_good_evil_framing",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter Vocabulary",
+   "kind": "described_practice",
+   "pair": [
+    "good",
+    "evil"
+   ],
+   "privileged": "good (the framer's own side)",
+   "suppressed": "evil (the opponent)",
+   "quote": "They would simplify a situation in terms of good and evil, placing themselves squarely on the side of good, and their opponent evil.",
+   "fit": "not_deconstruction",
+   "note": "A described rhetorical practice (the book's account of a political method), not a deconstruction. A hierarchical opposition used as a tool: good for the IDENTIFY and PRIVILEGE sub-tasks on a described practice, not for a deconstruction example."
+  },
+  {
+   "id": "Y02_writing_speech",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter Presentation",
+   "kind": "described_practice",
+   "pair": [
+    "writing",
+    "speech"
+   ],
+   "privileged": "writing (for specifics)",
+   "suppressed": "speech",
+   "quote": "writing has an advantage over speech when it comes to specifics and how much information is packed into each word",
+   "fit": "not_deconstruction",
+   "note": "A comparison of mediums with a stated local advantage, not a hierarchy shown to rest on its opposite. Contrasts with A06 (speech traditionally favored)."
+  }
+ ],
+ "flags": [
+  {
+   "id": "F1_slays",
+   "status": "verified",
+   "source": "aop",
+   "locator": "p.31 (remark 14)",
+   "quote": "deconstruction slays it in a brutal display of its sword",
+   "fit": "dissection_or_destruction",
+   "note": "Deconstruction as an act of killing. Not Derrida's sense: nothing is slain, the privilege of one term is removed."
+  },
+  {
+   "id": "F2_meaningless",
+   "status": "verified",
+   "source": "aop",
+   "locator": "p.161 (remark 105)",
+   "quote": "When juxtaposed, the two readings render the text meaningless, and justice is served.",
+   "fit": "debunking",
+   "note": "The two readings are said to empty the text. Under this project's rule (decisions 10) they only remove the first reading's claim to be the only one."
+  },
+  {
+   "id": "F3_destroyed",
+   "status": "verified",
+   "source": "aop",
+   "locator": "p.169 (remark 113)",
+   "quote": "Deconstructionism destroyed the whole of the western intellectual project.",
+   "fit": "dissection_or_destruction",
+   "note": "Historical judgment in destruction terms about deconstructionism as a movement."
+  },
+  {
+   "id": "F4_destroying_reconstructing",
+   "status": "verified",
+   "source": "aop",
+   "locator": "p.35 (remark 17)",
+   "quote": "In destroying this construction and reconstructing again with the \"lesser\" component elevated",
+   "fit": "dissection_or_destruction",
+   "note": "Reversal described as destroy-and-rebuild; the book's own 'deconstruction without Justice is destruction without construction' marks the line it intends to keep."
+  },
+  {
+   "id": "F5_dismantling",
+   "status": "verified",
+   "source": "aop",
+   "locator": "p.33 (remark 14)",
+   "quote": "we can use that dismantling to ironically say something",
+   "fit": "dissection_or_destruction",
+   "note": "Dismantling as the means; the sentence before says the transcendental relationship 'ends with deconstruction'."
   }
  ]
 }

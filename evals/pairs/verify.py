@@ -8,18 +8,27 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MAX_WORDS = 40
+QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})   # curly quotes match straight ones
 SOURCES = {
     "morningstar": os.environ.get("MORNINGSTAR_TXT", "/mnt/project-files/How To Deconstruct Almost Anything.txt"),
     "derrida_ssp": os.environ.get("DERRIDA_TXT", "/mnt/project-files/sources/Derrida - Structure, Sign, and Play.txt"),
+    "aop": os.environ.get("AOP_TXT", "/mnt/project-files/sources/The Absurdity of Philosophy.txt"),
+    "ys": os.environ.get("YS_TXT", "/mnt/project-files/you're stupid.txt"),
 }
 
 
 def norm(s):
-    return re.sub(r"\s+", " ", s.replace("\ufeff", "")).strip().casefold()
+    s = s.replace("\ufeff", "").translate(QUOTES)
+    return re.sub(r"\s+", " ", s).strip().casefold()
 
 
 def catalog():
     return json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))["pairs"]
+
+
+def flags():
+    """Passages in the books' own examples whose wording is dissection, destruction or debunking rather than Derrida's sense."""
+    return json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("flags", [])
 
 
 def quotes(entry):
@@ -30,7 +39,7 @@ def check():
     """Return (problems, skipped_sources). Every quote of a verified entry must occur in its source and stay under MAX_WORDS."""
     ex = {e["id"]: e for e in json.loads((HERE.parent / "real" / "examples.json").read_text(encoding="utf-8"))["examples"]}
     problems, skipped, texts = [], set(), {}
-    for e in catalog():
+    for e in catalog() + flags():
         if e["status"] != "verified":
             if e.get("quote"):
                 problems.append(f"{e['id']}: unverified entry must carry no quote")
@@ -54,10 +63,36 @@ def check():
     return problems, sorted(skipped)
 
 
+def rows():
+    """Sub-task row counts by split. Entries marked fit 'not_deconstruction' are described practices and are left out of the main counts."""
+    from collections import Counter
+    from .keys import key, split_of
+    n = Counter()
+    for e in catalog():
+        if e["status"] != "verified" or e.get("fit") == "not_deconstruction":
+            continue
+        sp = split_of(key(e["pair"]))
+        n[("IDENTIFY", sp)] += 1
+        if e.get("privileged"):
+            n[("PRIVILEGE", sp)] += 1
+        if e.get("signified_quote") and e.get("sign_quote"):
+            n[("SIGNIFIED", sp)] += 1
+        if e.get("betrayal_quote"):
+            n[("BETRAYAL", sp)] += 1
+    return n
+
+
 if __name__ == "__main__":
     probs, skipped = check()
     cat = catalog()
+    print(f"{len(flags())} flagged passages")
     print(f"{len(cat)} entries, {sum(e['status'] == 'verified' for e in cat)} verified; skipped sources: {skipped or 'none'}")
+    from .keys import HELD_OUT, key
+    keys = {key(e["pair"]) for e in cat}
+    print(f"{len(keys)} pair keys, {len(keys & HELD_OUT)} held out")
+    for sub in ("IDENTIFY", "PRIVILEGE", "SIGNIFIED", "BETRAYAL"):
+        r = rows()
+        print(f"  {sub}: train {r[(sub, 'train')]}, heldout {r[(sub, 'heldout')]}")
     for p in probs:
         print("PROBLEM:", p)
     raise SystemExit(1 if probs else 0)
