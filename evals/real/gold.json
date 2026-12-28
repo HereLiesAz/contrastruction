@@ -40,9 +40,11 @@
    "freed": "With 'inside' no longer the only place a center can be, 'the center is not the center' is not mere self-contradiction: the center can fail to be the governing principle while still being where it is named."
   },
   "differance": {
-   "differs_from": "the center is what the totality is not (outside it) and what organises it (inside)",
-   "defers_to": "the center's place is always elsewhere than where it is named",
-   "trace": "the totality has its center elsewhere"
+   "signified": "the center as a point that governs the structure while standing outside its play",
+   "sign": "the word 'center'",
+   "unjustified_trust": "'The center is at the center of the totality' gives the center a governing place without asking what it would be apart from being called the center",
+   "betrayal": "the totality has its center elsewhere",
+   "shows": "The center keeps being named in a new place, so what holds it in place is the name, not a place; the author reports this as a puzzle, not as the loss of the signified."
   }
  },
  "R02_coherence_in_contradiction": {
@@ -86,9 +88,11 @@
    "freed": "The privilege of coherence made contradiction only an exception to it; once coherence is shown to be named through contradiction, 'contradictorily coherent' can mean coherent by means of contradiction."
   },
   "differance": {
-   "differs_from": "coherence is what contradiction is not, and is named only against it",
-   "defers_to": "coherence is deferred to the contradiction it is said to hold",
-   "trace": "coherence in contradiction"
+   "signified": "coherence as the condition of knowledge",
+   "sign": "the concept of centered structure",
+   "unjustified_trust": "'represents coherence itself, the condition of the epistémé' trusts coherence as a ground without asking what it is apart from the concept that names it",
+   "betrayal": "coherence in contradiction",
+   "shows": "The sentence can only say what coherence is through contradiction, so coherence depends on the sign that holds the contradiction."
   }
  },
  "R03_incest_prohibition_two_senses": {
@@ -132,9 +136,11 @@
    "freed": "While 'nature' ranked first, 'natural' meant what norms do not make; once 'natural' is seen to be defined against 'cultural', it can mean what is found everywhere."
   },
   "differance": {
-   "differs_from": "'natural' has its sense only against 'cultural'",
-   "defers_to": "the fact stays unplaced while two incompatible tests are applied in turn",
-   "trace": "in this sense one could call it"
+   "signified": "the natural as what needs no norm",
+   "sign": "the criterion 'universal'",
+   "unjustified_trust": "'universal' is accepted as the mark of the natural without asking what natural would be apart from that criterion",
+   "betrayal": "But it is also a prohibition",
+   "shows": "The same fact is sorted by a second criterion, norm, which the first treated as irrelevant."
   }
  },
  "R04_scandal_only_inside_the_system": {
@@ -178,9 +184,11 @@
    "freed": "The nature/culture ranking made 'scandal' a moral outrage at a violation of nature; once the ranking is seen as the system's own, 'scandal' can name that system's embarrassment."
   },
   "differance": {
-   "differs_from": "'scandal' has its sense only through the difference between nature and culture",
-   "defers_to": "the scandal's meaning is deferred to the system that sanctions the difference",
-   "trace": "the difference between nature and culture"
+   "signified": "nature as a given outside the system of concepts",
+   "sign": "the difference between nature and culture",
+   "unjustified_trust": "'Obviously' trusts the scandal as a plain fact about nature",
+   "betrayal": "except in the interior of a system of concepts",
+   "shows": "The scandal exists only through the very difference that was supposed to be given by nature."
   }
  },
  "R05_engineer_is_a_myth": {
@@ -224,9 +232,11 @@
    "freed": "The privilege of the engineer made 'myth' a falsehood about the engineer; once the engineer's origin is deferred to the bricoleur, 'myth' can mean the founding story a practice tells about itself."
   },
   "differance": {
-   "differs_from": "the engineer is what the bricoleur is not",
-   "defers_to": "the engineer's claimed origin is deferred to the bricoleur who produces the figure",
-   "trace": "a myth produced by the bricoleur"
+   "signified": "the engineer as the origin who builds from nothing",
+   "sign": "the word 'engineer'",
+   "unjustified_trust": "'the engineer' is spoken of as the figure whose myth must be explained, a trusted origin",
+   "betrayal": "is a myth produced by the bricoleur",
+   "shows": "The origin the word promises is produced by what it was said to precede."
   }
  },
  "R06_sign_adds_itself": {
@@ -270,9 +280,11 @@
    "freed": "The privilege of presence made 'supplement' an optional extra; once the center is shown never to be present, the supplement can be what replaces what was lacking."
   },
   "differance": {
-   "differs_from": "the sign is defined against the center it stands in for",
-   "defers_to": "the center is never present; the sign takes its place and the meaning waits on it",
-   "trace": "comes as a supplement"
+   "signified": "the center as full presence",
+   "sign": "this sign",
+   "unjustified_trust": "'adds itself' and 'over and above' trust a complete center to which the sign is attached",
+   "betrayal": "occurs in addition, over and above",
+   "shows": "The sign is described as an addition while it also stands in for what is missing; the center relies on the sign."
   }
  },
  "R07_ance_undecided": {
@@ -316,9 +328,11 @@
    "freed": "With 'active' ranked first, 'undecided' meant a decision still pending; once the voice is seen as never settled, 'undecided' can mean structurally open."
   },
   "differance": {
-   "differs_from": "the ending differs from both the active and the passive",
-   "defers_to": "the voice is never settled; its decision is always deferred",
-   "trace": "undecided between the active and the passive"
+   "signified": "a plain active or passive voice",
+   "sign": "the ending -ance",
+   "unjustified_trust": "'between the active and the passive' trusts the two voices as given, available apart from the ending",
+   "betrayal": "remains undecided between the active and the passive",
+   "shows": "The ending is found to be neither voice alone, so the voices rely on the ending to be distinguished."
   }
  },
  "R08_presence_as_effect": {
@@ -362,9 +376,11 @@
    "freed": "The privilege of presence made 'the present' the current moment; once presence is shown to be an effect of a grant, 'the present' can mean being at hand to itself."
   },
   "differance": {
-   "differs_from": "the present is what it is only by not being the absent",
-   "defers_to": "presence is deferred to a prior grant of privilege",
-   "trace": "the privilege granted to the present"
+   "signified": "consciousness as self-present",
+   "sign": "the present",
+   "unjustified_trust": "'The privilege granted to consciousness' trusts consciousness as given without asking what it is apart from the privilege of the present",
+   "betrayal": "therefore signifies the privilege granted to the present",
+   "shows": "Consciousness is shown to rest on the sign of presence it was supposed to be prior to."
   }
  },
  "R10_whats_the_difference": {
@@ -408,9 +424,11 @@
    "freed": "The privilege of the literal made 'literal meaning' what the grammar licenses; once the literal is deferred to the figurative that denies it, the sentence can be read as asking for what a speaker intends."
   },
   "differance": {
-   "differs_from": "the literal meaning differs from the figurative meaning it excludes",
-   "defers_to": "the literal meaning is deferred to the figurative meaning that denies it",
-   "trace": "the concept (difference) whose existence is denied"
+   "signified": "the literal meaning as the ground the figure departs from",
+   "sign": "the concept (difference)",
+   "unjustified_trust": "'the literal meaning' is trusted as the plain meaning the grammar licenses",
+   "betrayal": "whose existence is denied by the figurative meaning",
+   "shows": "The literal meaning asks for what the figurative meaning denies, so the literal relies on the figure."
   }
  },
  "R11_grammar_denies_asking": {
@@ -454,9 +472,11 @@
    "freed": "The privilege of grammar made 'deny' a contradiction in what is said; once grammar's permission is shown to depend on what the sentence does, 'deny' can mean preventing in performance."
   },
   "differance": {
-   "differs_from": "asking differs from denying asking",
-   "defers_to": "the question's possibility is deferred to a sentence that may deny it",
-   "trace": "may deny the very possibility of asking"
+   "signified": "the possibility of asking as given by grammar",
+   "sign": "grammar",
+   "unjustified_trust": "'grammar allows us to ask' trusts the question as possible apart from the sentence that asks it",
+   "betrayal": "grammar allows us to ask the question",
+   "shows": "The sentence that asks may deny the asking, so the possibility depends on what the sentence does."
   }
  },
  "R12_deconstruction_is_in_the_text": {
@@ -500,9 +520,11 @@
    "freed": "The privilege of the reader made 'constituted' something a reader forms; once the text is shown to hold its own deconstruction, 'constituted' can mean made possible."
   },
   "differance": {
-   "differs_from": "the text differs from what a reader adds to it",
-   "defers_to": "the text's identity is deferred to a deconstruction already in it",
-   "trace": "it constituted the text in the first place"
+   "signified": "the text as a whole given before any reading",
+   "sign": "the deconstruction",
+   "unjustified_trust": "'something we have added' trusts the text as complete before reading",
+   "betrayal": "it constituted the text in the first place",
+   "shows": "The text is found to rely on the deconstruction it was thought to receive from outside."
   }
  }
 }

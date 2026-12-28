@@ -6,7 +6,7 @@ LLMs describe methods fluently and then answer exactly as they always did. This 
 
 ## The method, briefly
 
-- **Deconstruction** (philosophical sense, per Derrida; not dissection, reduction, destruction or debunking) is run as the Morningstar step list with differance added: read, find the distinction, find the privileged side, trace its differance (what it differs from and defers to), derive a second reading that shows the first is not the only one, record the residue. Nothing is refuted or discarded. It is also run on the model's own first draft.
+- **Deconstruction** (philosophical sense, per Derrida; not dissection, reduction, destruction or debunking) is run as the Morningstar step list with differance added: read, find the distinction, find the privileged side, find the signified it trusts without justification, the sign it depends on, and the passage that betrays the dependence (differance), derive a second reading that shows the first is not the only one, record the residue. Nothing is refuted or discarded. It is also run on the model's own first draft.
 - **Contrastruction** (Jeff Smith-Luedke) is possible only after deconstruction, which frees the reading from an unjust semantic bias. It takes a position you resist and re-reads it, without changing its words, under an ambiguous sense or context that makes it agreeable. One method, two uses: reshaping yourself, and engaging another party.
 - Failing to find an agreeable reading is a logged skill failure, not an accepted outcome.
 

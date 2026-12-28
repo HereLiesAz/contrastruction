@@ -23,8 +23,8 @@ def long_script(whole=None, local=None, **kw):
     s["open"] = {"open_points": [{"span": "service", "senses": ["a program the library offers", "a favour"]}]}
     s["assign"] = {"choices": [{"span": "service", "sense": "a program the library offers", "default": "a favour"}],
                 "freed": "the board's ranking made 'service' a favour; its own exception shows that ranking is not the only reading", "assignment": "We never cut a program without asking."}
-    s["differance"] = {"differs_from": "a service differs from the exception the board carves out of it", "defers_to": "what counts as a service is deferred to the board",
-                       "trace": "We never cut a service"}
+    s["differance"] = {"signified": "the board's promise", "sign": "service", "unjustified_trust": "'never cut' trusts what counts as a service without asking",
+                       "betrayal": "We never cut a service", "shows": "The promise holds only as far as the board's own use of the word 'service'."}
     s["second"] = {**HAPPY["second"], "derivation": "'We never cut a service' predicates a promise of itself while the board is the one deciding what counts as a service."}
     s["global"] = {"thesis": STATE["thesis"], "claims": STATE["claims"], "terms": TERMS}
     s["local"] = local or {"uses": [{"span": "rule", "sense": "a standing commitment", "context_change": ""}]}

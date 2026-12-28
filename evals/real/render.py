@@ -37,7 +37,7 @@ def examples_block():
             L += [f"- Step 3 reading: {g['reading']}",
                   f"- Step 4: {d['pair'][0]} / {d['pair'][1]} ({d['label']}{'; ' + d['context'] if d['context'] else ''}).",
                   f"- Step 5: privileges {h['side']}; evidence: {h['evidence']}.",
-                  f"- Step 5b (differance): differs from {g['differance']['differs_from']}; defers to {g['differance']['defers_to']}; trace: '{g['differance']['trace']}'.",
+                  f"- Step 5b (differance): trusted signified: {g['differance']['signified']}; sign it depends on: {g['differance']['sign']}; trust: {g['differance']['unjustified_trust']}; betrayal: '{g['differance']['betrayal']}'. {g['differance']['shows']}",
                   f"- Step 6 ({s['undermines']}): {s['text']}",
                   f"- Step 9: {'; '.join(p['span'] + ': ' + ' / '.join(p['senses']) for p in g['open']['points'])}.",
                   f"- Step 10: default under the privilege: {'; '.join(c['default'] for c in g['open']['choices'])}. Freed: {g['open']['freed']} Chosen: {'; '.join(c['sense'] for c in g['open']['choices'])}. {g['open']['assignment']}"]

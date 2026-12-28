@@ -13,7 +13,7 @@ from .util import contains, norm, sentences
 SYSTEM = (
     "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
     "Deconstruction here is Derrida's, not dissection, reduction, destruction or debunking: it never takes a text apart into pieces, "
-    "never refutes it, and discards nothing. It shows what the text's own ranking of terms depends on and defers to, which frees the "
+    "never refutes it, and discards nothing. It shows what the text's own ranking of terms depends on, including a signified it trusts without noticing how much it relies on its sign, which frees the "
     "reading from treating one sense as the only one. Contrastruction is possible only afterwards. "
     "Reply with a single JSON object and nothing else: no prose, no code fence. "
     "Use exactly the keys requested. When asked for a quote, copy an exact contiguous span from the given text, "
@@ -151,26 +151,28 @@ def hierarchy_validate(c, o):
 def differance_user(c):
     d, h = c["distinction"], c["privileged"]
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
-            "\n\nTrace the differance of the privileged term. 'differs_from': what the privileged term is only by not being (the term it excludes, "
-            "and how its sense depends on that exclusion). 'defers_to': what its sense is always passed on to and never holds in itself "
-            "(another term, a context, a prior act, a place elsewhere). 'trace': an exact quote from the target where the excluded term or the deferral shows. "
-            "This is not a refutation and takes nothing apart; it states what the ranking relies on." +
-            '\n\nReply: {"differs_from": "...", "defers_to": "...", "trace": "<exact quote from the target>"}')
+            "\n\nDifferance. Find a signified the target uses without asking what it would be apart from the sign that pointed it out: it is given weighted trust without justification. "
+            "'signified': what is trusted. 'sign': the sign (word, phrase, form) it depends on and is never separated from. "
+            "'unjustified_trust': how the target gives it weight without justifying it (quote or name the framing). "
+            "'betrayal': an exact quote from the target where the author betrays that trust by not having recognized how much the signified relies on the sign. "
+            "'shows': one or two sentences on how that passage shows the dependence. "
+            "This is not a refutation and takes nothing apart; it states what the privileged reading relies on without noticing." +
+            '\n\nReply: {"signified": "...", "sign": "...", "unjustified_trust": "...", "betrayal": "<exact quote from the target>", "shows": "..."}')
 
 
 def differance_validate(c, o):
-    e = _nonempty(o, "differs_from", "defers_to", "trace")
-    if o.get("trace") and not contains(c["target_text"], o["trace"]):
-        e.append("trace is not an exact quote from the target")
-    if norm(o.get("differs_from", "")) == norm(o.get("defers_to", "")) and o.get("differs_from"):
-        e.append("differs_from and defers_to must say different things (difference and deferral)")
+    e = _nonempty(o, "signified", "sign", "unjustified_trust", "betrayal", "shows")
+    if o.get("betrayal") and not contains(c["target_text"], o["betrayal"]):
+        e.append("betrayal is not an exact quote from the target")
+    if o.get("signified") and norm(o["signified"]) == norm(o.get("sign", "")):
+        e.append("signified and sign must differ (the signified is what the sign points at)")
     return e
 
 
 def second_user(c):
     d, h, f = c["distinction"], c["privileged"], c.get("differance") or {}
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
-            + (f"\nDIFFERANCE: it differs from {f['differs_from']}; it defers to {f['defers_to']}; trace: \"{f['trace']}\"" if f else "") +
+            + (f"\nDIFFERANCE: the signified \"{f['signified']}\" is trusted without justification ({f['unjustified_trust']}) and depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"" if f else "") +
             "\n\nDerive a second reading, at most five sentences, that (a) treats the target as speaking about itself "
             "(its act of saying, its form, its assumptions), (b) shows that the first reading or the hierarchy cannot be the only one: the target's own terms carry "
             "the reading it ranked below, and the first reading depends on it. Do not refute, debunk, reduce or take the target apart; the first reading stays available, it only loses its privilege. "
@@ -275,7 +277,7 @@ def _decon_block(c):
         return ""
     t = f"\nDECONSTRUCTION ALREADY DONE (contrastruction rests on it):\nPRIVILEGED: {h['side']} ({h['evidence']})\n"
     if f:
-        t += f"DIFFERANCE: differs from {f['differs_from']}; defers to {f['defers_to']}\n"
+        t += f"DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"\n"
     return t + f"SECOND READING: {s2['text']}\n"
 
 
@@ -633,7 +635,7 @@ STEPS = {s.id: s for s in [
     Step("read", "3", ["reading"], read_user, read_validate),
     Step("distinction", "4", ["pair", "label"], distinction_user, distinction_validate),
     Step("hierarchy", "5", ["side", "evidence"], hierarchy_user, hierarchy_validate),
-    Step("differance", "5b", ["differs_from", "defers_to", "trace"], differance_user, differance_validate),
+    Step("differance", "5b", ["signified", "sign", "unjustified_trust", "betrayal", "shows"], differance_user, differance_validate),
     Step("second", "6", ["text", "self_reference", "undermines", "derivation"], second_user, second_validate),
     Step("residue", "7", ["residue"], residue_user, residue_validate),
     Step("owndraft", "7", ["draft_quote", "own_draft_check"], owndraft_user, owndraft_validate),

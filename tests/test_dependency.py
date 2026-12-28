@@ -61,9 +61,12 @@ class Checker(unittest.TestCase):
     def test_default_must_be_a_listed_sense(self):
         self.assertTrue(any("default" in m for m in mutated(lambda r: r["choices"][0].update(default="made up"))))
 
-    def test_differance_is_required_and_traced_to_the_source(self):
-        self.assertTrue(any("differance.trace" in m for m in mutated(lambda r: r["differance"].update(trace=""))))
-        self.assertTrue(any("not found in source" in m for m in mutated(lambda r: r["differance"].update(trace="words not in the text"))))
+    def test_differance_needs_a_quoted_betrayal_from_the_source(self):
+        self.assertTrue(any("differance.betrayal" in m for m in mutated(lambda r: r["differance"].update(betrayal=""))))
+        self.assertTrue(any("not found in source" in m for m in mutated(lambda r: r["differance"].update(betrayal="words not in the text"))))
+        for k in ("signified", "sign", "unjustified_trust", "shows"):
+            self.assertTrue(any(f"differance.{k}" in m for m in mutated(lambda r: r["differance"].update({k: ""}))), k)
+        self.assertTrue(any("must differ" in m for m in mutated(lambda r: r["differance"].update(sign=r["differance"]["signified"]))))
         self.assertTrue(any("differance" in m for m in mutated(lambda r: r.pop("differance"))))
 
     def test_failed_deconstruction_may_not_carry_a_contrastruction(self):
@@ -80,11 +83,12 @@ class Steps(unittest.TestCase):
     CTX = {"target_text": "Our people are our greatest asset.", "open_points": [{"span": "asset", "senses": ["something valuable", "an owned item"]}],
            "resisted_text": "Our people are our greatest asset."}
 
-    def test_differance_trace_must_quote_the_target(self):
-        ok = {"differs_from": "a", "defers_to": "b", "trace": "greatest asset"}
+    def test_differance_betrayal_must_quote_the_target(self):
+        ok = {"signified": "value", "sign": "asset", "unjustified_trust": "trusted", "betrayal": "greatest asset", "shows": "it leans on the word"}
         self.assertEqual(differance_validate(self.CTX, ok), [])
-        self.assertTrue(differance_validate(self.CTX, {**ok, "trace": "not there"}))
-        self.assertTrue(differance_validate(self.CTX, {**ok, "defers_to": "a"}))
+        self.assertTrue(differance_validate(self.CTX, {**ok, "betrayal": "not there"}))
+        self.assertTrue(differance_validate(self.CTX, {**ok, "sign": "value"}))
+        self.assertTrue(differance_validate(self.CTX, {k: v for k, v in ok.items() if k != "shows"}))
 
     def test_assignment_that_never_leaves_the_default_is_rejected(self):
         o = {"choices": [{"span": "asset", "sense": "something valuable", "default": "something valuable"}], "freed": "x", "assignment": "y"}
@@ -115,7 +119,7 @@ class Pipelines(unittest.TestCase):
         self.assertIn("DIFFERANCE:", s)
 
     def test_failed_differance_stops_before_contrastruction_and_still_answers(self):
-        bad = {"differs_from": "x", "defers_to": "y", "trace": "not in the text"}
+        bad = {"signified": "x", "sign": "y", "unjustified_trust": "z", "betrayal": "not in the text", "shows": "w"}
         be = ReplayBackend(script(differance=bad))
         res = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(T1)
         self.assertEqual(res.failure, "FAIL_DIFFERANCE")
@@ -127,12 +131,15 @@ class Pipelines(unittest.TestCase):
 
 
 class GoldDependency(unittest.TestCase):
-    def test_every_gold_has_differance_traced_in_its_excerpt_and_a_choice_that_leaves_the_default(self):
+    def test_every_gold_has_a_differance_betrayal_quoted_from_its_excerpt_and_a_choice_that_leaves_the_default(self):
         norm = lambda s: re.sub(r"\s+", " ", s).strip().lower()
         for id, g in gold().items():
             t = norm(by_id(id)["excerpt"])
-            self.assertIn(norm(g["differance"]["trace"]), t, id)
-            self.assertNotEqual(norm(g["differance"]["differs_from"]), norm(g["differance"]["defers_to"]), id)
+            d = g["differance"]
+            self.assertIn(norm(d["betrayal"]), t, id)                                  # the quoted passage is in the excerpt
+            self.assertNotEqual(norm(d["signified"]), norm(d["sign"]), id)
+            for k in ("signified", "sign", "unjustified_trust", "shows"):
+                self.assertTrue(d[k].strip(), (id, k))
             self.assertTrue(g["open"]["freed"].strip(), id)
             for c in g["open"]["choices"]:
                 senses = next(p["senses"] for p in g["open"]["points"] if p["span"] == c["span"])

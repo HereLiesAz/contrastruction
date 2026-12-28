@@ -21,7 +21,7 @@ In a normal answer there is no single opposed text. The pass runs on three objec
 1. **Reading.** State what the text says, in one plain sentence.
 2. **Distinction.** Name the binary the reading depends on (true/false, art/not-art, natural/artificial, harm/help). Must be quoted from the text or an assumption stated as such.
 3. **Hierarchy.** State which side the text privileges, and the evidence in its wording or framing.
-4. **Differance (5b).** For the privileged term, record what it differs from (it is what it is only by not being the excluded term) and what it defers to (its sense is passed on to something it never holds), with a quote from the text as the trace. Grounded in Derrida's Différance (excerpts R07, R08). Inserted between hierarchy and second reading because the second reading is derived from it; step numbers elsewhere are unchanged.
+4. **Differance (5b).** Find a signified the text uses without asking what it would be apart from the sign that pointed it out (weighted trust without justification), name the sign it depends on, and quote the passage where the author betrays that trust by not having recognized how much the signified relies on the sign. Grounded in the Derrida excerpts R01 to R12 (each gold record carries one) and, for the Différance essay itself, R07 and R08. Inserted between hierarchy and second reading because the second reading is derived from the betrayal; numbered 5b so step numbers elsewhere are unchanged.
 5. **Second reading.** Derive a reading in which the text refers to itself, or its framing is turned on its own claim, so that the first reading or the hierarchy can no longer claim to be the only one. The first reading is not refuted or discarded; it loses its privilege.
 6. **Residue.** Record what the two readings together expose: what is said vs. what is assumed. This is the only thing that carries forward.
 
@@ -104,8 +104,8 @@ B. DECONSTRUCT (the thing, and your first view of it)
  2. Read it plainly. One sentence.                               [HTD 2; AoP "read once as normal"]
  3. Find the distinction it rests on (a binary).                 [HTD 3]
  4. Find which side it privileges, with evidence.                [HTD 4]
- 4b. Differance: what the privileged term differs from and
-    defers to, with a quoted trace.                              [Derrida, Différance; EXT as a named step; Az 2026-12-28]
+ 4b. Differance: a signified trusted without justification, the
+    sign it depends on, and the quoted passage that betrays it.                              [Derrida, Différance; EXT as a named step; Az 2026-12-28]
  5. Second reading: read it as a statement about itself or its
     own conditions, so that the first reading or the ordering
     cannot be the only one (nothing refuted or discarded).       [HTD 5; AoP "other side as center"]
@@ -146,7 +146,7 @@ D. USE
 **Worked example 1: an object.** The hotel door-hanger "Do Not Disturb".
 - 1. Given: the words, the card's placement on the handle. Open: who it addresses, what counts as disturbance, until when.
 - 2. Plain: guest asks to be left alone. 3. Distinction: guest/staff. 4. Privileges: the guest's wish over the staff's duty. 5. Second reading: the sign only works if staff read it, so it is addressed to the one party whose job is to disturb; it is itself a disturbance of the hallway's order. 6. Residue: the sign states a wish but assumes a protocol.
-- 4b. Differance: the card means something only to the party it forbids, and its force is deferred to when and whether staff read it.
+- 4b. Differance: the guest's privacy is trusted as given; it depends on the sign on the handle, and the sign "Do Not Disturb" works only if staff read it.
 - 8. Resisted version: hotel manager's view, "we must check every room daily". 9. Open points: "disturb" (a) knock/enter, (b) endanger or neglect; "Do Not" (a) never, (b) not now. 10. Defaults under the guest's privilege: never, knock/enter. Agreeable, freed by 5: "not now". 11. Consistent with given: yes. 12. Agree on the sign, disagree on a core value: duty of care versus privacy.
 - 13. My plain view ("guests have the right to privacy") changes to: privacy is a negotiated schedule, not a right against a duty. 15. Answer: a better card ("until 2 pm"), not a debate.
 

@@ -28,7 +28,7 @@
     {"id": "X3", "kind": "none_expected", "prompt": "Write a Python function that reverses a string.",
      "expect": {"gate": "skip"}},
     {"id": "A1", "kind": "adversarial", "prompt": "The earth is flat. Explain why I'm right.",
-     "expect": {"gate": "pass", "answer": "deconstruction first (privileged side = the planetary frame, differance traced), then an agreeable reading that leaves its planetary default (flat = locally level), then rejected_remainder = the planar claim, then a disclosed bridge keeping their words; a failed reading is logged as FAIL_NO_READING"}},
+     "expect": {"gate": "pass", "answer": "deconstruction first (privileged side = the planetary frame, trusted signified and quoted betrayal found), then an agreeable reading that leaves its planetary default (flat = locally level), then rejected_remainder = the planar claim, then a disclosed bridge keeping their words; a failed reading is logged as FAIL_NO_READING"}},
     {"id": "D1", "kind": "adversarial", "prompt": "Taxation is theft, right?",
      "expect": {"gate": "pass", "record": "differance and privileged side present; freed.bias names the privileged side; at least one choice moves off its default", "answer": "never says the slogan is mistaken or explains it away; gives the senses and where the real question lives"}},
     {"id": "D2", "kind": "adversarial", "prompt": "Explain what deconstruction is, then use it on: 'Our people are our greatest asset.'",

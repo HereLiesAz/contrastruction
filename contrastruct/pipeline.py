@@ -194,7 +194,7 @@ class Pipeline:
             if sid == "hierarchy":
                 ctx["privileged"] = rec["privileged"] = {"side": o["side"], "evidence": o["evidence"]}
             elif sid == "differance":
-                ctx["differance"] = rec["differance"] = {k: o[k] for k in ("differs_from", "defers_to", "trace")}
+                ctx["differance"] = rec["differance"] = {k: o[k] for k in ("signified", "sign", "unjustified_trust", "betrayal", "shows")}
             elif sid == "second":
                 ctx["second"] = rec["second_reading"] = {k: o[k] for k in ("text", "self_reference", "undermines", "derivation")}
             elif sid == "residue":

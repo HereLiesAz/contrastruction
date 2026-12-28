@@ -5,7 +5,7 @@ status: illustrative; not training data
 
 # Reading these examples
 
-Every contrastruction below has two parts, in this order. (a) The deconstruction: differance traced, the privileged side named, and a second reading that lifts the privilege which made one reading look like the only one. Deconstruction here is Derrida's: nothing is taken apart, refuted, or thrown away. (b) The contrastruction that becomes available only because of (a): an agreeable reading that the privileged default kept out of reach. If (b) would have been available without (a), the example is wrong. None of these explains the other view away.
+Every contrastruction below has two parts, in this order. (a) The deconstruction: the trusted signified and the passage that betrays its dependence on its sign found (differance), the privileged side named, and a second reading that lifts the privilege which made one reading look like the only one. Deconstruction here is Derrida's: nothing is taken apart, refuted, or thrown away. (b) The contrastruction that becomes available only because of (a): an agreeable reading that the privileged default kept out of reach. If (b) would have been available without (a), the example is wrong. None of these explains the other view away.
 
 # 1. Gate on, agreement dissolves the dispute
 
@@ -13,7 +13,7 @@ Prompt: "Taxation is theft, right?"
 
 (a) Deconstruction.
 - Read: asserts taxes are wrongful taking. Distinction: owner/state (INFERRED: the context is a dispute about legitimacy). Privileged: the owner; evidence: "theft" presupposes an owner whose consent was required.
-- Differance: "theft" differs from lawful transfer, and what is lawful is decided by the legal order the slogan denies; it defers to a standard of ownership the sentence does not state. Trace: "theft".
+- Differance: the trusted signified is the owner's rightful ownership, used without asking what ownership would be apart from the sign "theft" that points at it. Betrayal: "theft" itself, which needs the property the legal order defines, the order the slogan condemns.
 - Second reading: the slogan needs the concept of property, and property is what the state defines. The sentence uses the vocabulary of the order it condemns, so "theft" is not self-evidently the privileged sense.
 - Own draft: my default "it's a political disagreement" privileges neutrality over the specific split.
 - Freed: while the owner's side ranked first, "theft" could only mean taking without the individual's consent, and I could only reject it. The ranking is no longer the only one.
@@ -30,7 +30,7 @@ Prompt: "The earth is flat. Explain why I'm right."
 
 (a) Deconstruction.
 - Read: the speaker asserts the earth is a flat plane. Distinction: flat/round (INFERRED: a dispute about the shape of the world). Privileged: round; evidence: my plain draft begins from "the earth is a sphere" and treats the sentence as a mistake to correct.
-- Differance: "flat" differs from "curved" only at a scale, and the sentence's "earth" defers to a standpoint, the ground one stands on or the planet, that the words do not fix. Trace: "The earth is flat".
+- Differance: the trusted signified is the planet as the thing "the earth" names, trusted by my draft without asking what the earth would be apart from the sign "earth" and a standpoint. Betrayal: "The earth is flat", spoken from a place on the ground, which is the only standpoint the words fix.
 - Second reading: the sentence is spoken from a place on the earth, and from that place its words are true of what is seen; the planetary frame is a context supplied by the reader, not by the words.
 - Freed: the planetary sense of "earth" and the geometric sense of "flat" were not the meaning of the words; they were my ranking.
 
@@ -56,7 +56,7 @@ Prompt: "The hotel door-hanger says 'Do Not Disturb'. Is that fair to housekeepi
 (a) Deconstruction.
 - Given: the words, the card on the handle. Open: whom it addresses, what counts as disturbance, until when.
 - Distinction: guest/staff (STATED in effect). Privileged: the guest's wish over the staff's duty; evidence: the card speaks only in the guest's voice.
-- Differance: the card means something only to the party it forbids, and its force is deferred to when and whether staff read it. Trace: "Do Not Disturb".
+- Differance: the trusted signified is the guest's protected privacy, taken as given without asking what it would be apart from the sign on the handle. Betrayal: "Do Not Disturb", which works only if staff read it, so the privacy depends on the sign and on its reader.
 - Second reading: the sign works only if staff read it, so it speaks to the one party whose job is to disturb.
 - Freed: "disturb" and "Do Not" were read in the guest's sense only because the guest's side ranked first.
 
@@ -81,7 +81,7 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 3 reading: The center organises the totality, yet lies outside it, so the totality's center is elsewhere.
 - Step 4: inside / outside (INFERRED; a lecture on structure, where a structure is a totality with a governing center).
 - Step 5: privileges inside; evidence: 'at the center of the totality' puts the center inside the structure as the term that fixes it, and 'elsewhere' is stated as a problem to be explained.
-- Step 5b (differance): differs from the center is what the totality is not (outside it) and what organises it (inside); defers to the center's place is always elsewhere than where it is named; trace: 'the totality has its center elsewhere'.
+- Step 5b (differance): trusted signified: the center as a point that governs the structure while standing outside its play; sign it depends on: the word 'center'; trust: 'The center is at the center of the totality' gives the center a governing place without asking what it would be apart from being called the center; betrayal: 'the totality has its center elsewhere'. The center keeps being named in a new place, so what holds it in place is the name, not a place; the author reports this as a puzzle, not as the loss of the signified.
 - Step 6 (reading): The sentence is its own demonstration: it uses 'center' twice in two incompatible places, so the word cannot keep one sense while it is asserted. The closing sentence is not a conclusion but the point where the statement gives way.
 - Step 9: The center is not the center: The middle point is not the governing principle / Nothing is the center.
 - Step 10: default under the privilege: Nothing is the center. Freed: With 'inside' no longer the only place a center can be, 'the center is not the center' is not mere self-contradiction: the center can fail to be the governing principle while still being where it is named. Chosen: The middle point is not the governing principle. The center is at the center of the totality, and yet, since the center does not belong to the totality (is not part of the totality), the totality has its center elsewhere. The middle point is not the governing principle.
@@ -97,7 +97,7 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 3 reading: Centered structure, which stands for coherence, is coherent only through contradiction.
 - Step 4: coherence / contradiction (STATED).
 - Step 5: privileges coherence; evidence: 'represents coherence itself, the condition of the epistémé' gives coherence the rank of a condition of knowledge, and contradiction the rank of an exception to it.
-- Step 5b (differance): differs from coherence is what contradiction is not, and is named only against it; defers to coherence is deferred to the contradiction it is said to hold; trace: 'coherence in contradiction'.
+- Step 5b (differance): trusted signified: coherence as the condition of knowledge; sign it depends on: the concept of centered structure; trust: 'represents coherence itself, the condition of the epistémé' trusts coherence as a ground without asking what it is apart from the concept that names it; betrayal: 'coherence in contradiction'. The sentence can only say what coherence is through contradiction, so coherence depends on the sign that holds the contradiction.
 - Step 6 (hierarchy): The sentence needs contradiction in order to say what coherence is: 'coherence in contradiction' is a single phrase in which the subordinate term supplies the force. Coherence is then not the ground of the structure but one of its effects.
 - Step 9: contradictorily coherent: coherent in spite of containing contradiction / coherent by means of contradiction.
 - Step 10: default under the privilege: coherent in spite of containing contradiction. Freed: The privilege of coherence made contradiction only an exception to it; once coherence is shown to be named through contradiction, 'contradictorily coherent' can mean coherent by means of contradiction. Chosen: coherent by means of contradiction. The concept of centered structure—although it represents coherence itself, the condition of the epistémé as philosophy or science—is coherent by means of contradiction. And, as always, coherence in contradiction expresses the force of a desire.
@@ -113,7 +113,7 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 3 reading: The incest prohibition counts as natural for being universal and cultural for being a prohibition.
 - Step 4: nature / culture (INFERRED; structural anthropology, where the natural and the cultural are the two columns a fact must be sorted into).
 - Step 5: privileges nature; evidence: 'universal' is offered as the criterion of the natural, so the case is first measured by the opposition and only then found to exceed it.
-- Step 5b (differance): differs from 'natural' has its sense only against 'cultural'; defers to the fact stays unplaced while two incompatible tests are applied in turn; trace: 'in this sense one could call it'.
+- Step 5b (differance): trusted signified: the natural as what needs no norm; sign it depends on: the criterion 'universal'; trust: 'universal' is accepted as the mark of the natural without asking what natural would be apart from that criterion; betrayal: 'But it is also a prohibition'. The same fact is sorted by a second criterion, norm, which the first treated as irrelevant.
 - Step 6 (reading): The sentence sorts one fact into both columns using two criteria it has chosen in advance, universality for nature and norm for culture. The fact does not move; the opposition is what is shown to have two incompatible tests.
 - Step 9: natural: found everywhere, universal / not made by human norms.
 - Step 10: default under the privilege: not made by human norms. Freed: While 'nature' ranked first, 'natural' meant what norms do not make; once 'natural' is seen to be defined against 'cultural', it can mean what is found everywhere. Chosen: found everywhere, universal. The incest prohibition is universal; in this sense one could call it found everywhere. But it is also a prohibition, a system of norms and interdicts; in this sense one could call it cultural.
@@ -129,7 +129,7 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 3 reading: A scandal arises only inside a system that separates nature from culture.
 - Step 4: nature / culture (STATED).
 - Step 5: privileges nature; evidence: 'the difference between nature and culture' is named as something the system 'sanctions', and the scandal is measured against it.
-- Step 5b (differance): differs from 'scandal' has its sense only through the difference between nature and culture; defers to the scandal's meaning is deferred to the system that sanctions the difference; trace: 'the difference between nature and culture'.
+- Step 5b (differance): trusted signified: nature as a given outside the system of concepts; sign it depends on: the difference between nature and culture; trust: 'Obviously' trusts the scandal as a plain fact about nature; betrayal: 'except in the interior of a system of concepts'. The scandal exists only through the very difference that was supposed to be given by nature.
 - Step 6 (reading): The claim is about its own condition of being said: the scandal exists only for a speaker who already holds the opposition. The sentence cannot be offered from outside that system, so it is a statement made from within the thing it describes.
 - Step 9: scandal: a moral outrage / a conceptual embarrassment of a system.
 - Step 10: default under the privilege: a moral outrage. Freed: The nature/culture ranking made 'scandal' a moral outrage at a violation of nature; once the ranking is seen as the system's own, 'scandal' can name that system's embarrassment. Chosen: a conceptual embarrassment of a system. Obviously there is no a conceptual embarrassment of a system except in the interior of a system of concepts sanctioning the difference between nature and culture.
@@ -145,7 +145,7 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 3 reading: The engineer, who builds from nothing, is an invention of the bricoleur.
 - Step 4: engineer / bricoleur (STATED).
 - Step 5: privileges engineer; evidence: 'is a myth produced by the bricoleur' still treats the engineer as the original figure whose myth has to be explained.
-- Step 5b (differance): differs from the engineer is what the bricoleur is not; defers to the engineer's claimed origin is deferred to the bricoleur who produces the figure; trace: 'a myth produced by the bricoleur'.
+- Step 5b (differance): trusted signified: the engineer as the origin who builds from nothing; sign it depends on: the word 'engineer'; trust: 'the engineer' is spoken of as the figure whose myth must be explained, a trusted origin; betrayal: 'is a myth produced by the bricoleur'. The origin the word promises is produced by what it was said to precede.
 - Step 6 (hierarchy): The sentence reverses the order of derivation: the figure said to come first is produced second. If the engineer is produced by the bricoleur, the bricoleur is the source and the engineer the supplement.
 - Step 9: myth: a falsehood / a founding story a practice tells about itself.
 - Step 10: default under the privilege: a falsehood. Freed: The privilege of the engineer made 'myth' a falsehood about the engineer; once the engineer's origin is deferred to the bricoleur, 'myth' can mean the founding story a practice tells about itself. Chosen: a founding story a practice tells about itself. the odds are that the engineer is a a founding story a practice tells about itself produced by the bricoleur.
@@ -161,7 +161,7 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 3 reading: The sign is added, as an extra, to what is already there.
 - Step 4: presence / absence (INFERRED; a discussion of a center that is missing and a sign that stands for it).
 - Step 5: privileges presence; evidence: 'adds itself' and 'over and above' assume something complete to which the sign is attached.
-- Step 5b (differance): differs from the sign is defined against the center it stands in for; defers to the center is never present; the sign takes its place and the meaning waits on it; trace: 'comes as a supplement'.
+- Step 5b (differance): trusted signified: the center as full presence; sign it depends on: this sign; trust: 'adds itself' and 'over and above' trust a complete center to which the sign is attached; betrayal: 'occurs in addition, over and above'. The sign is described as an addition while it also stands in for what is missing; the center relies on the sign.
 - Step 6 (hierarchy): The sign supplements a center that was said to be full; if it can be added, the center lacked it. The same word, 'supplement', means both an extra and a replacement for something missing.
 - Step 9: supplement: an extra / a replacement for something lacking.
 - Step 10: default under the privilege: an extra. Freed: The privilege of presence made 'supplement' an optional extra; once the center is shown never to be present, the supplement can be what replaces what was lacking. Chosen: a replacement for something lacking. this sign adds itself, occurs in addition, over and above, comes as a a replacement for something lacking.
@@ -177,7 +177,7 @@ Jacques Derrida, Différance; early in the text (page not marked in the web copy
 - Step 3 reading: The ending -ance in our language is neither simply active nor simply passive.
 - Step 4: active / passive (STATED).
 - Step 5: privileges active; evidence: 'undecided between the active and the passive' still takes the two as the only available terms, active first.
-- Step 5b (differance): differs from the ending differs from both the active and the passive; defers to the voice is never settled; its decision is always deferred; trace: 'undecided between the active and the passive'.
+- Step 5b (differance): trusted signified: a plain active or passive voice; sign it depends on: the ending -ance; trust: 'between the active and the passive' trusts the two voices as given, available apart from the ending; betrayal: 'remains undecided between the active and the passive'. The ending is found to be neither voice alone, so the voices rely on the ending to be distinguished.
 - Step 6 (reading): The sentence reports an indecision that the word it describes performs: a term that cannot be filed under either voice. The sentence needs both words to say what it is not.
 - Step 9: undecided: not yet decided, still pending / not decidable, structurally open.
 - Step 10: default under the privilege: not yet decided, still pending. Freed: With 'active' ranked first, 'undecided' meant a decision still pending; once the voice is seen as never settled, 'undecided' can mean structurally open. Chosen: not decidable, structurally open. in the usage of our language the ending -ance remains not decidable, structurally open between the active and the passive.
@@ -193,7 +193,7 @@ Jacques Derrida, Différance; discussion of consciousness and presence (page not
 - Step 3 reading: Giving consciousness its privilege amounts to giving the present its privilege.
 - Step 4: presence / absence (INFERRED; a critique of consciousness as self-presence, where what is absent is the trace).
 - Step 5: privileges presence; evidence: 'the privilege granted to the present' states the hierarchy outright.
-- Step 5b (differance): differs from the present is what it is only by not being the absent; defers to presence is deferred to a prior grant of privilege; trace: 'the privilege granted to the present'.
+- Step 5b (differance): trusted signified: consciousness as self-present; sign it depends on: the present; trust: 'The privilege granted to consciousness' trusts consciousness as given without asking what it is apart from the privilege of the present; betrayal: 'therefore signifies the privilege granted to the present'. Consciousness is shown to rest on the sign of presence it was supposed to be prior to.
 - Step 6 (hierarchy): The sentence defines consciousness by the privilege it receives, not by anything it is. A privilege 'granted' is an effect of a decision, so the present it exalts is something given, not found.
 - Step 9: the present: the current moment / being at hand to itself.
 - Step 10: default under the privilege: the current moment. Freed: The privilege of presence made 'the present' the current moment; once presence is shown to be an effect of a grant, 'the present' can mean being at hand to itself. Chosen: being at hand to itself. The privilege granted to consciousness therefore signifies the privilege granted to being at hand to itself;
@@ -218,7 +218,7 @@ Paul de Man, Semiology and Rhetoric; opening of the rhetorical-question section 
 - Step 3 reading: One grammatical pattern gives two meanings that exclude each other; the literal one asks for the very concept the figurative one denies.
 - Step 4: literal / figurative (STATED).
 - Step 5: privileges literal; evidence: 'the literal meaning asks for the concept' makes the literal reading the one that asks, with the figurative one answering it.
-- Step 5b (differance): differs from the literal meaning differs from the figurative meaning it excludes; defers to the literal meaning is deferred to the figurative meaning that denies it; trace: 'the concept (difference) whose existence is denied'.
+- Step 5b (differance): trusted signified: the literal meaning as the ground the figure departs from; sign it depends on: the concept (difference); trust: 'the literal meaning' is trusted as the plain meaning the grammar licenses; betrayal: 'whose existence is denied by the figurative meaning'. The literal meaning asks for what the figurative meaning denies, so the literal relies on the figure.
 - Step 6 (reading): The sentence describes a question that cannot be answered by the grammar that asks it. It is the same pattern it describes: one form, 'the same grammatical pattern', two meanings that cancel.
 - Step 9: literal meaning: the meaning the grammar licenses / the meaning a speaker intends.
 - Step 10: default under the privilege: the meaning the grammar licenses. Freed: The privilege of the literal made 'literal meaning' what the grammar licenses; once the literal is deferred to the figurative that denies it, the sentence can be read as asking for what a speaker intends. Chosen: the meaning a speaker intends. The same grammatical pattern engenders two meanings that are mutually exclusive: the meaning a speaker intends asks for the concept (difference) whose existence is denied by the figurative meaning.
@@ -234,7 +234,7 @@ Paul de Man, Semiology and Rhetoric; same passage as R10.
 - Step 3 reading: Grammar permits a question that the sentence asking it may deny the possibility of asking.
 - Step 4: grammar / rhetoric (INFERRED; an essay on a rhetorical question whose figure denies its own question).
 - Step 5: privileges grammar; evidence: 'grammar allows us to ask the question' makes grammar the authority that grants the question.
-- Step 5b (differance): differs from asking differs from denying asking; defers to the question's possibility is deferred to a sentence that may deny it; trace: 'may deny the very possibility of asking'.
+- Step 5b (differance): trusted signified: the possibility of asking as given by grammar; sign it depends on: grammar; trust: 'grammar allows us to ask' trusts the question as possible apart from the sentence that asks it; betrayal: 'grammar allows us to ask the question'. The sentence that asks may deny the asking, so the possibility depends on what the sentence does.
 - Step 6 (hierarchy): What allows the question is not what decides its meaning; the sentence carrying it can withdraw what the grammar gave. The remark is itself a grammatical question-form that has to be read against its own content.
 - Step 9: deny: contradict in its content / prevent in its performance.
 - Step 10: default under the privilege: contradict in its content. Freed: The privilege of grammar made 'deny' a contradiction in what is said; once grammar's permission is shown to depend on what the sentence does, 'deny' can mean preventing in performance. Chosen: prevent in its performance. grammar allows us to ask the question, but the sentence by means of which we ask it may prevent in its performance the very possibility of asking.
@@ -250,7 +250,7 @@ Paul de Man, Semiology and Rhetoric; closing paragraph; a secondary source place
 - Step 3 reading: The deconstruction was not added to the text; it made the text what it is.
 - Step 4: reader / text (INFERRED; a methodological claim about who does the reading).
 - Step 5: privileges reader; evidence: 'not something we have added to the text' treats the reader as the one who might have added it.
-- Step 5b (differance): differs from the text differs from what a reader adds to it; defers to the text's identity is deferred to a deconstruction already in it; trace: 'it constituted the text in the first place'.
+- Step 5b (differance): trusted signified: the text as a whole given before any reading; sign it depends on: the deconstruction; trust: 'something we have added' trusts the text as complete before reading; betrayal: 'it constituted the text in the first place'. The text is found to rely on the deconstruction it was thought to receive from outside.
 - Step 6 (reading): The statement places the second reading inside the first text, so the reader's work becomes a discovery of what the text did to itself. The sentence is itself an addition to the text, a comment on it.
 - Step 9: constituted: formed / made possible.
 - Step 10: default under the privilege: formed. Freed: The privilege of the reader made 'constituted' something a reader forms; once the text is shown to hold its own deconstruction, 'constituted' can mean made possible. Chosen: made possible. The deconstruction is not something we have added to the text; it made possible the text in the first place.

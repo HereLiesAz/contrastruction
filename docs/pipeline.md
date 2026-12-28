@@ -41,7 +41,7 @@ SKILL step                  how                                   deterministic 
 3  read                     model                                 at most two sentences
 4  distinction              model, retry, widen, retry            two different terms; STATED terms both in target; INFERRED has context; else FAIL_NO_BINARY
 5  hierarchy                model                                 side is one of the pair; evidence non-empty
-5b differance               model                                 differs_from and defers_to non-empty and different; trace is an exact quote of the target; else FAIL_DIFFERANCE
+5b differance               model                                 signified, sign, unjustified_trust, betrayal, shows non-empty; signified differs from sign; betrayal is an exact quote of the target; else FAIL_DIFFERANCE
 6  second reading           model                                 five sentences max; not a restatement; derivation shares a run of target words; prompt carries the differance
 7  residue, own-draft       model                                 residue is not a repeat; own-draft quote verbatim in the draft
 9  open points              Otherwise candidates, model           spans verbatim; two or more distinct senses; else widen, then FAIL_NO_OPEN_POINTS

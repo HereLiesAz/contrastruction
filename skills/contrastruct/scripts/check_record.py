@@ -33,7 +33,7 @@ CONTRA_KEYS = ("assignment", "choices", "branch", "bridge", "freed", "consistenc
 
 
 def contrastruction_dependency(rec, need):
-    """Contrastruction rests on the deconstruction: differance traced, privilege named, second reading derived, default left behind."""
+    """Contrastruction rests on the deconstruction: differance (the trusted signified, its sign, the quoted betrayal), privilege named, second reading derived, default left behind."""
     p, s, f = rec.get("privileged", {}), rec.get("second_reading", {}), rec.get("freed")
     need(isinstance(f, dict) and bool(f), "contrastruction needs 'freed': the link to the deconstruction it depends on")
     if isinstance(f, dict) and f:
@@ -92,10 +92,11 @@ def run(rec, source, resisted):
     p = rec.get("privileged", {})
     need(bool(str(p.get("evidence", "")).strip()), "privileged.evidence empty (M4)")
     df = rec.get("differance", {})
-    for k in ("differs_from", "defers_to", "trace"):
+    for k in ("signified", "sign", "unjustified_trust", "betrayal", "shows"):
         need(bool(str(df.get(k, "")).strip()), f"differance.{k} empty (step 5b)")
-    if str(df.get("trace", "")).strip() and not str(rec.get("target", "")).lower().startswith("describe:"):
-        need(norm(df["trace"]) in norm(source), "differance.trace not found in source")
+    need(norm(df.get("signified", "")) != norm(df.get("sign", "")) or not df, "differance: signified and sign must differ")
+    if str(df.get("betrayal", "")).strip() and not str(rec.get("target", "")).lower().startswith("describe:"):
+        need(norm(df["betrayal"]) in norm(source), "differance.betrayal not found in source")
 
     s = rec.get("second_reading", {})
     need(bool(str(s.get("text", "")).strip()), "second_reading.text empty")

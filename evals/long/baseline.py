@@ -73,7 +73,7 @@ def probe_prompt_size(fx):
     ctx = {"text": t, "target": t, "target_text": t, "resisted_text": t, "draft": "d", "reading": "r", "widen": False,
            "distinction": {"pair": ["a", "b"], "label": "STATED", "context": ""}, "privileged": {"side": "a", "evidence": "e"},
            "second": {"text": "s", "self_reference": "x", "undermines": "reading", "derivation": "d"}, "residue": "r",
-           "differance": {"differs_from": "p", "defers_to": "q", "trace": "t"},
+           "differance": {"signified": "p", "sign": "q", "unjustified_trust": "u", "betrayal": "t", "shows": "s"},
            "open_points": [{"span": "x", "senses": ["a", "b"]}], "failed_assignments": [], "party": None,
            "assignment": {"assignment": "a", "choices": [{"span": "x", "sense": "a"}]}, "draft_change": "c", "taxonomy": {}}
     total, steps = 0, 0

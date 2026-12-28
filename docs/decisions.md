@@ -16,7 +16,7 @@ status: living record
 
 9. **Contrastruction depends on deconstruction (Az, 2026-12-28).** Contrastruction is not a way of explaining away the other view. It is possible only after deconstruction, because deconstruction frees the reading from an unjust semantic bias (the privilege of one sense). A contrastruction record must carry the `freed` link and a choice that moves off its default; checked by `check_record.py`. Without a completed deconstruction, no contrastruction runs and the failure is logged. Supersedes the earlier examples that only found a reading.
 10. **Deconstruction is not dissection, reduction, destruction or debunking (Az, 2026-12-28).** It is Derrida's: it shows what a text's ranking of terms depends on and defers to, discards nothing, and refutes nothing. Stated in SKILL.md, the system prompt and the method docs; a test fails if skill docs or prompts describe it as taking apart.
-11. **Differance is a named step, 5b (Az, 2026-12-28; spelling read as différance, to confirm).** Between hierarchy (5) and second reading (6), because the second reading is derived from it. Grounded in R07 and R08 from Derrida's Différance. Numbered 5b so step numbers elsewhere do not shift.
+11. **Differance is a named step, 5b (Az, 2026-12-28; spelling read as différance, to confirm).** Between hierarchy (5) and second reading (6), because the second reading is derived from it. It is one step: the signified trusted without justification, the sign it depends on, and the quoted passage that betrays the dependence (Az's later description of the step; no separate signified step). Grounded in the Derrida excerpts, R07 and R08 from Différance among them. Numbered 5b so step numbers elsewhere do not shift.
 
 # Open
 
