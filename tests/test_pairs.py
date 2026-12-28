@@ -36,7 +36,7 @@ class Books(unittest.TestCase):
 class Unannounced(unittest.TestCase):
     def test_marked_and_bounded(self):
         u = [e for e in verify.catalog() if e["id"].startswith("U")]
-        self.assertEqual(len(u), 16)
+        self.assertEqual(len(u), 36)
         for e in u:
             self.assertIs(e["announced"], False, e["id"])
             self.assertTrue(e["author_own"], e["id"])

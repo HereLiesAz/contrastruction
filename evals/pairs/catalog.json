@@ -1095,6 +1095,413 @@
    "quote": "My rebellion amounts to a preoccupation against signs",
    "fit": "partial",
    "note": "The act that opposes signs is shown to be conducted through them. Stated openly."
+  },
+  {
+   "id": "U17_law_of_identity",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter Identity",
+   "kind": "unannounced_passage",
+   "pair": [
+    "identity",
+    "difference"
+   ],
+   "privileged": "identity (A is A)",
+   "suppressed": "difference (disconnect of subject and object)",
+   "quote": "Therefore, in order to follow the law of identity—something we can only do if there is disconnect between subject and object—we must break the law of identity.",
+   "fit": "partial",
+   "note": "The principle can be followed only through the difference it excludes. The author uses it as a reductio against logic, which is a tactic, but the structure is the textbook one."
+  },
+  {
+   "id": "U18_right_acceptable",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter Might",
+   "kind": "unannounced_passage",
+   "pair": [
+    "right (immutable)",
+    "acceptable (a trend)"
+   ],
+   "privileged": "right",
+   "suppressed": "acceptable",
+   "quote": "I say it because immutability always seems stronger to us than trends, and so when I say it, I’m attempting to get a leg up in an argument.",
+   "fit": "partial",
+   "note": "The author demotes 'right' to a trend yet uses its sense of immutability to carry authority. Stated by the author as a tactic."
+  },
+  {
+   "id": "U19_summary_strawman",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter Strawman",
+   "kind": "unannounced_passage",
+   "pair": [
+    "faithful summary",
+    "strawman"
+   ],
+   "privileged": "faithful summary",
+   "suppressed": "strawman",
+   "quote": "Every time someone’s argument is summarized or restated, it’s a strawman. No way around that.",
+   "fit": "partial",
+   "note": "The privileged term collapses into its opposite, so 'strawman' stops naming a difference. Undecidable boundary."
+  },
+  {
+   "id": "U20_virtue_vice",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter The Neo-Machiavellian",
+   "kind": "unannounced_passage",
+   "pair": [
+    "virtue",
+    "vice"
+   ],
+   "privileged": "virtue (truthfulness, honesty, rationality)",
+   "suppressed": "vice",
+   "quote": "it is necessary to know that these virtues are vices if sought",
+   "fit": "partial",
+   "note": "Outright reversal, stated programmatically rather than worked through a text."
+  },
+  {
+   "id": "U21_simplification_line",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "You're Stupid: How to Argue Effectively",
+   "source": "ys",
+   "locator": "chapter Contrastruction",
+   "kind": "unannounced_passage",
+   "pair": [
+    "acceptable simplification",
+    "over-simplification"
+   ],
+   "privileged": "acceptable simplification",
+   "suppressed": "over-simplification",
+   "quote": "it’s such a fine line between acceptable simplification and over-simplification that there is, in fact, no line at all.",
+   "fit": "partial",
+   "note": "Undecidable boundary inside the author's own method chapter."
+  },
+  {
+   "id": "U22_self_word",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.138 (PDF 150)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "the self (referent)",
+    "the word (sign)"
+   ],
+   "privileged": "the self as stable referent",
+   "suppressed": "the word",
+   "quote": "I am a word; subject to the whims of everyone that uses me, including myself.",
+   "signified_quote": "I am what is referenced",
+   "sign_quote": "I am a word",
+   "betrayal_kind": "stated_openly",
+   "fit": "derrida",
+   "note": "The trusted referent 'I' is shown to be only the sign others and I use. The passage performs the reversal on a specific pair. Stated openly."
+  },
+  {
+   "id": "U23_language_prelingual",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.39 (PDF 51)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "language (coherence)",
+    "the pre-lingual (absurdity)"
+   ],
+   "privileged": "language",
+   "suppressed": "the pre-lingual",
+   "quote": "Whatever is more fundamental than language in the formation of our cognitive structures of the world is incoherent and absurd, as coherence is given by the ability to describe and be described.",
+   "fit": "partial",
+   "note": "Language is made the foundation by excluding an outside that it can only describe in its own terms. The author does not notice the dependence."
+  },
+  {
+   "id": "U24_right_wrong",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.43 (PDF 55)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "right",
+    "wrong"
+   ],
+   "privileged": "right",
+   "suppressed": "wrong",
+   "quote": "None of them are right, but none of them can be wrong, either.",
+   "fit": "partial",
+   "note": "A 'P but not-P' that suspends the right/wrong category the surrounding judgment ('a mistake') needs."
+  },
+  {
+   "id": "U25_bumper_sticker",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.45 (PDF 57)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "lament",
+    "threat"
+   ],
+   "privileged": "the author's intended reading",
+   "suppressed": "the other reading",
+   "quote": "No Jesus, no peace? Was the author looking at the world and seeing violence and Godlessness and saying so? Or interrogating a prisoner during the Spanish Inquisition?",
+   "fit": "partial",
+   "note": "One sign carries two opposed meanings and context cannot settle which. Undecidable term, framed by the author as an anecdote."
+  },
+  {
+   "id": "U26_intent_reception",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.45 (PDF 57)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "author's intent",
+    "reader's reception"
+   ],
+   "privileged": "author's intent",
+   "suppressed": "reader's reception",
+   "quote": "What you and I understand about the author’s intent cannot be what is meant; we can only approximate as we approach each new experience with the burden of all our past experiences.",
+   "fit": "partial",
+   "note": "The trusted meaning (intent) depends on the interpreter. Close to open summary of the author's position."
+  },
+  {
+   "id": "U27_god_absurd",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.17 (PDF 29)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "God (guarantor of meaning)",
+    "absurdity"
+   ],
+   "privileged": "God",
+   "suppressed": "absurdity",
+   "quote": "a friend told me that the world with God in it is much more absurd than without.",
+   "fit": "partial",
+   "note": "The privileged term is said to produce the condition it should cure. Reported as a friend's claim, used approvingly."
+  },
+  {
+   "id": "U28_sisyphus_happy",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.24 (PDF 36)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "happy",
+    "afraid"
+   ],
+   "privileged": "happy (Camus's reading)",
+   "suppressed": "afraid",
+   "quote": "Sisyphus might be afraid. He might fear unknown consequences of giving up. Whatever the reason, Sisyphus has chosen the rock.",
+   "signified_quote": "we must imagine Sisyphus happy",
+   "sign_quote": "Sisyphus has chosen the rock",
+   "betrayal_quote": "Sisyphus might be afraid. He might fear unknown consequences of giving up.",
+   "betrayal_kind": "stated_openly",
+   "fit": "partial",
+   "note": "'Happy' is read off a sign (he stays with the rock) that fear would produce identically. The author says so."
+  },
+  {
+   "id": "U29_story_genre_end",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "preface (PDF 8)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "comedy",
+    "tragedy"
+   ],
+   "privileged": "the story's genre as fixed",
+   "suppressed": "the closing mark",
+   "quote": "Since the journey never really ends, our stories are comedic, dramatic, or tragic depending on where we say, “The end.”",
+   "fit": "partial",
+   "note": "The genre depends on an arbitrary closing mark that the sentence says never arrives."
+  },
+  {
+   "id": "U30_reason_unreason",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.9 (PDF 21)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "reason",
+    "unreason"
+   ],
+   "privileged": "reason",
+   "suppressed": "unreason",
+   "quote": "our reason begins with unreason; our systems of meaning, of justice, of logic, and of truth spawn from this unreason.",
+   "fit": "partial",
+   "note": "Privileged term shown to depend on its excluded other. Close to paraphrase of Nietzsche in wording of the author's own."
+  },
+  {
+   "id": "U31_monamic_dynamic",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.135 (PDF 147)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "monamic",
+    "dynamic"
+   ],
+   "privileged": "dynamic (real language)",
+   "suppressed": "monamic",
+   "quote": "Now, let’s not take the monamic-dynamic distinction too seriously, as an actual feature of language. The distinction is of a phenomenological nature.",
+   "fit": "partial",
+   "note": "The book's central distinction is withdrawn as a feature of language and rests on the observer. Said openly; its effect on the argument is not drawn."
+  },
+  {
+   "id": "U32_free_will_determinism",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.133 (PDF 145)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "free will",
+    "determinism"
+   ],
+   "privileged": "free will",
+   "suppressed": "determinism",
+   "quote": "Causality and free will are functions of our language, and it’s very hard to deny either because we have to speak or think while denying it, which probably affirms both.",
+   "fit": "partial",
+   "note": "Denying the term requires the language that carries it. Undecidable pair, answered 'Yes' on the same page."
+  },
+  {
+   "id": "U33_falsifiable",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.118 (PDF 130)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "falsifiable",
+    "unfalsifiable"
+   ],
+   "privileged": "falsifiable (scientific)",
+   "suppressed": "unfalsifiable",
+   "quote": "since linguistic nativism is not falsifiable, my claim that it is incorrect is also not falsifiable.",
+   "fit": "partial",
+   "note": "The author's critical premise, applied to the author's claim, gives it the status of what it rejects. Conceded in passing."
+  },
+  {
+   "id": "U34_speaker_listener",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.103 (PDF 115)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "what the speaker means",
+    "what the listener understands"
+   ],
+   "privileged": "the speaker's meaning",
+   "suppressed": "the listener's understanding",
+   "quote": "What you understand of what you have said doesn’t quite matter. Rather, it is what I understand that is in question here.",
+   "fit": "partial",
+   "note": "Reversal stated outright: the hearer's restatement, not the speaker's meaning, is what is in question."
+  },
+  {
+   "id": "U35_bad_grammar",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.92 (PDF 104)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "good grammar",
+    "bad grammar"
+   ],
+   "privileged": "good grammar",
+   "suppressed": "bad grammar",
+   "quote": "Bad grammar is only bad grammar when you’re not used to it.",
+   "fit": "partial",
+   "note": "The standard is shown to depend on familiarity."
+  },
+  {
+   "id": "U36_structure_content",
+   "status": "verified",
+   "author": "the project author (own book)",
+   "author_own": true,
+   "announced": false,
+   "work": "The Absurdity of Philosophy",
+   "source": "aop",
+   "locator": "p.94 (PDF 106)",
+   "kind": "unannounced_passage",
+   "pair": [
+    "structure",
+    "content"
+   ],
+   "privileged": "structure",
+   "suppressed": "content",
+   "quote": "There is no truth or meaning to be had by structure alone.",
+   "fit": "partial",
+   "note": "Structure (grammar, logic) shown to postdate and depend on content."
   }
  ],
  "flags": [
