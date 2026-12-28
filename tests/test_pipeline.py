@@ -32,7 +32,7 @@ class Happy(unittest.TestCase):
         _, be, _ = run(script())
         steps = [c["step"] for c in be.calls]
         self.assertEqual(steps, ["gate", "draft", "frame", "read", "distinction", "hierarchy", "differance", "second", "residue",
-                                 "owndraft", "open", "assign", "consistency", "fresh", "branch", "uptake", "revise"])
+                                 "own_read", "own_distinction", "own_hierarchy", "own_differance", "own_second", "joint", "open", "assign", "consistency", "fresh", "branch", "uptake", "revise"])
 
     def test_engagement_only_with_party(self):
         _, be, _ = run(script())

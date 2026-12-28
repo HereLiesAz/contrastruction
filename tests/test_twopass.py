@@ -26,6 +26,7 @@ def long_script(whole=None, local=None, **kw):
     s["differance"] = {"signified": "the board's promise", "sign": "service", "unjustified_trust": "'never cut' trusts what counts as a service without asking",
                        "betrayal": "We never cut a service", "shows": "The promise holds only as far as the board's own use of the word 'service'."}
     s["second"] = {**HAPPY["second"], "derivation": "'We never cut a service' predicates a promise of itself while the board is the one deciding what counts as a service."}
+    s["joint"] = {**HAPPY["joint"], "from_opposing": "We never cut a service"}
     s["global"] = {"thesis": STATE["thesis"], "claims": STATE["claims"], "terms": TERMS}
     s["local"] = local or {"uses": [{"span": "rule", "sense": "a standing commitment", "context_change": ""}]}
     s["whole"] = whole or {"contradictions": []}

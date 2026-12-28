@@ -70,6 +70,12 @@ Prompt: "The hotel door-hanger says 'Do Not Disturb'. Is that fair to housekeepi
 
 Verbatim, at most 60 words each, from Derrida and de Man (and one translator's note and one critic's quotation, marked). The step fields are this project's reading of the excerpt, not the author's. Locators, access and caveats: `docs/real-examples.md`; data: `evals/real/examples.json`, `evals/real/gold.json`. They illustrate steps 4 to 10, with the differance step (5b) grounded in the two excerpts from Derrida's Différance (R07, R08); they are not a dependency of the method.
 
+## Shared own position (read against every excerpt below)
+
+> A text means what its author meant, and a careful reader recovers that meaning by reading the words as they were intended.
+
+- Deconstructed separately (steps 3 to 6, own copy): reading: The meaning of a text is its author's intention, and the reader's job is to retrieve it from the words. Privileges author. Differance: the signified 'the author's meaning' depends on the sign 'the words'; betrayed at 'by reading the words'. Second reading: A reader recovers that meaning by reading the words, so the words, not the author, decide what is recovered. The position gives the last say to what it ranks below.
+
 ## R01_center_not_center (steps 4, 5, 6; primary)
 
 > The center is at the center of the totality, and yet, since the center does not belong to the totality (is not part of the totality), the totality has its center elsewhere. The center is not the center.
@@ -85,6 +91,9 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 6 (reading): The sentence is its own demonstration: it uses 'center' twice in two incompatible places, so the word cannot keep one sense while it is asserted. The closing sentence is not a conclusion but the point where the statement gives way.
 - Step 9: The center is not the center: The middle point is not the governing principle / Nothing is the center.
 - Step 10: default under the privilege: Nothing is the center. Freed: With 'inside' no longer the only place a center can be, 'the center is not the center' is not mere self-contradiction: the center can fail to be the governing principle while still being where it is named. Chosen: The middle point is not the governing principle. The center is at the center of the totality, and yet, since the center does not belong to the totality (is not part of the totality), the totality has its center elsewhere. The middle point is not the governing principle.
+- Third deconstruction (against): The text says the center governs the structure; my position says the author governs the text. Each places a source outside the play it governs, and each is undone by the same observation: the source is named inside what it is said to rule.
+- Third deconstruction (with): Both name an origin of meaning, and both can state it only in the words that origin is supposed to precede: my 'author' is to the text what the excerpt's 'center' is to the totality.
+- Common ground: Both hold that meaning has a source that organises it, and both must locate that source in the text they are explaining. (Each side's governing term turns up inside the thing it governs, so the opposition between us is an opposition over where to put the same difficulty.)
 
 ## R02_coherence_in_contradiction (steps 5, 6, 7; primary)
 
@@ -101,6 +110,9 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 6 (hierarchy): The sentence needs contradiction in order to say what coherence is: 'coherence in contradiction' is a single phrase in which the subordinate term supplies the force. Coherence is then not the ground of the structure but one of its effects.
 - Step 9: contradictorily coherent: coherent in spite of containing contradiction / coherent by means of contradiction.
 - Step 10: default under the privilege: coherent in spite of containing contradiction. Freed: The privilege of coherence made contradiction only an exception to it; once coherence is shown to be named through contradiction, 'contradictorily coherent' can mean coherent by means of contradiction. Chosen: coherent by means of contradiction. The concept of centered structure—although it represents coherence itself, the condition of the epistémé as philosophy or science—is coherent by means of contradiction. And, as always, coherence in contradiction expresses the force of a desire.
+- Third deconstruction (against): The excerpt says coherence is contradictory and is a desire; I say a careful reader recovers coherent intention. Read against each other, my coherence is the force of a desire in the excerpt's terms.
+- Third deconstruction (with): Both of us want the text to hold together; the excerpt names that wanting, and my recovered intention is one answer to it.
+- Common ground: Both treat coherence as worth seeking in a text, and both admit it is sought, not simply found. (Our agreement is the desire for coherence itself; we disagree about whether it is satisfied or only expressed.)
 
 ## R03_incest_prohibition_two_senses (steps 4, 6, 9, 10; primary)
 
@@ -117,6 +129,9 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 6 (reading): The sentence sorts one fact into both columns using two criteria it has chosen in advance, universality for nature and norm for culture. The fact does not move; the opposition is what is shown to have two incompatible tests.
 - Step 9: natural: found everywhere, universal / not made by human norms.
 - Step 10: default under the privilege: not made by human norms. Freed: While 'nature' ranked first, 'natural' meant what norms do not make; once 'natural' is seen to be defined against 'cultural', it can mean what is found everywhere. Chosen: found everywhere, universal. The incest prohibition is universal; in this sense one could call it found everywhere. But it is also a prohibition, a system of norms and interdicts; in this sense one could call it cultural.
+- Third deconstruction (against): The excerpt holds natural and cultural both true of one prohibition; I hold one meaning, the author's. My single meaning would have to choose between the two senses the excerpt keeps together.
+- Third deconstruction (with): Both of us accept that the same words carry two readings; the excerpt says so of the prohibition, and my position says so when it separates what words say from what an author meant.
+- Common ground: Both allow that one expression bears more than one sense, and both then ask which sense a reader should take. (We differ on whether a single sense must win, but not on the fact that there are two to choose between.)
 
 ## R04_scandal_only_inside_the_system (steps 4, 6, 7; primary)
 
@@ -133,6 +148,9 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 6 (reading): The claim is about its own condition of being said: the scandal exists only for a speaker who already holds the opposition. The sentence cannot be offered from outside that system, so it is a statement made from within the thing it describes.
 - Step 9: scandal: a moral outrage / a conceptual embarrassment of a system.
 - Step 10: default under the privilege: a moral outrage. Freed: The nature/culture ranking made 'scandal' a moral outrage at a violation of nature; once the ranking is seen as the system's own, 'scandal' can name that system's embarrassment. Chosen: a conceptual embarrassment of a system. Obviously there is no a conceptual embarrassment of a system except in the interior of a system of concepts sanctioning the difference between nature and culture.
+- Third deconstruction (against): The excerpt says a scandal exists only inside a system of concepts; I say meaning is what the author meant. Read against each other, my author's meaning is also available only inside a system of concepts the author shares with a reader.
+- Third deconstruction (with): Both of us place meaning inside shared conventions: the excerpt says so of scandal, and my position requires a reader who can read the words as intended.
+- Common ground: Both agree that what a text means is not available apart from the concepts through which it is read. (The excerpt and my position share the claim that meaning is conventional, and differ on how much convention leaves room for the author.)
 
 ## R05_engineer_is_a_myth (steps 4, 5, 6; primary)
 
@@ -149,6 +167,9 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 6 (hierarchy): The sentence reverses the order of derivation: the figure said to come first is produced second. If the engineer is produced by the bricoleur, the bricoleur is the source and the engineer the supplement.
 - Step 9: myth: a falsehood / a founding story a practice tells about itself.
 - Step 10: default under the privilege: a falsehood. Freed: The privilege of the engineer made 'myth' a falsehood about the engineer; once the engineer's origin is deferred to the bricoleur, 'myth' can mean the founding story a practice tells about itself. Chosen: a founding story a practice tells about itself. the odds are that the engineer is a a founding story a practice tells about itself produced by the bricoleur.
+- Third deconstruction (against): The excerpt says the engineer, the origin who builds from nothing, is made by the bricoleur; I say the author is the origin of meaning. Read against each other, my author is made from the words and conventions at hand.
+- Third deconstruction (with): Both treat a maker as working with what is already there: the bricoleur uses what is at hand and my author uses words already in a language.
+- Common ground: Both agree that authors and builders work with inherited materials, and both want to say who makes what. (We agree that nothing is built from nothing; we differ on whether the maker is still the origin.)
 
 ## R06_sign_adds_itself (steps 4, 5, 6; primary)
 
@@ -165,6 +186,9 @@ Jacques Derrida, Structure, Sign, and Play in the Discourse of the Human Science
 - Step 6 (hierarchy): The sign supplements a center that was said to be full; if it can be added, the center lacked it. The same word, 'supplement', means both an extra and a replacement for something missing.
 - Step 9: supplement: an extra / a replacement for something lacking.
 - Step 10: default under the privilege: an extra. Freed: The privilege of presence made 'supplement' an optional extra; once the center is shown never to be present, the supplement can be what replaces what was lacking. Chosen: a replacement for something lacking. this sign adds itself, occurs in addition, over and above, comes as a a replacement for something lacking.
+- Third deconstruction (against): The excerpt says the sign adds itself over and above what it signs; I say the words serve the author's meaning. Read against each other, my words add to the meaning they are said to carry.
+- Third deconstruction (with): Both of us find that signs do more than carry: the excerpt says they supplement, and my 'careful reader' is needed because the words do not carry the meaning alone.
+- Common ground: Both agree that words are not transparent, and both give the reader work to do with them. (The supplement the excerpt names is the careful reader I require: both mark the place where words need more than themselves.)
 
 ## R07_ance_undecided (steps 4, 5b, 6, 9; primary)
 
@@ -181,6 +205,9 @@ Jacques Derrida, Différance; early in the text (page not marked in the web copy
 - Step 6 (reading): The sentence reports an indecision that the word it describes performs: a term that cannot be filed under either voice. The sentence needs both words to say what it is not.
 - Step 9: undecided: not yet decided, still pending / not decidable, structurally open.
 - Step 10: default under the privilege: not yet decided, still pending. Freed: With 'active' ranked first, 'undecided' meant a decision still pending; once the voice is seen as never settled, 'undecided' can mean structurally open. Chosen: not decidable, structurally open. in the usage of our language the ending -ance remains not decidable, structurally open between the active and the passive.
+- Third deconstruction (against): The excerpt says the ending -ance stays undecided between active and passive; I say the reader recovers one intended meaning. Read against each other, intention must decide what the ending leaves open.
+- Third deconstruction (with): Both of us accept that a word can leave a sense open; the excerpt says it of -ance, and I say it when I require a reader to settle what was intended.
+- Common ground: Both agree that a form can be undecided, and both look for something outside the form to decide it. (We agree the word leaves a choice; we differ on whether intention settles it or leaves it open.)
 
 ## R08_presence_as_effect (steps 5, 5b, 6; primary)
 
@@ -197,6 +224,9 @@ Jacques Derrida, Différance; discussion of consciousness and presence (page not
 - Step 6 (hierarchy): The sentence defines consciousness by the privilege it receives, not by anything it is. A privilege 'granted' is an effect of a decision, so the present it exalts is something given, not found.
 - Step 9: the present: the current moment / being at hand to itself.
 - Step 10: default under the privilege: the current moment. Freed: The privilege of presence made 'the present' the current moment; once presence is shown to be an effect of a grant, 'the present' can mean being at hand to itself. Chosen: being at hand to itself. The privilege granted to consciousness therefore signifies the privilege granted to being at hand to itself;
+- Third deconstruction (against): The excerpt says the privilege of consciousness is a privilege of the present; I say the author's intention is present in the text and recoverable. Read against each other, my author's presence is the present the excerpt names.
+- Third deconstruction (with): Both of us give weight to what is present to a speaker; the excerpt names that weight and asks where it comes from, and my position relies on it.
+- Common ground: Both agree that presence to consciousness is given great weight in how texts are read. (We agree the weight is there; we differ on whether it is a ground or an effect.)
 
 ## R09_translator_double_terms (steps 9; translator's note)
 
@@ -222,6 +252,9 @@ Paul de Man, Semiology and Rhetoric; opening of the rhetorical-question section 
 - Step 6 (reading): The sentence describes a question that cannot be answered by the grammar that asks it. It is the same pattern it describes: one form, 'the same grammatical pattern', two meanings that cancel.
 - Step 9: literal meaning: the meaning the grammar licenses / the meaning a speaker intends.
 - Step 10: default under the privilege: the meaning the grammar licenses. Freed: The privilege of the literal made 'literal meaning' what the grammar licenses; once the literal is deferred to the figurative that denies it, the sentence can be read as asking for what a speaker intends. Chosen: the meaning a speaker intends. The same grammatical pattern engenders two meanings that are mutually exclusive: the meaning a speaker intends asks for the concept (difference) whose existence is denied by the figurative meaning.
+- Third deconstruction (against): The excerpt says one grammatical pattern gives two incompatible meanings; I say a reader finds the one intended. Read against each other, intention must choose between meanings the pattern gives equally.
+- Third deconstruction (with): Both accept that one form can give two meanings; the excerpt shows it and my position needs an intention to choose between them.
+- Common ground: Both agree that the same words can say two things, and both then name what chooses. (The two meanings are common ground; the disagreement is whether anything outside the words can choose between them.)
 
 ## R11_grammar_denies_asking (steps 6; primary)
 
@@ -238,6 +271,9 @@ Paul de Man, Semiology and Rhetoric; same passage as R10.
 - Step 6 (hierarchy): What allows the question is not what decides its meaning; the sentence carrying it can withdraw what the grammar gave. The remark is itself a grammatical question-form that has to be read against its own content.
 - Step 9: deny: contradict in its content / prevent in its performance.
 - Step 10: default under the privilege: contradict in its content. Freed: The privilege of grammar made 'deny' a contradiction in what is said; once grammar's permission is shown to depend on what the sentence does, 'deny' can mean preventing in performance. Chosen: prevent in its performance. grammar allows us to ask the question, but the sentence by means of which we ask it may prevent in its performance the very possibility of asking.
+- Third deconstruction (against): The excerpt says the sentence that asks a question may deny the possibility of asking; I say the reader reads the words as intended. Read against each other, an intended question can be undone by its own words.
+- Third deconstruction (with): Both of us treat the words as the place where meaning is made or lost: the excerpt shows a question undone by its sentence, and my position depends on the words to carry intent.
+- Common ground: Both agree that a sentence can do something other than what it says, and that a reader must notice it. (We agree that what the words do can differ from what is meant, and differ only on which to trust.)
 
 ## R12_deconstruction_is_in_the_text (steps 6; primary)
 
@@ -254,6 +290,9 @@ Paul de Man, Semiology and Rhetoric; closing paragraph; a secondary source place
 - Step 6 (reading): The statement places the second reading inside the first text, so the reader's work becomes a discovery of what the text did to itself. The sentence is itself an addition to the text, a comment on it.
 - Step 9: constituted: formed / made possible.
 - Step 10: default under the privilege: formed. Freed: The privilege of the reader made 'constituted' something a reader forms; once the text is shown to hold its own deconstruction, 'constituted' can mean made possible. Chosen: made possible. The deconstruction is not something we have added to the text; it made possible the text in the first place.
+- Third deconstruction (against): The excerpt says deconstruction constitutes the text and was not added by a reader; I say the reader recovers the author's meaning. Read against each other, what the reader finds is in the text, as I require, but it is not the author's meaning alone.
+- Third deconstruction (with): Both hold that the reader adds nothing foreign: the excerpt says the deconstruction was already in the text, and my position says the meaning was already in the words.
+- Common ground: Both agree that what a careful reading finds belongs to the text and was not brought in from outside. (We agree a good reading finds what is there; we differ on whether what is there is one intention or the text's own division.)
 
 ## R13_johnson_difference_within (steps 6; quoted by a critic)
 

@@ -8,7 +8,7 @@ Single source: the data files. A block sits between BEGIN and END markers; nothi
 import sys
 from pathlib import Path
 
-from .loader import examples, gold
+from .loader import examples, gold, own
 
 ROOT = Path(__file__).resolve().parents[2]
 REFS = ROOT / "skills" / "contrastruct" / "references"
@@ -23,10 +23,15 @@ def _short(e):
 
 def examples_block():
     gd = gold()
+    ow = own()
     L = [BEGIN, "", "# 6. Real excerpts", "",
          "Verbatim, at most 60 words each, from Derrida and de Man (and one translator's note and one critic's quotation, marked). The step fields are this project's reading of the excerpt, not the author's. "
          "Locators, access and caveats: `docs/real-examples.md`; data: `evals/real/examples.json`, `evals/real/gold.json`. "
          "They illustrate steps 4 to 10, with the differance step (5b) grounded in the two excerpts from Derrida's Différance (R07, R08); they are not a dependency of the method.", ""]
+    L += ["## Shared own position (read against every excerpt below)", "", f"> {ow['text']}", "",
+          f"- Deconstructed separately (steps 3 to 6, own copy): reading: {ow['reading']} Privileges {ow['hierarchy']['side']}. "
+          f"Differance: the signified '{ow['differance']['signified']}' depends on the sign '{ow['differance']['sign']}'; betrayed at '{ow['differance']['betrayal']}'. "
+          f"Second reading: {ow['second']['text']}", ""]
     for e in examples():
         g = gd.get(e["id"])
         L += [f"## {e['id']} (steps {', '.join(map(str, e['steps']))}; {TIER[e['tier']]})", "", f"> {e['excerpt']}", "",
@@ -41,6 +46,10 @@ def examples_block():
                   f"- Step 6 ({s['undermines']}): {s['text']}",
                   f"- Step 9: {'; '.join(p['span'] + ': ' + ' / '.join(p['senses']) for p in g['open']['points'])}.",
                   f"- Step 10: default under the privilege: {'; '.join(c['default'] for c in g['open']['choices'])}. Freed: {g['open']['freed']} Chosen: {'; '.join(c['sense'] for c in g['open']['choices'])}. {g['open']['assignment']}"]
+        if g and g.get("joint"):
+            j = g["joint"]
+            L += [f"- Third deconstruction (against): {j['against']}", f"- Third deconstruction (with): {j['with']}",
+                  f"- Common ground: {j['common_ground']} ({j['shows']})"]
         L.append("")
     L += [END]
     return "\n".join(L)

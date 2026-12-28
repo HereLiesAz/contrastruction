@@ -124,9 +124,14 @@ class Pipeline:
             self.fail(res, "FAIL_FRAME", "; ".join(errs), text)
             return self._finish(res, ctx, text, resisted_src=text)
         ctx.update(target=f["target"], resisted_text=f["resisted_text"])
-        ctx["target_text"] = text if f["target"].lower().startswith("describe:") else f["target"]
+        # The opposing text is what gets deconstructed; the target (the thing asked about) stays in the record.
+        ctx["target_text"] = f["resisted_text"]
+        ctx["target"] = f["resisted_text"]
+        ctx["own_text"] = f.get("own_text") or ctx["draft"]
+        own_source = "input" if f.get("own_text") else "draft"
         resisted_src = text if f["resisted_source"] == "input" else f["resisted_text"]
         rec.update(target=f["target"], given=f["given"], open=f["open"], resisted=f["resisted_text"], resisted_source=f["resisted_source"])
+        rec["own"] = {"text": ctx["own_text"], "source": own_source}
         if self.ow:
             ctx["sense_candidates"] = self.ow.sense_candidates(f["resisted_text"])
             res.otherwise = "used"
@@ -136,7 +141,8 @@ class Pipeline:
             self._read_whole(ctx, res, text)
         # steps 3-7: deconstruct. Contrastruction (9-12) is possible only on a completed deconstruction: if it did not
         # complete, the failure is logged, no agreeable reading is claimed, and the answer is still produced.
-        if self._deconstruct(ctx, res, text):
+        # then your own position, separately (7a), then a third reading of the two against and with each other (7b).
+        if self._deconstruct(ctx, res, text) and self._deconstruct_own(ctx, res, text) and self._joint(ctx, res, text):
             # steps 9-12: contrastruct
             self._contrastruct(ctx, res, text)
         # steps 13-15: use
@@ -186,7 +192,7 @@ class Pipeline:
             self.fail(res, "FAIL_NO_BINARY", "; ".join(errs), text)
             return False    # no contrastruction without a deconstruction
         ctx["distinction"] = rec["distinction"] = {"pair": o["pair"], "label": o["label"], "context": o.get("context", "")}
-        for sid, key in (("hierarchy", "privileged"), ("differance", "differance"), ("second", "second"), ("residue", "residue"), ("owndraft", "own")):
+        for sid, key in (("hierarchy", "privileged"), ("differance", "differance"), ("second", "second"), ("residue", "residue")):
             o, errs = self.call(sid, ctx, res)
             if not o:
                 self.fail(res, f"FAIL_{sid.upper()}", "; ".join(errs), text)
@@ -197,11 +203,46 @@ class Pipeline:
                 ctx["differance"] = rec["differance"] = {k: o[k] for k in ("signified", "sign", "unjustified_trust", "betrayal", "shows")}
             elif sid == "second":
                 ctx["second"] = rec["second_reading"] = {k: o[k] for k in ("text", "self_reference", "undermines", "derivation")}
-            elif sid == "residue":
-                ctx["residue"] = rec["residue"] = o["residue"]
             else:
-                rec["own_draft_check"] = o["own_draft_check"]
-                rec["own_draft_quote"] = o["draft_quote"]
+                ctx["residue"] = rec["residue"] = o["residue"]
+        return True
+
+    def _deconstruct_own(self, ctx, res, text):
+        """Step 7a: the same deconstruction, run separately on your own position. Independent of the opposing one: it
+        sees its own text only, and its prompts say so."""
+        own = res.record["own"]
+        o, errs = self.call("own_read", ctx, res)
+        if not o:
+            self.fail(res, "FAIL_OWN_READ", "; ".join(errs), text)
+            return False
+        ctx["own_reading"] = own["reading"] = o["reading"]
+        o, errs = self.call("own_distinction", ctx, res)
+        if not o:
+            ctx["widen"] = True
+            o, errs = self.call("own_distinction", ctx, res)
+            ctx["widen"] = False
+        if not o:
+            self.fail(res, "FAIL_OWN_NO_BINARY", "; ".join(errs), text)
+            return False
+        ctx["own_distinction"] = own["distinction"] = {"pair": o["pair"], "label": o["label"], "context": o.get("context", "")}
+        for sid, key, rk in (("own_hierarchy", "own_privileged", "privileged"), ("own_differance", "own_differance", "differance"),
+                             ("own_second", "own_second", "second_reading")):
+            o, errs = self.call(sid, ctx, res)
+            if not o:
+                self.fail(res, "FAIL_" + sid.upper(), "; ".join(errs), text)
+                return False
+            keys = STEPS[sid].keys
+            ctx[key] = own[rk] = {k: o[k] for k in keys}
+        return True
+
+    def _joint(self, ctx, res, text):
+        """Step 7b: the two deconstructions read against and with each other. Common ground is a required output."""
+        o, errs = self.call("joint", ctx, res)
+        if not o:
+            self.fail(res, "FAIL_NO_COMMON_GROUND", "; ".join(errs), text)
+            return False
+        ctx["joint"] = res.record["joint"] = {"a_side": ctx["privileged"]["side"], "b_side": ctx["own_privileged"]["side"],
+                                              **{k: o[k] for k in STEPS["joint"].keys}}
         return True
 
     # ------------------------------------------------------------------ steps 9-12

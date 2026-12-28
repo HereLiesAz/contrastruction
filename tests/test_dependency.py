@@ -63,7 +63,7 @@ class Checker(unittest.TestCase):
 
     def test_differance_needs_a_quoted_betrayal_from_the_source(self):
         self.assertTrue(any("differance.betrayal" in m for m in mutated(lambda r: r["differance"].update(betrayal=""))))
-        self.assertTrue(any("not found in source" in m for m in mutated(lambda r: r["differance"].update(betrayal="words not in the text"))))
+        self.assertTrue(any("not found in the opposing text" in m for m in mutated(lambda r: r["differance"].update(betrayal="words not in the text"))))
         for k in ("signified", "sign", "unjustified_trust", "shows"):
             self.assertTrue(any(f"differance.{k}" in m for m in mutated(lambda r: r["differance"].update({k: ""}))), k)
         self.assertTrue(any("must differ" in m for m in mutated(lambda r: r["differance"].update(sign=r["differance"]["signified"]))))
@@ -77,6 +77,83 @@ class Checker(unittest.TestCase):
     def test_failed_deconstruction_with_no_contrastruction_is_only_a_logged_failure(self):
         rec = {"gate": "pass", "failure": "FAIL_DIFFERANCE", "target": "Our people are our greatest asset."}
         self.assertFalse(any("without a completed deconstruction" in m for m in fails(rec)))
+
+
+class ThreeDeconstructions(unittest.TestCase):
+    """Az (2026-12-28): contrastruction deconstructs the opposing text, separately deconstructs your own, then reads the two against and
+    with each other in a third deconstruction. Common ground is the required output."""
+
+    def test_record_carries_both_deconstructions_and_the_joint_reading(self):
+        r = happy()
+        self.assertEqual(r["own"]["source"], "draft")
+        for k in ("reading", "distinction", "privileged", "differance", "second_reading"):
+            self.assertTrue(r["own"][k], k)
+        self.assertTrue(r["joint"]["common_ground"].strip())
+        self.assertEqual(r["joint"]["a_side"], r["privileged"]["side"])
+        self.assertEqual(r["joint"]["b_side"], r["own"]["privileged"]["side"])
+
+    def test_own_block_and_joint_block_are_required(self):
+        self.assertTrue(any("missing 'own'" in m for m in mutated(lambda r: r.pop("own"))))
+        self.assertTrue(any("missing 'joint'" in m for m in mutated(lambda r: r.pop("joint"))))
+
+    def test_common_ground_is_required(self):
+        self.assertTrue(any("joint.common_ground" in m for m in mutated(lambda r: r["joint"].update(common_ground=" "))))
+
+    def test_joint_must_quote_both_texts_and_read_against_and_with(self):
+        self.assertTrue(any("from_opposing" in m for m in mutated(lambda r: r["joint"].update(from_opposing="words nobody wrote"))))
+        self.assertTrue(any("from_own" in m for m in mutated(lambda r: r["joint"].update(from_own="words nobody wrote"))))
+        self.assertTrue(any("must differ" in m for m in mutated(lambda r: r["joint"].update(**{"with": r["joint"]["against"]}))))
+
+    def test_joint_sides_must_be_the_privileged_sides_of_the_two_deconstructions(self):
+        self.assertTrue(any("a_side" in m for m in mutated(lambda r: r["joint"].update(a_side="other"))))
+        self.assertTrue(any("b_side" in m for m in mutated(lambda r: r["joint"].update(b_side="other"))))
+
+    def test_own_deconstruction_is_independent_of_the_opposing_one(self):
+        self.assertTrue(any("repeats the opposing" in m for m in mutated(lambda r: r["own"].update(differance=dict(r["differance"])))))
+        self.assertTrue(any("two texts" in m for m in mutated(lambda r: r["own"].update(text=r["resisted_text"] if "resisted_text" in r else "Our people are our greatest asset."))))
+
+    def test_own_differance_betrayal_must_quote_the_own_text(self):
+        self.assertTrue(any("own.differance.betrayal not found" in m for m in mutated(lambda r: r["own"]["differance"].update(betrayal="words nobody wrote"))))
+
+    def test_own_failure_stops_before_the_joint_reading_and_still_answers(self):
+        bad = {"signified": "x", "sign": "y", "unjustified_trust": "z", "betrayal": "not in my text", "shows": "w"}
+        be = ReplayBackend(script(own_differance=bad))
+        res = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(T1)
+        self.assertEqual(res.failure, "FAIL_OWN_DIFFERANCE")
+        steps = [c["step"] for c in be.calls]
+        for st in ("joint", "open", "assign", "branch"):
+            self.assertNotIn(st, steps)
+        self.assertTrue(res.answer.strip())
+        self.assertNotIn("joint", res.record)
+
+    def test_no_common_ground_is_a_logged_skill_failure_and_stops_contrastruction(self):
+        be = ReplayBackend(script(joint={**script()["joint"], "common_ground": ""}))
+        res = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(T1)
+        self.assertEqual((res.status, res.failure), ("skill_failure", "FAIL_NO_COMMON_GROUND"))
+        for st in ("open", "assign", "branch"):
+            self.assertNotIn(st, [c["step"] for c in be.calls])
+        self.assertTrue(res.answer.strip())
+
+    def test_the_failure_code_is_a_deconstruction_failure_to_the_checker(self):
+        rec = {**copy.deepcopy(happy()), "status": "skill_failure", "failure": "FAIL_NO_COMMON_GROUND"}
+        self.assertTrue(any("contrastruction" in m for m in fails(rec)))
+
+    def test_own_prompts_point_at_the_own_text_and_say_to_keep_it_separate(self):
+        be = ReplayBackend(script())
+        Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(T1)
+        u = next(c for c in be.calls if c["step"] == "own_hierarchy")["user"]
+        self.assertIn("YOUR OWN POSITION", u)
+        self.assertIn("Saying people are your greatest asset", u)
+        j = next(c for c in be.calls if c["step"] == "joint")["user"]
+        self.assertIn("AGAINST", j.upper())
+        self.assertIn("common ground", j.lower())
+
+    def test_own_text_from_the_input_is_used_when_the_frame_names_it(self):
+        fr = {**script()["frame"], "own_text": T1}
+        be = ReplayBackend(script(frame=fr, joint={**script()["joint"], "from_own": "our greatest asset"},
+                                  own_second={**script()["own_second"], "derivation": "'Our people are our greatest asset' uses 'asset', a thing someone holds."}))
+        res = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl")).run(T1)
+        self.assertEqual((res.record["own"]["source"], res.record["own"]["text"]), ("input", T1))
 
 
 class Steps(unittest.TestCase):

@@ -45,6 +45,14 @@
    "unjustified_trust": "'The center is at the center of the totality' gives the center a governing place without asking what it would be apart from being called the center",
    "betrayal": "the totality has its center elsewhere",
    "shows": "The center keeps being named in a new place, so what holds it in place is the name, not a place; the author reports this as a puzzle, not as the loss of the signified."
+  },
+  "joint": {
+   "against": "The text says the center governs the structure; my position says the author governs the text. Each places a source outside the play it governs, and each is undone by the same observation: the source is named inside what it is said to rule.",
+   "with": "Both name an origin of meaning, and both can state it only in the words that origin is supposed to precede: my 'author' is to the text what the excerpt's 'center' is to the totality.",
+   "common_ground": "Both hold that meaning has a source that organises it, and both must locate that source in the text they are explaining.",
+   "from_opposing": "the totality has its center elsewhere",
+   "from_own": "what its author meant",
+   "shows": "Each side's governing term turns up inside the thing it governs, so the opposition between us is an opposition over where to put the same difficulty."
   }
  },
  "R02_coherence_in_contradiction": {
@@ -93,6 +101,14 @@
    "unjustified_trust": "'represents coherence itself, the condition of the epistémé' trusts coherence as a ground without asking what it is apart from the concept that names it",
    "betrayal": "coherence in contradiction",
    "shows": "The sentence can only say what coherence is through contradiction, so coherence depends on the sign that holds the contradiction."
+  },
+  "joint": {
+   "against": "The excerpt says coherence is contradictory and is a desire; I say a careful reader recovers coherent intention. Read against each other, my coherence is the force of a desire in the excerpt's terms.",
+   "with": "Both of us want the text to hold together; the excerpt names that wanting, and my recovered intention is one answer to it.",
+   "common_ground": "Both treat coherence as worth seeking in a text, and both admit it is sought, not simply found.",
+   "from_opposing": "expresses the force of a desire",
+   "from_own": "recovers that meaning",
+   "shows": "Our agreement is the desire for coherence itself; we disagree about whether it is satisfied or only expressed."
   }
  },
  "R03_incest_prohibition_two_senses": {
@@ -141,6 +157,14 @@
    "unjustified_trust": "'universal' is accepted as the mark of the natural without asking what natural would be apart from that criterion",
    "betrayal": "But it is also a prohibition",
    "shows": "The same fact is sorted by a second criterion, norm, which the first treated as irrelevant."
+  },
+  "joint": {
+   "against": "The excerpt holds natural and cultural both true of one prohibition; I hold one meaning, the author's. My single meaning would have to choose between the two senses the excerpt keeps together.",
+   "with": "Both of us accept that the same words carry two readings; the excerpt says so of the prohibition, and my position says so when it separates what words say from what an author meant.",
+   "common_ground": "Both allow that one expression bears more than one sense, and both then ask which sense a reader should take.",
+   "from_opposing": "one could call it natural",
+   "from_own": "what its author meant",
+   "shows": "We differ on whether a single sense must win, but not on the fact that there are two to choose between."
   }
  },
  "R04_scandal_only_inside_the_system": {
@@ -189,6 +213,14 @@
    "unjustified_trust": "'Obviously' trusts the scandal as a plain fact about nature",
    "betrayal": "except in the interior of a system of concepts",
    "shows": "The scandal exists only through the very difference that was supposed to be given by nature."
+  },
+  "joint": {
+   "against": "The excerpt says a scandal exists only inside a system of concepts; I say meaning is what the author meant. Read against each other, my author's meaning is also available only inside a system of concepts the author shares with a reader.",
+   "with": "Both of us place meaning inside shared conventions: the excerpt says so of scandal, and my position requires a reader who can read the words as intended.",
+   "common_ground": "Both agree that what a text means is not available apart from the concepts through which it is read.",
+   "from_opposing": "except in the interior of a system of concepts",
+   "from_own": "reading the words as they were intended",
+   "shows": "The excerpt and my position share the claim that meaning is conventional, and differ on how much convention leaves room for the author."
   }
  },
  "R05_engineer_is_a_myth": {
@@ -237,6 +269,14 @@
    "unjustified_trust": "'the engineer' is spoken of as the figure whose myth must be explained, a trusted origin",
    "betrayal": "is a myth produced by the bricoleur",
    "shows": "The origin the word promises is produced by what it was said to precede."
+  },
+  "joint": {
+   "against": "The excerpt says the engineer, the origin who builds from nothing, is made by the bricoleur; I say the author is the origin of meaning. Read against each other, my author is made from the words and conventions at hand.",
+   "with": "Both treat a maker as working with what is already there: the bricoleur uses what is at hand and my author uses words already in a language.",
+   "common_ground": "Both agree that authors and builders work with inherited materials, and both want to say who makes what.",
+   "from_opposing": "the engineer is a myth produced by the bricoleur",
+   "from_own": "what its author meant",
+   "shows": "We agree that nothing is built from nothing; we differ on whether the maker is still the origin."
   }
  },
  "R06_sign_adds_itself": {
@@ -285,6 +325,14 @@
    "unjustified_trust": "'adds itself' and 'over and above' trust a complete center to which the sign is attached",
    "betrayal": "occurs in addition, over and above",
    "shows": "The sign is described as an addition while it also stands in for what is missing; the center relies on the sign."
+  },
+  "joint": {
+   "against": "The excerpt says the sign adds itself over and above what it signs; I say the words serve the author's meaning. Read against each other, my words add to the meaning they are said to carry.",
+   "with": "Both of us find that signs do more than carry: the excerpt says they supplement, and my 'careful reader' is needed because the words do not carry the meaning alone.",
+   "common_ground": "Both agree that words are not transparent, and both give the reader work to do with them.",
+   "from_opposing": "comes as a supplement",
+   "from_own": "a careful reader",
+   "shows": "The supplement the excerpt names is the careful reader I require: both mark the place where words need more than themselves."
   }
  },
  "R07_ance_undecided": {
@@ -333,6 +381,14 @@
    "unjustified_trust": "'between the active and the passive' trusts the two voices as given, available apart from the ending",
    "betrayal": "remains undecided between the active and the passive",
    "shows": "The ending is found to be neither voice alone, so the voices rely on the ending to be distinguished."
+  },
+  "joint": {
+   "against": "The excerpt says the ending -ance stays undecided between active and passive; I say the reader recovers one intended meaning. Read against each other, intention must decide what the ending leaves open.",
+   "with": "Both of us accept that a word can leave a sense open; the excerpt says it of -ance, and I say it when I require a reader to settle what was intended.",
+   "common_ground": "Both agree that a form can be undecided, and both look for something outside the form to decide it.",
+   "from_opposing": "remains undecided between the active and the passive",
+   "from_own": "as they were intended",
+   "shows": "We agree the word leaves a choice; we differ on whether intention settles it or leaves it open."
   }
  },
  "R08_presence_as_effect": {
@@ -381,6 +437,14 @@
    "unjustified_trust": "'The privilege granted to consciousness' trusts consciousness as given without asking what it is apart from the privilege of the present",
    "betrayal": "therefore signifies the privilege granted to the present",
    "shows": "Consciousness is shown to rest on the sign of presence it was supposed to be prior to."
+  },
+  "joint": {
+   "against": "The excerpt says the privilege of consciousness is a privilege of the present; I say the author's intention is present in the text and recoverable. Read against each other, my author's presence is the present the excerpt names.",
+   "with": "Both of us give weight to what is present to a speaker; the excerpt names that weight and asks where it comes from, and my position relies on it.",
+   "common_ground": "Both agree that presence to consciousness is given great weight in how texts are read.",
+   "from_opposing": "the privilege granted to the present",
+   "from_own": "what its author meant",
+   "shows": "We agree the weight is there; we differ on whether it is a ground or an effect."
   }
  },
  "R10_whats_the_difference": {
@@ -429,6 +493,14 @@
    "unjustified_trust": "'the literal meaning' is trusted as the plain meaning the grammar licenses",
    "betrayal": "whose existence is denied by the figurative meaning",
    "shows": "The literal meaning asks for what the figurative meaning denies, so the literal relies on the figure."
+  },
+  "joint": {
+   "against": "The excerpt says one grammatical pattern gives two incompatible meanings; I say a reader finds the one intended. Read against each other, intention must choose between meanings the pattern gives equally.",
+   "with": "Both accept that one form can give two meanings; the excerpt shows it and my position needs an intention to choose between them.",
+   "common_ground": "Both agree that the same words can say two things, and both then name what chooses.",
+   "from_opposing": "two meanings that are mutually exclusive",
+   "from_own": "as they were intended",
+   "shows": "The two meanings are common ground; the disagreement is whether anything outside the words can choose between them."
   }
  },
  "R11_grammar_denies_asking": {
@@ -477,6 +549,14 @@
    "unjustified_trust": "'grammar allows us to ask' trusts the question as possible apart from the sentence that asks it",
    "betrayal": "grammar allows us to ask the question",
    "shows": "The sentence that asks may deny the asking, so the possibility depends on what the sentence does."
+  },
+  "joint": {
+   "against": "The excerpt says the sentence that asks a question may deny the possibility of asking; I say the reader reads the words as intended. Read against each other, an intended question can be undone by its own words.",
+   "with": "Both of us treat the words as the place where meaning is made or lost: the excerpt shows a question undone by its sentence, and my position depends on the words to carry intent.",
+   "common_ground": "Both agree that a sentence can do something other than what it says, and that a reader must notice it.",
+   "from_opposing": "may deny the very possibility of asking",
+   "from_own": "reading the words",
+   "shows": "We agree that what the words do can differ from what is meant, and differ only on which to trust."
   }
  },
  "R12_deconstruction_is_in_the_text": {
@@ -525,6 +605,14 @@
    "unjustified_trust": "'something we have added' trusts the text as complete before reading",
    "betrayal": "it constituted the text in the first place",
    "shows": "The text is found to rely on the deconstruction it was thought to receive from outside."
+  },
+  "joint": {
+   "against": "The excerpt says deconstruction constitutes the text and was not added by a reader; I say the reader recovers the author's meaning. Read against each other, what the reader finds is in the text, as I require, but it is not the author's meaning alone.",
+   "with": "Both hold that the reader adds nothing foreign: the excerpt says the deconstruction was already in the text, and my position says the meaning was already in the words.",
+   "common_ground": "Both agree that what a careful reading finds belongs to the text and was not brought in from outside.",
+   "from_opposing": "it constituted the text in the first place",
+   "from_own": "a careful reader",
+   "shows": "We agree a good reading finds what is there; we differ on whether what is there is one intention or the text's own division."
   }
  }
 }

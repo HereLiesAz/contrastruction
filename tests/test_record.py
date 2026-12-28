@@ -109,7 +109,7 @@ class PipelineRun(unittest.TestCase):
             second={"text": "The town grew up on the bank of the Ash, and the sentence says what the town keeps at the bank.",
                     "self_reference": "the word bank names the place and the practice", "undermines": "reading",
                     "derivation": "The town of Marrow grew up on the bank of the Ash, where the ground is soft."},
-            owndraft={"draft_quote": "signals that you value them", "own_draft_check": "my draft privileges one sense"},
+            joint={**HAPPY["joint"], "from_opposing": "bank of the Ash"},
             open={"open_points": OPEN},
             assign={"choices": Rows.CH, "freed": "the river sense no longer rules out the others", "assignment": "the town on the river, with a vault bank on Court Street"})
         be = ReplayBackend(s)

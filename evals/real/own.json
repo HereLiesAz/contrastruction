@@ -1,0 +1,29 @@
+{
+ "text": "A text means what its author meant, and a careful reader recovers that meaning by reading the words as they were intended.",
+ "reading": "The meaning of a text is its author's intention, and the reader's job is to retrieve it from the words.",
+ "distinction": {
+  "pair": [
+   "author",
+   "reader"
+  ],
+  "label": "STATED",
+  "context": ""
+ },
+ "hierarchy": {
+  "side": "author",
+  "evidence": "'a text means what its author meant' makes the author the source of meaning and the reader its recipient"
+ },
+ "differance": {
+  "signified": "the author's meaning",
+  "sign": "the words",
+  "unjustified_trust": "the position trusts that the author's meaning is there to be recovered, without asking what it would be apart from the words that carry it",
+  "betrayal": "by reading the words",
+  "shows": "The author's meaning is reached only through the words, so the recovered meaning is made of the sign it was said to precede."
+ },
+ "second": {
+  "text": "A reader recovers that meaning by reading the words, so the words, not the author, decide what is recovered. The position gives the last say to what it ranks below.",
+  "self_reference": "the position's own sentence is a text that must be read for its meaning, and it asks to be read by its words",
+  "undermines": "hierarchy",
+  "derivation": "'recovers that meaning by reading the words' makes the words the means by which the author's meaning exists for anyone."
+ }
+}
