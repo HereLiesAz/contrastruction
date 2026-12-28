@@ -10,7 +10,7 @@ Read in this order.
 6. [training-data-plan.md](training-data-plan.md): plan for generating training text (priority since 2026-12-28); no corpus yet.
 7. [decisions.md](decisions.md): what is decided and what is open.
 8. [phases-and-risks.md](phases-and-risks.md): build order and risks.
-8. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
+9. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
 9. [pipeline.md](pipeline.md): the scripted `contrastruct` CLI, what is deterministic, the Otherwise integration.
 10. [real-examples.md](real-examples.md): real excerpts of deconstructive moves (Derrida, de Man), mapped to the skill steps; fixtures in `evals/real/`.
 
