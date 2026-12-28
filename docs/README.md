@@ -7,9 +7,10 @@ Read in this order.
 3. [skill-design.md](skill-design.md): how the skill is built and made to fire.
 4. [test-plan.md](test-plan.md): how we tell doing from describing.
 5. [lora-fallback.md](lora-fallback.md): planned fallback, not pursued.
-6. [decisions.md](decisions.md): what is decided and what is open.
-7. [phases-and-risks.md](phases-and-risks.md): build order and risks.
-8. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
+6. [training-data-plan.md](training-data-plan.md): plan for generating training text (priority since 2026-12-28); no corpus yet.
+7. [decisions.md](decisions.md): what is decided and what is open.
+8. [phases-and-risks.md](phases-and-risks.md): build order and risks.
+9. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
 9. [pipeline.md](pipeline.md): the scripted `contrastruct` CLI, what is deterministic, the Otherwise integration.
 10. [real-examples.md](real-examples.md): real excerpts of deconstructive moves (Derrida, de Man), mapped to the skill steps; fixtures in `evals/real/`.
 
