@@ -127,6 +127,51 @@ human read          ~30 rows
 
 Stop rule: accept rate below about 25%, or a fifth of validator-clean rows rejected by the human sample: stop, revise the generator prompts or the validators, rerun. A first small train on the pilot is allowed only to see whether the form is learnable (does the model emit a checkable record), not as a result.
 
+## S1.6 Pair catalog and sub-task rows (Az, 2026-12-28)
+
+Az: use the deconstructed pairs the Morningstar essay uses and, beyond it, the pairs Derrida himself used. The catalog is a source of examples for the individual steps, so each step can be trained and tested on its own before the whole record.
+
+**Catalog.** `evals/pairs/catalog.json`, checked by `python3 -m evals.pairs.verify` and `tests/test_pairs.py`. Each entry: pair, privileged and suppressed term, a quote of at most 40 words, author, work, locator, kind, a status, and a note. Statuses:
+
+~~~
+verified               the quote occurs in the source text (string-checked against the project copy or evals/real/examples.json)
+secondary_unverified   named in the literature as one of Derrida's pairs; from memory, NO quote, not checked against the text; verify before any use
+~~~
+
+**First batch (built now): 28 entries, 22 verified.**
+
+~~~
+Morningstar essay            10 verified   1 worked example (homosexual/heterosexual, privilege stated in the essay),
+                                           4 listed dualities (man/woman, good/evil, earth/sky, chocolate/vanilla; no privileged side given),
+                                           1 result pair (said/not said, explicit/assumed),
+                                           4 pairs the essay itself uses (the text's own act/the critic's, grounded/isolated, clear/oblique, clever/right)
+Derrida, Structure, Sign,     8 verified   nature/culture, inside/outside, center/freeplay, origin/end, engineer/bricoleur,
+and Play (text held)                       signified/signifier (with the trusted signified and its sign, both quoted), presence/absence, center/supplement
+Derrida, Différance and de Man 4 verified  active/passive, presence/trace, literal/figurative, grammar/rhetoric (from evals/real/examples.json)
+Derrida, other works           6 reported  speech/writing, presence/absence (Voice), nature/culture (Rousseau), literal/metaphorical,
+                                           remedy/poison, inside/outside (supplement). Secondary only, no quotes.
+~~~
+
+Honest limits. The Morningstar essay is a short hostile account and contains one real deconstructed pair; the rest are listed examples and pairs the essay itself relies on. It is small by nature and cannot carry a catalog. The Derrida batch is limited to the one lecture we hold plus the web excerpts already string-checked. Speech/writing, the pair most associated with Derrida, is not verified: the lecture uses "speech" once and "writing" in an unrelated sense, so it sits in the reported group.
+
+**Compiling more of Derrida's pairs (method).** 1. Prefer texts we can hold and string-check: the 1966 lecture (done), Différance (excerpts held), and anything Az uploads. 2. For each other work, locate a passage where Derrida or the translator names the opposition, copy at most 40 words, record author, work, edition and page. 3. Quote only what was read in the text; a pair known only from commentary stays `secondary_unverified` with the commentary as citation and no quote. 4. Never promote an entry to `verified` without running `verify.py` on the quote. 5. Where the source cannot be reached (network blocks most hosts; the built-in browser reads web pages but not PDFs), ask Az for the text or page images rather than reconstructing quotes. Target: about 25 verified pairs across works; the reported group gives the search list.
+
+**From catalog to sub-task rows.** One catalog entry yields up to five single-step rows. Each row uses the real quote as the text; the answer fields come from the entry, checked by the same step validators:
+
+~~~
+IDENTIFY   input: the quote                       output: the distinction (pair, STATED or INFERRED)               needs: pair
+PRIVILEGE  input: the quote + the pair            output: the privileged side + evidence from the quote            needs: privileged (null -> row skipped)
+SIGNIFIED  input: the quote                       output: the trusted signified and the sign it depends on         needs: signified + sign (only where the text states them; D06)
+BETRAYAL   input: the quote + signified + sign    output: the passage where the trust is betrayed (exact quote)    needs: betrayal quote; none in the first batch
+SECOND     input: quote + distinction + privilege output: second reading with derivation                           teacher-generated, then validated
+~~~
+
+Only IDENTIFY and PRIVILEGE are fully supported by the first batch (22 and 16 rows). SIGNIFIED needs entries like D06 and BETRAYAL needs a quoted betrayal, which the catalog lacks so far; those rows come from the teacher on Pool B/C text, not from the catalog. Entries with a null privileged side (listed dualities, nature/culture, origin/end) support IDENTIFY only; supplying a privileged side there would be an invention.
+
+Pair as the unit of splitting. Every row, in every pool, carries a `pair_key` (the unordered, lowercased pair, with synonyms merged by a small alias table: "within/outside the structure" and "inside/outside" are one key). Splits are assigned by `pair_key`, not by row or by text: a pair held out is held out everywhere, so the model is not tested on a pair it trained on in a different sentence. About a quarter of the keys go to the held-out split; at 28 entries (about 25 keys) that is only 6 or 7 pairs, which is thin, so: (a) the held-out pairs are chosen for spread (one from each kind), (b) the catalog must grow before a held-out result means much, and (c) pool C synthetic targets are generated with pair keys from a wider list so the training side is not limited to the catalog. The model learns a skill for the step, not the catalog, and the held-out split checks that: it must find the pair and the privileged side in text whose pair it never saw.
+
+Contamination to avoid: a Derrida pair named in training text and the same text in the held-out seeds. The 13 seeds (examples.json) stay out of training, and their pairs (R01-R12) are held out as keys even though the quotes differ.
+
 # STAGE 2: training contrastruction (later phase)
 
 Starts only when Stage 1 passes its gates, because contrastruction is possible only after deconstruction (decision 9) and Stage 2 examples contain Stage 1-quality deconstructions.
@@ -192,4 +237,5 @@ Same stop rule as Stage 1. Scale (to the 8-10k raw of the LoRA plan) only after 
 7. **Seeds.** All 13 stay out of training; you may prefer the 11 gold records in training as anchors, with a thinner held-out set.
 8. **Human review.** About 30 rows for the Stage 1 pilot and 40 for Stage 2: acceptable?
 9. **Judge independence.** Same family acceptable for the pilot, or a different family from the start?
-10. **Visible mode share and the preference-pair stage** (rejected samples: F1-F5 negatives in Stage 1; plain draft, method explained but not performed, sycophantic collapse in Stage 2): in scope now or later?
+10. **Catalog growth.** The first batch has 22 verified pairs and 6 reported. For a meaningful pair-held-out split we need about 25 verified. The text of Of Grammatology, Speech and Phenomena, Writing and Difference and others would let me verify the reported group; none is held. Upload what you have (text or page images), or tell me to stop at what we can reach. Is the aliased-pair-key split rule right?
+11. **Visible mode share and the preference-pair stage** (rejected samples: F1-F5 negatives in Stage 1; plain draft, method explained but not performed, sycophantic collapse in Stage 2): in scope now or later?

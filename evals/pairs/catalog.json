@@ -1,0 +1,483 @@
+{
+ "_note": "Binary oppositions used in deconstructive readings. 'verified' entries carry a quote (<= 40 words) string-checked by evals/pairs/verify.py; 'secondary_unverified' entries are from memory of the literature and carry no quote.",
+ "pairs": [
+  {
+   "id": "M01_hetero_homo",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "Step 4, worked example",
+   "kind": "method_example",
+   "pair": [
+    "homosexual",
+    "heterosexual"
+   ],
+   "privileged": "heterosexual",
+   "suppressed": "homosexual",
+   "quote": "we can claim homophobia on the part of the society in which this sentence was uttered and therefore assert that it presumes superiority of heterosexuality over homosexuality.",
+   "note": "The essay's own worked pair; regression case T1 (method.md 1.8.3)."
+  },
+  {
+   "id": "M02_man_woman",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "Step 3",
+   "kind": "listed_duality",
+   "pair": [
+    "man",
+    "woman"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "man/woman, good/evil, earth/sky, chocolate/vanilla",
+   "note": "Listed as example dualities; the essay gives no privileged side."
+  },
+  {
+   "id": "M03_good_evil",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "Step 3",
+   "kind": "listed_duality",
+   "pair": [
+    "good",
+    "evil"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "man/woman, good/evil, earth/sky, chocolate/vanilla",
+   "note": "As M02."
+  },
+  {
+   "id": "M04_earth_sky",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "Step 3",
+   "kind": "listed_duality",
+   "pair": [
+    "earth",
+    "sky"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "man/woman, good/evil, earth/sky, chocolate/vanilla",
+   "note": "As M02."
+  },
+  {
+   "id": "M05_chocolate_vanilla",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "Step 3",
+   "kind": "listed_duality",
+   "pair": [
+    "chocolate",
+    "vanilla"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "man/woman, good/evil, earth/sky, chocolate/vanilla",
+   "note": "As M02."
+  },
+  {
+   "id": "M06_said_unsaid",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "closing assessment",
+   "kind": "method_result",
+   "pair": [
+    "what is said / explicit",
+    "what is not said / assumed"
+   ],
+   "privileged": "what is said / explicit",
+   "suppressed": "what is not said / assumed",
+   "quote": "the contrast between what is said and what is not said, between what is explicit and what is assumed",
+   "note": "The essay's own account of what deconstruction yields; the privileged side is inferred (the said is what readers take at its word)."
+  },
+  {
+   "id": "M07_critic_text_agent",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "after the example",
+   "kind": "essay_framing",
+   "pair": [
+    "the critic's act",
+    "the text's own act"
+   ],
+   "privileged": "the text's own act",
+   "suppressed": "the critic's act",
+   "quote": "we don't say that we deconstruct the text but that the text deconstructs itself",
+   "note": "Agency pair. Privilege is the essay's stated reason: it makes the reading look less arbitrary."
+  },
+  {
+   "id": "M08_commercial_academic",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "last section",
+   "kind": "essay_framing",
+   "pair": [
+    "grounded in the world",
+    "isolated"
+   ],
+   "privileged": "grounded in the world",
+   "suppressed": "isolated",
+   "quote": "The constraints of the physical world and the actual needs and wants of the actual population have provided a grounding that is difficult to dodge.",
+   "note": "The essay's own binary (engineering/sciences vs academia). A target for deconstructing the essay itself; it lists 'this article' as a Beginner text."
+  },
+  {
+   "id": "M09_clear_oblique",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "Step 5",
+   "kind": "essay_framing",
+   "pair": [
+    "clear, direct argument",
+    "oblique, clever argument"
+   ],
+   "privileged": "oblique, clever argument",
+   "suppressed": "clear, direct argument",
+   "quote": "Least credit is given for a clear, rational argument which makes its case directly",
+   "note": "Scoring claim inside the essay; the essay itself then argues clearly."
+  },
+  {
+   "id": "M10_clever_right",
+   "status": "verified",
+   "author": "Chip Morningstar",
+   "work": "Chip Morningstar, How To Deconstruct Almost Anything (1993)",
+   "source": "morningstar",
+   "locator": "epigraph (Donald Norman)",
+   "kind": "essay_framing",
+   "pair": [
+    "being clever",
+    "being right"
+   ],
+   "privileged": "being clever",
+   "suppressed": "being right",
+   "quote": "Academics get paid for being clever, not for being right.",
+   "note": "Epigraph; the essay asserts the reverse ranking for itself."
+  },
+  {
+   "id": "D01_nature_culture",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "section on Lévi-Strauss",
+   "kind": "derrida_named",
+   "pair": [
+    "nature",
+    "culture"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "the opposition between nature and culture. In spite of all its rejuvenations and its disguises, this opposition is congenital to philosophy.",
+   "note": "Pair named by Derrida. Which side he treats as privileged is not in this quote; see R03/R04 for the incest-prohibition passage."
+  },
+  {
+   "id": "D02_inside_outside",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "centre paradox",
+   "kind": "derrida_named",
+   "pair": [
+    "within the structure",
+    "outside the structure"
+   ],
+   "privileged": "within the structure",
+   "suppressed": "outside the structure",
+   "quote": "the center is, paradoxically, within the structure and outside it.",
+   "note": "Same passage as R01."
+  },
+  {
+   "id": "D03_center_freeplay",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "early, on the history of structure",
+   "kind": "derrida_named",
+   "pair": [
+    "center / organizing principle",
+    "freeplay"
+   ],
+   "privileged": "center / organizing principle",
+   "suppressed": "freeplay",
+   "quote": "the center also closes off the freeplay it opens up and makes possible"
+  },
+  {
+   "id": "D04_origin_end",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "early, on the history of structure",
+   "kind": "derrida_named",
+   "pair": [
+    "origin (arché)",
+    "end (telos)"
+   ],
+   "privileged": null,
+   "suppressed": null,
+   "quote": "as readily called the origin as the end, as readily arché as telos",
+   "note": "Derrida names the center as origin or end; the pair is not ranked here."
+  },
+  {
+   "id": "D05_engineer_bricoleur",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "bricolage section",
+   "kind": "derrida_named",
+   "pair": [
+    "engineer",
+    "bricoleur"
+   ],
+   "privileged": "engineer",
+   "suppressed": "bricoleur",
+   "quote": "The engineer, whom Lévi-Strauss opposes to the bricoleur, should be the one to construct the totality of his language, syntax, and lexicon.",
+   "note": "Derrida then inverts: 'every discourse is bricoleur' (R05)."
+  },
+  {
+   "id": "D06_signified_signifier",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "on the concept of the sign",
+   "kind": "derrida_named",
+   "pair": [
+    "signified",
+    "signifier"
+   ],
+   "privileged": "signified",
+   "suppressed": "signifier",
+   "quote": "signifier referring to a signified, signifier different from its signified",
+   "signified": "the central, original or transcendental signified",
+   "signified_quote": "the central signified, the original or transcendental signified",
+   "sign": "a system of differences (the signifiers it can only appear within)",
+   "sign_quote": "is never absolutely present outside a system of differences",
+   "note": "Derrida states the dependence himself. Trusted signified and its sign are from the text; the 'betrayal' sub-step is not applied here (it is for the studied text, not Derrida's own)."
+  },
+  {
+   "id": "D07_presence_absence",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "the 'rupture' passage",
+   "kind": "derrida_named",
+   "pair": [
+    "presence",
+    "absence"
+   ],
+   "privileged": "presence",
+   "suppressed": "absence",
+   "quote": "in the absence of a center or origin, everything became discourse"
+  },
+  {
+   "id": "D08_center_supplement",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Structure, Sign, and Play (1970 transl.)",
+   "source": "derrida_ssp",
+   "locator": "on supplementarity",
+   "kind": "derrida_named",
+   "pair": [
+    "the center",
+    "the supplement"
+   ],
+   "privileged": "the center",
+   "suppressed": "the supplement",
+   "quote": "which takes its place in its absence",
+   "note": "Same movement as R06."
+  },
+  {
+   "id": "E07_active",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Différance (1968), trans. Alan Bass, Margins of Philosophy, Chicago: U of Chicago P, 1982, pp. 3-27",
+   "source": "examples:R07_ance_undecided",
+   "locator": "early in the text (page not marked in the web copy)",
+   "kind": "from_real_examples",
+   "pair": [
+    "active",
+    "passive"
+   ],
+   "privileged": "the active (the infinitive's 'simply active' reading)",
+   "suppressed": null,
+   "quote": "in the usage of our language the ending -ance remains undecided between the active and the passive.",
+   "note": "Derived from evals/real/examples.json R07_ance_undecided (string-checked there against the page text)."
+  },
+  {
+   "id": "E08_presence",
+   "status": "verified",
+   "author": "Jacques Derrida",
+   "work": "Différance (1968), trans. Alan Bass, Margins of Philosophy, Chicago: U of Chicago P, 1982, pp. 3-27",
+   "source": "examples:R08_presence_as_effect",
+   "locator": "discussion of consciousness and presence (page not marked in the web copy)",
+   "kind": "from_real_examples",
+   "pair": [
+    "presence",
+    "trace"
+   ],
+   "privileged": "the present, self-presence of consciousness",
+   "suppressed": null,
+   "quote": "The privilege granted to consciousness therefore signifies the privilege granted to the present;",
+   "note": "Derived from evals/real/examples.json R08_presence_as_effect (string-checked there against the page text)."
+  },
+  {
+   "id": "E10_literal",
+   "status": "verified",
+   "author": "Paul de Man",
+   "work": "Semiology and Rhetoric (1973), reprinted in Allegories of Reading, Yale UP, 1979",
+   "source": "examples:R10_whats_the_difference",
+   "locator": "opening of the rhetorical-question section (page not confirmed)",
+   "kind": "from_real_examples",
+   "pair": [
+    "literal",
+    "figurative"
+   ],
+   "privileged": "the literal (grammar as the arbiter of meaning)",
+   "suppressed": null,
+   "quote": "The same grammatical pattern engenders two meanings that are mutually exclusive: the literal meaning asks for the concept (difference) whose existence is denied by the figurative meaning.",
+   "note": "Derived from evals/real/examples.json R10_whats_the_difference (string-checked there against the page text)."
+  },
+  {
+   "id": "E11_grammar",
+   "status": "verified",
+   "author": "Paul de Man",
+   "work": "Semiology and Rhetoric (1973), reprinted in Allegories of Reading, Yale UP, 1979",
+   "source": "examples:R11_grammar_denies_asking",
+   "locator": "same passage as R10",
+   "kind": "from_real_examples",
+   "pair": [
+    "grammar",
+    "rhetoric"
+   ],
+   "privileged": "grammar",
+   "suppressed": null,
+   "quote": "grammar allows us to ask the question, but the sentence by means of which we ask it may deny the very possibility of asking.",
+   "note": "Derived from evals/real/examples.json R11_grammar_denies_asking (string-checked there against the page text)."
+  },
+  {
+   "id": "S01_speech_writing",
+   "status": "secondary_unverified",
+   "author": "Jacques Derrida",
+   "work": "Of Grammatology (1967); also Speech and Phenomena",
+   "source": "secondary (from knowledge of the literature)",
+   "locator": null,
+   "kind": "derrida_reported",
+   "pair": [
+    "speech",
+    "writing"
+   ],
+   "privileged": "speech",
+   "suppressed": "writing",
+   "quote": null,
+   "note": "Derrida's best-known hierarchy: speech as presence, writing as its derivative supplement. Not checked against the text; no quote. Verify before use."
+  },
+  {
+   "id": "S02_presence_absence_voice",
+   "status": "secondary_unverified",
+   "author": "Jacques Derrida",
+   "work": "Speech and Phenomena (1967)",
+   "source": "secondary (from knowledge of the literature)",
+   "locator": null,
+   "kind": "derrida_reported",
+   "pair": [
+    "presence",
+    "absence"
+   ],
+   "privileged": "presence",
+   "suppressed": "absence",
+   "quote": null,
+   "note": "Presence of meaning to consciousness in the living voice. Not checked against the text; no quote. Verify before use."
+  },
+  {
+   "id": "S03_nature_culture_rousseau",
+   "status": "secondary_unverified",
+   "author": "Jacques Derrida",
+   "work": "Of Grammatology, Part II (Rousseau)",
+   "source": "secondary (from knowledge of the literature)",
+   "locator": null,
+   "kind": "derrida_reported",
+   "pair": [
+    "nature",
+    "culture"
+   ],
+   "privileged": "nature",
+   "suppressed": "culture",
+   "quote": null,
+   "note": "The same pair as D01, worked through Rousseau's supplement. Not checked against the text; no quote. Verify before use."
+  },
+  {
+   "id": "S04_literal_metaphorical",
+   "status": "secondary_unverified",
+   "author": "Jacques Derrida",
+   "work": "White Mythology (1971)",
+   "source": "secondary (from knowledge of the literature)",
+   "locator": null,
+   "kind": "derrida_reported",
+   "pair": [
+    "literal",
+    "metaphorical"
+   ],
+   "privileged": "literal",
+   "suppressed": "metaphorical",
+   "quote": null,
+   "note": "Philosophical concept as literal, metaphor as ornament. Not checked against the text; no quote. Verify before use."
+  },
+  {
+   "id": "S05_remedy_poison",
+   "status": "secondary_unverified",
+   "author": "Jacques Derrida",
+   "work": "Plato's Pharmacy (1968)",
+   "source": "secondary (from knowledge of the literature)",
+   "locator": null,
+   "kind": "derrida_reported",
+   "pair": [
+    "remedy",
+    "poison"
+   ],
+   "privileged": "remedy",
+   "suppressed": "poison",
+   "quote": null,
+   "note": "The two senses of pharmakon; an undecidable, as in R03. Not checked against the text; no quote. Verify before use."
+  },
+  {
+   "id": "S06_inside_outside_supplement",
+   "status": "secondary_unverified",
+   "author": "Jacques Derrida",
+   "work": "Of Grammatology; The Truth in Painting (parergon)",
+   "source": "secondary (from knowledge of the literature)",
+   "locator": null,
+   "kind": "derrida_reported",
+   "pair": [
+    "inside",
+    "outside"
+   ],
+   "privileged": "inside",
+   "suppressed": "outside",
+   "quote": null,
+   "note": "Frame and work; the supplement as both inside and outside. Not checked against the text; no quote. Verify before use."
+  }
+ ]
+}
