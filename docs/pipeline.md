@@ -142,7 +142,7 @@ plausible. Baseline before and after: `evals/long/baseline-structural-step1.json
 
 # What was and was not tested
 
-- Tested (`python3 -m unittest discover -s tests -t .`, 117 tests): every step's validators, retry with feedback, every failure
+- Tested (`python3 -m unittest discover -s tests -t .`, 146 tests): every step's validators, retry with feedback, every failure
   code and its logging, exit codes, the checker integration (the record passes the unmodified `check_record.py`), the Anthropic and
   OpenAI-compatible request shapes against a local stub server, the Otherwise adapter on a synthetic tree, and (when
   `OTHERWISE_DIR` is set) on the real data.
@@ -171,7 +171,7 @@ whole    one call, in place of the span-only C4   whole text + the reading under
 
 Passages are paragraphs, with a heading-sized paragraph (under eight words) joined to the one it heads; one long paragraph is cut into runs of six
 sentences. The digest shows, beside each claim, the two sentences of the text most similar to it (`textgraph.nearest`, TF-IDF cosine, the one
-graph edge type that beat its baseline). It is a search aid: the model reads the whole text and judges every pair.
+graph edge type that beat its baseline; when fewer than two share words with the claim, the sentences adjacent to it fill the slots). It is a search aid: the model reads the whole text and judges every pair.
 
 What goes into the record: `reading_state` (thesis, claims, terms, passage offsets), `term_table`, `term_issues`, `contradictions`. The term table
 is also shown to the `open` and `assign` steps. A contradiction found by `whole` sets C4 false and is quoted into the retry feedback. A failed

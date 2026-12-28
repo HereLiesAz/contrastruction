@@ -96,6 +96,16 @@ class Validation(unittest.TestCase):
         errs = [t["errors"] for t in res.trace if t.get("step") == "second"][0]
         self.assertTrue(any("quotes nothing" in e for e in errs))
 
+    def test_quote_glued_to_punctuation_still_counts_as_quoting_the_target(self):
+        from contrastruct import steps
+        c = {"reading": "x", "target_text": "coherence in contradiction expresses the force"}
+        for glued in ("It is 'coherence in contradiction' again.", "Call it \u201ccoherence in contradiction\u201d, then.",
+                      "(coherence in contradiction.)"):
+            o = dict(HAPPY["second"], text="A different reading entirely.", derivation=glued)
+            self.assertFalse(any("quotes nothing" in e for e in steps.second_validate(c, o)), glued)
+        o = dict(HAPPY["second"], text="A different reading.", derivation="coherence without contradiction")
+        self.assertTrue(any("quotes nothing" in e for e in steps.second_validate(c, o)))
+
     def test_opposite_opinion_restating_reading_is_rejected(self):
         bad = dict(HAPPY["second"], text=HAPPY["read"]["reading"])
         res, _, _ = run(script(second=[bad, HAPPY["second"]]))

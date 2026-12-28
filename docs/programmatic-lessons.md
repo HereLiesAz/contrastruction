@@ -193,7 +193,7 @@ digest, and a declared-axes check on `revise` (docs/pipeline.md, "Whole-text rea
 step 3 result: the digest comes from sentence retrieval only (sense clusters were dropped), and sense identity is left to the model, with code
 checking only that a term's sense does not change between passages unless the model states a context change.
 
-Status: mechanics tested by replay (117 tests); effect on a real model not measured, because no model key exists here. The first live comparison
+Status: mechanics tested by replay (146 tests); effect on a real model not measured, because no model key exists here. The first live comparison
 to run, on f3 to f7 with and without the flag: does C4 name the planted c1/c2 pair on f4 and f5, does the term table flag the f3 and f5 shifts
 without flagging f2, and how often does the whole-text call report a contradiction that is not there (the decoy pairs d1/d2 are the check).
 Decide keep or drop each of the three steps on that, by the same rule as step 3.

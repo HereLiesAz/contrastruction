@@ -27,8 +27,13 @@ def _nonempty(obj, *keys):
     return [f"'{k}' is empty" for k in keys if not str(obj.get(k, "")).strip()]
 
 
+_EDGE = "'\"`\u2018\u2019\u201c\u201d\u00ab\u00bb.,;:!?()[]{}\u2026\u2014\u2013-"
+
+
 def _shingles(text, n):
-    w = norm(text).split()
+    """Runs of n consecutive words, compared without edge punctuation: a quote's closing quotation mark, comma or
+    full stop does not make 'coherence' differ from 'coherence'. Inner punctuation (hyphens, apostrophes) stays."""
+    w = [x for x in (t.strip(_EDGE) for t in norm(text).split()) if x]
     return {" ".join(w[i:i + n]) for i in range(max(1, len(w) - n + 1))}
 
 

@@ -193,7 +193,8 @@ def build(text, sense_t=SENSE_T, window=WINDOW, experimental=False):
 
 
 def nearest(text, query, k=5, exclude_self=True):
-    """Where to look. The k sentences most similar to the character span query=(start, end): [(start, end, cosine)]. Deterministic."""
+    """Where to look. The k sentences most similar to the character span query=(start, end): [(start, end, cosine)].
+    Too few word matches are topped up with the sentences adjacent to the query (cosine 0.0). Deterministic."""
     sents = sentences(text)
     vecs = _tfidf([_bag([w for w, _, _ in tokens(text[a:b])]) for a, b in sents])
     qv = _tfidf([_bag([w for w, _, _ in tokens(text[a:b])]) for a, b in sents] + [_bag([w for w, _, _ in tokens(text[query[0]:query[1]])])])[-1]
@@ -205,7 +206,24 @@ def nearest(text, query, k=5, exclude_self=True):
         if c:
             rows.append((a, b, c))
     rows.sort(key=lambda r: (-r[2], r[0]))
-    return rows[:k]
+    rows = rows[:k]
+    if len(rows) < k:
+        rows += _adjacent(sents, query, {(a, b) for a, b, _ in rows}, k - len(rows))
+    return rows
+
+
+def _adjacent(sents, query, taken, room):
+    """Fallback when words alone find too little (a quote in a one-sentence passage shares no word with its
+    neighbours): the sentences touching the quote's sentence(s), before then after, at cosine 0.0. Reading is
+    holistic, so what sits next to a claim is a place to look even when it shares no vocabulary with it."""
+    hit = [i for i, (a, b) in enumerate(sents) if a < query[1] and query[0] < b]
+    if not hit:
+        return []
+    out = []
+    for i in (hit[0] - 1, hit[-1] + 1):
+        if 0 <= i < len(sents) and sents[i] not in taken and len(out) < room:
+            out.append((sents[i][0], sents[i][1], 0.0))
+    return out
 
 
 def _dedupe(edges):

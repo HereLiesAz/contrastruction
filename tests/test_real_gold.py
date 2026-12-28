@@ -119,9 +119,14 @@ class WholeText(unittest.TestCase):
         self.assertEqual(len(d), 1)
         self.assertIn("the totality has its center elsewhere", " ".join(d[0]["near"]))
 
-    def test_known_limit_a_one_sentence_passage_has_no_neighbour_to_retrieve(self):
+    def test_a_quote_in_a_one_sentence_passage_still_reaches_the_supplement_sentence(self):
         d = twopass.digest(self.TEXT, ["the engineer is a myth produced by the bricoleur"])
-        self.assertEqual(d[0]["near"], [])        # skill failure to report: retrieval cannot surface the R05 / R06 supplement link
+        self.assertIn("this sign adds itself", " ".join(d[0]["near"]))     # R05 to R06: no shared word, adjacent
+
+    def test_adjacency_tops_up_but_never_displaces_word_matches(self):
+        d = twopass.digest(self.TEXT, ["The center is not the center."], k=2)
+        self.assertIn("the totality has its center elsewhere", " ".join(d[0]["near"]))
+        self.assertEqual(len(d[0]["near"]), 2)
 
 
 class Docs(unittest.TestCase):
