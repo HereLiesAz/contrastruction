@@ -1,0 +1,68 @@
+Source: Reddit, r/CriticalTheory, "Good Examples for deconstruction in action ?" (post 35pxhy)
+URL: https://www.reddit.com/r/criticaltheory/comments/35pxhy/good_examples_for_deconstruction_in_action/
+Retrieved: 2026-12-29, from a saved copy of the page that Az uploaded to the project.
+Both the thread and its comments are 12 years old (archived). Usernames are as shown on the page; "[deleted]" entries are as shown. Votes, ads, sidebar and site chrome removed by script; comment text unaltered.
+
+TIER: OPINION. Forum commentary by anonymous users, not a primary or scholarly source. Do not mix with the primary-source examples in evals/real/. Quotations of Derrida and Culler inside comments are second-hand, as typed by the commenters, and unchecked against the books.
+
+------------------------------------------------------------------------
+
+u/SenatorCoffee
+Good Examples for deconstruction in action ?
+As the title says. I admit I haven't even read anything by Derrida. I just looked up the basic principle on wikipedia and it interests me, and I would be interested in seeing it actually performed on some pieces of text.
+MuseForSmallBusiness
+BlocMan7
+There's a collection of essays called Deconstruction and Criticism that features Bloom (not really a deconstructionist), Paul de Man, Jacques Derrida, Geoffrey Hartman, and J. Hillis Miller. All the articles, save perhaps Bloom, perform deconstructive readings of a text. However, be warned, this is not an introduction to deconstruction, and the language used is very esoteric and the arguments are not always easy to grasp.
+With this in mind, as a word of advice: read the poem that's being deconstructed before reading the essay. Deconstruction is trying to read the text against itself, giving a sort of alternative reading of the text. Meaning, if you don't know the standard, New Critic meaning, the real significance of the deconstructive reading will be lost.
+Second, in my case, I had to read intro texts before penetrating Derrida, or even Culler. If you find yourself completely lost, I'd advise checking out Peter Barry's Beginning Theory which contains a simple chapter on deconstruction and an example of a deconstructive reading. If you still find yourself blurry on deconstruction, but don't find yourself ready for Derrida, I'd suggest On Deconstruction by Jonathan Culler. He's a deconstructionist who essentially translated Derrida into understandable terms, while also offering his own arguments. It's been an invaluable source for me, both for its insights, and its intelligible writing.
+Then, if you feel you are read Derrida, I'd suggest reading a chapter in Of Grammatology called "…That Dangerous Supplement…" where he deconstructs Rousseau to show the dangers of arguing that writing is a supplement to speech.
+That's all I've got. Good luck on you journey into deconstruction!
+[deleted]
+Beginning Theory is a fantastic primer if you're lost as to where to begin.
+SenatorCoffee
+Ok cool, thanks.
+Is there nothing online somewhere ? It maybe doesnt even have to be that good. Just some examples of this method in action.
+I mean, I have some rudimentary idea of poststructuralism/postmodernism in general, but deconstruction by derrida is rather specific right: Look for some dualism, introduce some third. Just interested how this would look in application on a variety of texts/ or to be honest also somewhat sceptical if it really holds up except on some good fitting material.
+As its been recommended twice already, I will look for Beginning theory
+Also will look for the essay collection, maybe my uni library has it.
+BlocMan7
+Is there nothing online somewhere ? It maybe doesnt even have to be that good. Just some examples of this method in action.
+I couldn't tell you about any online resources, as I haven't looked into it before. I could PM you my own essay deconstructing a poem if you'd like, though.
+Look for some dualism, introduce some third.
+I'm curious what you mean by this. Care to elaborate?
+SenatorCoffee
+I just went by the description on the german wikipedia: http://de.wikipedia.org/wiki/Dekonstruktion
+Translation of the relevent parts:
+Identification of the conceptual design of a given theoretical field or text. In most cases deconstruction here encounters on opposites (dialectics).
+Investigation of opposites in terms of their hierarchical relationship to each other. (Which element is more common, which is more rare, which doesn't appear at all ? Which element is rated higher than the other in the text?)
+3.) Reversing and weakening the found pairs of opposites and their displacement by the non-said.
+4).Development of another, "third" (in two-part opposites), "fourth" (in three-part opposites) etc. terminus for each found opposition which puts the historically consolidated contrast in movement or rather puts into light the always existing movement. (For example: construction vs. destruction ➔ deconstruction, life versus death ➔ ghost, or: past versus present versus future ➔ pre-future)
+And so on, there is more but those opposites or dialectics seem pretty important to me.
+sgguitar88
+Correct. The way I was taught was to look for binary oppositions. One is usually thought to determine the other: master/slave, white/black, powerful/weak. You have one concept "on top" or "in the center."
+Then what you do is, as we say, "de-center" it, because for us the opposites define each other by the way they interact in their relationship. The king is not the king without subjects. This interaction, not just "downward" but also "upward" is usually referred to as "play." You can imagine a circular shape to it. I'm not sure what you meant by a "third" thing emerging here, although maybe in reference to a sort of synthesis (I've barely read Derrida at all, i find Foucault much easier to understand).
+There's probably better examples but i just think reading a Foucault primer would be good for getting a sense of how you can deconstruct history and political discourse. It helps me when people draw from that kind of stuff rather than from other philosophy.
+SenatorCoffee
+Huh ? Its right there:
+4).Development of another, "third" (in two-part opposites), "fourth" (in three-part opposites) etc. terminus for each found opposition which puts the historically consolidated contrast in movement or rather puts into light the always existing movement. (For example: construction vs. destruction ➔ deconstruction, life versus death ➔ ghost, or: past versus present versus future ➔ pre-future)
+BlocMan7
+Cool.
+I'd agree with these. Reversing hierarchies is definitely deconstructive.   I wish you luck as you continue to learn more about deconstruction. I've found it to be very challenging and even more satisfying.
+Marshmlol
+Here is an explanation of the process of deconstruction I posted some time ago. Not very good, but a beginning for some people.
+I recommend you read the introduction to Of Grammatology written by Spivak. Pay attention to Pg lxxvi & lxxvii.
+I also recommend Geoffrey Bennington's section called "Saussure and Derrida"  from the Cambridge Companion to Saussure.
+Then, finally read Linguistics and Grammatology(section 2 of Of Grammatology). This is how Derrida deconstructs Saussure.
+Nevertheless, as u/BlocMan7 has said "That Dangerous Supplement" is a good section if you're familiar with Rousseau. I, on the other hand, was more familiar with semiotics.
+Lastly, On Deconstruction by Culler is definitely a must read.
+Edit: Here is an excerpt from Culler's book:
+"In simplest terms, structuralists, take linguistics as a model and attempt to develop "grammars"-systematic inventories of elements and their possibilities of combinations-that would account for the form and meaning of literary works; post-structuralists investigate the way in which this project is subverted by the workings of the text themselves. Structuralists are convinced that systematic knowledge is possible; post-structuralists claim to know only the impossibility of this knowledge"(22)
+BlocMan7
+Damn, I love Culler.
+SenatorCoffee
+Ok thanks. Seems I will have to look for beginning theory
+squigglesthepig
+An excellent and fairly readable example of (de Manian) deconstruction is Barbara Johnson's "Melville's Fist," which emphasizes "the difference within" rather than "the difference between" characters in Billy Budd.
+[deleted]
+Here's a very good "exercise in deconstruction" from an Internet friend: http://genius.com/A-b-schmidt-an-exercise-in-deconstruction-william-blakes-the-little-black-boy-annotated.
+It's an analysis of William Blake's "The Little Black Boy" that walks through the process of breaking the poem down.

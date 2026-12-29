@@ -1,0 +1,1135 @@
+{
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). All 25 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "records": [
+    {
+      "id": "S01_mill_harm_principle",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "John Stuart Mill",
+        "work": "On Liberty (1859), chapter 1",
+        "url": "https://en.wikisource.org/wiki/On_Liberty/Chapter_1",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "That the only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others. His own good, either physical or moral, is not a sufficient warrant.",
+      "record": {
+        "reading": "Power may be used over a person only to prevent harm to others, and the person's own good is never enough to justify it.",
+        "distinction": {
+          "pair": [
+            "harm to others",
+            "his own good"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "harm to others",
+          "evidence": "'the only purpose' and 'not a sufficient warrant' make harm to others the sole ground and his own good an insufficient one"
+        },
+        "differance": {
+          "signified": "'others' as a boundary that is already drawn, so that harm to others can be told apart from harm to oneself",
+          "sign": "the phrase 'a civilized community'",
+          "unjustified_trust": "'prevent harm to others' uses 'others' as if it needed no account of who counts as one, or what counts as harm",
+          "betrayal": "any member of a civilized community",
+          "shows": "The principle is stated for 'any member of a civilized community', so who is an 'other' is settled by the community and the word 'civilized' before harm is measured; the boundary the principle trusts is supplied by the sign it does not examine."
+        },
+        "second": {
+          "text": "The sentence limits power by a distinction that the community must first have drawn. 'Harm to others' cannot be applied until 'a civilized community' has said who its members are and what counts as harm to them. So his own good and harm to others are not two given things; they are two names the community keeps sorting. The first reading stays available: power should be limited. It no longer rests on a boundary that stands outside the power it limits.",
+          "self_reference": "The sentence states a limit on a community's power in the voice of that community, and so itself takes part in saying who is an 'other'.",
+          "undermines": "hierarchy",
+          "derivation": "'any member of a civilized community' names who is protected before 'harm to others' can be applied, so the boundary comes from the community's naming."
+        },
+        "residue": "Said: harm to others is the only ground for power. Assumed: a community that has already settled who counts as 'others' and what counts as harm."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S02_twain_reasoning_animal",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Mark Twain",
+        "work": "The Lowest Animal (written 1896)",
+        "url": "https://en.wikisource.org/wiki/The_Lowest_Animal",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "Man is the Reasoning Animal. Such is the claim. I think it is open to dispute. Indeed, my experiments have proven to me that he is the Unreasoning Animal.",
+      "record": {
+        "reading": "People are called the reasoning animal, but the speaker's experiments have shown them to be the unreasoning one.",
+        "distinction": {
+          "pair": [
+            "Reasoning Animal",
+            "Unreasoning Animal"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "Unreasoning Animal",
+          "evidence": "'Such is the claim' makes the first term only a claim, while 'my experiments have proven to me' gives the second the weight of a result"
+        },
+        "differance": {
+          "signified": "unreason as a measurable fact about people that the experiments found",
+          "sign": "the word 'Reasoning', carried inside 'Unreasoning'",
+          "unjustified_trust": "'my experiments have proven to me' treats 'Unreasoning' as a plain finding, though the word is made by negating the term of the claim",
+          "betrayal": "Unreasoning Animal",
+          "shows": "'Unreasoning' can be said only by prefixing a negative to 'Reasoning', so the finding is stated in the vocabulary of the claim it opposes; reason is the word the joke still stands on."
+        },
+        "second": {
+          "text": "The passage argues against reason in a reasoned order: a claim, a doubt, an experiment, a finding. The word 'Unreasoning' keeps 'Reasoning' inside it, so the finding cannot be told without the term it opposes. The passage does not remove reason from people; it moves it to the one who runs the experiments and reports them. The first reading stays: people fail the claim. It now includes the teller, who must reason to say so.",
+          "self_reference": "The passage reasons (claim, dispute, experiment, finding) in order to say that people do not reason.",
+          "undermines": "hierarchy",
+          "derivation": "'my experiments have proven to me that he is the Unreasoning Animal' uses the form of proof, and the word 'Reasoning', to deny reasoning."
+        },
+        "residue": "Said: people are unreasoning. Assumed: reasoning is the standard that both the claim and the experiments answer to."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S03_emerson_names_and_nature",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Ralph Waldo Emerson",
+        "work": "Self-Reliance, in Essays: First Series (1841)",
+        "url": "https://en.wikisource.org/wiki/Essays:_First_Series/Self-Reliance",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "No law can be sacred to me but that of my nature. Good and bad are but names very readily transferable to that or this; the only right is what is after my constitution, the only wrong what is against it.",
+      "record": {
+        "reading": "The speaker's own nature is the only law, and good and bad are labels that follow whatever suits it.",
+        "distinction": {
+          "pair": [
+            "law",
+            "my nature"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "my nature",
+          "evidence": "'No law can be sacred to me but that of my nature' ranks every other law below it, and good and bad are 'but names'"
+        },
+        "differance": {
+          "signified": "'my nature' as a ground of right that stands behind the names good and bad",
+          "sign": "the words 'nature' and 'constitution'",
+          "unjustified_trust": "'the only right is what is after my constitution' lets 'constitution' ground right without asking what the word means apart from the names it is set above",
+          "betrayal": "but names very readily transferable",
+          "shows": "The passage says names are transferable and only the thing counts, yet it names the thing 'nature' and 'constitution', words with their own history of meaning a law or a founding document."
+        },
+        "second": {
+          "text": "The one law this passage allows is named with a word that also means a body of law: 'constitution'. 'Nature' is likewise what laws have always claimed to follow. So the claim that good and bad are only names is carried by two names that do the work of a law. The first reading stands: the speaker trusts the self over inherited rules. The authority it relies on is the authority of law, under other words.",
+          "self_reference": "The passage dismisses names as transferable while resting its own ground on the names 'nature' and 'constitution'.",
+          "undermines": "reading",
+          "derivation": "'the only right is what is after my constitution' uses 'constitution', a word for law, to deny that any law is sacred except that of my nature."
+        },
+        "residue": "Said: no law outranks my nature. Assumed: that 'nature' and 'constitution' can name a ground without being names of the kind the passage calls transferable."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S04_thoreau_quiet_desperation",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Henry David Thoreau",
+        "work": "Walden (1854), Economy",
+        "url": "https://en.wikisource.org/wiki/Walden_(1854)_Thoreau/Economy",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "The mass of men lead lives of quiet desperation. What is called resignation is confirmed desperation.",
+      "record": {
+        "reading": "Most people live in a silent despair that they and others call resignation.",
+        "distinction": {
+          "pair": [
+            "resignation",
+            "desperation"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "desperation",
+          "evidence": "'What is called resignation is confirmed desperation' treats 'resignation' as a name laid over a truer thing, desperation"
+        },
+        "differance": {
+          "signified": "desperation as the true condition under the surface name",
+          "sign": "the name 'resignation'",
+          "unjustified_trust": "'What is called resignation is confirmed desperation' trusts that a truer thing lies under the name, though that thing is met only through the name it corrects",
+          "betrayal": "quiet desperation",
+          "shows": "The desperation is 'quiet', so it never shows itself except as the calm people call resignation; the passage can point at it only through the word it corrects."
+        },
+        "second": {
+          "text": "The passage corrects a word by naming what the word covers, but 'quiet' says that this desperation never appears except as that cover. 'Resignation' is therefore not a mistake laid over desperation; it is how desperation is lived and recognised. The speaker who says 'What is called resignation' speaks from inside the naming he describes. The first reading stays: most lives are despairing. Its evidence is the word it corrects.",
+          "self_reference": "'What is called resignation' reports on naming while itself naming.",
+          "undermines": "hierarchy",
+          "derivation": "'lives of quiet desperation' says the desperation is quiet, so 'What is called resignation' is how it appears, not a mask put over it."
+        },
+        "residue": "Said: the calm is really despair. Assumed: that despair can be told apart from the calm that shows it."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S05_douglass_fourth_of_july",
+      "kind": "argument",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Frederick Douglass",
+        "work": "What to the Slave Is the Fourth of July? (speech, 1852)",
+        "url": "https://en.wikisource.org/wiki/What_to_the_Slave_Is_the_Fourth_of_July%3F",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "This Fourth July is yours, not mine. You may rejoice, I must mourn. To drag a man in fetters into the grand illuminated temple of liberty, and call upon him to join you in joyous anthems, were inhuman mockery and sacrilegious irony.",
+      "record": {
+        "reading": "The celebration of liberty belongs to those who are free, and asking a man in chains to join it is a cruel irony.",
+        "distinction": {
+          "pair": [
+            "liberty",
+            "fetters"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "liberty",
+          "evidence": "'the grand illuminated temple of liberty' is the place everyone is called to, and the man in 'fetters' is the one who has to be dragged in"
+        },
+        "differance": {
+          "signified": "liberty as what the day's celebration is about",
+          "sign": "the holiday's own vocabulary: 'Fourth July', 'temple', 'anthems'",
+          "unjustified_trust": "'This Fourth July is yours' speaks as though the day and the liberty it names were the same thing, and only the ownership were in dispute",
+          "betrayal": "grand illuminated temple of liberty",
+          "shows": "The speaker keeps the day's own words ('temple', 'anthems', 'liberty') to say whom the day shuts out, so the liberty he claims is the one the day names; his charge depends on the sign it accuses."
+        },
+        "second": {
+          "text": "The passage turns the holiday's own vocabulary against the invitation: 'temple', 'anthems' and 'liberty' are the words that exclude him. 'Yours, not mine' holds only if liberty is something that can be shared or withheld, and the speaker still names it as the temple's content. The irony is a claim on the word, not a rejection of it. The first reading stays: he is shut out. It now includes his claim to the words that shut him out.",
+          "self_reference": "The speaker answers an invitation to speak by speaking, in the day's own vocabulary, about being unable to join in.",
+          "undermines": "hierarchy",
+          "derivation": "'into the grand illuminated temple of liberty, and call upon him to join you in joyous anthems' uses the celebration's own terms, so the exclusion is stated in the language of the liberty it denies him."
+        },
+        "residue": "Said: this day is yours, not mine. Assumed: that 'liberty' is the right word for what is owed to him."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S06_lincoln_greeley_union",
+      "kind": "argument",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Abraham Lincoln",
+        "work": "Letter to Horace Greeley (22 August 1862)",
+        "url": "https://en.wikisource.org/wiki/Life_and_Works_of_Abraham_Lincoln/Volume_9/Greeley,_Horace",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "My paramount object in this struggle is to save the Union, and is not either to save or to destroy slavery. If I could save the Union without freeing any slave, I would do it; and if I could save it by freeing all the slaves, I would do it; and if I could save it by freeing some and leaving others alone, I would also do that.",
+      "record": {
+        "reading": "The speaker's aim is to save the Union, and he would free all, some or none of the slaves depending on what serves that aim.",
+        "distinction": {
+          "pair": [
+            "save the Union",
+            "destroy slavery"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "save the Union",
+          "evidence": "'My paramount object' puts the Union first, and 'is not either to save or to destroy slavery' makes slavery a matter of means"
+        },
+        "differance": {
+          "signified": "'the Union' as one settled thing that is saved whichever way slavery is settled",
+          "sign": "the name 'the Union'",
+          "unjustified_trust": "'My paramount object ... is to save the Union' treats the Union as a fixed aim, separate from the question of slavery",
+          "betrayal": "freeing some and leaving others alone",
+          "shows": "The Union is the constant and slavery the variable, yet each alternative described changes what is being saved; the name stays the same and what it names does not."
+        },
+        "second": {
+          "text": "The sentence offers three ways to save the Union, and in each the thing saved is different: with slavery, without it, and half and half. So 'the Union' is not the settled object the sentence needs; it is the name that stays put while the question said not to matter is decided. 'Not either to save or to destroy slavery' therefore leaves slavery as part of what the Union is made of. The first reading remains as a statement of policy. It no longer shows slavery to be secondary to it.",
+          "self_reference": "The sentence lists the ways it would act, and by listing them shows the object it names changing with each.",
+          "undermines": "hierarchy",
+          "derivation": "'I could save the Union without freeing any slave' and 'by freeing all the slaves' name two different Unions under one word."
+        },
+        "residue": "Said: the Union is the aim and slavery a means. Assumed: that 'the Union' means the same thing whichever way slavery is settled."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S07_declaration_of_sentiments",
+      "kind": "argument",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Elizabeth Cady Stanton and others",
+        "work": "Declaration of Sentiments (Seneca Falls, 1848)",
+        "url": "https://en.wikisource.org/wiki/Declaration_of_Sentiments",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "We hold these truths to be self-evident; that all men and women are created equal; that they are endowed by their Creator with certain inalienable rights; that among these are life, liberty, and the pursuit of happiness; that to secure these rights governments are instituted, deriving their just powers from the consent of the governed.",
+      "record": {
+        "reading": "The signers hold that all people are created equal with rights that governments exist to secure and that rest on the consent of the governed.",
+        "distinction": {
+          "pair": [
+            "men",
+            "women"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "men",
+          "evidence": "'all men and women' puts 'men' first and adds 'women' to it with 'and'"
+        },
+        "differance": {
+          "signified": "equality as a given of creation, 'self-evident' and needing no argument",
+          "sign": "the phrase 'created equal'",
+          "unjustified_trust": "'We hold these truths to be self-evident' gives equality the status of a fact that needs no support",
+          "betrayal": "to secure these rights governments are instituted",
+          "shows": "The sentence says equality is self-evident and then needs governments to secure it and 'the consent of the governed' to empower them, so what is given depends on institutions and on people's agreement."
+        },
+        "second": {
+          "text": "The sentence says equality is self-evident and, in the same sentence, supplies the institutions and the consent on which it depends. 'All men and women' is itself an act: the added phrase makes the older formula true of those it left out. The words show equality being made by being said. The first reading stands: equality is held as a given. Here it is also being done.",
+          "self_reference": "'We hold these truths' is itself an act of holding, and the phrase 'men and women' enacts the equality it declares.",
+          "undermines": "reading",
+          "derivation": "'that to secure these rights governments are instituted' puts the security of equality in institutions, so the self-evident truth needs something that is made."
+        },
+        "residue": "Said: equality is self-evident. Assumed: that the sentence's own act of declaring, and the institutions it names, bring that equality into force."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S08_thoreau_government_least",
+      "kind": "argument",
+      "stage": 1,
+      "source": {
+        "kind": "public_domain",
+        "author": "Henry David Thoreau",
+        "work": "Resistance to Civil Government / Civil Disobedience (1849)",
+        "url": "https://en.wikisource.org/wiki/Civil_Disobedience_(Thoreau)",
+        "retrieved": "2026-12-29",
+        "via": "Wikisource",
+        "license": "public domain"
+      },
+      "target": "I heartily accept the motto,—\"That government is best which governs least;\" and I should like to see it acted up to more rapidly and systematically. Carried out, it finally amounts to this, which also I believe,—\"That government is best which governs not at all;\" and when men are prepared for it, that will be the kind of government which they will have.",
+      "record": {
+        "reading": "The speaker agrees that the best government governs least, and holds that when people are ready the best government will govern not at all.",
+        "distinction": {
+          "pair": [
+            "government",
+            "men"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "men",
+          "evidence": "'when men are prepared for it, that will be the kind of government which they will have' makes the people the cause and the government what they get"
+        },
+        "differance": {
+          "signified": "an end state of 'not at all' governing, where government has stopped",
+          "sign": "the word 'government'",
+          "unjustified_trust": "'That government is best which governs not at all' names a best government that is no government, as if it were a limit that could be reached",
+          "betrayal": "that will be the kind of government which they will have",
+          "shows": "The end of government is itself called 'the kind of government', so the word survives its own abolition; the ideal depends on the sign it sets out to negate."
+        },
+        "second": {
+          "text": "The motto that government is best which governs least is carried to a government that 'governs not at all', and that final state is still called 'the kind of government which they will have'. The word 'government' cannot be left behind by an argument that needs it in order to say what it wants left behind. The first reading stays: less rule is better. It has no outside from which rule ends.",
+          "self_reference": "The speaker accepts a 'motto', a received formula, in order to argue for needing fewer formulas.",
+          "undermines": "hierarchy",
+          "derivation": "'the kind of government which they will have' names the end of government with the word government."
+        },
+        "residue": "Said: the best government governs not at all. Assumed: that the word 'government' can still name the state in which it has ended."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S09_apple_think_different",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Apple Inc. / TBWA\\Chiat\\Day",
+        "work": "'Think different' advertising slogan (1997 to 2002)",
+        "url": "https://en.wikipedia.org/wiki/Think_different",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Think different",
+      "record": {
+        "reading": "The slogan tells the audience to think differently from how they have.",
+        "distinction": {
+          "pair": [
+            "same",
+            "different"
+          ],
+          "label": "INFERRED",
+          "context": "an advertisement for a mass-produced computer, addressed to a public it assumes thinks alike"
+        },
+        "hierarchy": {
+          "side": "different",
+          "evidence": "'different' is the word the imperative asks the audience to become"
+        },
+        "differance": {
+          "signified": "difference as a quality of a mind, separable from the product that markets it",
+          "sign": "the word 'different'",
+          "unjustified_trust": "'different' names a way of being without saying different from what",
+          "betrayal": "different",
+          "shows": "'different' has content only against something it differs from; the slogan names no 'same', so the difference it offers is defined by the audience's idea of everyone else."
+        },
+        "second": {
+          "text": "'Think different' is one instruction addressed to everyone, and an instruction is a way of getting many to do the same thing. 'Different' has no content here except the 'same' it is held against, and that 'same' is whoever has not yet obeyed. The grammar adds to this: 'different' stands where 'differently' belongs, so the phrase asks for a kind of person more than a kind of thinking. The first reading stays: be original. It now includes the audience it addresses as one body.",
+          "self_reference": "The slogan is a single instruction that asks many people to obey it in order to be unlike the many.",
+          "undermines": "hierarchy",
+          "derivation": "'Think different' is an instruction to a mass audience, and 'different' takes its sense from the 'same' it does not name."
+        },
+        "residue": "Said: be different. Assumed: a shared 'same' that the slogan never names but that gives 'different' its sense."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S10_keep_calm_carry_on",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "UK Ministry of Information",
+        "work": "'Keep Calm and Carry On' poster (1939)",
+        "url": "https://en.wikipedia.org/wiki/Keep_Calm_and_Carry_On",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Keep Calm and Carry On",
+      "record": {
+        "reading": "The poster tells people to stay composed and go on with what they were doing.",
+        "distinction": {
+          "pair": [
+            "calm",
+            "fear"
+          ],
+          "label": "INFERRED",
+          "context": "a poster prepared in 1939 for a public expecting heavy air attack"
+        },
+        "hierarchy": {
+          "side": "calm",
+          "evidence": "'Keep Calm' is the first and governing imperative; 'Carry On' follows as its result"
+        },
+        "differance": {
+          "signified": "calm as an inner state a person already has and need only keep",
+          "sign": "the verb 'Keep'",
+          "unjustified_trust": "'Keep Calm' treats calm as a possession held in advance of any action",
+          "betrayal": "Carry On",
+          "shows": "Calm is to be shown by carrying on, so it is known only through the conduct and the poster's word 'Keep'; the inner state the poster trusts has no other witness."
+        },
+        "second": {
+          "text": "The poster speaks only to people who are not yet calm. 'Keep' assumes calm as a possession, but 'Carry On' asks for the act that would show it, so calm is made in the carrying on and not before it. The poster's wording is itself a public act of composure: it is calm in words so that others can be calm in deeds. The first reading stays: be composed. The composure is learned from the wording.",
+          "self_reference": "The poster is itself a calm, short, ordinary-looking statement, an example of the conduct it asks for.",
+          "undermines": "reading",
+          "derivation": "'Keep Calm and Carry On' joins a state and an act with 'and', so the act is what shows the state."
+        },
+        "residue": "Said: stay calm. Assumed: that calm exists apart from the conduct and the words that call for it."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S11_loose_lips_sink_ships",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "US Office of War Information / War Advertising Council",
+        "work": "'Loose lips sink ships' poster slogan (World War II)",
+        "url": "https://en.wikipedia.org/wiki/Loose_lips_sink_ships",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Loose lips sink ships",
+      "record": {
+        "reading": "Careless talk can cause ships to be sunk.",
+        "distinction": {
+          "pair": [
+            "talk",
+            "silence"
+          ],
+          "label": "INFERRED",
+          "context": "wartime posters urging civilians and servicemen to avoid discussing movements and plans"
+        },
+        "hierarchy": {
+          "side": "silence",
+          "evidence": "'Loose' marks talk as a fault, so the word-ordering favours the opposite, tight lips"
+        },
+        "differance": {
+          "signified": "a causal chain from careless talk to a sunk ship that needs no steps between",
+          "sign": "the rhyme of 'lips' and 'ships'",
+          "unjustified_trust": "'Loose lips sink ships' joins mouth and vessel in one clause, as though the link were as short as the sentence",
+          "betrayal": "sink ships",
+          "shows": "The sound ties the two nouns together before any argument does; the sign carries part of the persuasion that the chain of events would have to carry."
+        },
+        "second": {
+          "text": "The slogan warns against talk by being talk, and it is built to be repeated. The rhyme of 'lips' and 'ships' makes the claim travel, and it travels by the casual repetition it warns about. 'Loose' describes lips as if they could slip their owner, so the fault sits in the lips and not in the person. The first reading stays: be careful what you say. The slogan is also a piece of talk made to spread.",
+          "self_reference": "The slogan is a spoken, repeatable phrase warning against the spread of spoken phrases.",
+          "undermines": "reading",
+          "derivation": "'Loose lips sink ships' rhymes so that it will be repeated, and repetition is the loose talk it names."
+        },
+        "residue": "Said: careless talk costs ships. Assumed: that speech can be made safe by being made tight, and that the slogan's own wide circulation is not the same hazard."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S12_nike_just_do_it",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Nike, Inc. / Wieden+Kennedy",
+        "work": "'Just Do It' tagline (coined 1988)",
+        "url": "https://en.wikipedia.org/wiki/Just_Do_It",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Just Do It",
+      "record": {
+        "reading": "The slogan tells the audience to stop deliberating and act.",
+        "distinction": {
+          "pair": [
+            "doing",
+            "deciding"
+          ],
+          "label": "INFERRED",
+          "context": "sports-apparel advertising addressed to people who hesitate before exercising"
+        },
+        "hierarchy": {
+          "side": "doing",
+          "evidence": "'Just' strips away everything between wanting and acting, and leaves only 'Do It'"
+        },
+        "differance": {
+          "signified": "action as a pure thing that comes before the deciding that would name it",
+          "sign": "the pronoun 'It'",
+          "unjustified_trust": "'Do It' treats 'it' as a plain, known act that needs no specifying",
+          "betrayal": "Do It",
+          "shows": "'It' names nothing by itself; whatever the listener has been putting off fills it, and the sponsor's mark fills it further, so the act is given its shape by the sign that points at it."
+        },
+        "second": {
+          "text": "'It' is empty on purpose, so the slogan can be completed by anyone's hesitation. 'Just' takes out the deciding, yet a person must have taken in and weighed the instruction to follow it. The slogan is a decision made for the listener and presented as no decision at all. The first reading stays: act. It acts as a way of deciding.",
+          "self_reference": "The slogan is an act of persuasion that tells its audience to skip persuasion.",
+          "undermines": "hierarchy",
+          "derivation": "'Just Do It' removes deciding with the word 'Just', but 'Do It' needs the listener to decide what 'It' is."
+        },
+        "residue": "Said: do it without deciding. Assumed: that the listener has already decided what 'it' is and what the decision to follow the slogan comes to."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S13_your_courage",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "UK Ministry of Information",
+        "work": "'Your Courage' poster text (1939)",
+        "url": "https://en.wikipedia.org/wiki/Keep_Calm_and_Carry_On",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase quoted in page text; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Your Courage, Your Cheerfulness, Your Resolution Will Bring Us Victory",
+      "record": {
+        "reading": "The public's courage, cheerfulness and resolution will bring victory to everyone.",
+        "distinction": {
+          "pair": [
+            "Your",
+            "Us"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "Your",
+          "evidence": "the three subjects are 'Your Courage, Your Cheerfulness, Your Resolution', so 'you' is the agent and 'Us' only receives the result"
+        },
+        "differance": {
+          "signified": "courage, cheerfulness and resolution as qualities that belong to the public and cause victory",
+          "sign": "the possessive 'Your'",
+          "unjustified_trust": "'Your Courage' hands the public three virtues as already theirs and already effective, with no one needed to supply them",
+          "betrayal": "Will Bring Us Victory",
+          "shows": "The poster says 'Your' virtues and 'Us' victory; the voice that says 'Us' counts itself in the group it addresses as 'you', so the virtues are asked for by someone who also needs them."
+        },
+        "second": {
+          "text": "The poster addresses the public as 'Your' and then counts itself in with 'Us'. The voice that lists the virtues is also relying on them, so they are asked of a group by a voice standing inside it. Courage and cheerfulness are things a person cannot be ordered to have, and here they are stated as already held. The first reading stays: the public's virtues will win. The poster is itself one of the means of making them.",
+          "self_reference": "The poster is part of 'Us' and is itself one of the ways 'Your Courage' is produced.",
+          "undermines": "hierarchy",
+          "derivation": "'Your Courage, Your Cheerfulness, Your Resolution Will Bring Us Victory' moves from 'Your' to 'Us' within one clause."
+        },
+        "residue": "Said: your virtues bring our victory. Assumed: that 'you' and 'us' are the same group, and that the virtues exist before the poster names them."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S14_freedom_is_in_peril",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "UK Ministry of Information",
+        "work": "'Freedom Is in Peril' poster text (1939)",
+        "url": "https://en.wikipedia.org/wiki/Keep_Calm_and_Carry_On",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase quoted in page text; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Freedom Is in Peril / Defend It With All Your Might",
+      "record": {
+        "reading": "Freedom is under threat and the public must defend it with everything they have.",
+        "distinction": {
+          "pair": [
+            "Freedom",
+            "Peril"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "Freedom",
+          "evidence": "'Freedom Is' is stated first and as present, and 'Peril' is what threatens it; the appeal is to protect Freedom"
+        },
+        "differance": {
+          "signified": "freedom as a possession that exists now and is endangered from outside",
+          "sign": "the word 'Peril'",
+          "unjustified_trust": "'Freedom Is in Peril' takes freedom as already there to be endangered, without saying what it consists of",
+          "betrayal": "Defend It With All Your Might",
+          "shows": "Freedom is kept by 'Might', so the word that stands against force depends on force to be kept, and the poster does not note it."
+        },
+        "second": {
+          "text": "The poster names freedom through the danger it is in, and the danger is what makes the word urgent. Freedom here is held by 'All Your Might', a word for force, so the thing described as opposed to force is kept by it. The slash joins the warning and the order in one poster, so that the order is justified by the warning it also makes. The first reading stays: defend freedom. Its freedom is known to us through what is done to keep it.",
+          "self_reference": "The poster is itself an instruction to give effort, presented as a statement of fact about freedom.",
+          "undermines": "hierarchy",
+          "derivation": "'Defend It With All Your Might' answers the 'Peril' of the first line, so freedom is kept by the might it is said to stand against."
+        },
+        "residue": "Said: freedom is in danger. Assumed: that freedom is a thing already present, and that might is the right way to keep it."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S15_google_dont_be_evil",
+      "kind": "corporate_text",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Google founders",
+        "work": "Letter in the Google IPO prospectus, Form S-1 (2004), as quoted on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Don%27t_be_evil",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short quotation of a public filing; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Don't be evil. We believe strongly that in the long term, we will be better served—as shareholders and in all other ways—by a company that does good things for the world even if we forgo some short term gains.",
+      "record": {
+        "reading": "The company says it will be better served in the long run by doing good for the world, even at some short-term cost.",
+        "distinction": {
+          "pair": [
+            "good",
+            "gains"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "gains",
+          "evidence": "'we will be better served' gives the company's benefit as the reason for doing good, and 'even if we forgo some short term gains' frames good as a cost against gains"
+        },
+        "differance": {
+          "signified": "'evil' as a category the company can recognise and stay out of",
+          "sign": "the phrase 'Don't be evil'",
+          "unjustified_trust": "'Don't be evil' gives 'evil' the weight of a settled term, with no account of what it is",
+          "betrayal": "even if we forgo some short term gains",
+          "shows": "Good is tested against 'gains' ('even if we forgo'), so the sentence measures 'evil' with a ledger; the prohibition trusts a term that the next sentence prices."
+        },
+        "second": {
+          "text": "The opening command is a prohibition, and the second sentence gives it a reason: being 'better served'. 'Don't be evil' is therefore not the last ground; it is justified by the company's own benefit in the long term. 'Good things for the world' and 'short term gains' sit in the same sentence as items on one ledger. The first reading stays: the company will do good. It is also saying that doing good is how it expects to profit.",
+          "self_reference": "The passage is a statement in a prospectus, a document addressed to investors, that says the company will not put investors first in the short term.",
+          "undermines": "hierarchy",
+          "derivation": "'we will be better served' makes the company's benefit the reason that 'Don't be evil' is given."
+        },
+        "residue": "Said: do good, even at a cost. Assumed: that 'good' and 'gains' can be set on one scale, and that the long term settles which comes first."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S16_careless_talk_costs_lives",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "UK wartime poster campaign",
+        "work": "'Careless Talk Costs Lives' (World War II), cited as the British equivalent on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Loose_lips_sink_ships",
+        "retrieved": "2026-12-29",
+        "via": "Wikipedia",
+        "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+      },
+      "target": "Careless Talk Costs Lives",
+      "record": {
+        "reading": "Talk that is not taken care over can cost people their lives.",
+        "distinction": {
+          "pair": [
+            "care",
+            "cost"
+          ],
+          "label": "INFERRED",
+          "context": "wartime posters urging civilians to avoid discussing movements, plans or sailings"
+        },
+        "hierarchy": {
+          "side": "care",
+          "evidence": "'Careless' marks the fault and 'Costs Lives' states what it brings, so care is the side the poster is asking for"
+        },
+        "differance": {
+          "signified": "a life as a thing that can be spent or lost, with a price",
+          "sign": "the verb 'Costs'",
+          "unjustified_trust": "'Costs Lives' treats lives as a unit that talk can be charged in, without asking what makes the exchange possible",
+          "betrayal": "Costs Lives",
+          "shows": "The language of cost puts lives and talk on the same ledger; 'costs' is the word that makes one thing a price paid for another, so the equivalence comes from the sign."
+        },
+        "second": {
+          "text": "The poster speaks of talk and lives in the vocabulary of price. 'Careless' and 'Costs' carry the same sound, and the sound joins them before an argument could. The poster asks for care in talk by speaking carelessly of lives, as quantities spent. The first reading stays: be careful what you say. It is made in the language of accounts.",
+          "self_reference": "The poster is itself talk, and its short alliterating form is designed to be repeated by many people.",
+          "undermines": "reading",
+          "derivation": "'Careless Talk Costs Lives' puts talk and lives on one ledger with 'Costs'."
+        },
+        "residue": "Said: careless talk costs lives. Assumed: that lives can be spent and that the price of speech is paid in them."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S17_alien_definition",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "8 U.S.C. 1101(a)(3) (Immigration and Nationality Act), definition of 'alien'",
+        "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+        "retrieved": "2026-12-29",
+        "via": "Cornell Legal Information Institute",
+        "license": "US government work (public domain in the US)"
+      },
+      "target": "The term “alien” means any person not a citizen or national of the United States.",
+      "record": {
+        "reading": "An alien is any person who is not a citizen or national of the United States.",
+        "distinction": {
+          "pair": [
+            "citizen",
+            "alien"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "citizen",
+          "evidence": "'alien' is defined only by 'not a citizen or national', so citizenship is the term from which the other is derived"
+        },
+        "differance": {
+          "signified": "'alien' as a kind of person with a definite membership",
+          "sign": "the negation 'not a citizen or national'",
+          "unjustified_trust": "'The term “alien” means any person' treats alien as a category that can be filled with persons",
+          "betrayal": "any person",
+          "shows": "The definition starts from 'any person' and subtracts 'citizen or national'; the category exists through what it lacks and cannot be given without the term it is set against, while the person is there before the category."
+        },
+        "second": {
+          "text": "The definition names a person first ('any person') and then marks them by a lack ('not a citizen or national'). 'Alien' therefore depends wholly on 'citizen' and has no content that comes first. The words 'any person' give the definition no ground but personhood, and personhood is what both sides share. The first reading stays: this is a legal category. It is a category made by naming what it is not.",
+          "self_reference": "The sentence defines the term it uses, 'The term “alien” means', and so shows the term being made by a sentence.",
+          "undermines": "hierarchy",
+          "derivation": "'any person not a citizen or national of the United States' gets 'person' first and the category second."
+        },
+        "residue": "Said: an alien is a non-citizen. Assumed: that citizenship is the first term and that 'person' names what the two groups share."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S18_ada_qualified_individual",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "42 U.S.C. 12131(2) (Americans with Disabilities Act, title II), definition of 'qualified individual with a disability'",
+        "url": "https://www.law.cornell.edu/uscode/text/42/12131",
+        "retrieved": "2026-12-29",
+        "via": "Cornell Legal Information Institute",
+        "license": "US government work (public domain in the US)"
+      },
+      "target": "The term “qualified individual with a disability” means an individual with a disability who, with or without reasonable modifications to rules, policies, or practices, the removal of architectural, communication, or transportation barriers, or the provision of auxiliary aids and services, meets the essential eligibility requirements for the receipt of services or the participation in programs or activities provided by a public entity.",
+      "record": {
+        "reading": "A qualified person with a disability is one who, with reasonable changes and aids, meets the essential requirements for a public service or program.",
+        "distinction": {
+          "pair": [
+            "reasonable",
+            "essential"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "essential",
+          "evidence": "the person is 'qualified' only on meeting 'the essential eligibility requirements', while modifications need only be 'reasonable'"
+        },
+        "differance": {
+          "signified": "'essential' requirements as a core that exists apart from the rules and practices that can be modified",
+          "sign": "the words 'rules, policies, or practices'",
+          "unjustified_trust": "'the essential eligibility requirements' presumes a requirement that is not itself a rule, policy or practice open to modification",
+          "betrayal": "modifications to rules, policies, or practices",
+          "shows": "The same sentence says rules, policies and practices can be modified and that some requirements are essential, and it gives no way to tell an essential requirement from a modifiable practice except the word 'essential' and the act of modifying or refusing."
+        },
+        "second": {
+          "text": "The sentence lets rules, policies and practices be modified, and it holds some requirements 'essential'. Which is which is not given by the sentence; it is given by the use of the word 'essential', at the moment a modification is asked for. The term 'qualified' is therefore settled in each case by a line the definition draws but does not mark. The first reading stays: this defines who is covered. It defines it through a boundary that is renewed whenever a case is decided.",
+          "self_reference": "The sentence defines 'qualified' by listing the changes that may or may not be made, and so defines it by the very rules it says can be changed.",
+          "undermines": "hierarchy",
+          "derivation": "'meets the essential eligibility requirements' depends on which 'rules, policies, or practices' are held to be modifiable and which essential."
+        },
+        "residue": "Said: qualified means meeting the essential requirements with reasonable changes. Assumed: that 'essential' and 'reasonable' mark a stable line, and not a line drawn again in each case."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S19_copyright_idea_form",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "17 U.S.C. 102(b) (Copyright Act of 1976)",
+        "url": "https://www.law.cornell.edu/uscode/text/17/102",
+        "retrieved": "2026-12-29",
+        "via": "Cornell Legal Information Institute",
+        "license": "US government work (public domain in the US)"
+      },
+      "target": "In no case does copyright protection for an original work of authorship extend to any idea, procedure, process, system, method of operation, concept, principle, or discovery, regardless of the form in which it is described, explained, illustrated, or embodied in such work.",
+      "record": {
+        "reading": "Copyright protects an original work but never the ideas, methods or discoveries in it, however they are presented.",
+        "distinction": {
+          "pair": [
+            "idea",
+            "form"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "idea",
+          "evidence": "'In no case' and 'regardless of the form' fix the idea as what stays out of protection whatever its form"
+        },
+        "differance": {
+          "signified": "an idea, procedure or principle that exists apart from the form in which it is set down",
+          "sign": "the forms 'described, explained, illustrated, or embodied'",
+          "unjustified_trust": "'any idea, procedure, process, system ... regardless of the form' lets the idea be named apart from its presentation",
+          "betrayal": "regardless of the form in which it is described, explained, illustrated, or embodied",
+          "shows": "The sentence can speak of the idea only by listing four ways it appears in a form (described, explained, illustrated, embodied) and gives no way it appears otherwise."
+        },
+        "second": {
+          "text": "The rule says no form can make an idea protectable, and it can say so only by listing the forms an idea takes. 'Described, explained, illustrated, or embodied' are all ways an idea is met, so the idea is reachable only through some form. What is protected, the form, and what is not, the idea, are therefore joined by the sentence that separates them. The first reading stays: ideas are free. The freedom is claimed in the work's own terms.",
+          "self_reference": "The sentence is itself a form in which the idea of the rule is described, so it is a case of what it says.",
+          "undermines": "hierarchy",
+          "derivation": "'regardless of the form in which it is described, explained, illustrated, or embodied' lists forms in order to separate the idea from them."
+        },
+        "residue": "Said: ideas are never protected, whatever their form. Assumed: that an idea can be told apart from every form it appears in."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S20_nps_natural_state",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "National Park Service (US Department of the Interior)",
+        "work": "36 CFR 2.1(a)(1)(i), preservation of natural, cultural and archeological resources",
+        "url": "https://www.law.cornell.edu/cfr/text/36/2.1",
+        "retrieved": "2026-12-29",
+        "via": "Cornell Legal Information Institute",
+        "license": "US government work (public domain in the US)"
+      },
+      "target": "Except as otherwise provided in this chapter, the following is prohibited: (1) Possessing, destroying, injuring, defacing, removing, digging, or disturbing from its natural state: (i) Living or dead wildlife or fish, or the parts or products thereof, such as antlers or nests.",
+      "record": {
+        "reading": "In national parks it is prohibited to possess, destroy, injure, remove or disturb wildlife and its parts from their natural state.",
+        "distinction": {
+          "pair": [
+            "natural state",
+            "disturbing"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "natural state",
+          "evidence": "'from its natural state' is the baseline against which each listed verb is a violation"
+        },
+        "differance": {
+          "signified": "a natural state that exists apart from handling and counting",
+          "sign": "the list 'possessing, destroying, injuring, defacing, removing, digging, or disturbing'",
+          "unjustified_trust": "'from its natural state' treats the natural as a given condition that the verbs depart from",
+          "betrayal": "Living or dead wildlife or fish, or the parts or products thereof",
+          "shows": "The 'natural state' includes dead animals and 'products' such as nests and antlers, things already made or left by acts; the rule's natural is a category fixed by its own list of what to leave alone."
+        },
+        "second": {
+          "text": "The rule protects a natural state, and what it counts as natural is set out in its own list: living or dead wildlife and its 'parts or products'. A nest is a product, and an antler is a part of an animal that has finished with it, so the baseline includes things already made and left. 'Possessing' is listed beside 'destroying', so merely holding a thing counts as taking it from its natural state. The first reading stays: leave the park as you found it. The rule's 'found' is defined by what it forbids.",
+          "self_reference": "The rule is a human act of prohibition describing a state that is supposed to be free of human acts.",
+          "undermines": "hierarchy",
+          "derivation": "'Living or dead wildlife or fish, or the parts or products thereof, such as antlers or nests' lists made and left things as part of the 'natural state'."
+        },
+        "residue": "Said: leave the natural state undisturbed. Assumed: that the natural state is fixed independently of the list of things that the rule protects."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S21_hn_hoa_mini_governments",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Santa Monica council votes 7-0 to crack down on Airbnb' (13 May 2015)",
+        "url": "https://news.ycombinator.com/item?id=9542281",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about a city's rules on short-term rentals."
+      },
+      "target": "Home Owner's Associations are just mini-governments. Why is a government consisting of a 4 block home owners association deciding to ban AirBNB okay, but it is not okay for a city government to do this?",
+      "record": {
+        "reading": "A homeowners' association is a small government, so it is inconsistent to accept one banning Airbnb and to reject a city doing the same.",
+        "distinction": {
+          "pair": [
+            "association",
+            "government"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "government",
+          "evidence": "'just mini-governments' defines the association as a small instance of the thing it is compared to, and 'a city government' is the standard case"
+        },
+        "differance": {
+          "signified": "'government' as one category that has the same standing at every scale",
+          "sign": "the word 'government' applied to both bodies",
+          "unjustified_trust": "'a government consisting of a 4 block home owners association' trusts that the word names the same thing for a block and for a city",
+          "betrayal": "just mini-governments",
+          "shows": "'mini' concedes a difference of scale while 'just' denies that it matters; the comparison works only because one word is stretched over both, so its force is carried by the sign."
+        },
+        "second": {
+          "text": "The comment equates two bodies by giving them one name, and it needs both the sameness ('just') and the difference ('mini') to land. Without 'mini' the comparison would not be striking, and without 'just' it would not be an argument. The closing question asks for a reason while supplying the answer in its first sentence. The first reading stays: the two cases should be treated alike. The word that joins them also holds them apart.",
+          "self_reference": "The comment is itself a question about consistency, built on one word that has to cover two sizes of body.",
+          "undermines": "hierarchy",
+          "derivation": "'are just mini-governments' says both 'the same' (just) and 'smaller' (mini) in one phrase."
+        },
+        "residue": "Said: the association and the city are the same kind of thing. Assumed: that 'government' means one thing at both scales, and that 'mini' does not change what it permits."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S22_hn_noisy_neighbor_no_recourse",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Santa Monica council votes 7-0 to crack down on Airbnb' (13 May 2015)",
+        "url": "https://news.ycombinator.com/item?id=9541896",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about a city's rules on short-term rentals."
+      },
+      "target": "Have you ever had to deal with a noisy neighbor? In SF, there is no recourse. Tenants can't be evicted and the police don't care. About the only thing you can do is to enter an escalating war of noise making. Short term rentals exacerbate the problem because there is no incentive for the renters or neighbors to play nicely.",
+      "record": {
+        "reading": "In San Francisco a person with a noisy neighbour has no remedy, and short-term rentals make the problem worse.",
+        "distinction": {
+          "pair": [
+            "recourse",
+            "war"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "recourse",
+          "evidence": "'there is no recourse' treats a proper remedy as what ought to exist, and 'war' as what is left in its absence"
+        },
+        "differance": {
+          "signified": "'recourse' as a remedy that stands outside the neighbours' own conflict",
+          "sign": "the pair 'evicted' and 'the police'",
+          "unjustified_trust": "'no recourse' presumes that a proper channel (eviction, police) would settle the matter if it worked, and counts nothing else as recourse",
+          "betrayal": "enter an escalating war of noise making",
+          "shows": "The one thing the speaker says can be done is a 'war of noise making', which is itself a way a tenant can respond; so a recourse is named, and 'no recourse' depends on refusing to count it."
+        },
+        "second": {
+          "text": "The comment says there is no recourse and then names what a tenant can do. 'Escalating war of noise making' is a response that exists, and the speaker's complaint is that it is not the kind a city would call a remedy. So 'recourse' is being used for the remedies that officials supply, and the claim of none holds only for those. The first reading stays: the formal channels fail. The neighbours still answer each other, in their own way.",
+          "self_reference": "The question 'Have you ever had to deal with a noisy neighbor?' invites the reader into the conflict it describes, as another party to it.",
+          "undermines": "reading",
+          "derivation": "'About the only thing you can do is to enter an escalating war of noise making' names a response in the sentence that follows 'there is no recourse'."
+        },
+        "residue": "Said: nothing can be done. Assumed: that only a remedy supplied by eviction or the police counts as something done."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S23_hn_jury_stupid",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Recordings reveal how informant ring operated in Orange County jails' (31 May 2015)",
+        "url": "https://news.ycombinator.com/item?id=9633896",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about a criminal case and jury verdicts."
+      },
+      "target": "What sort of jury could come to an 12-0 vote that any case like this was beyond reasonable doubt? If you have served on a few juries like I have your (anecdotal) evidence may indicate (as mine does) that most people are very stupid and unable to apply even the most basic logic. Then again, maybe it is only the stupid ones (myself included?) that can't figure out how to get out of jury duty so the jury pool self selects for stupidity.",
+      "record": {
+        "reading": "A unanimous verdict in a case like this shows that most people, and jurors in particular, are stupid and cannot apply basic logic.",
+        "distinction": {
+          "pair": [
+            "stupid",
+            "logic"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "logic",
+          "evidence": "'unable to apply even the most basic logic' makes logic the standard that people fail, and 'stupid' the name for failing it"
+        },
+        "differance": {
+          "signified": "'basic logic' as a neutral standard that the 12-0 vote failed",
+          "sign": "the word 'stupid'",
+          "unjustified_trust": "'most people are very stupid' treats the failure as a finding drawn from the speaker's own jury service, though it is only 'anecdotal'",
+          "betrayal": "(myself included?)",
+          "shows": "The speaker who measures others by 'basic logic' lists himself among the stupid, so the one applying the standard is among those judged by it."
+        },
+        "second": {
+          "text": "The comment applies its standard to everyone and then, in parentheses, to the speaker. If the speaker may be stupid, the judgement 'most people are very stupid' comes from a mind the comment has put in doubt, in the same sentence that asserts it. The standard of 'basic logic' therefore cannot be held by someone standing apart from the people it measures. The first reading stays: the verdict looks wrong. It now includes the speaker among those who might be wrong.",
+          "self_reference": "The comment judges others' reasoning while asking, inside brackets, whether the judge reasons well.",
+          "undermines": "hierarchy",
+          "derivation": "'the stupid ones (myself included?)' places the speaker inside the group whose logic he is assessing."
+        },
+        "residue": "Said: most people cannot reason, and juries show it. Assumed: that the speaker's own reasoning is sound enough to judge the verdict, which the bracket asks us to doubt."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S24_hn_uber_tipping",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Uber Drivers Deemed Employees by California Labor Commission' (17 June 2015)",
+        "url": "https://news.ycombinator.com/item?id=9735868",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about whether ride-hailing drivers are employees."
+      },
+      "target": "From my perspective, a valuable service that Uber provides me is to get rid of the hassle and annoyance of tipping. Of course, for this to be done well they need to pay the drivers enough that tipping is not necessary.",
+      "record": {
+        "reading": "Uber spares the speaker the hassle of tipping, as long as it pays drivers enough that tipping is unnecessary.",
+        "distinction": {
+          "pair": [
+            "tipping",
+            "pay"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "pay",
+          "evidence": "'for this to be done well they need to pay the drivers enough' makes pay the condition under which tipping may be dropped"
+        },
+        "differance": {
+          "signified": "'enough' as an amount of pay at which tipping is unnecessary",
+          "sign": "the word 'enough'",
+          "unjustified_trust": "'pay the drivers enough that tipping is not necessary' treats 'enough' as a known amount, with no account of who decides it",
+          "betrayal": "a valuable service that Uber provides me",
+          "shows": "The service is valued for what it gives the speaker ('provides me'), so 'enough' is measured from the rider's side; the sign carries a viewpoint that the first words, 'From my perspective', say they have."
+        },
+        "second": {
+          "text": "The comment says the hassle of tipping goes away, and says what would make that fair: pay 'enough'. 'Enough' is then judged by whoever no longer has to tip, which is the person speaking 'From my perspective'. Tipping is not removed so much as moved into the word 'enough', which decides what a driver is owed without anyone being asked. The first reading stays: Uber removes a hassle. The hassle and the fairness of removing it are the same decision.",
+          "self_reference": "The comment announces its own viewpoint ('From my perspective') and then states a standard of fairness from it.",
+          "undermines": "hierarchy",
+          "derivation": "'they need to pay the drivers enough that tipping is not necessary' leaves 'enough' to the viewpoint that 'From my perspective' admits to."
+        },
+        "residue": "Said: pay enough and tipping becomes unnecessary. Assumed: that the rider can say what is enough, and that a rider's relief from a hassle counts as the service."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S25_hn_kids_screens_parents",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'YouTube to automatically label AI-generated videos' (28 May 2026)",
+        "url": "https://news.ycombinator.com/item?id=48309392",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about labelling AI-generated video."
+      },
+      "target": "kids simply shouldn't be looking at a screen, AI-generated or not. Screen time for kids (and adults for that matter!) should be way way scaled back. That falls on the parents. Bad parents give their kids phones and tablets and that's a hill I will die on.",
+      "record": {
+        "reading": "Children should not look at screens, adults should use them less, and parents who give children phones and tablets are bad parents.",
+        "distinction": {
+          "pair": [
+            "parents",
+            "kids"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "parents",
+          "evidence": "'That falls on the parents' puts the responsibility on parents, and 'Bad parents give their kids phones' makes the kids the recipients of what parents do"
+        },
+        "differance": {
+          "signified": "'bad parents' as a kind of person marked out by giving children phones",
+          "sign": "the word 'Bad'",
+          "unjustified_trust": "'Bad parents give their kids phones and tablets' lets the act of giving stand as the proof of badness, with no account of why a parent does it",
+          "betrayal": "(and adults for that matter!)",
+          "shows": "The standard is extended to adults 'for that matter', and parents are adults, so the people to whom 'Bad parents' applies include those whose own screen use sets the example; the speaker has not counted them."
+        },
+        "second": {
+          "text": "The comment places the fault on parents and, in the same passage, extends the standard to adults, who are the parents. So the rule that parents should limit children's screens also covers the screens parents use, and 'Bad parents' can no longer pick out a separate kind of person. The comment is itself an opinion typed to be read on a screen. The first reading stays: children should use screens less. The blame it assigns is shared by the group it addresses.",
+          "self_reference": "The comment is a screen-delivered opinion that says screens should be scaled back.",
+          "undermines": "hierarchy",
+          "derivation": "'(and adults for that matter!)' puts the parents in the same group as the kids the rule is about."
+        },
+        "residue": "Said: parents are to blame for children's screen time. Assumed: that 'bad parents' is a separate kind of person, when the standard the comment states applies to all adults."
+      },
+      "split": "fewshot"
+    }
+  ]
+}
