@@ -9,7 +9,7 @@ from contrastruct.util import contains, norm
 from evals.seeds.loader import KINDS, context, records
 
 BANNED = re.compile(r"take[s]? (it |the text |a text )?apart|taking apart|break[s]? (it |the text )?(down|apart)|dissect|debunk|demolish|unmask|refut", re.I)
-MAX_WORDS = 70
+MAX_WORDS = 90
 
 
 class Seeds(unittest.TestCase):

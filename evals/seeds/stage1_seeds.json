@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). All 20 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). All 25 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -900,6 +900,236 @@
         "residue": "Said: leave the natural state undisturbed. Assumed: that the natural state is fixed independently of the list of things that the rule protects."
       },
       "split": "heldout"
+    },
+    {
+      "id": "S21_hn_hoa_mini_governments",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Santa Monica council votes 7-0 to crack down on Airbnb' (13 May 2015)",
+        "url": "https://news.ycombinator.com/item?id=9542281",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about a city's rules on short-term rentals."
+      },
+      "target": "Home Owner's Associations are just mini-governments. Why is a government consisting of a 4 block home owners association deciding to ban AirBNB okay, but it is not okay for a city government to do this?",
+      "record": {
+        "reading": "A homeowners' association is a small government, so it is inconsistent to accept one banning Airbnb and to reject a city doing the same.",
+        "distinction": {
+          "pair": [
+            "association",
+            "government"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "government",
+          "evidence": "'just mini-governments' defines the association as a small instance of the thing it is compared to, and 'a city government' is the standard case"
+        },
+        "differance": {
+          "signified": "'government' as one category that has the same standing at every scale",
+          "sign": "the word 'government' applied to both bodies",
+          "unjustified_trust": "'a government consisting of a 4 block home owners association' trusts that the word names the same thing for a block and for a city",
+          "betrayal": "just mini-governments",
+          "shows": "'mini' concedes a difference of scale while 'just' denies that it matters; the comparison works only because one word is stretched over both, so its force is carried by the sign."
+        },
+        "second": {
+          "text": "The comment equates two bodies by giving them one name, and it needs both the sameness ('just') and the difference ('mini') to land. Without 'mini' the comparison would not be striking, and without 'just' it would not be an argument. The closing question asks for a reason while supplying the answer in its first sentence. The first reading stays: the two cases should be treated alike. The word that joins them also holds them apart.",
+          "self_reference": "The comment is itself a question about consistency, built on one word that has to cover two sizes of body.",
+          "undermines": "hierarchy",
+          "derivation": "'are just mini-governments' says both 'the same' (just) and 'smaller' (mini) in one phrase."
+        },
+        "residue": "Said: the association and the city are the same kind of thing. Assumed: that 'government' means one thing at both scales, and that 'mini' does not change what it permits."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S22_hn_noisy_neighbor_no_recourse",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Santa Monica council votes 7-0 to crack down on Airbnb' (13 May 2015)",
+        "url": "https://news.ycombinator.com/item?id=9541896",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about a city's rules on short-term rentals."
+      },
+      "target": "Have you ever had to deal with a noisy neighbor? In SF, there is no recourse. Tenants can't be evicted and the police don't care. About the only thing you can do is to enter an escalating war of noise making. Short term rentals exacerbate the problem because there is no incentive for the renters or neighbors to play nicely.",
+      "record": {
+        "reading": "In San Francisco a person with a noisy neighbour has no remedy, and short-term rentals make the problem worse.",
+        "distinction": {
+          "pair": [
+            "recourse",
+            "war"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "recourse",
+          "evidence": "'there is no recourse' treats a proper remedy as what ought to exist, and 'war' as what is left in its absence"
+        },
+        "differance": {
+          "signified": "'recourse' as a remedy that stands outside the neighbours' own conflict",
+          "sign": "the pair 'evicted' and 'the police'",
+          "unjustified_trust": "'no recourse' presumes that a proper channel (eviction, police) would settle the matter if it worked, and counts nothing else as recourse",
+          "betrayal": "enter an escalating war of noise making",
+          "shows": "The one thing the speaker says can be done is a 'war of noise making', which is itself a way a tenant can respond; so a recourse is named, and 'no recourse' depends on refusing to count it."
+        },
+        "second": {
+          "text": "The comment says there is no recourse and then names what a tenant can do. 'Escalating war of noise making' is a response that exists, and the speaker's complaint is that it is not the kind a city would call a remedy. So 'recourse' is being used for the remedies that officials supply, and the claim of none holds only for those. The first reading stays: the formal channels fail. The neighbours still answer each other, in their own way.",
+          "self_reference": "The question 'Have you ever had to deal with a noisy neighbor?' invites the reader into the conflict it describes, as another party to it.",
+          "undermines": "reading",
+          "derivation": "'About the only thing you can do is to enter an escalating war of noise making' names a response in the sentence that follows 'there is no recourse'."
+        },
+        "residue": "Said: nothing can be done. Assumed: that only a remedy supplied by eviction or the police counts as something done."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S23_hn_jury_stupid",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Recordings reveal how informant ring operated in Orange County jails' (31 May 2015)",
+        "url": "https://news.ycombinator.com/item?id=9633896",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about a criminal case and jury verdicts."
+      },
+      "target": "What sort of jury could come to an 12-0 vote that any case like this was beyond reasonable doubt? If you have served on a few juries like I have your (anecdotal) evidence may indicate (as mine does) that most people are very stupid and unable to apply even the most basic logic. Then again, maybe it is only the stupid ones (myself included?) that can't figure out how to get out of jury duty so the jury pool self selects for stupidity.",
+      "record": {
+        "reading": "A unanimous verdict in a case like this shows that most people, and jurors in particular, are stupid and cannot apply basic logic.",
+        "distinction": {
+          "pair": [
+            "stupid",
+            "logic"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "logic",
+          "evidence": "'unable to apply even the most basic logic' makes logic the standard that people fail, and 'stupid' the name for failing it"
+        },
+        "differance": {
+          "signified": "'basic logic' as a neutral standard that the 12-0 vote failed",
+          "sign": "the word 'stupid'",
+          "unjustified_trust": "'most people are very stupid' treats the failure as a finding drawn from the speaker's own jury service, though it is only 'anecdotal'",
+          "betrayal": "(myself included?)",
+          "shows": "The speaker who measures others by 'basic logic' lists himself among the stupid, so the one applying the standard is among those judged by it."
+        },
+        "second": {
+          "text": "The comment applies its standard to everyone and then, in parentheses, to the speaker. If the speaker may be stupid, the judgement 'most people are very stupid' comes from a mind the comment has put in doubt, in the same sentence that asserts it. The standard of 'basic logic' therefore cannot be held by someone standing apart from the people it measures. The first reading stays: the verdict looks wrong. It now includes the speaker among those who might be wrong.",
+          "self_reference": "The comment judges others' reasoning while asking, inside brackets, whether the judge reasons well.",
+          "undermines": "hierarchy",
+          "derivation": "'the stupid ones (myself included?)' places the speaker inside the group whose logic he is assessing."
+        },
+        "residue": "Said: most people cannot reason, and juries show it. Assumed: that the speaker's own reasoning is sound enough to judge the verdict, which the bracket asks us to doubt."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S24_hn_uber_tipping",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Uber Drivers Deemed Employees by California Labor Commission' (17 June 2015)",
+        "url": "https://news.ycombinator.com/item?id=9735868",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about whether ride-hailing drivers are employees."
+      },
+      "target": "From my perspective, a valuable service that Uber provides me is to get rid of the hassle and annoyance of tipping. Of course, for this to be done well they need to pay the drivers enough that tipping is not necessary.",
+      "record": {
+        "reading": "Uber spares the speaker the hassle of tipping, as long as it pays drivers enough that tipping is unnecessary.",
+        "distinction": {
+          "pair": [
+            "tipping",
+            "pay"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "pay",
+          "evidence": "'for this to be done well they need to pay the drivers enough' makes pay the condition under which tipping may be dropped"
+        },
+        "differance": {
+          "signified": "'enough' as an amount of pay at which tipping is unnecessary",
+          "sign": "the word 'enough'",
+          "unjustified_trust": "'pay the drivers enough that tipping is not necessary' treats 'enough' as a known amount, with no account of who decides it",
+          "betrayal": "a valuable service that Uber provides me",
+          "shows": "The service is valued for what it gives the speaker ('provides me'), so 'enough' is measured from the rider's side; the sign carries a viewpoint that the first words, 'From my perspective', say they have."
+        },
+        "second": {
+          "text": "The comment says the hassle of tipping goes away, and says what would make that fair: pay 'enough'. 'Enough' is then judged by whoever no longer has to tip, which is the person speaking 'From my perspective'. Tipping is not removed so much as moved into the word 'enough', which decides what a driver is owed without anyone being asked. The first reading stays: Uber removes a hassle. The hassle and the fairness of removing it are the same decision.",
+          "self_reference": "The comment announces its own viewpoint ('From my perspective') and then states a standard of fairness from it.",
+          "undermines": "hierarchy",
+          "derivation": "'they need to pay the drivers enough that tipping is not necessary' leaves 'enough' to the viewpoint that 'From my perspective' admits to."
+        },
+        "residue": "Said: pay enough and tipping becomes unnecessary. Assumed: that the rider can say what is enough, and that a rider's relief from a hassle counts as the service."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S25_hn_kids_screens_parents",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'YouTube to automatically label AI-generated videos' (28 May 2026)",
+        "url": "https://news.ycombinator.com/item?id=48309392",
+        "retrieved": "2026-12-29",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A thread about labelling AI-generated video."
+      },
+      "target": "kids simply shouldn't be looking at a screen, AI-generated or not. Screen time for kids (and adults for that matter!) should be way way scaled back. That falls on the parents. Bad parents give their kids phones and tablets and that's a hill I will die on.",
+      "record": {
+        "reading": "Children should not look at screens, adults should use them less, and parents who give children phones and tablets are bad parents.",
+        "distinction": {
+          "pair": [
+            "parents",
+            "kids"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "parents",
+          "evidence": "'That falls on the parents' puts the responsibility on parents, and 'Bad parents give their kids phones' makes the kids the recipients of what parents do"
+        },
+        "differance": {
+          "signified": "'bad parents' as a kind of person marked out by giving children phones",
+          "sign": "the word 'Bad'",
+          "unjustified_trust": "'Bad parents give their kids phones and tablets' lets the act of giving stand as the proof of badness, with no account of why a parent does it",
+          "betrayal": "(and adults for that matter!)",
+          "shows": "The standard is extended to adults 'for that matter', and parents are adults, so the people to whom 'Bad parents' applies include those whose own screen use sets the example; the speaker has not counted them."
+        },
+        "second": {
+          "text": "The comment places the fault on parents and, in the same passage, extends the standard to adults, who are the parents. So the rule that parents should limit children's screens also covers the screens parents use, and 'Bad parents' can no longer pick out a separate kind of person. The comment is itself an opinion typed to be read on a screen. The first reading stays: children should use screens less. The blame it assigns is shared by the group it addresses.",
+          "self_reference": "The comment is a screen-delivered opinion that says screens should be scaled back.",
+          "undermines": "hierarchy",
+          "derivation": "'(and adults for that matter!)' puts the parents in the same group as the kids the rule is about."
+        },
+        "residue": "Said: parents are to blame for children's screen time. Assumed: that 'bad parents' is a separate kind of person, when the standard the comment states applies to all adults."
+      },
+      "split": "fewshot"
     }
   ]
 }
