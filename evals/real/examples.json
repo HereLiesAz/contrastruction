@@ -204,6 +204,66 @@
       "move_note": "Johnson's description of a literary text, seen only through a critic's quotation. Evidence of her formulation, not of a worked reading. Do not use as a worked example.",
       "steps": [6],
       "uses": ["deconstruct"]
+    },
+    {
+      "tier": "secondary_quote",
+      "author": "Britannica Editors (revised by Brian Duignan)",
+      "work": "\"Deconstruction\", Encyclopaedia Britannica (page dated 2026-11-01)",
+      "access": "project file sources/Britannica - Deconstruction.txt",
+      "uses": [
+        "deconstruct"
+      ],
+      "id": "R14_britannica_displace_not_reverse",
+      "excerpt": "not simply to reverse it",
+      "move": "method_statement",
+      "binary": "primary/derivative (any hierarchical pair)",
+      "privileged": "the term assumed primary",
+      "locator": "end of the Rousseau paragraph, 'Deconstruction in philosophy'",
+      "steps": [
+        6
+      ],
+      "move_note": "An encyclopedia's statement that the second move displaces the opposition rather than flipping it. Evidence of the standard gloss, not a worked reading. Matches Az's rule that deconstruction is not reduction or destruction."
+    },
+    {
+      "tier": "secondary_quote",
+      "author": "Britannica Editors (revised by Brian Duignan)",
+      "work": "\"Deconstruction\", Encyclopaedia Britannica (page dated 2026-11-01)",
+      "access": "project file sources/Britannica - Deconstruction.txt",
+      "uses": [
+        "deconstruct"
+      ],
+      "id": "R15_britannica_neither_term_primary",
+      "excerpt": "show that neither term is primary",
+      "move": "hierarchy_exposure",
+      "binary": "speech/writing",
+      "privileged": "speech",
+      "locator": "speech/writing paragraph, 'Deconstruction in philosophy'",
+      "steps": [
+        5,
+        6,
+        7
+      ],
+      "move_note": "Britannica's summary of Derrida on speech/writing: neither inverted nor erased, displaced. A gloss; the primary text is Of Grammatology, not held here."
+    },
+    {
+      "tier": "secondary_quote",
+      "author": "Britannica Editors (revised by Brian Duignan)",
+      "work": "\"Deconstruction\", Encyclopaedia Britannica (page dated 2026-11-01)",
+      "access": "project file sources/Britannica - Deconstruction.txt",
+      "uses": [
+        "deconstruct"
+      ],
+      "id": "R16_britannica_says_and_does",
+      "excerpt": "between what a text says and what it \u201cdoes.\u201d",
+      "move": "method_statement",
+      "binary": "what a text says/what it does",
+      "privileged": "what the text says",
+      "locator": "'Influence and criticism'",
+      "steps": [
+        4,
+        6
+      ],
+      "move_note": "Names the gap steps 4 and 6 look for: the stated claim against the text's performance. A gloss, not a worked reading."
     }
   ],
   "moves": ["aporia", "binary_inversion", "hierarchy_exposure", "method_statement", "second_reading", "self_reference", "supplement", "undecidable"]

@@ -79,7 +79,7 @@ Prompt: "The hotel door-hanger says 'Do Not Disturb'. Is that fair to housekeepi
 
 # 6. Real excerpts
 
-Verbatim, at most 60 words each, from Derrida and de Man (and one translator's note and one critic's quotation, marked). The step fields are this project's reading of the excerpt, not the author's. Locators, access and caveats: `docs/real-examples.md`; data: `evals/real/examples.json`, `evals/real/gold.json`. They illustrate steps 4 to 10, with the differance step (5b) grounded in the two excerpts from Derrida's Différance (R07, R08); they are not a dependency of the method.
+Verbatim, at most 60 words each, from Derrida and de Man (plus a translator's note and short quotations of secondary writers, marked). The step fields are this project's reading of the excerpt, not the author's. Locators, access and caveats: `docs/real-examples.md`; data: `evals/real/examples.json`, `evals/real/gold.json`. They illustrate steps 4 to 10, with the differance step (5b) grounded in the two excerpts from Derrida's Différance (R07, R08); they are not a dependency of the method.
 
 ## Shared own position (read against every excerpt below)
 
@@ -305,7 +305,7 @@ Paul de Man, Semiology and Rhetoric; closing paragraph; a secondary source place
 - Third deconstruction (with): Both hold that the reader adds nothing foreign: the excerpt says the deconstruction was already in the text, and my position says the meaning was already in the words.
 - Common ground: Both agree that what a careful reading finds belongs to the text and was not brought in from outside. (We agree a good reading finds what is there; we differ on whether what is there is one intention or the text's own division.)
 
-## R13_johnson_difference_within (steps 6; quoted by a critic)
+## R13_johnson_difference_within (steps 6; quoted from a secondary source)
 
 > stages the modes of its own misreading
 
@@ -313,5 +313,32 @@ Barbara Johnson, quoted by José Ángel García Landa, Barbara Johnson and Decon
 
 - Move: self reference. Johnson's description of a literary text, seen only through a critic's quotation. Evidence of her formulation, not of a worked reading. Do not use as a worked example.
 - Binary: text's claim/text's own undermining. Privileged: the claim as stated.
+
+## R14_britannica_displace_not_reverse (steps 6; quoted from a secondary source)
+
+> not simply to reverse it
+
+Britannica Editors (revised by Brian Duignan), "Deconstruction", Encyclopaedia Britannica; end of the Rousseau paragraph, 'Deconstruction in philosophy'.
+
+- Move: method statement. An encyclopedia's statement that the second move displaces the opposition rather than flipping it. Evidence of the standard gloss, not a worked reading. Matches Az's rule that deconstruction is not reduction or destruction.
+- Binary: primary/derivative (any hierarchical pair). Privileged: the term assumed primary.
+
+## R15_britannica_neither_term_primary (steps 5, 6, 7; quoted from a secondary source)
+
+> show that neither term is primary
+
+Britannica Editors (revised by Brian Duignan), "Deconstruction", Encyclopaedia Britannica; speech/writing paragraph, 'Deconstruction in philosophy'.
+
+- Move: hierarchy exposure. Britannica's summary of Derrida on speech/writing: neither inverted nor erased, displaced. A gloss; the primary text is Of Grammatology, not held here.
+- Binary: speech/writing. Privileged: speech.
+
+## R16_britannica_says_and_does (steps 4, 6; quoted from a secondary source)
+
+> between what a text says and what it “does.”
+
+Britannica Editors (revised by Brian Duignan), "Deconstruction", Encyclopaedia Britannica; 'Influence and criticism'.
+
+- Move: method statement. Names the gap steps 4 and 6 look for: the stated claim against the text's performance. A gloss, not a worked reading.
+- Binary: what a text says/what it does. Privileged: what the text says.
 
 <!-- real-excerpts:end -->

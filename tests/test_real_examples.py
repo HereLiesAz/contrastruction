@@ -66,6 +66,13 @@ class Verbatim(unittest.TestCase):
                 checked += 1
         self.assertGreaterEqual(checked, 6)
 
+    def test_britannica_excerpts_are_verbatim_in_the_repo_copy(self):
+        src = norm((Path(__file__).resolve().parents[1] / "sources" / "Britannica - Deconstruction.txt").read_text(encoding="utf-8"))
+        got = [e for e in examples() if e["author"].startswith("Britannica")]
+        self.assertGreaterEqual(len(got), 3)
+        for e in got:
+            self.assertIn(norm(e["excerpt"]), src, e["id"])
+
     def test_r01_matches_the_existing_long_fixture(self):
         from evals.long.fixtures import load
         self.assertIn(norm(by_id("R01_center_not_center")["excerpt"]), norm(load("f7_real_derrida_center")["text"]))

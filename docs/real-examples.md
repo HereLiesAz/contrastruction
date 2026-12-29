@@ -1,6 +1,6 @@
 ---
 title: Real deconstructive examples
-status: first collection; 13 excerpts, 4 authors, all string-checked against the text they came from
+status: first collection; 16 excerpts (13 from primary or quoted writing, 3 encyclopedia glosses), all string-checked against the text they came from
 data: evals/real/examples.json (loader: evals/real/loader.py, tests: tests/test_real_examples.py)
 ---
 
@@ -25,6 +25,9 @@ Short verbatim excerpts (60 words at most each, enforced by a test) from writing
 | R11 | same | self-reference | grammar/rhetoric | 6 |
 | R12 | same | method statement | reader's reading/text's own | 6 |
 | R13 | B. Johnson, as quoted by García Landa | self-reference | claim/undermining | 6 |
+| R14 | Britannica, Deconstruction | method statement | primary/derivative | 6 |
+| R15 | same | hierarchy exposure | speech/writing | 5, 6, 7 |
+| R16 | same | method statement | what a text says/what it does | 4, 6 |
 
 ## Use for contrastruct
 
@@ -62,6 +65,8 @@ What the run found, reported as skill findings and not hidden:
 - **The de Man page is an excerpted reprint** (several passages with gaps), not the full essay. R12's adjacent sentence is cited elsewhere to *Allegories of Reading* p. 17; that is not confirmed here.
 - **R09 is a translator's note**, not Derrida's. **R13 is a quotation seen through a critic**, evidence of Johnson's wording only; it is not a worked example.
 - The Différance copy is the Bass translation, as posted on a course page. Its fidelity to the printed book is unchecked.
+
+R14 to R16 are encyclopedic glosses (tier `secondary_quote`, 12 words at most), checked verbatim against `sources/Britannica - Deconstruction.txt` by a test. Evidence of the standard account, not worked readings; they are not in `gold.json`. Source notes and flagged wording: `sources/README.md`.
 
 ## What could not be reached
 

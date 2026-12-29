@@ -43,11 +43,11 @@ Step  Source
 Which real excerpt illustrates which step. Text and readings: `examples.md` section 6. Primary-source excerpts are marked there; R09 is a translator's note and R13 a critic's quotation.
 
 ~~~
-Step 4  Distinction            R01, R03, R04, R05, R06, R07, R10
-Step 5  Hierarchy              R01, R02, R05, R06, R08, R10
+Step 4  Distinction            R01, R03, R04, R05, R06, R07, R10, R16
+Step 5  Hierarchy              R01, R02, R05, R06, R08, R10, R15
 Step 5b Differance             R07, R08
-Step 6  Second reading         R01, R02, R03, R04, R05, R06, R07, R08, R10, R11, R12, R13
-Step 7  Residue                R02, R04
+Step 6  Second reading         R01, R02, R03, R04, R05, R06, R07, R08, R10, R11, R12, R13, R14, R15, R16
+Step 7  Residue                R02, R04, R15
 Step 9  Open points            R03, R07, R09, R10
 Step 10 Agreeable assignment   R03, R10
 ~~~
