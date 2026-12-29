@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). All 25 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -1128,6 +1128,236 @@
           "derivation": "'(and adults for that matter!)' puts the parents in the same group as the kids the rule is about."
         },
         "residue": "Said: parents are to blame for children's screen time. Assumed: that 'bad parents' is a separate kind of person, when the standard the comment states applies to all adults."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S26_sivers_geography_four_dimensional",
+      "kind": "blog_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Derek Sivers",
+        "work": "'Geography is four-dimensional' (blog post, 2026-05-05)",
+        "url": "https://sive.rs/4d",
+        "retrieved": "2026-12-29",
+        "via": "the blog's own page, read in the desktop browser",
+        "license": "blog post; copyright held by the author; short quotation",
+        "original_context": "A personal blog post about how people describe places they used to know."
+      },
+      "target": "When someone speaks of a place, you have to ask, “When?” Geography is four-dimensional. You can’t know a place - only a place as it was at a time. Where is bound to when. Unless you are in a place right now, you can only speak of it in past-tense.",
+      "record": {
+        "reading": "A place can only be known as it was at some time, so whoever speaks of one should be asked when, and anyone who is not there now speaks of it in the past tense.",
+        "distinction": {
+          "pair": [
+            "where",
+            "when"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "when",
+          "evidence": "'Where is bound to when' and 'you have to ask, “When?”' make time the term on which place depends"
+        },
+        "differance": {
+          "signified": "a place as something that can be known at a given moment by someone who is in it",
+          "sign": "the word 'place'",
+          "unjustified_trust": "'You can’t know a place - only a place as it was at a time' trusts that a place can be known at least as it was, and that being there lets one know it",
+          "betrayal": "Unless you are in a place right now",
+          "shows": "The exception lets presence in a place give knowledge of it, so the claim that places are known only under a date rests on a 'right now' that is itself a date; the present is trusted as a point where knowing can be done."
+        },
+        "second": {
+          "text": "The passage says a place can be named only with a date and exempts one case: being there 'right now'. But 'right now' is also a date, and it has passed by the time the sentence is read. So the rule that where is bound to when applies to the speaker's own present as well, which cannot be held while it is spoken of. The first reading stays: ask when. It leaves no place to ask it from.",
+          "self_reference": "The passage talks about places in general, with no date, in sentences that were themselves written at a date.",
+          "undermines": "reading",
+          "derivation": "'Unless you are in a place right now' makes 'right now' the exception to a rule that says everything must be dated."
+        },
+        "residue": "Said: every account of a place is an account of its past. Assumed: that the speaker's own present can be a place of knowing that is not itself dated."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S27_sivers_inconsiderate_distribution",
+      "kind": "blog_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Derek Sivers",
+        "work": "'I was inconsiderate but now I’m everywhere' (blog post, 2026-03-12)",
+        "url": "https://sive.rs/socials",
+        "retrieved": "2026-12-29",
+        "via": "the blog's own page, read in the desktop browser",
+        "license": "blog post; copyright held by the author; short quotation",
+        "original_context": "A personal blog post about posting his writing on social platforms."
+      },
+      "target": "If you have something worth spreading, it’s considerate to spread it widely, to reach people through their favorite medium. But me? I was acting like the record producer in New Jersey, making everyone come to my website. It was inconsiderate. So I’m taking my own advice, and distributing through the top channels.",
+      "record": {
+        "reading": "The speaker says it is considerate to share work through people's favourite media, and that making everyone come to his own website was inconsiderate.",
+        "distinction": {
+          "pair": [
+            "come",
+            "reach"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "reach",
+          "evidence": "'it’s considerate to spread it widely, to reach people' and 'It was inconsiderate' mark going to the audience as good and making them 'come' as the fault"
+        },
+        "differance": {
+          "signified": "consideration as a quality that can be read off from where the work is placed",
+          "sign": "the word 'considerate'",
+          "unjustified_trust": "'it’s considerate to spread it widely' makes consideration a matter of the route the work takes, with no account of what the audience wants",
+          "betrayal": "making everyone come to my website",
+          "shows": "The speaker names his own long practice as the fault, so the same act was 'his site' to him and 'inconsiderate' under the new standard; 'considerate' marks a direction of travel and a position, not a fact about people."
+        },
+        "second": {
+          "text": "The passage calls an act inconsiderate that the speaker did for years, and which was unremarkable under another standard. 'Considerate' depends on whose place is taken as the centre: for visitors the one who travels is the visitor, and for the speaker it is now himself. So the word measures a direction of travel, not what people feel. The first reading stays: share widely. It also says who is entitled to stay where they are.",
+          "self_reference": "The passage applies its advice to the speaker himself ('So I’m taking my own advice') and is itself one of the posts being spread.",
+          "undermines": "hierarchy",
+          "derivation": "'making everyone come to my website' was the speaker's own practice before the advice named it inconsiderate."
+        },
+        "residue": "Said: spreading widely is considerate. Assumed: that the audience is best served by being met where they already are, and that this is a judgement the audience would make."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S28_kottke_inbox_problem",
+      "kind": "blog_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Jason Kottke",
+        "work": "'Some Recent Links From the Inbox' (blog post, December 2026)",
+        "url": "https://kottke.org/26/12/some-recent-links-from-the-inbox",
+        "retrieved": "2026-12-29",
+        "via": "the blog's own page, read in the desktop browser",
+        "license": "blog post; copyright held by the author; short quotation",
+        "original_context": "A personal blog post about the volume of submitted links."
+      },
+      "target": "To a certain extent, this is a good problem to have — part of the appeal of KDO, for me, is using that 25+ year archive to attract interesting and like-minded ideas and people, like compounding interest. If you look at it as a supply and demand situation though, there are many more links/sites being built now and fewer places like KDO to link to them. And I’ve only got 8-12 slots per weekday.",
+      "record": {
+        "reading": "Receiving many submissions is a good problem because the archive draws interesting people, but there are more sites than places to link them and only a few slots a day.",
+        "distinction": {
+          "pair": [
+            "good problem",
+            "supply and demand"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "good problem",
+          "evidence": "'To a certain extent, this is a good problem to have' opens the passage, and 'supply and demand' comes after as a qualification introduced by 'though'"
+        },
+        "differance": {
+          "signified": "the archive's pull as something that grows without cost, 'like compounding interest'",
+          "sign": "the figure 'compounding interest'",
+          "unjustified_trust": "'like compounding interest' treats the archive's attraction as increasing by itself, as a benefit with no counterpart",
+          "betrayal": "And I’ve only got 8-12 slots per weekday.",
+          "shows": "Attention can compound but the number of slots does not, so the benefit that grows is held in place by a fixed daily count that the interest figure leaves out."
+        },
+        "second": {
+          "text": "The passage calls the problem a good one because the archive draws people in, and then says the number of slots stays fixed. The same archive that attracts the submissions is what makes there be too many of them. 'Good problem' and 'supply and demand' are therefore one fact told twice: what grows is the pile, not the places to put it. The first reading stays: it is good to be sought out. It is also the cause of what the speaker cannot keep up with.",
+          "self_reference": "The passage is itself one of the 8-12 slots, spent on describing the shortage of slots.",
+          "undermines": "hierarchy",
+          "derivation": "'there are many more links/sites being built now and fewer places like KDO to link to them' says the archive's reach is why the demand outruns the supply."
+        },
+        "residue": "Said: being flooded is a good problem. Assumed: that the pull of the archive and the shortage of slots can be counted separately, when one produces the other."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S29_godin_inarticulate_pushback",
+      "kind": "blog_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Seth Godin",
+        "work": "'Inarticulate pushback' (blog post, 2026-12-21)",
+        "url": "https://seths.blog/2026/12/inarticulate-pushback/",
+        "retrieved": "2026-12-29",
+        "via": "the blog's own page, read in the desktop browser",
+        "license": "blog post; copyright held by the author; short quotation",
+        "original_context": "A short daily blog post about resistance to change."
+      },
+      "target": "When forced to change (because of technology, edict or network effects), it’s inevitable that the constituents of the system fight for the status quo. The symptom of this sort of system defense is that the arguments are vague, varying, and occasionally inconsistent. Loud, inarticulate arguments for maintaining the status quo aren’t wrong. They’re simply based on fear, usually one that’s hard to name.",
+      "record": {
+        "reading": "People inside a system that is forced to change defend it with vague, loud arguments that are not wrong but come from a fear that is hard to name.",
+        "distinction": {
+          "pair": [
+            "arguments",
+            "fear"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "fear",
+          "evidence": "'They’re simply based on fear' explains the arguments by something beneath them, and 'hard to name' puts that fear beyond what the arguments themselves say"
+        },
+        "differance": {
+          "signified": "'fear' as the real ground under the arguments, known to the observer",
+          "sign": "the word 'fear'",
+          "unjustified_trust": "'usually one that’s hard to name' trusts that a particular fear exists and is the cause, though the people concerned have not named it",
+          "betrayal": "usually one that’s hard to name",
+          "shows": "The observer names the thing 'fear' while saying it cannot be named, so the label is the observer's and the only evidence for it is the arguments that the passage calls inarticulate."
+        },
+        "second": {
+          "text": "The passage says the defenders' arguments are vague, varying and inconsistent, and puts a fear under them that cannot be named. The name 'fear' is the speaker's, placed where the defenders' own arguments were. An argument that sounds inarticulate to the observer may be articulate to those who make it, in terms the observer has not tried. The first reading stays: resistance to change often runs on fear. It now includes the observer's description as one way of putting it.",
+          "self_reference": "The passage names the arguments of others vague while naming their cause in one word.",
+          "undermines": "hierarchy",
+          "derivation": "'the arguments are vague, varying, and occasionally inconsistent' is the observer's description of arguments that the passage then replaces with the word 'fear'."
+        },
+        "residue": "Said: the defenders' arguments are really fear. Assumed: that the observer's word 'fear' can stand in for what the defenders say, and that 'inarticulate' is a fact about the arguments and not about the listener."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S30_godin_when_it_breaks",
+      "kind": "blog_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Seth Godin",
+        "work": "'When it breaks…' (blog post, 2026-12-22)",
+        "url": "https://seths.blog/2026/12/when-it-breaks/",
+        "retrieved": "2026-12-29",
+        "via": "the blog's own page, read in the desktop browser",
+        "license": "blog post; copyright held by the author; short quotation",
+        "original_context": "A short daily blog post about package delivery and customer experience."
+      },
+      "target": "If every shipment cost ten cents more, they’d have $500,000,000 to spend on staffing, customer delight and satisfaction. They could change their hiring and policies to make the process less painful for everyone. It’s tempting to bet the odds here and view breakage as a cost center. But it’s inevitable, and it might be an advantage to view it as a brand builder instead.",
+      "record": {
+        "reading": "A small rise in price per shipment would fund better service, and the delivery company should treat breakage as a way to build its brand and not as a cost.",
+        "distinction": {
+          "pair": [
+            "cost center",
+            "brand builder"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "brand builder",
+          "evidence": "'it might be an advantage to view it as a brand builder instead' is the recommended view, and 'cost center' is the one called merely 'tempting'"
+        },
+        "differance": {
+          "signified": "care for a customer as something other than a cost",
+          "sign": "the ledger vocabulary: 'cost', '$500,000,000', 'brand'",
+          "unjustified_trust": "'a brand builder instead' trusts that treating breakage as an advantage escapes the logic of cost",
+          "betrayal": "view breakage as a cost center",
+          "shows": "The advice replaces one ledger heading, 'cost center', with another, 'brand builder', and the ten cents and the half billion are in the same vocabulary; the objection to counting breakage as a cost is made in the language of costs and returns."
+        },
+        "second": {
+          "text": "The passage argues against counting breakage as a cost by offering to count it as a brand benefit, which is another entry in the same ledger. The ten cents, the $500,000,000 and 'brand builder' all convert the pain of one broken delivery into a quantity. So the care it recommends is made from the accounting it criticises. The first reading stays: spend more on service. It speaks to the manager in the manager's own terms.",
+          "self_reference": "The passage is itself an argument in the terms of a budget, offered as a case for care.",
+          "undermines": "hierarchy",
+          "derivation": "'view breakage as a cost center' and 'view it as a brand builder' are two entries in one set of accounts."
+        },
+        "residue": "Said: treat breakage as a brand builder, not a cost. Assumed: that service can be bought, and that care and cost are separate things when it is bought."
       },
       "split": "fewshot"
     }

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 PATH = Path(__file__).resolve().parent / "stage1_seeds.json"
-KINDS = {"pd_paragraph", "argument", "slogan", "corporate_text", "rule", "forum_claim"}
+KINDS = {"pd_paragraph", "argument", "slogan", "corporate_text", "rule", "forum_claim", "blog_claim"}
 
 
 def records():
