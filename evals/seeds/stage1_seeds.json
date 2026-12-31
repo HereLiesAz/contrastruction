@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -1360,6 +1360,463 @@
         "residue": "Said: treat breakage as a brand builder, not a cost. Assumed: that service can be bought, and that care and cost are separate things when it is bought."
       },
       "split": "fewshot"
+    },
+    {
+      "id": "S31_hn_remote_lazy_management",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Marc Benioff: “I don’t work well in an office”' (2023-09-16)",
+        "url": "https://news.ycombinator.com/item?id=37533195",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Marc Benioff: “I don’t work well in an office”'."
+      },
+      "target": "Its also lazy management. Remote work used to be an earned privilege for workers who were self sufficient and didn't need any management. Now everyone expects it, and lazy/weak managers will just make everyone come into the office vs having hard conversations with crap employees to tell them they cant work from home.",
+      "record": {
+        "reading": "Office mandates are lazy management that avoids hard conversations, since remote work was an earned privilege for self sufficient workers and is now simply expected.",
+        "distinction": {
+          "pair": [
+            "self sufficient",
+            "lazy"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "self sufficient",
+          "evidence": "'earned privilege for workers who were self sufficient' makes self-sufficiency the merit that deserves the privilege, and 'lazy/weak' and 'crap' the names for lacking it"
+        },
+        "differance": {
+          "signified": "'self sufficient' as a property a worker has before and apart from being managed",
+          "sign": "the phrase 'didn't need any management'",
+          "unjustified_trust": "'workers who were self sufficient and didn't need any management' is offered as a plain fact about some workers, though a manager could only know it by managing them",
+          "betrayal": "hard conversations with crap employees",
+          "shows": "The comment names the managers' task as 'hard conversations with crap employees', which is the sorting of workers by whether they need management. That sorting is management, so the category 'didn't need any management' is produced by the work the comment assigns to managers."
+        },
+        "second": {
+          "text": "The comment calls managers lazy for avoiding 'hard conversations with crap employees', which is the judging that would tell self sufficient workers from the rest. That judging is management, so 'self sufficient' names workers whom someone has already judged. A privilege is 'earned' only once a person who manages has decided that it was. The first reading stays: blanket mandates skip work that managers owe. It now includes that the comment's own category of worker who needs no management depends on that management.",
+          "self_reference": "The comment blames managers for not managing, in a sentence that defines its best workers as those who need no management.",
+          "undermines": "hierarchy",
+          "derivation": "'hard conversations with crap employees' is the sorting work on which 'self sufficient' depends."
+        },
+        "residue": "Said: lazy managers avoid hard conversations, and self sufficient workers earned remote work. Assumed: that who is self sufficient is already known, when it is learned through the conversations the comment says managers avoid."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S32_hn_rent_subsidy",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Rent Control Creates Higher Rents in SF' (2015-03-18)",
+        "url": "https://news.ycombinator.com/item?id=9223990",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Rent Control Creates Higher Rents in SF'."
+      },
+      "target": "Wait...what is this \"subsidy\" you speak of? My landlord's costs are mostly fixed. I pay the same portion of the mortgage that I did when I moved in here -- and it's not like I'm paying a tiny amount of money, either. I'm subsidizing my landlord, not the other way around. My landlord's inability to exploit me at optimal efficiency to pay for her income-generating asset is not a subsidy, it's just a policy decision in favor of tenant's rights.",
+      "record": {
+        "reading": "Rent control is not a subsidy to tenants, because the tenant is subsidizing the landlord and the rule is only a policy decision about tenants' rights.",
+        "distinction": {
+          "pair": [
+            "subsidy",
+            "policy decision"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "policy decision",
+          "evidence": "'it's just a policy decision' ranks the plain description above the loaded 'subsidy', and 'just' marks the first as the neutral one"
+        },
+        "differance": {
+          "signified": "the baseline of normal rent (here the landlord's fixed mortgage costs) against which something counts as a subsidy",
+          "sign": "the word 'subsidy'",
+          "unjustified_trust": "'My landlord's costs are mostly fixed' is offered as the neutral baseline, though a baseline is what any use of 'subsidy' presupposes, including the market-optimal rent the comment rejects",
+          "betrayal": "I'm subsidizing my landlord, not the other way around",
+          "shows": "The commenter rejects 'subsidy' as a description and then uses it of himself: whether anything is a subsidy depends on which baseline is chosen, and the comment chooses one while denying the other."
+        },
+        "second": {
+          "text": "The comment ranks 'policy decision' above 'subsidy' as the plain description. Yet 'I'm subsidizing my landlord' shows that 'subsidy' works in the comment too once the baseline is the mortgage and not the market. A 'policy decision' is also a choice of baseline, so neither word is neutral. The first reading stays: rent control is a policy choice about tenants' rights. It now includes that choosing 'subsidy' or 'policy decision' already chooses what counts as the normal rent.",
+          "self_reference": "The comment rejects a word as loaded and then uses it, in the same paragraph, to describe its own position.",
+          "undermines": "hierarchy",
+          "derivation": "'I'm subsidizing my landlord, not the other way around' uses the word the comment calls inapt, against a different baseline."
+        },
+        "residue": "Said: rent control is a policy decision, not a subsidy. Assumed: that some rent is the normal one, which both 'subsidy' and 'policy decision' need in order to mean anything."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S33_hn_no_contract_landlord",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'How the DEA took a young man’s life savings without charging him with a crime' (2015-05-13)",
+        "url": "https://news.ycombinator.com/item?id=9537829",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'How the DEA took a young man’s life savings without charging him with a crime'."
+      },
+      "target": "I never signed a contract with my landlord. Someone born in a particular house with a third party claiming ownership rights faces exactly the same keep paying up or vacate dilemma as someone born in a particular country. In both cases, they might find it difficult to find a piece of territory that is both appealing to live and doesn't involve paying someone else for their right to occupy it.",
+      "record": {
+        "reading": "Being born into a country is like being born into a rented house: nobody signed a contract with the landlord, so a contract is not what binds either.",
+        "distinction": {
+          "pair": [
+            "consent",
+            "coercion"
+          ],
+          "label": "INFERRED",
+          "context": "a reply in a thread about the state seizing property, to the argument that citizens agree to the state through a social contract"
+        },
+        "hierarchy": {
+          "side": "coercion",
+          "evidence": "'I never signed a contract' and the 'keep paying up or vacate dilemma' name the situation as a forced choice and leave out any agreement"
+        },
+        "differance": {
+          "signified": "an ownership right held by a third party, treated as a fact that exists before anyone agrees to it",
+          "sign": "the phrase 'claiming ownership rights'",
+          "unjustified_trust": "'a third party claiming ownership rights' is the fixed point of the analogy, though a claim to a house binds anyone only where others honour it",
+          "betrayal": "a third party claiming ownership rights",
+          "shows": "The comment's picture of 'keep paying up or vacate' needs the claim of ownership to be honoured by many people besides the two parties. That shared honouring is what the word 'contract' was reaching for."
+        },
+        "second": {
+          "text": "The comment says that no one signed, so no contract exists. But the dilemma 'keep paying up or vacate' arises only where a claim to a house is honoured by others, and the phrase 'a third party claiming ownership rights' already depends on that. The same holds for a country. The first reading stays: no individual agreed. It now includes the agreement of everyone else that gives the claim its force, which is what 'contract' was naming.",
+          "self_reference": "The comment denies agreement in a sentence whose force comes from a claim that others agree to honour.",
+          "undermines": "reading",
+          "derivation": "'a third party claiming ownership rights' has force only through the honouring of others, which the denial of contract leaves out."
+        },
+        "residue": "Said: nobody agreed, so the arrangement is coercion. Assumed: a claim to occupy territory that is honoured by others, which is a kind of agreement in itself."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S34_hn_netflix_household",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Netflix to start testing warnings for people borrowing login info' (2021-03-11)",
+        "url": "https://news.ycombinator.com/item?id=26424883",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Netflix to start testing warnings for people borrowing login info'."
+      },
+      "target": "And three roommates splitting rent pay less than the person who lives in a three bedroom apartment alone. If it really bothers you, get a few people to pay you a few bucks to be included in your \"household\" and use your netflix account with you the same way that apartment owner sublets the extra rooms.",
+      "record": {
+        "reading": "Sharing a streaming account with others is like roommates splitting rent, so the account holder can treat the people who pay as a household.",
+        "distinction": {
+          "pair": [
+            "splitting",
+            "alone"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "splitting",
+          "evidence": "'three roommates splitting rent pay less than the person who lives in a three bedroom apartment alone' makes sharing the normal and fair case, and living alone the one that pays more"
+        },
+        "differance": {
+          "signified": "'household' as a natural unit that already has a right to one account",
+          "sign": "the quotation marks around 'household'",
+          "unjustified_trust": "'household' is used as though it named an existing group, while the comment's own scare quotes admit that the group is assembled for the purpose",
+          "betrayal": "pay you a few bucks to be included in your \"household\"",
+          "shows": "The comment says a household can be made by payment ('pay you a few bucks to be included'), and its quotation marks show that it knows the word names a convenience."
+        },
+        "second": {
+          "text": "The comment makes sharing the ordinary case and living alone the exception. But it also says a 'household' can be made by people who 'pay you a few bucks to be included', so the unit it defends is defined by payment. The rule it answers does the same with another test, whether people live together. The first reading stays: sharing costs is ordinary. It now includes that 'household' is fixed by whoever sets the terms, and the comment sets them as the company does.",
+          "self_reference": "The comment defends a loose use of 'household' by defining it in terms of payment, in scare quotes.",
+          "undermines": "hierarchy",
+          "derivation": "'pay you a few bucks to be included in your \"household\"' makes the household a matter of payment."
+        },
+        "residue": "Said: sharing is normal and the account holder may admit others. Assumed: that 'household' has a meaning to be applied, when the comment shows it being set by terms."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S35_hn_gym_environment",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Ask HN: How do I stay motivated to learn?' (2015-07-19)",
+        "url": "https://news.ycombinator.com/item?id=9910210",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Ask HN: How do I stay motivated to learn?'."
+      },
+      "target": "Is it sidestepping an issue if a person needs a gym membership before they'll exercise? I really don't see a difference here. Environments play into disciplines directly and everyone has their own idea of the perfect space for any given activity. Going without internet can be a great way to dim the lights and regain focus. It also eases your dependency on convenience and encourages you to plan ahead.",
+      "record": {
+        "reading": "Needing a gym membership before exercising is no dodge, any more than going without internet in order to focus, because environments feed discipline.",
+        "distinction": {
+          "pair": [
+            "discipline",
+            "environment"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "discipline",
+          "evidence": "'Environments play into disciplines directly' makes discipline the end that environments serve"
+        },
+        "differance": {
+          "signified": "discipline as a capacity of the person, separable from the setting that supports it",
+          "sign": "the word 'environments'",
+          "unjustified_trust": "'everyone has their own idea of the perfect space' treats discipline as something a person already has, to be served by a space",
+          "betrayal": "eases your dependency on convenience and encourages you to plan ahead",
+          "shows": "The comment names 'dependency on convenience' as the trouble and an arranged environment as the cure, so the discipline it describes depends on what is arranged around it."
+        },
+        "second": {
+          "text": "The comment ranks discipline as the thing environments serve. Yet it names 'dependency on convenience' as the trouble and a deliberately arranged setting as the remedy, so discipline is shown working through what is arranged around it. A gym membership is then discipline in action and not a way around it. The first reading stays: environments support discipline. It now includes that the support is where the discipline shows up, so asking whether the member 'sidesteps' it assumes a discipline that exists without it.",
+          "self_reference": "The comment answers a worry about dependence on the gym by recommending a dependence on the setting.",
+          "undermines": "hierarchy",
+          "derivation": "'eases your dependency on convenience' describes the discipline as dependence on an arranged environment."
+        },
+        "residue": "Said: environments serve discipline, so needing a gym is fine. Assumed: that discipline can be told apart from the setting that holds it, which the comment's own example (going offline) does not do."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S36_hn_cat_vegan_vet",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on '‘Sea Slaves’: The human misery that feeds pets and livestock' (2015-07-27)",
+        "url": "https://news.ycombinator.com/item?id=9957992",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled '‘Sea Slaves’: The human misery that feeds pets and livestock'."
+      },
+      "target": "I am sorry to be so blunt but I must correct this dangerous misinformation. Feeding a cat a vegan diet will kill him. Period. They are carnivores and cannot live without animal-derived nutrition. Any vet can tell you about cases of malnourished cats whose irresponsible owners failed to provide enough meat.",
+      "record": {
+        "reading": "A vegan diet kills cats, as any vet can confirm, so owners who try it are irresponsible and it is dangerous to say otherwise.",
+        "distinction": {
+          "pair": [
+            "vet",
+            "owners"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "vet",
+          "evidence": "'Any vet can tell you' puts the vet's account as the authority and the 'irresponsible owners' as those it corrects"
+        },
+        "differance": {
+          "signified": "cats' need for 'animal-derived nutrition' as a fixed fact of their nature",
+          "sign": "the word 'carnivores'",
+          "unjustified_trust": "'They are carnivores and cannot live without animal-derived nutrition' lets a classification stand for a need, without naming what is needed",
+          "betrayal": "malnourished cats whose irresponsible owners failed to provide enough meat",
+          "shows": "The cases the comment appeals to are 'malnourished cats' given 'not enough meat', which speaks of what the diet supplies, and 'carnivores' stands for that supply without listing it."
+        },
+        "second": {
+          "text": "The comment's evidence is 'malnourished cats' whose owners 'failed to provide enough meat', which is a statement about nutrition. So its authority rests on nutrition, and 'carnivores' and 'meat' are its shorthand for nutrients it does not list. The first reading stays: a vegan diet has harmed cats. It now includes that 'vegan' and 'meat' are the comment's stand-ins for what a cat's diet must supply, and that the vet's account is of that supply.",
+          "self_reference": "The comment rests on the vet's authority and states the vet's cases in terms of how much meat was provided.",
+          "undermines": "reading",
+          "derivation": "'malnourished cats whose irresponsible owners failed to provide enough meat' states the cases in terms of supply."
+        },
+        "residue": "Said: cats cannot live on a vegan diet, and any vet knows it. Assumed: that 'carnivores' and 'meat' name what must be supplied, while the cases cited speak of what was missing."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S37_hn_parking_morale",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Facebook agrees to pay France €106M in back taxes' (2020-08-25)",
+        "url": "https://news.ycombinator.com/item?id=24267936",
+        "retrieved": "2026-12-31",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Facebook agrees to pay France €106M in back taxes'."
+      },
+      "target": "They will get it from your bank account. That's what happened to me over a parking ticket a few years ago as I parked in a spot reserved to the national train company. I refused to pay as the amount was 4 times over what it would cost to park in a disable spot which I did find unfair from a morale standpoint. After some time, they took the money from my bank account.",
+      "record": {
+        "reading": "A fine four times the cost of parking in a disabled spot is unfair on moral grounds, though refusing to pay ended with the money taken from the bank account.",
+        "distinction": {
+          "pair": [
+            "principle",
+            "power"
+          ],
+          "label": "INFERRED",
+          "context": "a reply in a thread about a state collecting what it is owed, on whether a refusal to pay a penalty can stand"
+        },
+        "hierarchy": {
+          "side": "principle",
+          "evidence": "'I refused to pay' and 'unfair from a morale standpoint' give the moral standpoint as the reason for acting, and the account being emptied is told as what followed"
+        },
+        "differance": {
+          "signified": "the fairness of a fine as a ratio to the price of another violation",
+          "sign": "the comparison with the cost of parking in a disabled spot",
+          "unjustified_trust": "the 'disable spot' figure is given as the measure of what would be fair, as if the lower fine were the just one",
+          "betrayal": "4 times over what it would cost to park in a disable spot",
+          "shows": "The comment measures a moral wrong by a price: the ticket is unfair because it is dearer than what it 'would cost' to commit another violation. A penalty compared to a price loses the difference between the two on which a moral standpoint rests."
+        },
+        "second": {
+          "text": "The comment ranks the moral standpoint above the money, yet it measures the wrong by a price, since the ticket is unfair because it is '4 times over what it would cost' to break another rule. A penalty set against a price loses the difference that the moral standpoint relied on. The sentence 'They will get it from your bank account' then finishes the thought, with the state answering a refusal in money. The first reading stays: the fine felt unjust. It now includes that the comment's measure of injustice and the state's answer are in the same currency.",
+          "self_reference": "The comment protests a fine as unfair by comparing it with the price of another fine.",
+          "undermines": "hierarchy",
+          "derivation": "'4 times over what it would cost to park in a disable spot' turns two penalties into prices."
+        },
+        "residue": "Said: the fine was unfair and the refusal was principled. Assumed: that unfairness can be measured, which the comment does with a price list, the same language the state used."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S38_wilde_preface_criticism",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Oscar Wilde",
+        "work": "The Picture of Dorian Gray, Preface (Project Gutenberg #174)",
+        "url": "https://www.gutenberg.org/ebooks/174",
+        "retrieved": "2026-12-31",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/174/pg174.txt)",
+        "license": "public domain"
+      },
+      "target": "The highest as the lowest form of criticism is a mode of autobiography. Those who find ugly meanings in beautiful things are corrupt without being charming. This is a fault. Those who find beautiful meanings in beautiful things are the cultivated. For these there is hope. They are the elect to whom beautiful things mean only beauty.",
+      "record": {
+        "reading": "Critics who find ugly meanings in beautiful things are corrupt, while those who find only beauty in beautiful things are cultivated and elect.",
+        "distinction": {
+          "pair": [
+            "ugly",
+            "beautiful"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "beautiful",
+          "evidence": "'corrupt' falls on those who find 'ugly meanings' and 'the elect' on those to whom beautiful things 'mean only beauty'"
+        },
+        "differance": {
+          "signified": "beauty as a content that beautiful things hold, there for the cultivated to read off",
+          "sign": "the phrase 'beautiful meanings'",
+          "unjustified_trust": "'beautiful things mean only beauty' treats beauty as one fixed meaning that the elect find and the corrupt miss",
+          "betrayal": "The highest as the lowest form of criticism is a mode of autobiography",
+          "shows": "If every criticism is a mode of autobiography, then the 'beautiful meanings' are the critic's, and 'cultivated' is a description of the reader who brings them."
+        },
+        "second": {
+          "text": "The passage ranks critics by what they find, then says that all criticism is 'a mode of autobiography', so 'ugly meanings' and 'beautiful meanings' are both reports on the one who reads. 'For these there is hope' is then hope for readers whose autobiography reads well. The elect are those for whom beautiful things mean 'only beauty', a meaning that they bring. The first reading stays: some readers see more truly than others. It now includes that finding 'only beauty' is also a meaning, and so also autobiography.",
+          "self_reference": "The passage grades critics by what they find while saying that criticism is the critic's own self-report.",
+          "undermines": "hierarchy",
+          "derivation": "'a mode of autobiography' makes the beauty found a report on the finder."
+        },
+        "residue": "Said: the cultivated find beauty and the corrupt find ugliness. Assumed: that beauty is in the thing, when the passage itself says that what a critic finds is autobiography."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S39_veblen_conspicuous_consumption",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Thorstein Veblen",
+        "work": "The Theory of the Leisure Class, ch. 4 (Project Gutenberg #833)",
+        "url": "https://www.gutenberg.org/ebooks/833",
+        "retrieved": "2026-12-31",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/833/pg833.txt)",
+        "license": "public domain"
+      },
+      "target": "Conspicuous consumption of valuable goods is a means of reputability to the gentleman of leisure. As wealth accumulates on his hands, his own unaided effort will not avail to sufficiently put his opulence in evidence by this method. The aid of friends and competitors is therefore brought in by resorting to the giving of valuable presents and expensive feasts and entertainments.",
+      "record": {
+        "reading": "A wealthy man enlists friends and competitors through gifts and feasts to show his wealth, because his own consumption can no longer show enough of it.",
+        "distinction": {
+          "pair": [
+            "unaided effort",
+            "aid of friends"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "aid of friends",
+          "evidence": "'will not avail' marks the unaided effort as insufficient, and 'therefore brought in' names the aid as what completes it"
+        },
+        "differance": {
+          "signified": "wealth as a possessed fact of the gentleman, present before it is shown",
+          "sign": "the display that puts 'his opulence in evidence'",
+          "unjustified_trust": "'As wealth accumulates on his hands' treats wealth as already in the man, with showing it as a later step",
+          "betrayal": "a means of reputability to the gentleman of leisure",
+          "shows": "Consumption is called 'a means of reputability', so what the wealth is worth in standing comes from being witnessed, and the accumulation alone is not enough."
+        },
+        "second": {
+          "text": "The passage ranks the man's 'unaided effort' as the inadequate side and the 'aid of friends and competitors' as what is added. Yet reputability is made only by those who see, so the added aid supplies what the 'opulence' was meant to be. The wealth that 'accumulates on his hands' is not yet his standing until it is 'put in evidence'. The first reading stays: the host enlists guests to show his wealth. It now includes that the guests do not report a wealth that exists apart from them; they complete it.",
+          "self_reference": "The passage treats display as an addition to wealth while calling it 'a means of reputability' that wealth lacks without it.",
+          "undermines": "hierarchy",
+          "derivation": "'put his opulence in evidence' places the standing of the wealth in being seen."
+        },
+        "residue": "Said: the rich need others to show their wealth. Assumed: that the wealth exists complete before it is shown, though 'reputability' is what the show makes."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S40_usc_230_c1",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "47 U.S.C. § 230(c)(1) (Communications Decency Act, 1996)",
+        "url": "https://www.law.cornell.edu/uscode/text/47/230",
+        "retrieved": "2026-12-31",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "No provider or user of an interactive computer service shall be treated as the publisher or speaker of any information provided by another information content provider.",
+      "record": {
+        "reading": "A website or its user is not treated as the author of what another party has provided.",
+        "distinction": {
+          "pair": [
+            "author",
+            "host"
+          ],
+          "label": "INFERRED",
+          "context": "a statute about online platforms and the people who use them, read where a host and an author of content are told apart"
+        },
+        "hierarchy": {
+          "side": "author",
+          "evidence": "'publisher or speaker' names the roles that carry the liability and 'another information content provider' names the party left holding it"
+        },
+        "differance": {
+          "signified": "the party who really provided the content, taken as distinct from the party who carries it",
+          "sign": "the word 'another'",
+          "unjustified_trust": "'another' is trusted to point to a separate party, though the sentence uses the same word 'provider' for both the protected party and the other one",
+          "betrayal": "No provider or user of an interactive computer service",
+          "shows": "The protected party is called a 'provider' and the party who stands in for the author is also called a 'provider', so 'another' draws the line between host and author using a word they share."
+        },
+        "second": {
+          "text": "The sentence protects the first 'provider' by pointing to 'another information content provider', and both parties are called providers. 'Another' only has sense by reference to the first, which the sentence names in the same word. A 'user' is also named, who can be the one who 'provided' elsewhere. The first reading stays: the host is not the author. It now includes that 'host' and 'author' are positions one party can hold, and the sentence relies on 'another' to keep them apart.",
+          "self_reference": "The sentence separates host from author by the word 'another', after using for each the same word, 'provider'.",
+          "undermines": "hierarchy",
+          "derivation": "'another information content provider' names the second party by the first party's word."
+        },
+        "residue": "Said: the host is not the speaker. Assumed: that host and author are always separate parties, which the shared word 'provider' leaves to 'another'."
+      },
+      "split": "heldout"
     }
   ]
 }

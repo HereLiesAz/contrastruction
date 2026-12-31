@@ -21,7 +21,7 @@ class Seeds(unittest.TestCase):
             self.assertIn(r["kind"], KINDS, r["id"])
             s = r["source"]
             self.assertTrue(s["url"].startswith("https://"), r["id"])
-            self.assertEqual(s["retrieved"], "2026-12-29", r["id"])
+            self.assertIn(s["retrieved"], {"2026-12-29", "2026-12-31"}, r["id"])
             for k in ("author", "work", "via", "license"):
                 self.assertTrue(s.get(k), (r["id"], k))
 

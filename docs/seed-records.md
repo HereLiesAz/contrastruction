@@ -1,12 +1,12 @@
 ---
 title: Stage 1 seed records
-status: draft for Az to review and correct; 30 records, unreviewed
+status: draft for Az to review and correct; 40 records, unreviewed
 data: evals/seeds/stage1_seeds.json (loader: evals/seeds/loader.py, tests: tests/test_seed_records.py)
 ---
 
 # Stage 1 seed records
 
-Thirty hand-written deconstruction records (deconstruction only, no own text, no contrastruction) on **real text found on the web or in public-domain sources**, in the record schema the step validators accept (`contrastruct/steps.py`): reading, distinction, hierarchy, différance (5b), second reading, residue. They answer the gap named in [training-data-plan.md](training-data-plan.md) S1.3: the gold records in `evals/real/` are all Derrida and de Man.
+Forty hand-written deconstruction records (deconstruction only, no own text, no contrastruction) on **real text found on the web or in public-domain sources**, in the record schema the step validators accept (`contrastruct/steps.py`): reading, distinction, hierarchy, différance (5b), second reading, residue. They answer the gap named in [training-data-plan.md](training-data-plan.md) S1.3: the gold records in `evals/real/` are all Derrida and de Man.
 
 They are drafts. The records are this project's reading, not the authors'. Az reads them, corrects them, and may reject any.
 
@@ -20,13 +20,17 @@ They are drafts. The records are this project's reading, not the authors'. Az re
 | corporate text | 1 | Google's "Don't be evil" letter (IPO prospectus, 2004) | Wikipedia, quoting the filing |
 | rule | 4 | 8 USC 1101(a)(3), 42 USC 12131(2), 17 USC 102(b), 36 CFR 2.1(a)(1)(i) | Cornell LII |
 | forum claim | 5 | Everyday disputes from Hacker News comments: homeowners' associations as governments, a noisy neighbour with 'no recourse', jurors as 'stupid', Uber and tipping, kids' screen time and 'bad parents' | Hacker News (via the HN Algolia API) |
+| forum claim (batch 2) | 7 | Hacker News comments, retrieved 2026-12-31: remote work and 'lazy management', rent control and 'subsidy', 'I never signed a contract with my landlord', Netflix 'household', gym membership and discipline, vegan diets for cats, a parking fine called unfair | Hacker News (via the HN Algolia API) |
+| public-domain paragraph (batch 2) | 2 | Wilde (Preface to Dorian Gray, on critics), Veblen (conspicuous consumption, ch. 4) | Project Gutenberg plain text, retrieved 2026-12-31 |
+| rule (batch 2) | 1 | 47 USC 230(c)(1), 'publisher or speaker of any information provided by another' | Cornell LII, retrieved 2026-12-31 |
 | blog claim | 5 | Short passages from blog posts: Sivers on geography and time, Sivers on his own distribution, Kottke on an inbox 'good problem', Godin on 'inarticulate' pushback, Godin on breakage as 'cost center' | sive.rs, kottke.org, seths.blog (read in the desktop browser) |
 
-Each record carries `source` (URL, retrieval date 2026-12-29, who it came via, license) and a proposed `split`: 18 `fewshot` (teacher demonstrations), 12 `heldout` (evaluation, never shown to a teacher or used in training). Labels: 25 STATED, 5 INFERRED. Every record has a different signified, sign and betrayal quote (a test checks it), and both values of `undermines` occur.
+Each record carries `source` (URL, retrieval date 2026-12-29 or 2026-12-31, who it came via, license) and a proposed `split`: 24 `fewshot` (teacher demonstrations), 16 `heldout` (evaluation, never shown to a teacher or used in training). Labels: 32 STATED, 8 INFERRED. Every record has a different signified, sign and betrayal quote (a test checks it), and both values of `undermines` occur.
 
 ## How it was checked
 
 - All 30 targets were string-checked against the live source page on 2026-12-29 (whitespace normalised, zero-width characters removed). The three multi-paragraph Hacker News comments (S23, S24, S25) match word for word; the page text has no space at a paragraph break, and the targets use a single space there. The five blog targets (S26 to S30) match the live pages with whitespace removed.
+- Batch 2 (S31 to S40) was fetched on 2026-12-31 from the new environment's allowed hosts and string-checked the same day: the Hacker News comments against the HN Algolia API item text, the Wilde and Veblen paragraphs against the Project Gutenberg plain-text files, and the statute sentence against the Cornell LII page. All ten match word for word after whitespace normalisation.
 - `tests/test_seed_records.py`: every record passes each step validator, the betrayal is an exact quote of the target, STATED terms are in the target and INFERRED ones give a context, the second reading says the first stays available, and the wording stays clear of dissection, reduction, destruction and debunking.
 - What the tests cannot judge: whether each reading is fair, each binary genuine, each differance a real dependence and each second reading derived and not merely clever. That needs a judge and Az's eye.
 
@@ -48,3 +52,10 @@ Each second reading keeps the first reading available (the tests require "first 
 - The bloggers are named, well-known public writers (Sivers, Kottke, Godin), not anonymous personal blogs. Their posts are short and polished; real personal-blog disputes would be messier. Az can supply posts.
 - Copyright stays with the authors; each target is a short quotation with its URL.
 - Four of five blog records are STATED and none is INFERRED, so the INFERRED label stays thin (5 of 30).
+
+## Limits of batch 2
+
+- This is 10 records, a first batch toward the 60 to 100 asked for, not the full set. Each is written by reading its target, not generated from a template.
+- Three of the ten are INFERRED (S33 consent/coercion, S37 principle/power, S40 author/host), so INFERRED is better covered but still a minority.
+- The second readings of S36 (cats and veganism) and S40 (47 USC 230) are the most likely to need correcting: both are about claims where a reader may think the first reading should be defended, and the records are written to keep it available. Az may reject any.
+- All nine allowed hosts answered from the new environment. The Wikisource API returned a rate-limit message to an unidentified client, so no record here depends on it.
