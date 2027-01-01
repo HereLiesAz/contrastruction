@@ -1,0 +1,327 @@
+{
+ "defer": {
+  "word": "defer",
+  "sense_a": "postpone",
+  "bridge": "shared surface form (not a mechanism)",
+  "candidates": [
+   {
+    "cue": "refer",
+    "assoc_weight": 0.0287,
+    "cos_to_sense_a": -0.054,
+    "novelty": 2.126768583719998,
+    "word_vec_distance": 1.0535371674399954,
+    "swow_hops": 2,
+    "swow_cost": 7.102,
+    "path": "postpone\trefer\thops 2\tcost 7.102\tpostpone > defer > refer"
+   },
+   {
+    "cue": "pass",
+    "assoc_weight": 0.0451,
+    "cos_to_sense_a": -0.022,
+    "novelty": 2.1109837768156705,
+    "word_vec_distance": 1.0219675536313406,
+    "swow_hops": 2,
+    "swow_cost": 6.651,
+    "path": "postpone\tpass\thops 2\tcost 6.651\tpostpone > defer > pass"
+   },
+   {
+    "cue": "payment",
+    "assoc_weight": 0.0369,
+    "cos_to_sense_a": -0.021,
+    "novelty": 2.110439631063897,
+    "word_vec_distance": 1.0208792621277945,
+    "swow_hops": 2,
+    "swow_cost": 6.851,
+    "path": "postpone\tpayment\thops 2\tcost 6.851\tpostpone > defer > payment"
+   },
+   {
+    "cue": "allow",
+    "assoc_weight": 0.0164,
+    "cos_to_sense_a": 0.036,
+    "novelty": 2.0820647162887234,
+    "word_vec_distance": 0.9641294325774464,
+    "swow_hops": 2,
+    "swow_cost": 7.662,
+    "path": "postpone\tallow\thops 2\tcost 7.662\tpostpone > defer > allow"
+   },
+   {
+    "cue": "deflect",
+    "assoc_weight": 0.0205,
+    "cos_to_sense_a": 0.422,
+    "novelty": 1.8890265442270406,
+    "word_vec_distance": 0.5780530884540809,
+    "swow_hops": 2,
+    "swow_cost": 7.439,
+    "path": "postpone\tdeflect\thops 2\tcost 7.439\tpostpone > defer > deflect"
+   }
+  ],
+  "intended_sense_b": "yield",
+  "intended_in_candidates": false,
+  "bert_check": {
+   "cross_over_within": 1.24,
+   "held_out": 0.95,
+   "centroid_distance": 0.126,
+   "second_cloud": true
+  }
+ },
+ "echo": {
+  "word": "echo",
+  "sense_a": "sound",
+  "bridge": "shared surface form (not a mechanism)",
+  "candidates": [
+   {
+    "cue": "cave",
+    "assoc_weight": 0.0993,
+    "cos_to_sense_a": 0.009,
+    "novelty": 2.095323554763545,
+    "word_vec_distance": 0.9906471095270901,
+    "swow_hops": 2,
+    "swow_cost": 4.341,
+    "path": "sound\tcave\thops 2\tcost 4.341\tsound > echo > cave"
+   },
+   {
+    "cue": "dolphin",
+    "assoc_weight": 0.0248,
+    "cos_to_sense_a": 0.037,
+    "novelty": 2.0815220578667555,
+    "word_vec_distance": 0.9630441157335106,
+    "swow_hops": 2,
+    "swow_cost": 5.346,
+    "path": "sound\tdolphin\thops 2\tcost 5.346\tsound > sonar > dolphin"
+   },
+   {
+    "cue": "bat",
+    "assoc_weight": 0.0284,
+    "cos_to_sense_a": 0.062,
+    "novelty": 2.068813143710398,
+    "word_vec_distance": 0.9376262874207957,
+    "swow_hops": 2,
+    "swow_cost": 5.593,
+    "path": "sound\tbat\thops 2\tcost 5.593\tsound > echo > bat"
+   },
+   {
+    "cue": "repeat",
+    "assoc_weight": 0.039,
+    "cos_to_sense_a": 0.136,
+    "novelty": 2.0320721425163284,
+    "word_vec_distance": 0.8641442850326568,
+    "swow_hops": 2,
+    "swow_cost": 5.275,
+    "path": "sound\trepeat\thops 2\tcost 5.275\tsound > echo > repeat"
+   },
+   {
+    "cue": "bats",
+    "assoc_weight": 0.0248,
+    "cos_to_sense_a": 0.147,
+    "novelty": 2.0263921769109774,
+    "word_vec_distance": 0.8527843538219544,
+    "swow_hops": 2,
+    "swow_cost": 5.727,
+    "path": "sound\tbats\thops 2\tcost 5.727\tsound > echo > bats"
+   }
+  ],
+  "intended_sense_b": "repeat",
+  "intended_in_candidates": true,
+  "bert_check": {
+   "cross_over_within": 1.38,
+   "held_out": 1.0,
+   "centroid_distance": 0.234,
+   "second_cloud": true
+  }
+ },
+ "bank": {
+  "word": "bank",
+  "sense_a": "money",
+  "bridge": "shared surface form (not a mechanism)",
+  "candidates": [
+   {
+    "cue": "river",
+    "assoc_weight": 0.0707,
+    "cos_to_sense_a": 0.058,
+    "novelty": 2.0712336947821397,
+    "word_vec_distance": 0.9424673895642791,
+    "swow_hops": 2,
+    "swow_cost": 3.398,
+    "path": "money\triver\thops 2\tcost 3.398\tmoney > banks > river"
+   },
+   {
+    "cue": "branch",
+    "assoc_weight": 0.0819,
+    "cos_to_sense_a": 0.1,
+    "novelty": 2.0499467019785964,
+    "word_vec_distance": 0.8998934039571925,
+    "swow_hops": 2,
+    "swow_cost": 3.976,
+    "path": "money\tbranch\thops 2\tcost 3.976\tmoney > bank > branch"
+   },
+   {
+    "cue": "chase",
+    "assoc_weight": 0.0738,
+    "cos_to_sense_a": 0.105,
+    "novelty": 2.04731771208271,
+    "word_vec_distance": 0.8946354241654207,
+    "swow_hops": 2,
+    "swow_cost": 4.081,
+    "path": "money\tchase\thops 2\tcost 4.081\tmoney > bank > chase"
+   },
+   {
+    "cue": "heist",
+    "assoc_weight": 0.1107,
+    "cos_to_sense_a": 0.218,
+    "novelty": 1.9909741056777177,
+    "word_vec_distance": 0.7819482113554351,
+    "swow_hops": 1,
+    "swow_cost": 3.336,
+    "path": "money\theist\thops 1\tcost 3.336\tmoney > heist"
+   },
+   {
+    "cue": "piggy",
+    "assoc_weight": 0.1371,
+    "cos_to_sense_a": 0.277,
+    "novelty": 1.9616109065793954,
+    "word_vec_distance": 0.7232218131587909,
+    "swow_hops": 2,
+    "swow_cost": 3.461,
+    "path": "money\tpiggy\thops 2\tcost 3.461\tmoney > bank > piggy"
+   }
+  ],
+  "intended_sense_b": "river",
+  "intended_in_candidates": true,
+  "bert_check": {
+   "cross_over_within": 2.4,
+   "held_out": 1.0,
+   "centroid_distance": 0.391,
+   "second_cloud": true
+  }
+ },
+ "denial": {
+  "word": "denial",
+  "sense_a": "refuse",
+  "bridge": "shared surface form (not a mechanism)",
+  "candidates": [
+   {
+    "cue": "grief",
+    "assoc_weight": 0.0158,
+    "cos_to_sense_a": -0.028,
+    "novelty": 2.113914567530377,
+    "word_vec_distance": 1.027829135060754,
+    "swow_hops": 2,
+    "swow_cost": 6.972,
+    "path": "refuse\tgrief\thops 2\tcost 6.972\trefuse > denial > grief"
+   },
+   {
+    "cue": "river",
+    "assoc_weight": 0.0237,
+    "cos_to_sense_a": 0.018,
+    "novelty": 2.0910524337932146,
+    "word_vec_distance": 0.9821048675864295,
+    "swow_hops": 2,
+    "swow_cost": 6.567,
+    "path": "refuse\triver\thops 2\tcost 6.567\trefuse > denial > river"
+   },
+   {
+    "cue": "regret",
+    "assoc_weight": 0.0198,
+    "cos_to_sense_a": 0.034,
+    "novelty": 2.083182108274968,
+    "word_vec_distance": 0.9663642165499357,
+    "swow_hops": 2,
+    "swow_cost": 6.749,
+    "path": "refuse\tregret\thops 2\tcost 6.749\trefuse > denial > regret"
+   },
+   {
+    "cue": "lie",
+    "assoc_weight": 0.0395,
+    "cos_to_sense_a": 0.069,
+    "novelty": 2.0656237643943114,
+    "word_vec_distance": 0.9312475287886225,
+    "swow_hops": 2,
+    "swow_cost": 4.708,
+    "path": "refuse\tlie\thops 2\tcost 4.708\trefuse > deny > lie"
+   },
+   {
+    "cue": "avoidance",
+    "assoc_weight": 0.0148,
+    "cos_to_sense_a": 0.316,
+    "novelty": 1.941890876588451,
+    "word_vec_distance": 0.6837817531769017,
+    "swow_hops": 2,
+    "swow_cost": 7.037,
+    "path": "refuse\tavoidance\thops 2\tcost 7.037\trefuse > denial > avoidance"
+   }
+  ],
+  "intended_sense_b": "repression",
+  "intended_in_candidates": false,
+  "bert_check": {
+   "cross_over_within": 1.27,
+   "held_out": 1.0,
+   "centroid_distance": 0.126,
+   "second_cloud": true
+  }
+ },
+ "see": {
+  "word": "see",
+  "sense_a": "perceive",
+  "bridge": "shared surface form (not a mechanism)",
+  "candidates": [
+   {
+    "cue": "visit",
+    "assoc_weight": 0.0444,
+    "cos_to_sense_a": 0.149,
+    "novelty": 2.0252861808824827,
+    "word_vec_distance": 0.8505723617649652,
+    "swow_hops": 2,
+    "swow_cost": 4.896,
+    "path": "perceive\tvisit\thops 2\tcost 4.896\tperceive > see > visit"
+   },
+   {
+    "cue": "spot",
+    "assoc_weight": 0.0734,
+    "cos_to_sense_a": 0.251,
+    "novelty": 1.9745701926857677,
+    "word_vec_distance": 0.749140385371535,
+    "swow_hops": 2,
+    "swow_cost": 4.393,
+    "path": "perceive\tspot\thops 2\tcost 4.393\tperceive > see > spot"
+   },
+   {
+    "cue": "c",
+    "assoc_weight": 0.0943,
+    "cos_to_sense_a": 0.268,
+    "novelty": 1.9659431344179479,
+    "word_vec_distance": 0.7318862688358956,
+    "swow_hops": 2,
+    "swow_cost": 4.142,
+    "path": "perceive\tc\thops 2\tcost 4.142\tperceive > see > c"
+   },
+   {
+    "cue": "witness",
+    "assoc_weight": 0.1027,
+    "cos_to_sense_a": 0.361,
+    "novelty": 1.9194298380022365,
+    "word_vec_distance": 0.6388596760044729,
+    "swow_hops": 2,
+    "swow_cost": 4.057,
+    "path": "perceive\twitness\thops 2\tcost 4.057\tperceive > see > witness"
+   },
+   {
+    "cue": "saw",
+    "assoc_weight": 0.0954,
+    "cos_to_sense_a": 0.411,
+    "novelty": 1.8947278910385927,
+    "word_vec_distance": 0.5894557820771855,
+    "swow_hops": 2,
+    "swow_cost": 4.131,
+    "path": "perceive\tsaw\thops 2\tcost 4.131\tperceive > see > saw"
+   }
+  ],
+  "intended_sense_b": "understand",
+  "intended_in_candidates": false,
+  "bert_check": {
+   "cross_over_within": 1.2,
+   "held_out": 0.9,
+   "centroid_distance": 0.19,
+   "second_cloud": true
+  }
+ }
+}
