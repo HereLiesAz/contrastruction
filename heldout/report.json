@@ -1,0 +1,147 @@
+{
+ "version": "0.1.0",
+ "prompt_version": "p5",
+ "overall": {
+  "n": 45,
+  "accepted": 39,
+  "rate": 0.867
+ },
+ "by_kind": {
+  "argument": {
+   "n": 1,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "blog_claim": {
+   "n": 2,
+   "accepted": 2,
+   "rate": 1.0
+  },
+  "corporate_text": {
+   "n": 1,
+   "accepted": 1,
+   "rate": 1.0
+  },
+  "forum_claim": {
+   "n": 13,
+   "accepted": 13,
+   "rate": 1.0
+  },
+  "pd_paragraph": {
+   "n": 12,
+   "accepted": 12,
+   "rate": 1.0
+  },
+  "rule": {
+   "n": 12,
+   "accepted": 8,
+   "rate": 0.667
+  },
+  "slogan": {
+   "n": 4,
+   "accepted": 3,
+   "rate": 0.75
+  }
+ },
+ "by_source_pool": {
+  "Cornell LII": {
+   "n": 12,
+   "accepted": 8,
+   "rate": 0.667
+  },
+  "Hacker News": {
+   "n": 13,
+   "accepted": 13,
+   "rate": 1.0
+  },
+  "Project Gutenberg": {
+   "n": 10,
+   "accepted": 10,
+   "rate": 1.0
+  },
+  "Wikipedia": {
+   "n": 5,
+   "accepted": 4,
+   "rate": 0.8
+  },
+  "Wikisource": {
+   "n": 3,
+   "accepted": 2,
+   "rate": 0.667
+  },
+  "blog pages": {
+   "n": 2,
+   "accepted": 2,
+   "rate": 1.0
+  }
+ },
+ "by_topic": {
+  "(none)": {
+   "n": 45,
+   "accepted": 39,
+   "rate": 0.867
+  }
+ },
+ "by_label": {
+  "STATED": 27,
+  "INFERRED": 12
+ },
+ "failures": {
+  "FAIL_HIERARCHY": 1,
+  "FAIL_DIFFERANCE": 4,
+  "FAIL_NO_BINARY": 1
+ },
+ "first_try_valid_by_step": {
+  "read": {
+   "calls": 45,
+   "valid": 45,
+   "rate": 1.0
+  },
+  "distinction": {
+   "calls": 46,
+   "valid": 37,
+   "rate": 0.804
+  },
+  "hierarchy": {
+   "calls": 44,
+   "valid": 42,
+   "rate": 0.955
+  },
+  "differance": {
+   "calls": 43,
+   "valid": 37,
+   "rate": 0.86
+  },
+  "second": {
+   "calls": 39,
+   "valid": 35,
+   "rate": 0.897
+  },
+  "residue": {
+   "calls": 39,
+   "valid": 39,
+   "rate": 1.0
+  }
+ },
+ "flags": {
+  "betrayal_is_evidence": 18,
+  "short_betrayal": 1,
+  "long_betrayal": 11
+ },
+ "undermines": {
+  "hierarchy": 38,
+  "reading": 1
+ },
+ "balance_warnings": [
+  "undermines 'hierarchy' is 38/39 = 97%, outside 30%-70%",
+  "undermines 'reading' is 1/39 = 3%, outside 30%-70%"
+ ],
+ "seconds_per_target": 73.8,
+ "teacher": {
+  "backend": "openai",
+  "model": "teacher",
+  "fewshot": 2,
+  "temperature": "0.3",
+  "prompt_version": "p5"
+ }
+}
