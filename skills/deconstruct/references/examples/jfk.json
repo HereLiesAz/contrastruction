@@ -1,0 +1,48 @@
+{
+  "gate": "pass",
+  "target": "Ask not what your country can do for you; ask what you can do for your country.",
+  "reading": "Citizens should stop asking what the country gives them and ask what they can give it.",
+  "schema": "p7",
+  "entendre": {
+    "words": "your country",
+    "sense_a": "the country you belong to and owe service",
+    "sense_b": "the country as yours: something that belongs to you and is answerable to you",
+    "sense_b_source": "MODEL",
+    "bridge": ""
+  },
+  "distinction": {
+    "pair": [
+      "country",
+      "you"
+    ],
+    "label": "STATED",
+    "context": ""
+  },
+  "privileged": {
+    "side": "country",
+    "evidence": "the second clause, 'ask what you can do for your country', governs, and the first, where the country does for you, is refused"
+  },
+  "differance": {
+    "signified": "a country as something owed service, standing above those who serve it",
+    "sign": "the possessive 'your'",
+    "unjustified_trust": "the line trusts that the country is a given that can be served, without asking who makes it or speaks for it",
+    "betrayal": "ask what you can do for your country",
+    "shows": "Service is asked of 'you' in a clause whose grammar makes the country yours; the country is named only through the people told to serve it.",
+    "failing_reading": "Read as if the speaker is hiding something: a man who demands that everyone give everything to the country is asking others to hand over what he keeps back himself.",
+    "favored_fails": "Country fails as the thing that is owed everything: the demand comes from someone who is not giving everything, so it cannot be the country that is being served.",
+    "unfavored_succeeds": "You succeeds as the only thing the line actually reaches: what the speaker hides and what the audience is asked to hand over are both private selves, so the line is about you.",
+    "betrayal_of_bias": "To see it, stop trusting that the line is about the country and read it as a speaker managing what his audience will hold back.",
+    "difference_seen": "The country never speaks in the line; the only parties named are the speaker and the 'you' he addresses.",
+    "defers_to": "you",
+    "loop": "The line ranks the country over you, yet the country has a voice only in the 'you' it addresses, and you is made an audience only by the country it is asked to serve; each term needs the other to be the one it is ranked as. Stated, not resolved.",
+    "enactment": "If you felt the line's pull, ask whether it was the country or the speaker you wished to please. If you felt nothing, ask what the line would have had to hide.",
+    "basis": "SUPPOSED"
+  },
+  "second_reading": {
+    "text": "The line asks for service to a country that has no voice but the one it gives to 'you'. Under the reading that the speaker hides something, it is a demand on the audience made by someone who keeps his own self back. The first reading stays: give to your country. It loses only its claim to be the whole of what the line says, because the weight of the sentence falls on the 'you' who is asked.",
+    "self_reference": "The line is itself a demand made in a public voice, of an audience, about what that audience should hand over.",
+    "undermines": "hierarchy",
+    "derivation": "'ask what you can do for your country' is addressed to you, and the country in it has no other speaker."
+  },
+  "residue": "Said: give to the country rather than take from it. Assumed: that the country is a thing apart from its citizens, and that the speaker is not himself held back."
+}

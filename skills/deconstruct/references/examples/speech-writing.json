@@ -1,0 +1,48 @@
+{
+  "gate": "pass",
+  "target": "Speech is the natural home of meaning; writing only copies what the voice has already said.",
+  "reading": "Meaning lives in speech, and writing is a secondary copy of it.",
+  "schema": "p7",
+  "entendre": {
+    "words": "only copies",
+    "sense_a": "merely reproduces, adding nothing",
+    "sense_b": "copies in the sense of makes repeatable: writing alone lets a meaning travel where the voice is absent",
+    "sense_b_source": "MODEL",
+    "bridge": ""
+  },
+  "distinction": {
+    "pair": [
+      "speech",
+      "writing"
+    ],
+    "label": "STATED",
+    "context": ""
+  },
+  "privileged": {
+    "side": "speech",
+    "evidence": "'natural home of meaning' gives speech the origin, and 'only copies' gives writing the derived role"
+  },
+  "differance": {
+    "signified": "meaning as present in itself before any mark",
+    "sign": "the repeatable mark that can be copied when the speaker is gone",
+    "unjustified_trust": "the sentence trusts that meaning has a home before and apart from any sign, and that the voice is that home",
+    "betrayal": "what the voice has already said",
+    "shows": "To be copied, what the voice said has to be something that can be said again, already a repeatable mark; the origin is described in the terms of the copy.",
+    "failing_reading": "Read it aloud in French: 'difference' and 'differance' sound the same, so the ear cannot tell them apart while the page can.",
+    "favored_fails": "Speech fails as the natural home of meaning: it cannot keep apart two words that differ, so meaning is not fully present in the voice.",
+    "unfavored_succeeds": "Writing succeeds at marking the difference: the spelling shows the 'e' against the 'a' where the sound cannot.",
+    "betrayal_of_bias": "To see it, stop trusting the ear, the sound of the words, and look at the letters on the page.",
+    "difference_seen": "The two words differ in spelling alone, and only the writing shows it.",
+    "defers_to": "writing",
+    "loop": "Differance is the word that shows speech deferring to writing, and it exists only as a product of that deferral: a word whose difference from 'difference' is visible only in writing. The ranking of speech over writing is the ground the word stands on, and the word is what undoes the ranking. Stated, not resolved.",
+    "enactment": "If you heard 'difference' when you read 'differance', ask what did the hearing and what did the reading. If you saw the difference at once, ask when you last trusted your ear.",
+    "basis": "CONTEXT"
+  },
+  "second_reading": {
+    "text": "The sentence ranks speech above writing, and it is a written sentence. What it says the voice has 'already said' can only be copied because it is repeatable as a mark, so it stands on what it calls a copy. The first reading stays: meaning is at home in speech. Speech loses only its standing as the one place meaning lives, because the difference it cannot mark is marked by writing.",
+    "self_reference": "The sentence ranks speech above writing while being itself a written sentence.",
+    "undermines": "hierarchy",
+    "derivation": "'writing only copies what the voice has already said' is set down to be read, and reading it is what makes the claim available."
+  },
+  "residue": "Said: speech is where meaning lives and writing copies it. Assumed: that meaning is complete before any mark, when the claim is made in a mark."
+}

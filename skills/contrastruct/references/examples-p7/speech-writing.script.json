@@ -1,0 +1,173 @@
+{
+ "gate": {
+  "gate": "pass",
+  "why": "a contested claim about speech and writing"
+ },
+ "draft": {
+  "answer": "Speech comes first in time, but writing is not only a copy: it lets meaning outlast the speaker."
+ },
+ "frame": {
+  "target": "Speech is the natural home of meaning; writing only copies what the voice has already said.",
+  "resisted_source": "input",
+  "resisted_text": "Speech is the natural home of meaning; writing only copies what the voice has already said.",
+  "own_text": "I would say writing is what lets meaning outlive the speaker.",
+  "given": [
+   "the wording of both sentences"
+  ],
+  "open": [
+   "what 'natural home' means",
+   "what 'copies' means"
+  ]
+ },
+ "read": {
+  "reading": "Meaning lives in speech, and writing is a secondary copy of it."
+ },
+ "entendre_words": {
+  "words": "only copies",
+  "sense_a": "merely reproduces, adding nothing"
+ },
+ "entendre": {
+  "sense_b": "copies in the sense of makes repeatable: writing alone lets a meaning travel where the voice is absent",
+  "bridge": ""
+ },
+ "distinction": {
+  "pair": [
+   "speech",
+   "writing"
+  ],
+  "label": "STATED",
+  "context": ""
+ },
+ "hierarchy": {
+  "side": "speech",
+  "evidence": "'natural home of meaning' gives speech the origin, and 'only copies' gives writing the derived role"
+ },
+ "differance": {
+  "signified": "meaning as present in itself before any mark",
+  "sign": "the repeatable mark that can be copied when the speaker is gone",
+  "unjustified_trust": "the sentence trusts that meaning has a home before and apart from any sign, and that the voice is that home",
+  "betrayal": "what the voice has already said",
+  "shows": "To be copied, what the voice said has to be something that can be said again, already a repeatable mark; the origin is described in the terms of the copy.",
+  "failing_reading": "Read it aloud in French: 'difference' and 'differance' sound the same, so the ear cannot tell them apart while the page can.",
+  "favored_fails": "Speech fails as the natural home of meaning: it cannot keep apart two words that differ, so meaning is not fully present in the voice.",
+  "unfavored_succeeds": "Writing succeeds at marking the difference: the spelling shows the 'e' against the 'a' where the sound cannot.",
+  "betrayal_of_bias": "To see it, stop trusting the ear, the sound of the words, and look at the letters on the page.",
+  "difference_seen": "The two words differ in spelling alone, and only the writing shows it.",
+  "defers_to": "writing",
+  "loop": "Differance is the word that shows speech deferring to writing, and it exists only as a product of that deferral: a word whose difference from 'difference' is visible only in writing. The ranking of speech over writing is the ground the word stands on, and the word is what undoes the ranking. Stated, not resolved.",
+  "enactment": "If you heard 'difference' when you read 'differance', ask what did the hearing and what did the reading. If you saw the difference at once, ask when you last trusted your ear.",
+  "basis": "CONTEXT"
+ },
+ "second": {
+  "text": "The sentence ranks speech above writing, and it is a written sentence. What it says the voice has 'already said' can only be copied because it is repeatable as a mark, so it stands on what it calls a copy. The first reading stays: meaning is at home in speech. Speech loses only its standing as the one place meaning lives, because the difference it cannot mark is marked by writing.",
+  "self_reference": "The sentence ranks speech above writing while being itself a written sentence.",
+  "derivation": "'writing only copies what the voice has already said' is set down to be read, and reading it is what makes the claim available."
+ },
+ "residue": {
+  "residue": "Said: speech is where meaning lives and writing copies it. Assumed: that meaning is complete before any mark, when the claim is made in a mark."
+ },
+ "own_read": {
+  "reading": "Writing is what keeps a meaning alive after the person who meant it is gone."
+ },
+ "own_entendre_words": {
+  "words": "outlive the speaker",
+  "sense_a": "last beyond the speaker's death"
+ },
+ "own_entendre": {
+  "sense_b": "outlast the speaker's authority over it: the meaning no longer belongs to the one who meant it",
+  "bridge": ""
+ },
+ "own_distinction": {
+  "pair": [
+   "writing",
+   "speaker"
+  ],
+  "label": "STATED",
+  "context": ""
+ },
+ "own_hierarchy": {
+  "side": "writing",
+  "evidence": "'writing is what lets meaning outlive' makes writing the carrier and the speaker the one outlived"
+ },
+ "own_differance": {
+  "signified": "meaning as something that persists and can be kept",
+  "sign": "the speaker's voice, which gives the marks a sense",
+  "unjustified_trust": "I trust that a mark keeps meaning alive without asking who gives the mark its sense",
+  "betrayal": "lets meaning outlive the speaker",
+  "shows": "Meaning is said to outlive the speaker, yet the sentence measures its survival against the speaker's life: what persists is described by what it outlasts.",
+  "failing_reading": "Read as if the marks, once the speaker is gone, mean nothing until someone speaks them again.",
+  "favored_fails": "Writing fails as keeper of meaning: the marks are silent until a voice reads them.",
+  "unfavored_succeeds": "The speaker succeeds as what gives the marks life: every reading is a new speaking.",
+  "betrayal_of_bias": "To see it, stop trusting that the page keeps the meaning and read aloud what it says.",
+  "difference_seen": "A page holds marks, and the meaning returns only when someone speaks it.",
+  "defers_to": "speaker",
+  "loop": "My claim ranks writing over the speaker, yet writing is kept alive only by the speaker who reads it, and a speaker is outlived only by the writing that stays; each of writing and speaker needs the other to be what I said it was. Stated, not resolved.",
+  "enactment": "If you trust the page to keep what was meant, ask whose voice is reading it to you in your head.",
+  "basis": "SUPPOSED"
+ },
+ "own_second": {
+  "text": "My sentence says writing outlasts the speaker, and it does so in the speaker's own voice. What the page keeps is a meaning that wakes only when someone speaks it. The first reading stays: writing carries meaning past the speaker's death. It loses only its claim to do so alone.",
+  "self_reference": "My sentence is a spoken claim about writing, made by a speaker.",
+  "derivation": "'writing is what lets meaning outlive the speaker' is said by the speaker it says is outlived."
+ },
+ "joint": {
+  "against": "The opposing sentence puts meaning in the voice and calls writing a copy; mine puts its survival in writing and treats the speaker as outlived. Each reads the other's key term as the lesser one.",
+  "with": "Both second readings find the other term inside their own: speech is repeatable like a mark, and writing wakes only when spoken.",
+  "common_ground": "Meaning needs both the voice and the mark, and neither can stand as its home without the other.",
+  "from_opposing": "natural home of meaning",
+  "from_own": "outlive the speaker",
+  "shows": "Each sentence ranks one term over the other by leaning on the one it demotes, so the disagreement is about order and not about what meaning needs."
+ },
+ "open": {
+  "open_points": [
+   {
+    "span": "natural home",
+    "senses": [
+     "the place meaning comes from",
+     "the place meaning is most at ease, its usual setting"
+    ]
+   }
+  ]
+ },
+ "assign": {
+  "choices": [
+   {
+    "span": "natural home",
+    "sense": "the place meaning is most at ease, its usual setting",
+    "default": "the place meaning comes from"
+   }
+  ],
+  "freed": "The ranking of speech first fixed 'natural home' as the origin of meaning; the second reading shows the origin is itself repeatable, so 'the usual setting' is no longer shut out.",
+  "assignment": "Speech is the usual setting of meaning; writing only copies what the voice has already said."
+ },
+ "consistency": {
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "why": ""
+ },
+ "fresh": {
+  "C5": true,
+  "why": "'Natural home' plainly means where something usually is at ease."
+ },
+ "branch": {
+  "branch": "dissolved",
+  "core_value": "",
+  "where": "'natural home'"
+ },
+ "uptake": {
+  "draft_change": "My draft put writing over speech; it now says speech is where meaning is usually at ease and writing is what lets that setting travel."
+ },
+ "revise": {
+  "answer": "Read 'natural home' as the usual setting and the two of us agree: meaning is most at ease in the voice, and writing is what lets it travel without the voice."
+ },
+ "mech": {
+  "bridges": [
+   "boundary"
+  ],
+  "anchor": "asset"
+ },
+ "engage": {
+  "engagement": "I read 'asset' as 'valuable', and I think you may too; where we differ is the property sense."
+ }
+}

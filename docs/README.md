@@ -22,5 +22,6 @@ Read in this order.
 17. [prompt-p6.md](prompt-p6.md): diagnosis of the 700-target p5 run and what prompt p6, the checks and the sampling change.
 18. [differance-p7.md](differance-p7.md): differance as a double entendre (differ and defer), the entendre step and the deferral fields.
 19. [teacher-prompt-p7.md](teacher-prompt-p7.md): the p7 teacher prompt as the model sees it, generated from the code.
+20. `skills/deconstruct/` and `skills/contrastruct/`: the two skills. `deconstruct` holds the method once (steps 1 to 7, p7); `contrastruct` runs it three times and adds the contrastruction. Worked examples are checked by tests/test_skill_p7.py.
 
 Convention: markdown code blocks use tildes (`~~~`).

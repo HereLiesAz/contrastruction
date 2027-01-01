@@ -1,0 +1,48 @@
+{
+  "gate": "pass",
+  "target": "Echo was not a victim. She tricked you into looking at her reflecting pool reflections, but it's your own fault that you dont recognize yourself when you see you.",
+  "reading": "Echo was a trickster who led you to look at yourself, and the failure to see that is your own.",
+  "schema": "p7",
+  "entendre": {
+    "words": "reflecting pool reflections",
+    "sense_a": "the images on the surface of the pool",
+    "sense_b": "acts of reflection: you thinking back on yourself",
+    "sense_b_source": "MODEL",
+    "bridge": ""
+  },
+  "distinction": {
+    "pair": [
+      "Echo",
+      "you"
+    ],
+    "label": "STATED",
+    "context": ""
+  },
+  "privileged": {
+    "side": "Echo",
+    "evidence": "'Echo was not a victim. She tricked you' makes Echo the author of the act and you the one acted on"
+  },
+  "differance": {
+    "signified": "Echo as an agent with her own design, apart from whoever hears her",
+    "sign": "the sound that comes back to the listener",
+    "unjustified_trust": "the essay trusts that Echo is someone who does the tricking, when she is known only by what returns to a listener",
+    "betrayal": "when you see you",
+    "shows": "The one who sees and the one seen are both 'you'; a trick staged in the listener needs that listener to be already the one who is tricked.",
+    "failing_reading": "Read as if Echo is only what returns to the one who calls, a voice that says back what it was given. Then no one stands behind the trick.",
+    "favored_fails": "Echo fails as an independent agent: what she gives back is the caller's own words, so the trick cannot be hers alone.",
+    "unfavored_succeeds": "You succeeds as the source of the trick: what you hear as Echo is you, and the fault the essay assigns is the place the trick comes from.",
+    "betrayal_of_bias": "To see it, stop trusting that Echo is someone else and hear the answer as your own call coming back.",
+    "difference_seen": "A voice that only returns your words is not a person, and the essay's own 'you dont recognize yourself' names the difference.",
+    "defers_to": "you",
+    "loop": "Echo is credited with the trick that makes you look at yourself, yet Echo exists only as what comes back to you, and you is the one the trick is played on and the only place Echo can be heard. The essay ranks Echo over you in order to send you back to the center of it. Stated, not resolved.",
+    "enactment": "If you answered 'but Echo was wronged', ask whose voice said it. If you agreed that she tricked you, ask who was listening.",
+    "basis": "SUPPOSED"
+  },
+  "second_reading": {
+    "text": "The essay says Echo tricked you, and it says so to a 'you' who is to recognize yourself. Under the reading that Echo is what returns to the caller, the trick and its victim are the same listener. The first reading stays: Echo is the agent of the story. She loses only her standing as someone apart from you, because the sentence needs you to hear her.",
+    "self_reference": "The essay addresses a reader as 'you' and tells that reader they are the one who does not see, which is the move it describes.",
+    "undermines": "hierarchy",
+    "derivation": "'you dont recognize yourself when you see you' makes the one who sees and the one seen the same."
+  },
+  "residue": "Said: Echo tricked you and the failure to see it is yours. Assumed: that Echo is an agent apart from the one who hears her."
+}
