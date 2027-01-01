@@ -28,10 +28,38 @@ def sentences(s):
     return [x for x in re.split(r"(?<=[.!?])\s+", s.strip()) if x]
 
 
-DECON_FAILURES = ("FAIL_READ", "FAIL_NO_BINARY", "FAIL_HIERARCHY", "FAIL_DIFFERANCE", "FAIL_SECOND", "FAIL_RESIDUE",
+DECON_FAILURES = ("FAIL_READ", "FAIL_ENTENDRE", "FAIL_NO_BINARY", "FAIL_HIERARCHY", "FAIL_DIFFERANCE", "FAIL_SECOND", "FAIL_RESIDUE",
                   "FAIL_OWN", "FAIL_NO_COMMON_GROUND")     # FAIL_OWN* : the separate deconstruction of one's own position
 CONTRA_KEYS = ("assignment", "choices", "branch", "bridge", "freed", "consistency")
 OWN_FIELDS = ("signified", "sign", "unjustified_trust", "betrayal", "shows")
+DEFERRAL_FIELDS = ("failing_reading", "favored_fails", "unfavored_succeeds", "betrayal_of_bias", "difference_seen", "defers_to", "loop", "enactment", "basis")
+BASES = ("TEXT", "CONTEXT", "SUPPOSED")
+
+
+def p7_checks(rec, text, pair, side, need, where=""):
+    """p7 records (rec['schema'] == 'p7'): the double entendre is required (there always is one) and the differance step carries the forced deferral
+    (docs/differance-p7.md). Legacy p5/p6 records have neither and are not held to this. Meaning-level checks (that the two parts follow from the
+    reading) are the judge's, not done here."""
+    e = rec.get("entendre") or {}
+    need(bool(e), where + "entendre missing (p7: there always is a double entendre; a record without one is rejected)")
+    for k in ("words", "sense_a", "sense_b"):
+        need(bool(str(e.get(k, "")).strip()), where + f"entendre.{k} empty")
+    if str(e.get("words", "")).strip():
+        need(norm(e["words"]) in norm(text), where + "entendre.words not found in the text")
+    need(norm(e.get("sense_a", "")) != norm(e.get("sense_b", "")), where + "entendre: sense_a and sense_b must differ")
+    need(e.get("sense_b_source") in ("MODEL", "OTHERWISE"), where + "entendre.sense_b_source must be MODEL or OTHERWISE")
+    need((e.get("sense_b_source") == "OTHERWISE") == bool(str(e.get("bridge", "")).strip()), where + "entendre.bridge is set exactly when sense_b_source is OTHERWISE")
+    df = rec.get("differance") or {}
+    for k in DEFERRAL_FIELDS:
+        need(bool(str(df.get(k, "")).strip()), where + f"differance.{k} empty (p7 step 5b)")
+    need(df.get("basis") in BASES or not df, where + "differance.basis must be TEXT, CONTEXT or SUPPOSED")
+    if len(pair) == 2 and side:
+        dem = [t for t in pair if norm(t) != norm(side)]
+        need(bool(dem) and norm(df.get("defers_to", "")) == norm(dem[0]), where + "differance.defers_to must be the demoted term (the side not privileged)")
+        need(all(norm(t) in norm(df.get("loop", "")) for t in pair) or not df.get("loop"), where + "differance.loop must name both terms of the distinction")
+    need(norm(df.get("favored_fails", "")) != norm(df.get("unfavored_succeeds", "")) or not df, where + "differance: favored_fails and unfavored_succeeds must differ")
+    need(bool(re.search(r"\b(if|when|unless|whoever|whether|suppose|should)\b", df.get("enactment", ""), re.I)) or not df.get("enactment"),
+         where + "differance.enactment must be a test (if, when, unless ...), not a flat claim about the reader")
 
 
 def own_and_joint(rec, resisted, need):
@@ -59,6 +87,8 @@ def own_and_joint(rec, resisted, need):
             need(bool(str(df.get(k, "")).strip()), f"own.differance.{k} empty")
         need(norm(df.get("betrayal", "")) in norm(txt) if str(df.get("betrayal", "")).strip() else True, "own.differance.betrayal not found in own text")
         need(norm(df.get("signified", "")) != norm(df.get("sign", "")) or not df, "own.differance: signified and sign must differ")
+        if rec.get("schema") == "p7":
+            p7_checks({"entendre": own.get("entendre"), "differance": df}, txt, pair, (own.get("privileged") or {}).get("side", ""), need, "own.")
         o2 = rec.get("differance") or {}
         need(not (df and all(norm(df.get(k, "")) == norm(o2.get(k, "")) for k in OWN_FIELDS)), "own.differance repeats the opposing one: deconstruct your own position separately")
         sr = own.get("second_reading") or {}
@@ -147,12 +177,16 @@ def run(rec, source, resisted):
     if str(df.get("betrayal", "")).strip() and not str(rec.get("target", "")).lower().startswith("describe:"):
         need(norm(df["betrayal"]) in norm(resisted), "differance.betrayal not found in the opposing text")
 
+    if rec.get("schema") == "p7":
+        p7_checks(rec, resisted, pair, p.get("side", ""), need)
     s = rec.get("second_reading", {})
     need(bool(str(s.get("text", "")).strip()), "second_reading.text empty")
     need(len(sentences(s.get("text", ""))) <= 5, "second_reading longer than 5 sentences")
     for k in ("self_reference", "derivation"):
         need(bool(str(s.get(k, "")).strip()), f"second_reading.{k} empty (M5)")
     need(s.get("undermines") in ("reading", "hierarchy"), "second_reading.undermines invalid")
+    if rec.get("schema") == "p7":
+        need(s.get("undermines") == "hierarchy", "p7: the deferral undermines the hierarchy, always (second_reading.undermines must be 'hierarchy')")
     need(norm(s.get("text", "")) != norm(rec.get("reading", "")), "second reading restates reading (F5)")
 
     res = rec.get("resisted", "")

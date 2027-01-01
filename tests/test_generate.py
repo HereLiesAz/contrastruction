@@ -10,10 +10,12 @@ from contrastruct.backends import BackendError
 from contrastruct.pipeline import Pipeline
 from contrastruct.steps import STEPS
 from evals.seeds.loader import context
+from .helpers import p7_deferral, p7_entendre
 
 SMOKE = json.loads((Path(__file__).resolve().parent.parent / "evals" / "smoke" / "smoke_001.json").read_text(encoding="utf-8"))["records"]
 REPLY = {"read": lambda r: {"reading": r["reading"]}, "distinction": lambda r: r["distinction"], "hierarchy": lambda r: r["hierarchy"],
-         "differance": lambda r: r["differance"], "second": lambda r: r["second"], "residue": lambda r: {"residue": r["residue"]}}
+         "entendre_words": lambda r: p7_entendre(r)["entendre_words"], "entendre": lambda r: p7_entendre(r)["entendre"],
+         "differance": lambda r: {**r["differance"], **p7_deferral(r)}, "second": lambda r: r["second"], "residue": lambda r: {"residue": r["residue"]}}
 
 
 class Teacher:

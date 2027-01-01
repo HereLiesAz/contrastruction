@@ -33,11 +33,12 @@ SEEDS = REPO / "evals" / "seeds" / "stage1_seeds.json"
 BANNED = re.compile(r"take[s]? (it |the text |a text )?apart|taking apart|break[s]? (it |the text )?(down|apart)|dissect|debunk|demolish|unmask|refut", re.I)
 DONE = ("accepted", "rejected")          # statuses a resume skips; "error" is retried
 STEP_KEYS = {"read": ("reading",), "distinction": ("pair", "label", "context"), "hierarchy": ("side", "evidence"),
-             "differance": ("signified", "sign", "unjustified_trust", "betrayal", "shows"),
-             "second": ("text", "self_reference", "undermines", "derivation"), "residue": ("residue",)}
+             "differance": ("signified", "sign", "unjustified_trust", "betrayal", "shows", "failing_reading", "favored_fails", "unfavored_succeeds",
+                            "betrayal_of_bias", "difference_seen", "defers_to", "loop", "enactment", "basis"),
+             "second": ("text", "self_reference", "derivation"), "residue": ("residue",)}
 MAX_CONSECUTIVE_ERRORS = 5
 COPY_RUN = 8                              # words; a run this long shared with a shown example is a copy
-READING_SHARE = 0.4                       # share of targets whose second reading is aimed at `undermines: reading` (docs/balance-quotas.md: 60/40)
+READING_SHARE = 0.0                       # p7: the deferral undermines the hierarchy, always; there is no `reading` aim (docs/differance-p7.md). Was 0.4 in p6.
 
 
 def aim_for(target_id, reading_share=READING_SHARE):
@@ -170,8 +171,11 @@ def example_texts(seeds):
 def to_seed_shape(t, res):
     """The accepted record in the seeds' shape (hierarchy and second, not privileged and second_reading)."""
     r = res.record
-    return {"reading": r["reading"], "distinction": r["distinction"], "hierarchy": r["privileged"], "differance": r["differance"],
-            "second": r["second_reading"], "residue": r["residue"]}
+    out = {"reading": r["reading"], "distinction": r["distinction"], "hierarchy": r["privileged"], "differance": r["differance"],
+           "second": r["second_reading"], "residue": r["residue"]}
+    if r.get("entendre"):           # p7: the double entendre and the schema tag (legacy p6 records have neither)
+        out["entendre"], out["schema"] = r["entendre"], r.get("schema", "p7")
+    return out
 
 
 # ---------------------------------------------------------------------------------------------- one target
@@ -180,12 +184,10 @@ def attempt(t, pipeline, examples, teacher):
     t0 = time.time()
     row = {"id": t["id"], "kind": t["kind"], "source": t.get("source", {}), "topic": t.get("topic"), "target": t["text"], "teacher": teacher}
     try:
-        aim = aim_for(t["id"])
-        res = pipeline.deconstruct(t["text"], aim=aim)
+        res = pipeline.deconstruct(t["text"])
     except Exception as e:      # a transport or server problem, or a bug: an error row, retried on resume, never a rejection
         return {**row, "status": "error", "failure": type(e).__name__, "errors": [str(e)[:300]], "seconds": round(time.time() - t0, 1)}
     steps = [e for e in res.trace if "attempt" in e]
-    row["aim"] = aim
     row["step_calls"] = [{"step": e["step"], "attempt": e["attempt"], "ok": not e["errors"], **({"errors": [x[:160] for x in e["errors"]]} if e["errors"] else {})} for e in steps]
     row["seconds"] = round(time.time() - t0, 1)
     if res.status != "ok":

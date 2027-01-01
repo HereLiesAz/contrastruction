@@ -8,7 +8,7 @@ from contrastruct.pipeline import Pipeline
 from contrastruct.steps import STEPS, global_validate, local_validate, revise_validate, whole_validate
 from evals.long.fixtures import load
 
-from .helpers import DRAFT, HAPPY, REVISED, script
+from .helpers import DRAFT, HAPPY, REVISED, script, upgrade
 
 F4, F5, F3 = load("f4_contradiction"), load("f5_chapter"), load("f3_shift")
 C1 = F4["text"][F4["claims"][0]["start"]:F4["claims"][0]["end"]]
@@ -35,7 +35,7 @@ def long_script(whole=None, local=None, **kw):
 
 
 def run(s, text=None):
-    be = ReplayBackend(s)
+    be = ReplayBackend(upgrade(s))
     res = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl"), two_pass=True).run(text or F4["text"])
     return res, be
 
