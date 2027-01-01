@@ -1,51 +1,74 @@
-"""Balance warnings (contrastruct/balance.py, docs/balance-quotas.md): warnings only, driven by declared moves."""
+"""Balance warnings (contrastruct/balance.py, docs/balance-quotas.md): warnings on true skew only; the move family is not capped."""
 import io
 import json
 import unittest
 from pathlib import Path
 
 from contrastruct import balance
-from contrastruct.balance import MOVES, distribution, main, move_of, warnings
+from contrastruct.balance import MOVES, distribution, main, move_of, pool_of, warnings
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def rec(move=None, und="hierarchy", label="STATED", i=0):
+def rec(move=None, und="hierarchy", label="STATED", i=0, kind="forum_claim", via="Hacker News", author="Someone"):
     second = {"text": "x", "self_reference": "x", "undermines": und, "derivation": "x"}
     if move:
         second["move"] = move
-    return {"id": f"r{i}", "record": {"differance": {"shows": "x"}, "second": second, "distinction": {"label": label}}}
+    return {"id": f"r{i}", "kind": kind, "source": {"via": via, "author": author},
+            "record": {"differance": {"shows": "x"}, "second": second, "distinction": {"label": label}}}
 
 
-def mixed(n, moves, und=("hierarchy", "reading"), label=("STATED", "INFERRED")):
-    return [rec(moves[i % len(moves)], und[i % 2], label[i % 2], i) for i in range(n)]
+def mixed(n, move=None, kinds=("forum_claim", "rule", "pd_paragraph"), vias=("Hacker News", "Cornell LII", "Project Gutenberg")):
+    moves = list(MOVES)
+    return [rec(move or moves[i % len(moves)], ("hierarchy", "reading")[i % 2], ("STATED", "INFERRED")[i % 2], i, kinds[i % 3], vias[i % 3], f"Author {i}") for i in range(n)]
 
 
 class Balance(unittest.TestCase):
-    def test_vocabulary_marks_its_source(self):
-        self.assertTrue(all(src in {"docs", "proposed"} for src, _ in MOVES.values()))
-        self.assertIn("supplement", MOVES)
+    def test_vocabulary_marks_its_source_and_enacted_denial_is_az_s(self):
+        self.assertTrue(all(src in {"docs", "proposed", "Az"} for src, _ in MOVES.values()))
+        self.assertEqual(MOVES["enacted_denial"][0], "Az")
 
     def test_balanced_set_has_no_warnings(self):
-        moves = [m for m, (s, _) in MOVES.items()]
-        self.assertEqual(warnings(mixed(90, moves)), [])
+        self.assertEqual(warnings(mixed(90)), [])
 
-    def test_one_move_over_the_cap_warns_and_names_it(self):
-        rs = mixed(40, ["supplement"] * 3 + ["self_reference"])
-        w = warnings(rs)
-        self.assertTrue(any("'supplement'" in x and "cap" in x for x in w), w)
-        self.assertFalse(any("'self_reference'" in x and "cap" in x for x in w), w)
-
-    def test_cap_is_adjustable(self):
-        rs = mixed(40, list(MOVES))
-        self.assertFalse(any("cap" in x for x in warnings(rs, cap=0.30)))
-        self.assertTrue(any("cap" in x for x in warnings(rs, cap=0.05)))
+    def test_one_move_is_not_capped_and_a_missing_move_is_not_a_fault(self):
+        # all one move at 100% is a monoculture sanity warning only; 50% is fine, and zero of the others is fine
+        half = mixed(40, "supplement")
+        for i, r in enumerate(half[::2]):
+            r["record"]["second"]["move"] = "self_reference"
+        self.assertEqual(warnings(half), [])
+        self.assertTrue(any("one move dominates" in w for w in warnings(mixed(40, "supplement"))))
 
     def test_skewed_undermines_and_label_warn(self):
         rs = [rec("supplement", "hierarchy", "STATED", i) for i in range(25)]
         w = " ".join(warnings(rs))
         self.assertIn("undermines 'reading'", w)
         self.assertIn("label 'INFERRED'", w)
+
+    def test_kind_and_pool_concentration_warn(self):
+        rs = mixed(30, kinds=("rule", "rule", "rule"), vias=("Hacker News", "Hacker News", "Hacker News"))
+        w = " ".join(warnings(rs))
+        self.assertIn("kind 'rule'", w)
+        self.assertIn("pool 'Hacker News'", w)
+
+    def test_author_concentration_needs_fifty_records_and_skips_generic_authors(self):
+        rs = mixed(60)
+        for r in rs[:6]:
+            r["source"]["author"] = "Ambrose Bierce"
+        self.assertTrue(any("author 'Ambrose Bierce'" in w for w in warnings(rs)))
+        rs2 = mixed(60)
+        for r in rs2[:30]:
+            r["source"]["author"] = "Hacker News commenter"
+        self.assertFalse(any("author" in w for w in warnings(rs2)))
+        small = mixed(30)
+        for r in small[:10]:
+            r["source"]["author"] = "Ambrose Bierce"
+        self.assertFalse(any("author" in w for w in warnings(small)))
+
+    def test_pool_names_are_normalised(self):
+        self.assertEqual(pool_of("Project Gutenberg plain text (https://www.gutenberg.org/x)"), "Project Gutenberg")
+        self.assertEqual(pool_of("Hacker News, read through the HN Algolia API"), "Hacker News")
+        self.assertEqual(pool_of("Cornell Legal Information Institute (LII)"), "Cornell LII")
 
     def test_too_few_records_gives_no_warning(self):
         self.assertEqual(warnings([rec("supplement")] * (balance.MIN_N - 1)), [])
@@ -57,9 +80,7 @@ class Balance(unittest.TestCase):
         self.assertEqual(move_of(rec("undecidable")), ("undecidable", True))
 
     def test_untagged_records_are_counted_not_guessed(self):
-        d = distribution([rec(None, i=i) for i in range(30)])
-        self.assertEqual(d["move"]["untagged"], 30)
-        self.assertTrue(any("have no move" in x for x in warnings([rec(None, i=i) for i in range(30)])))
+        self.assertEqual(distribution([rec(None, i=i) for i in range(30)])["move"]["untagged"], 30)
 
     def test_draft_tags_cover_every_seed_and_smoke_record_and_use_known_moves(self):
         tags = json.loads((ROOT / "evals/seeds/moves_draft.json").read_text(encoding="utf-8"))["tags"]

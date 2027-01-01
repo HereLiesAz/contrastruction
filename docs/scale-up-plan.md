@@ -95,7 +95,7 @@ The seeds already lean: 35 of 100 are Hacker News comments, 24 public-domain par
 Concrete controls:
 
 - **Quota table by cell** (kind x register x label). Cells are filled to target share, not by what generates easily. Per-cell accept rates are published.
-- **Move, `undermines` and label quotas**, with a warning when one move passes 30%: see [balance-quotas.md](balance-quotas.md).
+- **`undermines`, label, kind, source and author quotas**, with warnings on skew (the moves are one self-referential family and are not capped): see [balance-quotas.md](balance-quotas.md).
 - **Label balance.** Aim ~60 STATED / 40 INFERRED. INFERRED is the harder skill and the source of honest FAIL_NO_BINARY.
 - **Bierce and other built-in irony.** Satire deconstructs itself; a model trained on it learns "the author winks at the betrayal". Cap at 1% and add earnest counterparts (speeches, mission statements, sincere essays) so betrayal is not equated with irony.
 - **Statute fragments.** The moves repeat (circular definition, exception swallows rule, "includes" as non-closure). Cap at ~8%; tag the move type in the judge pass and cap each move type. Prefer a whole provision with its definition section so the dependency is in the text.
