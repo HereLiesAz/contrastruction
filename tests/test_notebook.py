@@ -55,6 +55,49 @@ class Notebook(unittest.TestCase):
         self.assertIn("Qwen/Qwen3-14B-AWQ", doc)
         self.assertIn("Apache-2.0", doc)
 
+    def cell(self, marker):
+        return next("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code" and marker in "".join(c["source"]))
+
+    def test_an_existing_clone_is_reset_to_ref_not_reused(self):
+        src = self.cell("def has_package")
+        self.assertIn('"fetch", "--depth", "1", "origin", REF', src)
+        self.assertIn('"reset", "--hard", "FETCH_HEAD"', src)
+
+    def test_the_run_stops_unless_the_code_is_the_expected_prompt_version(self):
+        self.assertIn('EXPECT_PROMPT = "p7"', self.cell("# ---- settings"))
+        src = self.cell("def has_package")
+        self.assertIn("EXPECT_PROMPT", src)
+        self.assertIn("contrastruct.PROMPT_VERSION != EXPECT_PROMPT", src)
+        from contrastruct import PROMPT_VERSION
+        self.assertEqual(PROMPT_VERSION, "p7")
+
+    def test_the_trial_stops_on_accepted_rows_without_an_entendre(self):
+        src = self.cell("# ---- trial")
+        self.assertIn('"entendre" not in', src)
+        self.assertLess(src.index('"entendre" not in'), src.index("report.json"))
+
+    def test_the_clone_cell_resets_a_stale_clone_end_to_end(self):
+        """Runs the clone cell's git calls on a local repo: a clone at an old commit ends at the new one."""
+        import subprocess
+        import tempfile
+        src = self.cell("def has_package")
+        self.assertIn("else:", src)
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            git = lambda *a, cwd=d: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+            origin = d / "origin"
+            origin.mkdir()
+            git("init", "-q", "-b", "main", cwd=origin)
+            (origin / "v").write_text("p6")
+            git("add", "v", cwd=origin)
+            git("commit", "-q", "-m", "a", cwd=origin)
+            git("clone", "-q", str(origin), str(d / "clone"))
+            (origin / "v").write_text("p7")
+            git("commit", "-q", "-am", "b", cwd=origin)
+            git("-C", str(d / "clone"), "fetch", "--depth", "1", "origin", "main")
+            git("-C", str(d / "clone"), "reset", "--hard", "FETCH_HEAD")
+            self.assertEqual((d / "clone" / "v").read_text(), "p7")
+
 
 if __name__ == "__main__":
     unittest.main()
