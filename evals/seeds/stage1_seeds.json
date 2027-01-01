@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. S61 to S70 (retrieved 2027-01-01) are four slogans from Wikipedia article text, a Twain epigram, two statutes (42 USC 2000e-2(a)(1), 18 USC 1001) and three Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -2725,6 +2725,459 @@
         "residue": "Said: the problem is other people's use of Facebook. Assumed: that not having an account concerns only the speaker, when the comment shows others responding to it."
       },
       "split": "heldout"
+    },
+    {
+      "id": "S61_slogan_wheres_the_beef",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "slogan of the advertiser or movement named in the page",
+        "work": "Wendy's advertising slogan, 1984 (Wikipedia: \"Where's the beef?\")",
+        "url": "https://en.wikipedia.org/wiki/Where%27s_the_beef%3F",
+        "retrieved": "2027-01-01",
+        "via": "Wikipedia article text (page HTML)",
+        "license": "Wikipedia text CC BY-SA 4.0; the slogan is a short phrase, trademark or authorship held by its owner; short quotation only"
+      },
+      "target": "Where's the beef?",
+      "record": {
+        "reading": "The slogan asks where the substance is in a competitor's hamburger with a big bun.",
+        "distinction": {
+          "pair": [
+            "substance",
+            "appearance"
+          ],
+          "label": "INFERRED",
+          "context": "a 1984 fast food commercial that contrasts a rival's large bun with Wendy's larger patty"
+        },
+        "hierarchy": {
+          "side": "substance",
+          "evidence": "the question asks for 'the beef', the part that is supposed to be there under the look of a hamburger"
+        },
+        "differance": {
+          "signified": "'the beef' as substance that is either there or missing, known apart from the bun",
+          "sign": "the word 'beef'",
+          "unjustified_trust": "'the beef' is trusted to be what a hamburger is really about, though the question can be asked only of something that already looks like one",
+          "betrayal": "Where's the beef?",
+          "shows": "The question has force only against a bun that looks like a burger, so the substance is asked for from the appearance that hides it."
+        },
+        "second": {
+          "text": "A question about where the substance is can be asked only of what has the look of it, so the bun gives 'the beef' its place. 'Where's the beef?' works by making the look the thing that is questioned, and it became a phrase for questioning the substance of any idea, which then works as appearance itself. The first reading stays: find the substance. It now includes the look of the bun, which the question needs in order to be asked.",
+          "self_reference": "The slogan asks for substance in a question whose only content is a demand for substance, with nothing to show it.",
+          "undermines": "hierarchy",
+          "derivation": "'Where's the beef?' needs the bun in order to ask."
+        },
+        "residue": "Said: the substance is missing. Assumed: that there is a substance apart from the look, and that the look is what shows it to be missing."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S62_slogan_dont_tread_on_me",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "slogan of the advertiser or movement named in the page",
+        "work": "Gadsden flag motto, 1775 (Wikipedia: \"Don't Tread on Me\")",
+        "url": "https://en.wikipedia.org/wiki/Don%27t_Tread_on_Me",
+        "retrieved": "2027-01-01",
+        "via": "Wikipedia article text (page HTML)",
+        "license": "Wikipedia text CC BY-SA 4.0; the slogan is a short phrase, trademark or authorship held by its owner; short quotation only"
+      },
+      "target": "Don't Tread on Me",
+      "record": {
+        "reading": "The motto warns an unnamed power not to step on the speaker.",
+        "distinction": {
+          "pair": [
+            "treader",
+            "trodden"
+          ],
+          "label": "INFERRED",
+          "context": "a motto on a rattlesnake flag of the American Revolution, speaking for a people toward a power it does not name"
+        },
+        "hierarchy": {
+          "side": "trodden",
+          "evidence": "'Me' is the one who speaks, and the warning is made on behalf of the one who can be stepped on"
+        },
+        "differance": {
+          "signified": "the speaker's standing as one who may not be stepped on",
+          "sign": "the word 'me'",
+          "unjustified_trust": "'me' is trusted to name a single subject, though it is spoken on a flag for many and named only as what a foot could fall on",
+          "betrayal": "Tread on Me",
+          "shows": "The motto names the speaker as the place where a tread could fall, so the 'me' appears as what can be trodden on."
+        },
+        "second": {
+          "text": "The motto's 'me' is named only as what a foot could fall on. The refusal needs the tread to give the 'me' a shape, as the warning needs someone who might tread. A flag makes the 'me' the voice of many. The first reading stays: leave me alone. It now includes that the speaker appears as exposed, in the same words by which he forbids it.",
+          "self_reference": "The motto forbids a tread in words that place the speaker beneath a foot.",
+          "undermines": "hierarchy",
+          "derivation": "'Tread on Me' puts the speaker where the foot would go."
+        },
+        "residue": "Said: do not step on me. Assumed: a single 'me' that exists before the threat, when the motto names it through the threat."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S63_slogan_got_milk",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "slogan of the advertiser or movement named in the page",
+        "work": "California Milk Processor Board advertising campaign, 1993 (Wikipedia: \"Got Milk?\")",
+        "url": "https://en.wikipedia.org/wiki/Got_Milk%3F",
+        "retrieved": "2027-01-01",
+        "via": "Wikipedia article text (page HTML)",
+        "license": "Wikipedia text CC BY-SA 4.0; the slogan is a short phrase, trademark or authorship held by its owner; short quotation only"
+      },
+      "target": "Got Milk?",
+      "record": {
+        "reading": "The slogan asks whether you have milk.",
+        "distinction": {
+          "pair": [
+            "lack",
+            "supply"
+          ],
+          "label": "INFERRED",
+          "context": "a dairy advertising campaign whose question assumes that the listener wants milk and may have run out"
+        },
+        "hierarchy": {
+          "side": "supply",
+          "evidence": "'Got' asks about possession, and having milk is the state the question assumes is good"
+        },
+        "differance": {
+          "signified": "need as something lacking that the question discovers",
+          "sign": "the word 'got'",
+          "unjustified_trust": "the question assumes that you would want milk, a need it names only by asking whether you have it",
+          "betrayal": "Got Milk?",
+          "shows": "The question is for those who do not have milk, so it makes the lack it asks about, before anything is said of need."
+        },
+        "second": {
+          "text": "The question looks like an inquiry into what you have, but it works as a way of noticing what you lack. 'Got' measures an absence, and a shopper who has milk is not the one addressed. The campaign makes the need before it meets it. The first reading stays: a question about supply. It now includes that the asking is what turns having into lacking.",
+          "self_reference": "The slogan asks about supply and is meant only for those who lack.",
+          "undermines": "reading",
+          "derivation": "'Got Milk?' is addressed to the one without."
+        },
+        "residue": "Said: do you have milk? Assumed: a need that the listener already has, which the question gives them by asking."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S64_slogan_think_small",
+      "kind": "slogan",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "slogan of the advertiser or movement named in the page",
+        "work": "Volkswagen Beetle advertising campaign, 1959 (Wikipedia: \"Think Small\")",
+        "url": "https://en.wikipedia.org/wiki/Think_Small",
+        "retrieved": "2027-01-01",
+        "via": "Wikipedia article text (page HTML)",
+        "license": "Wikipedia text CC BY-SA 4.0; the slogan is a short phrase, trademark or authorship held by its owner; short quotation only"
+      },
+      "target": "Think Small",
+      "record": {
+        "reading": "The slogan urges the audience to value small things.",
+        "distinction": {
+          "pair": [
+            "big",
+            "small"
+          ],
+          "label": "INFERRED",
+          "context": "a 1959 car advertisement addressed to a country whose cars were getting larger"
+        },
+        "hierarchy": {
+          "side": "small",
+          "evidence": "'Small' is what the imperative asks the audience to think, against the larger idea it assumes they hold"
+        },
+        "differance": {
+          "signified": "smallness as a quality of thought and not only of a car",
+          "sign": "the word 'Think'",
+          "unjustified_trust": "'Small' is trusted as a virtue of the mind, when the product it advertises is a car",
+          "betrayal": "Think Small",
+          "shows": "The slogan is a command to aim at smallness, and a command to aim at a size is the form that an ambition takes."
+        },
+        "second": {
+          "text": "The slogan ranks small over big, yet it is an imperative, spoken to an audience that thinks big, and it makes 'small' something to aim at, as big things are aimed at. Smallness becomes a size to pursue and to measure, so the ambition remains in the command. The first reading stays: value the small. It now includes that 'Think' treats smallness as something one reaches for.",
+          "self_reference": "The slogan recommends modesty in the form of an order.",
+          "undermines": "hierarchy",
+          "derivation": "'Think Small' is an imperative that treats smallness as a target."
+        },
+        "residue": "Said: prefer small things. Assumed: that a virtue of smallness can be commanded without becoming a goal."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S65_twain_courage",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Mark Twain",
+        "work": "Pudd'nhead Wilson, chapter epigraph from Pudd'nhead Wilson's Calendar (Project Gutenberg #102)",
+        "url": "https://www.gutenberg.org/ebooks/102",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/102/pg102.txt)",
+        "license": "public domain"
+      },
+      "target": "Courage is resistance to fear, mastery of fear--not absence of fear. Except a creature be part coward it is not a compliment to say it is brave; it is merely a loose misapplication of the word.",
+      "record": {
+        "reading": "Courage is mastery of fear and not its absence, so calling a creature brave that has no fear misapplies the word.",
+        "distinction": {
+          "pair": [
+            "resistance",
+            "absence"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "resistance",
+          "evidence": "'Courage is resistance to fear' ranks resistance above the absence of fear, and calls the reverse a misapplication"
+        },
+        "differance": {
+          "signified": "courage as a quality of a creature that the word 'brave' picks out",
+          "sign": "the word 'brave'",
+          "unjustified_trust": "'brave' is trusted to have a correct use, with 'loose misapplication' as its fault, without saying what the creature is like",
+          "betrayal": "Except a creature be part coward",
+          "shows": "The definition needs the coward: a creature is brave only if it is 'part coward', so the side ranked below is built into the side ranked above."
+        },
+        "second": {
+          "text": "The passage ranks resistance to fear above its absence. But 'except a creature be part coward' makes cowardice the condition of bravery, so the one ranked below is built into the one ranked above. Bravery is then a name for a creature's fear at work, and 'brave' is the right word only where the fear has been present. The first reading stays: courage is not fearlessness. It now includes that the coward is part of every brave creature.",
+          "self_reference": "The passage defines courage as resistance to fear and requires the creature to be part coward.",
+          "undermines": "hierarchy",
+          "derivation": "'part coward' makes cowardice the condition of being brave."
+        },
+        "residue": "Said: bravery is mastery of fear, not its absence. Assumed: a creature that is brave without any cowardice in it, which the passage rules out."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S66_usc_2000e2_individual",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "42 U.S.C. § 2000e-2(a)(1) (Title VII)",
+        "url": "https://www.law.cornell.edu/uscode/text/42/2000e-2",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "It shall be an unlawful employment practice for an employer — (1) to fail or refuse to hire or to discharge any individual, or otherwise to discriminate against any individual with respect to his compensation, terms, conditions, or privileges of employment, because of such individual’s race, color, religion, sex, or national origin;",
+      "record": {
+        "reading": "It is unlawful for an employer to refuse to hire, to discharge or to treat an individual differently because of race, color, religion, sex or national origin.",
+        "distinction": {
+          "pair": [
+            "merit",
+            "ascription"
+          ],
+          "label": "INFERRED",
+          "context": "an employment statute, read where hiring is supposed to follow what a person can do and not the group to which they are assigned"
+        },
+        "hierarchy": {
+          "side": "merit",
+          "evidence": "the sentence names the forbidden reason and leaves unspoken the permitted one, which is what the person can do"
+        },
+        "differance": {
+          "signified": "an 'individual' as a unit that can be judged apart from the categories listed",
+          "sign": "the word 'individual'",
+          "unjustified_trust": "each 'individual' is trusted to stand apart from 'race, color, religion, sex, or national origin'",
+          "betrayal": "because of such individual’s race",
+          "shows": "The individual is named as the holder of the categories ('such individual’s race'), so the person protected is spoken of through the list that may not be used to judge."
+        },
+        "second": {
+          "text": "The sentence protects the 'individual' from being judged by a category. But it names the individual by possession of categories: 'such individual’s race, color, religion, sex, or national origin'. The person the statute protects is thus specified through the list that may not be used to judge. The first reading stays: employers may not discriminate on those grounds. It now includes that 'merit' and the 'individual' are not outside the categories and are spoken of through them.",
+          "self_reference": "The sentence separates the person from the categories in words that give the person the categories.",
+          "undermines": "hierarchy",
+          "derivation": "'such individual’s race, color, religion, sex, or national origin' defines the individual by the categories."
+        },
+        "residue": "Said: employers may not act on these grounds. Assumed: an individual apart from them, whom the sentence can name only as their holder."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S67_usc_1001_conceals",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "18 U.S.C. § 1001(a)(1)-(2) (false statements)",
+        "url": "https://www.law.cornell.edu/uscode/text/18/1001",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "whoever, in any matter within the jurisdiction of the executive, legislative, or judicial branch of the Government of the United States, knowingly and willfully— (1) falsifies, conceals, or covers up by any trick, scheme, or device a material fact; (2) makes any materially false, fictitious, or fraudulent statement or representation",
+      "record": {
+        "reading": "Whoever knowingly and willfully falsifies, conceals or makes a materially false statement in a federal matter commits an offence.",
+        "distinction": {
+          "pair": [
+            "speech",
+            "silence"
+          ],
+          "label": "INFERRED",
+          "context": "a statute on lying to federal authorities, where the false statement is the familiar case"
+        },
+        "hierarchy": {
+          "side": "speech",
+          "evidence": "the second clause names statements and representations, the familiar acts of speech"
+        },
+        "differance": {
+          "signified": "a 'material fact' as something that exists to be falsified or concealed before the act",
+          "sign": "the word 'material'",
+          "unjustified_trust": "'a material fact' is trusted to be known as material before anyone conceals it",
+          "betrayal": "conceals, or covers up",
+          "shows": "The first clause counts 'conceals' and 'covers up', acts of leaving something unsaid, with 'falsifies', so silence is treated as a kind of speech."
+        },
+        "second": {
+          "text": "The sentence names false statements in its second clause, but its first clause already counts 'conceals' and 'covers up', which are acts of leaving something unsaid. Silence then counts as a kind of speech, and the 'material fact' is material by what is kept from the reader. The first reading stays: lying to the government is an offence. It now includes that the offence can be committed without saying anything false.",
+          "self_reference": "The sentence lists concealing beside false statements while treating both as acts of speech.",
+          "undermines": "hierarchy",
+          "derivation": "'conceals, or covers up' treats silence as an act of the same kind as a statement."
+        },
+        "residue": "Said: lying to the government is a crime. Assumed: that a lie is something said, when the first clause makes what is kept back count the same."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S68_hn_stolen_reallocated",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Rock band Muse lose social media handles to Meta’s new AI tool' (2026-09-10)",
+        "url": "https://news.ycombinator.com/item?id=49637451",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Rock band Muse lose social media handles to Meta’s new AI tool'."
+      },
+      "target": "I would focus less on \"it's not technically a crime so the quotes should be there\" part, and more on how \"[\"stolen\"] is more accurate than [reallocated] because it's a dick-move of betrayal against users and a worrying violation of norms\". Kind of like if the Example Community is in an uproar because Alice took a baseball-bat an \"murdered\" her neighbor Bob's dog. Carol's \"helpful\" note that it isn't homicide may not be received the way she expects.",
+      "record": {
+        "reading": "'Stolen' is the more accurate word for an act that is not technically a crime, as 'murdered' would be for a neighbour's killing of a dog that is not homicide.",
+        "distinction": {
+          "pair": [
+            "stolen",
+            "reallocated"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "stolen",
+          "evidence": "'\"[stolen\"] is more accurate than [reallocated]' ranks 'stolen' above 'reallocated' on the ground of betrayal and broken norms"
+        },
+        "differance": {
+          "signified": "the accuracy of a word, measured by norms and not by the legal definition",
+          "sign": "the scare quotes around 'murdered' and 'helpful'",
+          "unjustified_trust": "the comment calls 'stolen' more accurate than 'reallocated' because of a betrayal, and trusts the community's uproar to fix the word",
+          "betrayal": "an \"murdered\" her neighbor Bob's dog",
+          "shows": "The comment puts 'murdered' in quotation marks for the act it says is a betrayal of norms, so accuracy is measured by how the community takes the act."
+        },
+        "second": {
+          "text": "The comment ranks 'stolen' as more accurate than 'reallocated' because of the betrayal it names. Its example puts 'murdered' in quotation marks for a killing that the comment calls a betrayal of norms, so accuracy is measured by how the community takes the act. Then 'reallocated' is also a word for how a party takes it. The first reading stays: 'stolen' fits the wrong better. It now includes that both words are verdicts, and the comment's quotation marks show it.",
+          "self_reference": "The comment argues that a word is more accurate and shows its accuracy with a word in quotation marks.",
+          "undermines": "hierarchy",
+          "derivation": "'an \"murdered\" her neighbor Bob's dog' applies the quotation marks the comment says belong to the other side."
+        },
+        "residue": "Said: 'stolen' is more accurate than 'reallocated'. Assumed: that accuracy can be judged apart from the community's reaction, which the example uses as its measure."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S69_hn_hobbes_dogs",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'EU-banned pesticides found in rice, tea and spices' (2026-06-09)",
+        "url": "https://news.ycombinator.com/item?id=48461213",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'EU-banned pesticides found in rice, tea and spices'."
+      },
+      "target": "The guy who carries a pistol and shoots the neighbor's dogs in self defense, I would expect that guy to face some social consequences and he'd be lucky if it was just the police. Hobbes. we create the Leviathan so we don't have to constantly act in self defense. The alternative was cold, brutish, and short.",
+      "record": {
+        "reading": "A man who shoots a neighbour's dogs in self defence should face social consequences, since the state is created so that no one has to act in constant self defence.",
+        "distinction": {
+          "pair": [
+            "self defense",
+            "Leviathan"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "Leviathan",
+          "evidence": "'he'd be lucky if it was just the police' and 'we create the Leviathan' rank the state above the man's own claim of self defence"
+        },
+        "differance": {
+          "signified": "self defence as a private right that exists before and apart from the state",
+          "sign": "the phrase 'in self defense'",
+          "unjustified_trust": "'in self defense' is given as the man's claim, and the state is trusted to replace it",
+          "betrayal": "so we don't have to constantly act in self defense",
+          "shows": "The state is said to be created for the sake of self defence, so the man who shoots the dogs acts on the purpose the state was made to serve."
+        },
+        "second": {
+          "text": "The comment ranks the Leviathan above the man's 'self defense'. But it says we create the Leviathan 'so we don't have to constantly act in self defense', which makes self defence the reason for the state. The man who shoots acts on the purpose the state was made for, without its mediation. The first reading stays: he should face consequences. It now includes that his act and the state's purpose are the same wish in different hands.",
+          "self_reference": "The comment condemns a man's self defence and describes the state as made for the sake of self defence.",
+          "undermines": "hierarchy",
+          "derivation": "'so we don't have to constantly act in self defense' names the state's purpose as self defence."
+        },
+        "residue": "Said: the man should face consequences and the Leviathan is the alternative to self defence. Assumed: that self defence and the state's protection are different things, when the state is described as serving it."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S70_hn_unpermitted_party",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Inside An Illegal Party In An Abandoned Subway Station Deep Under NYC' (2013-06-27)",
+        "url": "https://news.ycombinator.com/item?id=5950192",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Inside An Illegal Party In An Abandoned Subway Station Deep Under NYC'."
+      },
+      "target": "It's not illegal to attend an unpermitted party, only to organize one. (Edit: that I know about...I'm too lazy to research NY law on unlawful assembly, and this isn't meant to be legal advice.) And an assertion on a blog doesn't rise to the standard of evidence. As someone with a lot of experience in this area, authorities are in general not so much concerned with administrative propriety as with safety and respect for others (ie noise complaints).",
+      "record": {
+        "reading": "Attending an unpermitted party is not illegal, only organizing one, and authorities care more about safety and respect for others than about administrative propriety.",
+        "distinction": {
+          "pair": [
+            "attend",
+            "organize"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "organize",
+          "evidence": "'not illegal to attend ... only to organize' places the offence on the organizer and leaves the attendee outside it"
+        },
+        "differance": {
+          "signified": "'organizing' as an act of one person that is separable from the attendance of the others",
+          "sign": "the word 'unpermitted'",
+          "unjustified_trust": "the claim treats the organizer as an identifiable person with an act of their own, though a party exists only if many attend",
+          "betrayal": "that I know about...I'm too lazy to research NY law on unlawful assembly",
+          "shows": "The claim about what is illegal rests on what the speaker knows, and the speaker has not looked up the law on unlawful assembly that would bear on the attendees."
+        },
+        "second": {
+          "text": "The comment places the offence on the organizer and not the attendee. The same comment says it did not look up 'NY law on unlawful assembly', which is the law that would decide whether attending is part of the offence, and it says authorities care about 'safety and respect for others' instead. So the line between organizer and attendee is drawn by what the speaker knows and what authorities notice, and not by the rule the comment states. The first reading stays: attendees are not the target. It now includes that the line is held by custom, as this comment holds it.",
+          "self_reference": "The comment states a legal rule and qualifies it with the speaker's not having checked.",
+          "undermines": "hierarchy",
+          "derivation": "'NY law on unlawful assembly' is the law the comment leaves unchecked."
+        },
+        "residue": "Said: only organizers are breaking the law. Assumed: that the rule is known, when the comment says it rests on what the speaker knows."
+      },
+      "split": "fewshot"
     }
   ]
 }
