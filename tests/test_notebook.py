@@ -1,0 +1,40 @@
+"""The free-teacher notebook stays runnable code: valid JSON, every code cell parses, and what it calls exists."""
+import ast
+import json
+import unittest
+from pathlib import Path
+
+from contrastruct import generate, targets
+
+NB = Path(__file__).resolve().parent.parent / "notebooks" / "contrastruct_free_teacher.ipynb"
+
+
+class Notebook(unittest.TestCase):
+    def cells(self):
+        return json.loads(NB.read_text(encoding="utf-8"))["cells"]
+
+    def test_code_cells_parse_and_have_no_magics(self):
+        for c in self.cells():
+            if c["cell_type"] == "code":
+                src = "".join(c["source"])
+                ast.parse(src)
+                self.assertFalse(any(l.lstrip().startswith(("!", "%")) for l in src.splitlines()))
+
+    def test_what_the_notebook_calls_exists(self):
+        src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
+        for name in ("generate.main", "contrastruct.targets", "generate.write_outputs"):
+            self.assertIn(name, src)
+        self.assertTrue(callable(generate.main) and callable(generate.write_outputs) and callable(targets.main))
+        for flag in ("--targets", "--out", "--backend", "--workers", "--fewshot", "--limit", "--budget-hours", "--heldout"):
+            self.assertIn(flag, src + "".join(open(generate.__file__).read()))
+
+    def test_the_default_model_is_apache_licensed_and_named_in_the_doc(self):
+        src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
+        self.assertIn("Qwen/Qwen3-14B-AWQ", src)
+        doc = (NB.parent.parent / "docs" / "free-teacher.md").read_text(encoding="utf-8")
+        self.assertIn("Qwen/Qwen3-14B-AWQ", doc)
+        self.assertIn("Apache-2.0", doc)
+
+
+if __name__ == "__main__":
+    unittest.main()
