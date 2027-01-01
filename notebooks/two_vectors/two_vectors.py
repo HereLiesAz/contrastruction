@@ -106,6 +106,52 @@ DATA = {
    "The [[bank]] froze the company's assets.",
    "He asked the [[bank]] for a mortgage.",
    "Savings at the [[bank]] earn almost nothing."])},
+ "denial": {   # R1: "the denial raises the doubt it denies"
+  "A": ("contradicting a claim", [
+   "The spokesman issued a flat [[denial]] of the report.",
+   "Her [[denial]] of the allegation was posted within the hour.",
+   "The company's public [[denial]] cited three errors in the story.",
+   "He gave an unequivocal [[denial]] when the reporter asked.",
+   "The ministry's [[denial]] was accompanied by documents.",
+   "After the [[denial]], the newspaper printed a correction.",
+   "The lawyer read out the [[denial]] of each charge.",
+   "A formal [[denial]] was filed with the court on Friday.",
+   "The senator's [[denial]] of the rumor was brief.",
+   "Their official [[denial]] came the morning after the leak."]),
+  "B": ("refusing to face it", [
+   "He lived in [[denial]] about his drinking for years.",
+   "Her [[denial]] was the loudest confession in the room.",
+   "The family was in [[denial]] about how sick he was.",
+   "Such vehement [[denial]] only made the doubt grow.",
+   "Grief can begin with [[denial]], a refusal to feel it.",
+   "The more he protested, the more his [[denial]] gave him away.",
+   "Her [[denial]] of the obvious was almost tender.",
+   "The town sank into [[denial]] as the river rose.",
+   "It was less a lie than a [[denial]], the mind shutting a door.",
+   "Their [[denial]] of the truth was the truth's own shadow."])},
+ "see": {      # Narcissus essay: "simply to *see* Echo"
+  "A": ("perceive with the eyes", [
+   "From the hilltop you can [[see]] the whole valley.",
+   "I could not [[see]] anything in the dark cellar.",
+   "She turned her head to [[see]] who had come in.",
+   "He squinted to [[see]] the sign across the road.",
+   "Can you [[see]] the moon through the clouds?",
+   "They [[saw]] a heron lift off the pond.",
+   "I [[see]] a light at the end of the tunnel.",
+   "We [[saw]] the fireworks from the roof.",
+   "You can [[see]] your breath on a cold morning.",
+   "He leaned in to [[see]] the tiny print."]),
+  "B": ("understand", [
+   "Now I [[see]] what you were trying to tell me.",
+   "She finally [[saw]] why he had left.",
+   "Do you [[see]] the difference between the two stories?",
+   "I can [[see]] your point, though I disagree.",
+   "It took him years to [[see]] that he was the problem.",
+   "Once you [[see]] the trick, you cannot unsee it.",
+   "He could not [[see]] that the reflection was himself.",
+   "Readers must [[see]] that the author betrays her own claim.",
+   "I [[see]] how the argument unravels.",
+   "To [[see]] Echo is to see who you are."])},
 }
 
 # %% [markdown]
@@ -182,7 +228,7 @@ def plot_word(ax, word, V, lab, st):
     for sp in ax.spines.values(): sp.set_visible(False)
 
 RESULTS = {}
-fig, axes = plt.subplots(1, len(DATA), figsize=(6 * len(DATA), 5.4))
+fig, axes = plt.subplots(1, len(DATA), figsize=(5 * len(DATA), 5.2))
 for ax, w in zip(np.atleast_1d(axes), DATA):
     V, lab = embed_word(w); st = stats(V, lab); RESULTS[w] = (V, lab, st)
     plot_word(ax, w, V, lab, st)
@@ -214,7 +260,8 @@ for w, (_, _, st) in sorted(RESULTS.items(), key=lambda kv: -kv[1][2]["ratio"]):
 
 # %%
 SWOW_TSV = None   # e.g. "/content/otherwise/data/swow/word-vectors.tsv"
-CUES = {"defer": ("postpone", "yield"), "echo": ("sound", "repeat"), "bank": ("river", "money")}
+CUES = {"defer": ("postpone", "yield"), "echo": ("sound", "repeat"), "bank": ("river", "money"),
+        "denial": ("refuse", "repression"), "see": ("perceive", "understand")}
 
 def load_swow(path):
     d = {}
@@ -229,3 +276,31 @@ if SWOW_TSV:
         if all(x in sw for x in (w, ca, cb)):
             print(f"{w:6s} static: cos({w},{ca})={cos(sw[w], sw[ca]):.3f}  cos({w},{cb})={cos(sw[w], sw[cb]):.3f}"
                   f"  | cue-to-cue {cos(sw[ca], sw[cb]):.3f}")
+
+# %% [markdown]
+# ## 6. Run the Otherwise engine on the sense pairs (optional; needs Node 18+)
+# Each sense is one concept (`<word>_A` a tension, `<word>_B` a vehicle) joined by
+# one bridge row per word, so the only candidate pair for each word is its own
+# two senses. The engine scores remoteness from the cue words alone, with no
+# sentences. Compare its order with the contextual `ratio` above.
+
+# %%
+import json, shutil, subprocess, tempfile, os
+def otherwise_rank(cues=CUES):
+    rows, words = [], {}
+    for w, (a, b) in cues.items():
+        rows += [f"{w}_A\tPROBLEM_TENSION\t{w}:{a}\tform_{w}",
+                 f"{w}_B\tDOMAIN_VEHICLE\t{w}:{b}\tform_{w}", f"form_{w}\tMECHANISM_BRIDGE\t\t"]
+        words[f"{w}_A"], words[f"{w}_B"] = a, b
+    d = tempfile.mkdtemp()
+    if not shutil.which("npm"):
+        return print("node/npm not found; skipping")
+    subprocess.run(["npm", "install", "--silent", "@hereliesaz/otherwise"], cwd=d, check=True)
+    anchors = ",".join(f"{w}_A" for w in cues)
+    out = subprocess.run([os.path.join(d, "node_modules/.bin/otherwise"), "rank", "--anchors", anchors, "--swow"],
+                         input=json.dumps({"rows": rows, "words": words}), text=True, capture_output=True, cwd=d).stdout
+    print(f"{'word':8s} {'novelty':>8s} {'word-vec d':>10s} {'hops':>5s} {'swow cost':>9s}")
+    for line in out.split("#evidence")[0].strip().splitlines():
+        f = line.split("\t")
+        print(f"{f[0][:-2]:8s} {float(f[2]):8.3f} {float(f[5]):10.3f} {f[6]:>5s} {f[7]:>9s}")
+otherwise_rank()
