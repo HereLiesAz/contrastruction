@@ -17,5 +17,6 @@ Read in this order.
 12. [scale-up-plan.md](scale-up-plan.md): plan to grow the 100 seeds to a trainable corpus (sizes, pipeline, validation, diversity, splits, Stage 2 reuse); plan only.
 13. [smoke-run-1.md](smoke-run-1.md): 24 in-session Stage 1 records run through the validators; what the result does and does not show; data in `evals/smoke/`.
 14. [balance-quotas.md](balance-quotas.md): skew warnings (`undermines`, label, kind, source, author); the move family and vocabulary to confirm; four enacted-denial seeds in `evals/seeds/enacted_denial.json`.
+15. [smoke-run-2.md](smoke-run-2.md): 11 in-session records aimed at the balance check (thin topics, INFERRED, reading, enacted denial, binary inversion); data in `evals/smoke/`.
 
 Convention: markdown code blocks use tildes (`~~~`).
