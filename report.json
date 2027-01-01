@@ -1,0 +1,150 @@
+{
+ "version": "0.1.0",
+ "prompt_version": "p5",
+ "overall": {
+  "n": 700,
+  "accepted": 589,
+  "rate": 0.841
+ },
+ "by_kind": {
+  "forum_claim": {
+   "n": 400,
+   "accepted": 327,
+   "rate": 0.818
+  },
+  "pd_paragraph": {
+   "n": 300,
+   "accepted": 262,
+   "rate": 0.873
+  }
+ },
+ "by_source_pool": {
+  "Hacker News": {
+   "n": 400,
+   "accepted": 327,
+   "rate": 0.818
+  },
+  "Project Gutenberg": {
+   "n": 300,
+   "accepted": 262,
+   "rate": 0.873
+  }
+ },
+ "by_topic": {
+  "character_morals": {
+   "n": 27,
+   "accepted": 24,
+   "rate": 0.889
+  },
+  "government_power": {
+   "n": 126,
+   "accepted": 107,
+   "rate": 0.849
+  },
+  "health_environment": {
+   "n": 121,
+   "accepted": 100,
+   "rate": 0.826
+  },
+  "language_meaning": {
+   "n": 133,
+   "accepted": 110,
+   "rate": 0.827
+  },
+  "money_markets": {
+   "n": 98,
+   "accepted": 86,
+   "rate": 0.878
+  },
+  "society_culture": {
+   "n": 87,
+   "accepted": 73,
+   "rate": 0.839
+  },
+  "technology_media": {
+   "n": 51,
+   "accepted": 45,
+   "rate": 0.882
+  },
+  "work": {
+   "n": 57,
+   "accepted": 44,
+   "rate": 0.772
+  }
+ },
+ "by_label": {
+  "STATED": 433,
+  "INFERRED": 156
+ },
+ "failures": {
+  "FAIL_DIFFERANCE": 51,
+  "FAIL_NO_BINARY": 47,
+  "WORDING": 5,
+  "FAIL_HIERARCHY": 5,
+  "FAIL_SECOND": 2,
+  "FAIL_READ": 1
+ },
+ "first_try_valid_by_step": {
+  "read": {
+   "calls": 700,
+   "valid": 695,
+   "rate": 0.993
+  },
+  "distinction": {
+   "calls": 767,
+   "valid": 558,
+   "rate": 0.728
+  },
+  "hierarchy": {
+   "calls": 652,
+   "valid": 644,
+   "rate": 0.988
+  },
+  "differance": {
+   "calls": 647,
+   "valid": 556,
+   "rate": 0.859
+  },
+  "second": {
+   "calls": 596,
+   "valid": 415,
+   "rate": 0.696
+  },
+  "residue": {
+   "calls": 594,
+   "valid": 594,
+   "rate": 1.0
+  }
+ },
+ "flags": {
+  "betrayal_is_evidence": 187,
+  "short_betrayal": 3,
+  "long_betrayal": 5
+ },
+ "undermines": {
+  "hierarchy": 556,
+  "reading": 33
+ },
+ "balance_warnings": [
+  "undermines 'hierarchy' is 556/589 = 94%, outside 30%-70%",
+  "undermines 'reading' is 33/589 = 6%, outside 30%-70%",
+  "label 'STATED' is 433/589 = 74%, outside 30%-70%",
+  "label 'INFERRED' is 156/589 = 26%, outside 30%-70%",
+  "kind 'forum_claim' is 327/589 = 56%, above the 40% cap",
+  "pool 'Hacker News' is 327/589 = 56%, above the 40% cap",
+  "author 'Bertrand Russell' is 33/589 = 6%, above the 5% cap",
+  "author 'Thomas Hobbes' is 32/589 = 5%, above the 5% cap",
+  "author 'Henry David Thoreau' is 31/589 = 5%, above the 5% cap",
+  "author 'T. R. Malthus' is 31/589 = 5%, above the 5% cap",
+  "author 'Thorstein Veblen' is 31/589 = 5%, above the 5% cap",
+  "author 'Adam Smith' is 30/589 = 5%, above the 5% cap"
+ ],
+ "seconds_per_target": 89.6,
+ "teacher": {
+  "backend": "openai",
+  "model": "teacher",
+  "fewshot": 2,
+  "temperature": "0.3",
+  "prompt_version": "p5"
+ }
+}

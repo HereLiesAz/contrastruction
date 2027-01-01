@@ -1,0 +1,25 @@
+{
+ "decided": 45,
+ "accepted": 39,
+ "of": 45,
+ "same_label": {
+  "n": 26,
+  "rate": 0.667
+ },
+ "same_side": {
+  "n": 14,
+  "rate": 0.359
+ },
+ "same_undermines": {
+  "n": 34,
+  "rate": 0.872
+ },
+ "betrayal_overlaps": {
+  "n": 25,
+  "rate": 0.641
+ },
+ "pair_shares_a_term": {
+  "n": 19,
+  "rate": 0.487
+ }
+}
