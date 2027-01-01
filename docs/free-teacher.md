@@ -1,8 +1,8 @@
 ---
 title: Free-tier teacher for Stage 1 generation
 status: built and tested offline against a stub model; never run on a real GPU by Claude; Az runs it
-code: contrastruct/generate.py, contrastruct/targets.py, notebooks/contrastruct_free_teacher.ipynb
-tests: tests/test_generate.py, tests/test_generate_http.py, tests/test_targets.py
+code: contrastruct/publish.py, contrastruct/generate.py, contrastruct/targets.py, notebooks/contrastruct_free_teacher.ipynb
+tests: tests/test_publish.py, tests/test_generate.py, tests/test_generate_http.py, tests/test_targets.py
 ---
 
 # Answer
@@ -69,6 +69,7 @@ The validators check form, as smoke runs 1 and 2 showed: a record can pass all o
 
 - It has not run on a GPU. The vLLM launch flags (`--dtype half --enforce-eager`, AWQ detected from the model) follow the documented T4 path but are untested; the server-start cell prints the log tail and the llama.cpp path is the fallback.
 - A failed setup command (clone, pip, targets) prints its own stdout and stderr and stops the cell; read that before anything else. `targets.py` exits 1 with a message if it fetched nothing (internet off, or hosts blocked), and creates the folder of `--out` if it is missing. An earlier version crashed at the final write because the notebook changed directory after creating `out/`.
-- The setup cell clones into an absolute path, re-clones if the folder exists without `contrastruct/`, and stops with the branch's top-level listing if `REF` has no package. Do not push run results to `main` with Colab's save-to-GitHub: an upload that replaces the branch leaves a clone with no code. Download the zip instead.
+- The setup cell clones into an absolute path, re-clones if the folder exists without `contrastruct/`, and stops with the branch's top-level listing if `REF` has no package. Do not push run results to `main` with Colab's save-to-GitHub: an upload that replaces the branch leaves a clone with no code.
+- The last cell pushes results for you, safely: `contrastruct/publish.py` makes a new branch `results/<time>` from the clone (code history kept), puts the files in `runs/<time>/`, and pushes only that branch. No force-push; it refuses `main`/`master` and any branch name that already exists. It needs a token, which Az must create once: a fine-grained personal access token limited to this repository with Contents: Read and write, saved as a secret named `GITHUB_TOKEN` (Colab: key icon, Notebook access on; Kaggle: Add-ons, Secrets). Without it the cell prints that nothing was pushed and the zip is still the deliverable. Merge a results branch through a pull request if you want the files on `main`.
 - Throughput and accept rate are unknown until the trial cell runs. My guess is a few hundred targets an hour and an accept rate well under the 35% the plan assumed for a frontier teacher.
 - Few-shotting a Qwen teacher with Claude-written, unreviewed seeds is still self-distillation of those seeds' reading. P0 (Az reads the 55 few-shot seeds) is still open.

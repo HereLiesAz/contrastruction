@@ -40,6 +40,14 @@ class Notebook(unittest.TestCase):
         self.assertIn("def has_package(", src)
         self.assertIn("has no contrastruct/ package", src)   # both the stale-clone and wrong-REF paths say so
 
+    def test_results_are_pushed_to_a_new_branch_never_main(self):
+        src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
+        self.assertIn("publish.publish(", src)
+        self.assertIn("GITHUB_TOKEN", src)
+        self.assertNotIn("--force", src)
+        self.assertNotIn("git push", src)                      # only publish.py pushes, and only one new branch
+        self.assertNotIn("checkout", src)
+
     def test_the_default_model_is_apache_licensed_and_named_in_the_doc(self):
         src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
         self.assertIn("Qwen/Qwen3-14B-AWQ", src)
