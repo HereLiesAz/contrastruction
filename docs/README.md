@@ -13,6 +13,6 @@ Read in this order.
 9. [primary-sources-background.md](primary-sources-background.md): optional Derrida-based background. Not a dependency.
 9. [pipeline.md](pipeline.md): the scripted `contrastruct` CLI, what is deterministic, the Otherwise integration.
 10. [real-examples.md](real-examples.md): real excerpts of deconstructive moves (Derrida, de Man), mapped to the skill steps; fixtures in `evals/real/`.
-11. [seed-records.md](seed-records.md): 70 draft Stage 1 deconstruction records on real web and public-domain text; data in `evals/seeds/`.
+11. [seed-records.md](seed-records.md): 80 draft Stage 1 deconstruction records on real web and public-domain text; data in `evals/seeds/`.
 
 Convention: markdown code blocks use tildes (`~~~`).
