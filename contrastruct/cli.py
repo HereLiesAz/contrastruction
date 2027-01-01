@@ -22,6 +22,7 @@ def build_parser():
     p.add_argument("--no-otherwise", action="store_true", help="ignore Otherwise even if configured")
     p.add_argument("--frames", action="store_true", help="when widening, add Otherwise context frames (experimental, unproven)")
     p.add_argument("--two-pass", action="store_true", help="long input: read the whole text first, then passage by passage, and test C4 over the whole text")
+    p.add_argument("--deconstruct-only", action="store_true", help="Stage 1: run the deconstruction steps on the text as given and print the record (JSON); no draft, own text or contrastruction")
     p.add_argument("--party", help="another party is involved: describe them; enables step 14 (honest engagement)")
     p.add_argument("--retries", type=int, default=2, help="re-asks per step after a rejected reply (default 2)")
     p.add_argument("--max-assignments", type=int, default=3, help="agreeable-reading attempts before FAIL_NO_READING (default 3)")
@@ -55,8 +56,9 @@ def main(argv=None, out=None, err=None, stdin=None):
         print("contrastruct: --frames needs Otherwise; continuing without frames", file=err)
     try:
         backend = make_backend(args.backend, args.script)
-        res = Pipeline(backend, ow, max_retries=args.retries, max_assignments=args.max_assignments, use_frames=args.frames,
-                       party=args.party, failure_log=args.failure_log, two_pass=args.two_pass).run(text)
+        pipe = Pipeline(backend, ow, max_retries=args.retries, max_assignments=args.max_assignments, use_frames=args.frames,
+                       party=args.party, failure_log=args.failure_log, two_pass=args.two_pass)
+        res = pipe.deconstruct(text) if args.deconstruct_only else pipe.run(text)
     except BackendError as e:
         print(f"contrastruct: {e}", file=err)
         return 3

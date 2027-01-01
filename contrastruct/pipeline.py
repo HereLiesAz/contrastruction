@@ -148,6 +148,22 @@ class Pipeline:
         # steps 13-15: use
         return self._finish(res, ctx, text, resisted_src)
 
+    def deconstruct(self, text):
+        """Stage 1 (docs/training-data-plan.md S1.4, docs/scale-up-plan.md): steps 3-7 only, on the text as given.
+        No gate, draft, own text, joint reading or contrastruction. A failure is logged, never trained on."""
+        text = text.strip()
+        if not text:
+            raise ValueError("empty input")
+        res = Result()
+        ctx = {"text": text, "widen": False, "party": None, "target": text, "target_text": text, "resisted_text": text}
+        res.trace.append({"step": "_meta", "version": __version__, "prompt_version": PROMPT_VERSION, "mode": "deconstruct-only",
+                          "backend": getattr(self.backend, "name", "?")})
+        if self._deconstruct(ctx, res, text):
+            res.record["target"] = text
+        if res.failure:
+            res.status = "skill_failure"
+        return res
+
     # ------------------------------------------------------------------ whole-text reading (docs/programmatic-lessons.md 0.1)
     def _read_whole(self, ctx, res, text):
         """Global pass, then one local pass per passage, then a code-side reconcile of each term's sense. Short text: no-op.

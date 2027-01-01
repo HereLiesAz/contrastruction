@@ -301,3 +301,27 @@ class Bridge(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DeconstructOnly(unittest.TestCase):
+    """Stage 1 mode: steps 3-7 on the text as given, nothing else."""
+
+    def _run(self, s, text="Our people are our greatest asset."):
+        be = ReplayBackend(s)
+        p = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "fail.jsonl"))
+        return p.deconstruct(text), be
+
+    def test_only_deconstruction_steps_are_called(self):
+        res, be = self._run(script())
+        self.assertEqual([c["step"] for c in be.calls], ["read", "distinction", "hierarchy", "differance", "second", "residue"])
+        self.assertEqual(res.status, "ok")
+        for k in ("reading", "distinction", "privileged", "differance", "second_reading", "residue"):
+            self.assertIn(k, res.record)
+        self.assertNotIn("own", res.record)
+        self.assertNotIn("assignment", res.record)
+
+    def test_failure_is_logged_not_answered(self):
+        bad = dict(HAPPY["differance"], betrayal="not in the text")
+        res, _ = self._run(script(differance=[bad, bad, bad]))
+        self.assertEqual(res.status, "skill_failure")
+        self.assertEqual(res.failure, "FAIL_DIFFERANCE")

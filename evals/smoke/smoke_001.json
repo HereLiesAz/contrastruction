@@ -1,0 +1,1013 @@
+{
+ "_note": "Smoke run 1: 24 Stage 1 records written in-session by Claude (same model family as the seeds), unreviewed, not blind. Targets fetched 2027-01-01 and extracted verbatim from the source text by script; synthetic targets are marked. See docs/smoke-run-1.md.",
+ "records": [
+  {
+   "id": "P01",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "Thomas Paine",
+    "work": "Common Sense (1776)",
+    "url": "https://www.gutenberg.org/ebooks/147",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Society in every state is a blessing, but government even in its best state is but a necessary evil; in its worst state an intolerable one; for when we suffer, or are exposed to the same miseries by a government, which we might expect in a country without government, our calamity is heightened by reflecting that we furnish the means by which we suffer.",
+   "record": {
+    "reading": "Society is a blessing in every state, and government is at best a necessary evil and at worst intolerable, since under it we supply the means of our own suffering.",
+    "distinction": {
+     "pair": [
+      "society",
+      "government"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "society",
+     "evidence": "'Society ... is a blessing' against 'government ... but a necessary evil' ranks society above government"
+    },
+    "differance": {
+     "signified": "society as a blessing that stands apart from government",
+     "sign": "the word 'necessary'",
+     "unjustified_trust": "'a necessary evil' is trusted to keep government below society, without asking how a society that needs government can be set apart from it",
+     "betrayal": "but a necessary evil",
+     "shows": "Calling government necessary concedes that society as it actually exists depends on it, so the blessing the sentence trusts to stand alone is supplied by the thing it ranks below."
+    },
+    "second": {
+     "text": "The sentence ranks society over government and then calls government necessary, so the society it praises already includes the government it ranks below. The first reading stays available: government deserves suspicion. It no longer stands outside the society it is measured against.",
+     "self_reference": "The sentence counts its speakers among those who 'furnish the means by which we suffer', so the writer stands inside the government being judged.",
+     "undermines": "hierarchy",
+     "derivation": "'but a necessary evil' says government is needed, and 'we furnish the means' puts the speakers inside it."
+    },
+    "residue": "Said: society is good and government is evil. Assumed: the two can be told apart while one is needed by the other."
+   }
+  },
+  {
+   "id": "P02",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "James Madison",
+    "work": "Federalist No. 10",
+    "url": "https://www.gutenberg.org/ebooks/1404",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Liberty is to faction what air is to fire, an aliment without which it instantly expires. But it could not be less folly to abolish liberty, which is essential to political life, because it nourishes faction, than it would be to wish the annihilation of air, which is essential to animal life, because it imparts to fire its destructive agency.",
+   "record": {
+    "reading": "Liberty feeds faction as air feeds fire, and abolishing liberty to stop faction would be as foolish as abolishing air to stop fire.",
+    "distinction": {
+     "pair": [
+      "liberty",
+      "faction"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "liberty",
+     "evidence": "'essential to political life' against 'nourishes faction' makes liberty what must be kept and faction what must be borne"
+    },
+    "differance": {
+     "signified": "liberty as a good that can be told apart from faction",
+     "sign": "the word 'air'",
+     "unjustified_trust": "the analogy trusts liberty to be one thing that is separate from the faction it feeds",
+     "betrayal": "an aliment without which it instantly expires",
+     "shows": "Liberty is described through what it feeds: faction is made of liberty the way fire is made of air, so the good ranked above is also the substance of what it is ranked above."
+    },
+    "second": {
+     "text": "Faction is described as a product of liberty, so liberty is named here by its worst offspring as well as its best. The first reading stays available: liberty is worth keeping despite faction. It is now a liberty that contains the thing it is asked to outlast.",
+     "self_reference": "The sentence defends liberty in the terms of a fire that liberty feeds, so the defence itself takes part in what it defends.",
+     "undermines": "hierarchy",
+     "derivation": "'which is essential to political life, because it nourishes faction' gives one reason that serves for liberty and for faction."
+    },
+    "residue": "Said: liberty must be kept though it nourishes faction. Assumed: that liberty and faction can be named as two."
+   }
+  },
+  {
+   "id": "P03",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "James Madison",
+    "work": "Federalist No. 51",
+    "url": "https://www.gutenberg.org/ebooks/1404",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary.",
+   "record": {
+    "reading": "Government would be unnecessary if men were angels, and angels who governed men would need no controls on their own government.",
+    "distinction": {
+     "pair": [
+      "men",
+      "angels"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "angels",
+     "evidence": "the sentence measures men by what would follow if they were angels, making angels the standard and men the deviation"
+    },
+    "differance": {
+     "signified": "government as a remedy for a defect in men, applied from outside men",
+     "sign": "the word 'govern'",
+     "unjustified_trust": "'If angels were to govern men' trusts that the governors could be a different kind of being from the governed",
+     "betrayal": "If angels were to govern men",
+     "shows": "Angels have to be invented to imagine governors who are not men, so the remedy is in practice given to the same defect it is meant to correct."
+    },
+    "second": {
+     "text": "Government is needed because men are not angels, and it is carried out by men, who are not angels either. The first reading stays available: power needs checks. It no longer rests on a kind of governor who is free of the fault.",
+     "self_reference": "The sentence describes controls on government in the voice of someone who, being a man, is subject to them.",
+     "undermines": "hierarchy",
+     "derivation": "'If angels were to govern men' has to imagine angels because the actual governors are men."
+    },
+    "residue": "Said: government is needed because men are not angels. Assumed: that the governors can be separated from the governed."
+   }
+  },
+  {
+   "id": "P04",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "Ralph Waldo Emerson",
+    "work": "Self-Reliance",
+    "url": "https://www.gutenberg.org/ebooks/2944",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Whoso would be a man, must be a nonconformist. He who would gather immortal palms must not be hindered by the name of goodness, but must explore if it be goodness. Nothing is at last sacred but the integrity of your own mind. Absolve you to yourself, and you shall have the suffrage of the world.",
+   "record": {
+    "reading": "A man must not conform; goodness is to be examined, the integrity of one's own mind is the only sacred thing, and self-approval earns the world's approval.",
+    "distinction": {
+     "pair": [
+      "the name of goodness",
+      "the integrity of your own mind"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "the integrity of your own mind",
+     "evidence": "'Nothing is at last sacred but' ranks it above everything, including the name of goodness"
+    },
+    "differance": {
+     "signified": "the mind as its own authority that needs no one else's verdict",
+     "sign": "the phrase 'suffrage of the world'",
+     "unjustified_trust": "'Absolve you to yourself' trusts the self to be enough, without asking why the result is described as a vote from others",
+     "betrayal": "you shall have the suffrage of the world",
+     "shows": "The independence is rewarded with the world's vote, so the self that answers to no one is recommended on the ground that everyone will then approve."
+    },
+    "second": {
+     "text": "The sentence sets the mind above the world's verdict and then offers the world's verdict as the prize. The first reading stays available: examine goodness for yourself. It now includes a wish for the approval it said to disregard.",
+     "self_reference": "The advice to be a nonconformist is written to be agreed with by readers, and so seeks the suffrage it names.",
+     "undermines": "hierarchy",
+     "derivation": "'Absolve you to yourself, and you shall have the suffrage of the world' makes independence the price of the world's approval."
+    },
+    "residue": "Said: trust only your own mind. Assumed: that the world will in the end vote for it."
+   }
+  },
+  {
+   "id": "P05",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "Karl Marx and Friedrich Engels",
+    "work": "Manifesto of the Communist Party",
+    "url": "https://www.gutenberg.org/ebooks/61",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "The history of all hitherto existing societies is the history of class struggles. Freeman and slave, patrician and plebeian, lord and serf, guild-master and journeyman, in a word, oppressor and oppressed, stood in constant opposition to one another, carried on an uninterrupted, now hidden, now open fight",
+   "record": {
+    "reading": "All past societies have a history of class struggle between dominant and subordinate parties, sometimes hidden and sometimes open.",
+    "distinction": {
+     "pair": [
+      "oppressor",
+      "oppressed"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "oppressor",
+     "evidence": "each pair names the dominant party first: 'Freeman and slave, patrician and plebeian, lord and serf'"
+    },
+    "differance": {
+     "signified": "'society' as one kind of thing across freeman and slave and guild-master and journeyman",
+     "sign": "the phrase 'in a word'",
+     "unjustified_trust": "'all hitherto existing societies' trusts 'society' to be the same thing across six different pairs",
+     "betrayal": "in a word, oppressor and oppressed",
+     "shows": "'In a word' gathers six different pairs into one phrase, so the unity of the history is supplied by the word that summarizes it."
+    },
+    "second": {
+     "text": "Six different pairs are named by one phrase, so the single history is made by the phrase that gathers them. The first reading stays available: these relations are conflicts. It is no longer one struggle found in the societies, but one description laid over them.",
+     "self_reference": "The sentence writes one history in a sentence that is itself a summary, and so does the gathering it describes.",
+     "undermines": "reading",
+     "derivation": "'in a word, oppressor and oppressed' names six differing pairs by one phrase."
+    },
+    "residue": "Said: the history is class struggle. Assumed: that freeman/slave and guild-master/journeyman are the same relation."
+   }
+  },
+  {
+   "id": "P06",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "John Stuart Mill",
+    "work": "Utilitarianism",
+    "url": "https://www.gutenberg.org/ebooks/11224",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied. And if the fool, or the pig, is of a different opinion, it is because they only know their own side of the question.",
+   "record": {
+    "reading": "It is better to be a human being or Socrates dissatisfied than a pig or a fool satisfied, and those who think otherwise only know their own side.",
+    "distinction": {
+     "pair": [
+      "human being",
+      "pig"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "human being",
+     "evidence": "'It is better to be a human being dissatisfied than a pig satisfied' ranks the human above the pig"
+    },
+    "differance": {
+     "signified": "the competent judge who knows both sides and ranks them",
+     "sign": "the word 'dissatisfied'",
+     "unjustified_trust": "the comparison trusts that someone has been both and can report that dissatisfaction is better, without asking who that judge is",
+     "betrayal": "they only know their own side of the question",
+     "shows": "The charge that the fool and the pig know only one side is true of the speaker too: a human being dissatisfied knows his own side, and the judge who knows both is named by no one."
+    },
+    "second": {
+     "text": "The fool and the pig are said to know only their own side, and the same is true of the human being who ranks them. The first reading stays available: some satisfactions are worth more than others. It now lacks a judge who stands outside both sides.",
+     "self_reference": "The sentence claims knowledge of both sides in a sentence spoken from one of them.",
+     "undermines": "hierarchy",
+     "derivation": "'they only know their own side of the question' applies equally to the one who says it."
+    },
+    "residue": "Said: dissatisfied humanity beats satisfied swinishness. Assumed: a judge who has been both."
+   }
+  },
+  {
+   "id": "P08",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "Thomas Jefferson",
+    "work": "Declaration of Independence",
+    "url": "https://www.gutenberg.org/ebooks/1",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty, and the pursuit of Happiness.",
+   "record": {
+    "reading": "The authors hold as self-evident that all men are equal and have rights from their Creator, among them life, liberty and the pursuit of happiness.",
+    "distinction": {
+     "pair": [
+      "self-evident",
+      "We hold"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "self-evident",
+     "evidence": "'self-evident' places the truths beyond need of anyone's holding them"
+    },
+    "differance": {
+     "signified": "truths that are true apart from being held",
+     "sign": "the phrase 'We hold'",
+     "unjustified_trust": "'self-evident' is trusted to make the truths stand without a holder",
+     "betrayal": "We hold these truths",
+     "shows": "A truth that is self-evident needs no one to hold it, yet the sentence opens with a group holding it, so the evidence is supplied by the act of saying so."
+    },
+    "second": {
+     "text": "The truths are called self-evident and are introduced by 'We hold', so their evidence comes from the holders who declare them. The first reading stays available: these truths are offered as beyond dispute. They are offered by a 'we' that has to be there to offer them.",
+     "self_reference": "The sentence is a declaration, so it performs the holding that it says is not needed.",
+     "undermines": "hierarchy",
+     "derivation": "'We hold these truths to be self-evident' makes the holders' act the place where the evidence is declared."
+    },
+    "residue": "Said: these truths need no support. Assumed: a 'we' who says so, and who counts."
+   }
+  },
+  {
+   "id": "P09",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "Edmund Burke",
+    "work": "Reflections on the Revolution in France",
+    "url": "https://www.gutenberg.org/ebooks/15679",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "It is a partnership in all science, a partnership in all art, a partnership in every virtue and in all perfection. As the ends of such a partnership cannot be obtained in many generations, it becomes a partnership not only between those who are living, but between those who are living, those who are dead, and those who are to be born.",
+   "record": {
+    "reading": "Society is a partnership in all science, art, virtue and perfection, between those now living, those dead and those yet to be born.",
+    "distinction": {
+     "pair": [
+      "those who are living",
+      "those who are dead"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "those who are living",
+     "evidence": "the living are named first, and the partnership is 'not only' between them, so they are the base case"
+    },
+    "differance": {
+     "signified": "a partnership whose parties can all take part",
+     "sign": "the word 'partnership'",
+     "unjustified_trust": "'partnership' is trusted to mean an arrangement among parties who can speak for themselves",
+     "betrayal": "those who are dead, and those who are to be born",
+     "shows": "Two of the three parties cannot consent or speak, so the partnership is voiced by the living on their behalf, and the living supply what the word requires."
+    },
+    "second": {
+     "text": "The dead and the unborn are named as partners and cannot speak, so the living speak for them. The first reading stays available: society runs across generations. It is now a partnership whose absent partners are represented by one party.",
+     "self_reference": "The sentence speaks for the dead and the unborn, and so does what it says the living do.",
+     "undermines": "hierarchy",
+     "derivation": "'those who are dead, and those who are to be born' are named as parties who cannot enter a partnership."
+    },
+    "residue": "Said: society is a partnership across time. Assumed: that the living may speak for the dead and the unborn."
+   }
+  },
+  {
+   "id": "R01",
+   "kind": "rule",
+   "source": {
+    "author": "United States Congress",
+    "work": "18 U.S.C. 1343",
+    "url": "https://www.law.cornell.edu/uscode/text/18/1343",
+    "via": "Cornell LII",
+    "license": "US government work",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Whoever, having devised or intending to devise any scheme or artifice to defraud , or for obtaining money or property by means of false or fraudulent pretenses, representations, or promises, transmits or causes to be transmitted by means of wire, radio, or television communication in interstate or foreign commerce, any writings, signs, signals, pictures, or sounds for the purpose of executing such scheme or artifice, shall be fined under this title or imprisoned not more than 20 years, or both.",
+   "record": {
+    "reading": "Anyone who uses wire, radio or television in interstate commerce to carry out a scheme to defraud, or to obtain money by false pretenses, is punished by fine or up to twenty years.",
+    "distinction": {
+     "pair": [
+      "intent",
+      "act"
+     ],
+     "label": "INFERRED",
+     "context": "federal criminal statutes that define an offence by a mental state plus a conduct element"
+    },
+    "hierarchy": {
+     "side": "intent",
+     "evidence": "'having devised or intending to devise' comes first and the transmission is done 'for the purpose of executing' it, so the act serves the scheme"
+    },
+    "differance": {
+     "signified": "a scheme that is complete before the transmission carries it out",
+     "sign": "the phrase 'scheme or artifice'",
+     "unjustified_trust": "'for the purpose of executing such scheme' trusts the scheme to exist before the transmission that executes it",
+     "betrayal": "or intending to devise any scheme",
+     "shows": "The scheme need not yet be devised, so the thing the act is said to carry out can be brought into being by the act, and the prior is supplied by what follows it."
+    },
+    "second": {
+     "text": "A scheme can be only intended when the wire is used, so the act may come before the scheme it executes. The first reading stays available: intent comes first and the act follows. The order is not fixed by the sentence.",
+     "self_reference": "The statute defines a scheme in a sentence that is itself an instruction to carry one out.",
+     "undermines": "hierarchy",
+     "derivation": "'or intending to devise' lets the transmission come before the scheme."
+    },
+    "residue": "Said: the scheme precedes the act. Assumed: that intent and act can be told apart in time."
+   }
+  },
+  {
+   "id": "R02",
+   "kind": "rule",
+   "source": {
+    "author": "United States Congress",
+    "work": "18 U.S.C. 2(a)",
+    "url": "https://www.law.cornell.edu/uscode/text/18/2",
+    "via": "Cornell LII",
+    "license": "US government work",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Whoever commits an offense against the United States or aids, abets, counsels, commands, induces or procures its commission, is punishable as a principal.",
+   "record": {
+    "reading": "Anyone who commits a federal offence, or helps, urges or procures it, is punished as if they had committed it.",
+    "distinction": {
+     "pair": [
+      "commits",
+      "aids"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "commits",
+     "evidence": "'Whoever commits' is the base case and the helpers are added afterwards by 'or'"
+    },
+    "differance": {
+     "signified": "a principal as one who commits, known apart from those who help",
+     "sign": "the word 'principal'",
+     "unjustified_trust": "'punishable as a principal' is trusted to mark a difference between the one who commits and the one who aids",
+     "betrayal": "is punishable as a principal",
+     "shows": "The helper is named a principal at the point of punishment, so the difference between committing and aiding is erased by the word that was meant to mark it."
+    },
+    "second": {
+     "text": "Everyone from the one who commits to the one who counsels is punished by one word. The first reading stays available: some take the lead. 'Principal' no longer separates them, since it is the name given to all of them.",
+     "self_reference": "The sentence treats helpers as committers and is itself used to treat the writer's own help as the act.",
+     "undermines": "hierarchy",
+     "derivation": "'aids, abets, counsels, commands, induces or procures' are all 'punishable as a principal'."
+    },
+    "residue": "Said: helpers are punished as principals. Assumed: that 'principal' first names someone other than the helper."
+   }
+  },
+  {
+   "id": "R03",
+   "kind": "rule",
+   "source": {
+    "author": "United States Congress",
+    "work": "26 U.S.C. 7201",
+    "url": "https://www.law.cornell.edu/uscode/text/26/7201",
+    "via": "Cornell LII",
+    "license": "US government work",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Any person who willfully attempts in any manner to evade or defeat any tax imposed by this title or the payment thereof shall, in addition to other penalties provided by law, be guilty of a felony and, upon conviction thereof, shall be fined not more than $100,000 ($500,000 in the case of a corporation), or imprisoned not more than 5 years, or both, together with the costs of prosecution.",
+   "record": {
+    "reading": "Whoever willfully tries in any way to evade or defeat a tax commits a felony with a fine up to $100,000 ($500,000 for a corporation) or five years in prison, or both.",
+    "distinction": {
+     "pair": [
+      "avoidance",
+      "evasion"
+     ],
+     "label": "INFERRED",
+     "context": "tax law, where avoiding tax by lawful means is permitted and evading it is a crime"
+    },
+    "hierarchy": {
+     "side": "avoidance",
+     "evidence": "the statute names only evasion, so lawful avoidance is the unmarked background against which 'evade or defeat' is marked"
+    },
+    "differance": {
+     "signified": "willfulness as an inner state known apart from the conduct",
+     "sign": "the word 'willfully'",
+     "unjustified_trust": "'willfully' is trusted to separate the criminal from the lawful although the conduct may be the same",
+     "betrayal": "willfully attempts in any manner",
+     "shows": "'In any manner' leaves the conduct unbounded, so what separates avoidance from evasion is only 'willfully', a state read from the conduct it is supposed to classify."
+    },
+    "second": {
+     "text": "Any manner of conduct can be the attempt, so the difference between avoidance and evasion is carried by 'willfully' alone, and 'willfully' is known from the conduct. The first reading stays available: evasion is a crime and avoidance is not. The line is drawn inside the conduct, not beside it.",
+     "self_reference": "The statute defines a tax offence in a sentence whose own force depends on a reading of intent.",
+     "undermines": "hierarchy",
+     "derivation": "'in any manner' leaves the attempt without a defined form."
+    },
+    "residue": "Said: evading tax is a felony. Assumed: that avoidance and evasion can be told apart by a state of mind."
+   }
+  },
+  {
+   "id": "R04",
+   "kind": "rule",
+   "source": {
+    "author": "United States Congress",
+    "work": "42 U.S.C. 12102(1)",
+    "url": "https://www.law.cornell.edu/uscode/text/42/12102",
+    "via": "Cornell LII",
+    "license": "US government work",
+    "retrieved": "2027-01-01"
+   },
+   "target": "The term “ disability ” means, with respect to an individual— (A) a physical or mental impairment that substantially limits one or more major life activities of such individual; (B) a record of such an impairment; or (C) being regarded as having such an impairment (as described in paragraph (3)).",
+   "record": {
+    "reading": "A disability is a physical or mental impairment that substantially limits a major life activity, or a record of one, or being regarded as having one.",
+    "distinction": {
+     "pair": [
+      "a physical or mental impairment",
+      "major life activities"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "a physical or mental impairment",
+     "evidence": "(A) names the impairment first and measures the activities by it"
+    },
+    "differance": {
+     "signified": "disability as a fact about the person's body or mind",
+     "sign": "the phrase 'being regarded as'",
+     "unjustified_trust": "'(A)' is trusted to say what disability is, as if it were a fact about the person",
+     "betrayal": "being regarded as having such an impairment",
+     "shows": "Disability includes being regarded as having an impairment, so the definition that starts from the person's condition ends in other people's regard, and the person need not have it."
+    },
+    "second": {
+     "text": "A person counts as disabled when regarded as impaired, so the definition rests on how others see them as well as on a condition. The first reading stays available: disability is an impairment that limits. It is now also a relation between a person and those who regard them.",
+     "self_reference": "The definition is itself a regard by the legislature that decides who counts.",
+     "undermines": "hierarchy",
+     "derivation": "'(C) being regarded as having such an impairment' needs no impairment in the person."
+    },
+    "residue": "Said: disability is an impairment that limits life activities. Assumed: that the impairment can be fixed apart from how it is regarded."
+   }
+  },
+  {
+   "id": "H01",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 9844355",
+    "url": "https://news.ycombinator.com/item?id=9844355",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "It's quite easy to ignore even very clear evidence when it goes against one's politics. And that kind of result is massively politicised for obvious reasons (e.g. there are clear differences on standardized test scores - but some argue this reflects biases in the tests themselves).",
+   "record": {
+    "reading": "It is easy to ignore clear evidence when it goes against one's politics, and this result is politicised; standardized test scores show differences, though some say the tests are biased.",
+    "distinction": {
+     "pair": [
+      "evidence",
+      "politics"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "evidence",
+     "evidence": "'even very clear evidence' is the standard that 'one's politics' is said to override"
+    },
+    "differance": {
+     "signified": "clear evidence as something that sits apart from politics",
+     "sign": "the phrase 'standardized test scores'",
+     "unjustified_trust": "the comment trusts test scores to be clear evidence, though it says politics is what makes people ignore evidence",
+     "betrayal": "but some argue this reflects biases in the tests themselves",
+     "shows": "The example offered as clear evidence is the one whose clearness is disputed, so evidence is named as apart from politics and then placed inside a measure that politics contests."
+    },
+    "second": {
+     "text": "The comment sets evidence against politics and then gives, as its example of evidence, a measure that the same sentence says is disputed. The first reading stays available: people ignore evidence that costs them. It is now also a sentence that holds an evidence claim which its own writer knows is political.",
+     "self_reference": "The comment is itself a politicised claim about the politicisation of evidence.",
+     "undermines": "hierarchy",
+     "derivation": "'some argue this reflects biases in the tests themselves' places the example in dispute."
+    },
+    "residue": "Said: people ignore clear evidence against their politics. Assumed: that test scores are clear apart from the politics around them."
+   }
+  },
+  {
+   "id": "H02",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 50576079",
+    "url": "https://news.ycombinator.com/item?id=50576079",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "It’s a bit more like we created sentient animals in a lab, they ran off to another planet, then sent one of their spacecraft back to shuttle us to Ganymede. We have no idea how the spaceship works, and if it never arrived, getting to Ganymede would still be science fiction. You can’t authentically call that an accomplishment… just a result really. We get a participation trophy at best.",
+   "record": {
+    "reading": "A result that came from something we do not understand and did not build is a result, not an accomplishment, and at best earns a participation trophy.",
+    "distinction": {
+     "pair": [
+      "accomplishment",
+      "result"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "accomplishment",
+     "evidence": "'You can’t authentically call that an accomplishment… just a result really' ranks accomplishment above result"
+    },
+    "differance": {
+     "signified": "an accomplishment as an authentic thing apart from being given",
+     "sign": "the phrase 'participation trophy'",
+     "unjustified_trust": "'authentically' is trusted to separate earned accomplishment from mere result",
+     "betrayal": "We get a participation trophy at best.",
+     "shows": "The comment withholds 'accomplishment' and then awards a trophy, so the lesser prize is named in the vocabulary of the greater and the distinction needs the award it denies."
+    },
+    "second": {
+     "text": "The comment denies accomplishment and awards a trophy, which is a reward for taking part, so it honors a result in the words of honor. The first reading stays available: a result is not an accomplishment. The line between them is drawn with the vocabulary of prizes.",
+     "self_reference": "The comment judges others' accomplishment in a comment that is itself a reaction to a result it did not produce.",
+     "undermines": "hierarchy",
+     "derivation": "'We get a participation trophy at best.' gives a prize to the result that it says is not an accomplishment."
+    },
+    "residue": "Said: this is not an accomplishment. Assumed: that accomplishment can be told apart from result without a prize."
+   }
+  },
+  {
+   "id": "H03",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 9403610",
+    "url": "https://news.ycombinator.com/item?id=9403610",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Do we need a new word for homeless then? When I think homeless I think the inability to find work, maintain work, or earn a living. This feels like a choice. The same feeling I got when I saw an able bodied young homeless person asking for organic dog food. That does not look like what I've come to associate with homelessness.",
+   "record": {
+    "reading": "The writer defines homelessness as inability to find or keep work, and says that a young able-bodied person asking for organic dog food looks like a choice, not homelessness.",
+    "distinction": {
+     "pair": [
+      "inability",
+      "choice"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "inability",
+     "evidence": "'When I think homeless I think the inability' makes inability the defining mark, and 'choice' is what excludes"
+    },
+    "differance": {
+     "signified": "homelessness as a condition fixed by inability, which can be observed",
+     "sign": "the word 'feels'",
+     "unjustified_trust": "'This feels like a choice' lets the observer's feeling decide what the condition is",
+     "betrayal": "This feels like a choice.",
+     "shows": "The definition is set by inability, but the test applied is how a scene feels to the observer, so the condition is decided by the observer's association and not by the condition."
+    },
+    "second": {
+     "text": "Inability is the stated mark, and 'feels' is the applied test, so the observer's association does the defining. The first reading stays available: homelessness is being unable to work. It is now a judgment that relies on how the observer reads appearances.",
+     "self_reference": "The comment asks for a new word for homeless while using the existing word by how it feels to the writer.",
+     "undermines": "hierarchy",
+     "derivation": "'This feels like a choice.' applies a feeling where the definition names an inability."
+    },
+    "residue": "Said: this is not homelessness. Assumed: that the observer can read inability from a scene."
+   }
+  },
+  {
+   "id": "H04",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 50347642",
+    "url": "https://news.ycombinator.com/item?id=50347642",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Of course it isn't, and the Post is often pretty out there. It would be fair to say that many people latched onto plastic straws as a sea-turtle-killing scourge, but apparently weren't really too interested in stopping their massive consumption of single-use cups, spoons, and straws. The article's closing suggestion to instead go with reusable straws is a surprisingly sensible suggestion coming from the Post (we hope with a reusable cup too).",
+   "record": {
+    "reading": "People fixed on plastic straws as a scourge while ignoring their use of single-use cups and spoons, and reusable straws, with reusable cups, are a sensible suggestion.",
+    "distinction": {
+     "pair": [
+      "plastic straws",
+      "single-use cups"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "single-use cups",
+     "evidence": "'weren't really too interested in stopping their massive consumption' ranks the mass consumption above the straw"
+    },
+    "differance": {
+     "signified": "the real problem as the mass of disposables, apart from the symbol",
+     "sign": "the phrase 'sea-turtle-killing scourge'",
+     "unjustified_trust": "the comment trusts the straw to be only a symbol, apart from the problem it stands for",
+     "betrayal": "a surprisingly sensible suggestion",
+     "shows": "The comment calls the straw a distraction and then endorses a remedy that is about straws, so the symbol it dismisses is the handle by which it proposes the fix."
+    },
+    "second": {
+     "text": "The straw is treated as a symbol that misled, and the remedy the comment approves is a reusable straw, so the symbol is also the place where the change is made. The first reading stays available: straws are not the main problem. They are also how the main problem became visible.",
+     "self_reference": "The comment speaks of people who latched onto a symbol and is itself about a symbol.",
+     "undermines": "hierarchy",
+     "derivation": "'go with reusable straws' proposes change at the straw the comment calls a distraction."
+    },
+    "residue": "Said: straws are a distraction from single-use consumption. Assumed: that the symbol can be separated from what it makes visible."
+   }
+  },
+  {
+   "id": "H05",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 9926997",
+    "url": "https://news.ycombinator.com/item?id=9926997",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "If you're young and reasonably fit, you can pretty much get anywhere. But most people would never consider riding on high speed roads or where there isn't a bike lane.",
+   "record": {
+    "reading": "Young, fit people can go anywhere by bike, but most people will not ride on fast roads or where there is no bike lane.",
+    "distinction": {
+     "pair": [
+      "young and reasonably fit",
+      "most people"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "most people",
+     "evidence": "'But most people' is the conclusion that follows after the concession about the fit"
+    },
+    "differance": {
+     "signified": "getting anywhere as a fact about the rider",
+     "sign": "the phrase 'bike lane'",
+     "unjustified_trust": "'you can pretty much get anywhere' trusts the rider's ability to be what decides where they can go",
+     "betrayal": "where there isn't a bike lane",
+     "shows": "Where one can go is decided by the lane, not the rider; the ability the first sentence credits to the fit depends on the infrastructure the second sentence names."
+    },
+    "second": {
+     "text": "The fit rider's freedom is credited to the rider, and the second sentence shows it relies on the lane. The first reading stays available: fit people can go anywhere. It is now a freedom that the road grants and the fit can exercise.",
+     "self_reference": "The comment counts itself among those who ride and says what most people will not do.",
+     "undermines": "hierarchy",
+     "derivation": "'where there isn't a bike lane' is where 'most people would never consider' riding."
+    },
+    "residue": "Said: fit people can get anywhere, most people cannot. Assumed: that getting anywhere is a fact about the rider."
+   }
+  },
+  {
+   "id": "H06",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 995851",
+    "url": "https://news.ycombinator.com/item?id=995851",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "I think you have the right idea: if you need an environmental bubble (a car) to get between your larger environmental bubbles (home, work), the problem may not be you, but rather your environment . Live somewhere you could [theoretically] get by without clothing, insulation, or electric heat/AC, and I guarantee you a better life.",
+   "record": {
+    "reading": "If you need a car to get between home and work, the problem may be your environment, and living where you could get by without clothing, insulation or heat would give a better life.",
+    "distinction": {
+     "pair": [
+      "you",
+      "your environment"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "your environment",
+     "evidence": "'the problem may not be you, but rather your environment' puts the cause in the environment"
+    },
+    "differance": {
+     "signified": "a better life in a place that needs no insulation or heat",
+     "sign": "the word '[theoretically]'",
+     "unjustified_trust": "'I guarantee you a better life' trusts that such a place exists and can be lived in",
+     "betrayal": "[theoretically]",
+     "shows": "The bracketed word concedes that the place described need not exist, so the better life is promised in a condition the writer cannot locate."
+    },
+    "second": {
+     "text": "The guarantee is made for a place the writer names only as a theoretical possibility. The first reading stays available: the environment matters more than the person. It is now an environment imagined in order to make the claim.",
+     "self_reference": "The comment advises changing environments while being itself a piece of advice spoken from within one.",
+     "undermines": "hierarchy",
+     "derivation": "'[theoretically]' qualifies where one could live without clothing, insulation or heat."
+    },
+    "residue": "Said: change your environment and life improves. Assumed: that the described environment exists."
+   }
+  },
+  {
+   "id": "H07",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Hacker News commenter",
+    "work": "comment 9816126",
+    "url": "https://news.ycombinator.com/item?id=9816126",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "That is a spiffy facility, but it takes another kind of political fight to build bike lanes or dedicated bikeways in the city center where people actually want to go.",
+   "record": {
+    "reading": "The facility is praised, but building bike lanes where people want to go takes a different kind of political fight.",
+    "distinction": {
+     "pair": [
+      "facility",
+      "political fight"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "political fight",
+     "evidence": "'another kind of political fight' ranks the harder work above the facility"
+    },
+    "differance": {
+     "signified": "a facility as something built apart from politics",
+     "sign": "the word 'spiffy'",
+     "unjustified_trust": "'That is a spiffy facility' trusts the facility to stand as a built thing without politics behind it",
+     "betrayal": "That is a spiffy facility",
+     "shows": "The facility is praised as if built outside politics, yet the same sentence says building is a political fight, so the praised object is itself what politics produced elsewhere."
+    },
+    "second": {
+     "text": "The facility is a product of a fight the comment says is harder elsewhere, so the praise for the thing cannot be separated from the politics that made it. The first reading stays available: the city centre is harder. It includes the politics already in the facility.",
+     "self_reference": "The comment is itself a move in the fight it describes.",
+     "undermines": "hierarchy",
+     "derivation": "'it takes another kind of political fight' says the fight is of another kind, not absent from the facility."
+    },
+    "residue": "Said: the facility is nice, the centre is harder. Assumed: that the facility exists outside politics."
+   }
+  },
+  {
+   "id": "Y01",
+   "kind": "synthetic",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "We're not just a bank. We're your partner in building the life you deserve, and we treat every dollar as if it were our own.",
+   "record": {
+    "reading": "The bank says it is a partner that helps customers build the lives they deserve and treats each dollar as its own.",
+    "distinction": {
+     "pair": [
+      "a bank",
+      "your partner"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "your partner",
+     "evidence": "'not just a bank' makes 'your partner' the higher claim"
+    },
+    "differance": {
+     "signified": "a partner who treats money as its own",
+     "sign": "the phrase 'as if it were our own'",
+     "unjustified_trust": "'your partner' is trusted to mean shared stake, without asking whose money it is",
+     "betrayal": "as if it were our own",
+     "shows": "The treatment is 'as if' owned, so the dollar is not the bank's; the partnership claims closeness through a simile that admits the dollar belongs to someone else."
+    },
+    "second": {
+     "text": "The partner treats money as if it were its own, which says it is not. The first reading stays available: this bank wants to be more than a bank. The partnership is claimed in the terms of a bank that keeps its customers' money separate.",
+     "self_reference": "The statement claims to be more than a bank in the language of a bank advertisement.",
+     "undermines": "hierarchy",
+     "derivation": "'as if it were our own' says the dollar is not our own."
+    },
+    "residue": "Said: we are your partner. Assumed: that a bank can hold your money as its own without owning it."
+   }
+  },
+  {
+   "id": "Y02",
+   "kind": "synthetic",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Employees are trusted to use their judgment. All expenses over $50 require prior written approval from a manager.",
+   "record": {
+    "reading": "Employees are trusted to use judgment, but every expense over $50 needs a manager's approval in advance.",
+    "distinction": {
+     "pair": [
+      "trusted",
+      "approval"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "trusted",
+     "evidence": "'Employees are trusted' is stated first, and approval is added as an exception"
+    },
+    "differance": {
+     "signified": "trust as independence of judgment",
+     "sign": "the figure '$50'",
+     "unjustified_trust": "'trusted to use their judgment' is trusted to mean independence, without saying where it stops",
+     "betrayal": "All expenses over $50 require prior written approval from a manager.",
+     "shows": "Trust has a price: above fifty dollars judgment is replaced by approval, so the trust is measured by an amount and ends at a number."
+    },
+    "second": {
+     "text": "Trust ends at a figure, and the approval starts at the same figure, so 'trusted' names a range of amounts. The first reading stays available: employees have latitude. The latitude is the amount below fifty dollars.",
+     "self_reference": "The policy trusts employees to follow the rule it states, which is itself a judgment it does not leave to them.",
+     "undermines": "hierarchy",
+     "derivation": "'All expenses over $50 require prior written approval' applies where 'trusted' stops."
+    },
+    "residue": "Said: employees are trusted. Assumed: that trust can be measured in dollars."
+   }
+  },
+  {
+   "id": "Y03",
+   "kind": "synthetic",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Follow your passion, and the money will follow.",
+   "record": {
+    "reading": "Pursue what you love and the money will come after.",
+    "distinction": {
+     "pair": [
+      "passion",
+      "money"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "passion",
+     "evidence": "'Follow your passion' is the cause and 'the money will follow' is the effect"
+    },
+    "differance": {
+     "signified": "passion as a pursuit apart from money",
+     "sign": "the word 'follow'",
+     "unjustified_trust": "'Follow your passion' is trusted to name a pursuit with no reward in view",
+     "betrayal": "the money will follow",
+     "shows": "The same verb is used for passion and for money, so the promise that money trails the passion lets money be what the passion is followed for."
+    },
+    "second": {
+     "text": "Both the passion and the money are followed, so the passion is followed with money in view. The first reading stays available: do what you love. It is now advice that includes the money it sets behind.",
+     "self_reference": "The slogan follows a formula that has its own reward built in.",
+     "undermines": "hierarchy",
+     "derivation": "'the money will follow' repeats 'follow' for the second term."
+    },
+    "residue": "Said: do what you love. Assumed: that the money is a by-product and not a motive."
+   }
+  },
+  {
+   "id": "Y04",
+   "kind": "synthetic",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Natural. Honest. Ingredients you can trust—because nothing in our juice was ever added, only taken away.",
+   "record": {
+    "reading": "The juice is natural and honest because nothing was added to it, only removed.",
+    "distinction": {
+     "pair": [
+      "added",
+      "taken away"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "taken away",
+     "evidence": "'nothing in our juice was ever added, only taken away' makes removal the mark of purity"
+    },
+    "differance": {
+     "signified": "natural as what remains after removal",
+     "sign": "the phrase 'taken away'",
+     "unjustified_trust": "'only taken away' is trusted to leave the juice as found, though removal is itself something done",
+     "betrayal": "only taken away",
+     "shows": "Juice made by removal is made by processing, so 'natural' is claimed by a series of acts done to the fruit, and the honesty is the processing."
+    },
+    "second": {
+     "text": "Taking away is an act done to the fruit, so a juice made by removal has been made. The first reading stays available: nothing was added. It is now a juice whose naturalness is the name for what was done.",
+     "self_reference": "The copy says 'Honest' in a line whose claim depends on what it does not say was done.",
+     "undermines": "hierarchy",
+     "derivation": "'only taken away' names an act done to the juice."
+    },
+    "residue": "Said: this juice is natural. Assumed: that removal leaves what was there."
+   }
+  },
+  {
+   "id": "Y05",
+   "kind": "synthetic",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "A public park bench of three seats, bolted to a concrete pad, with a fixed armrest between each seat and a brass plaque that reads: In loving memory of Harold, who loved this park.",
+   "record": {
+    "reading": "A three-seat park bench with a fixed armrest between the seats carries a memorial plaque that praises a man's love of the park.",
+    "distinction": {
+     "pair": [
+      "sitting",
+      "lying down"
+     ],
+     "label": "INFERRED",
+     "context": "public seating where a design decides who may sit or rest and who may not"
+    },
+    "hierarchy": {
+     "side": "sitting",
+     "evidence": "the fixed armrests allow sitting and rule out lying down"
+    },
+    "differance": {
+     "signified": "the bench as a gift to the public in memory of a man",
+     "sign": "the plaque",
+     "unjustified_trust": "the plaque trusts the bench to be a gift that honours love of the park",
+     "betrayal": "In loving memory of Harold, who loved this park.",
+     "shows": "The plaque offers the bench as love of the park while the armrests refuse someone the chance to lie down, so the memorial praises a park that the bench rations."
+    },
+    "second": {
+     "text": "The bench praises a man's love of the park and is built so that someone cannot rest along its length. The first reading stays available: this is a gift to the public. The gift is for those who may sit.",
+     "self_reference": "The plaque is a text attached to an object whose design speaks to the reader in another voice.",
+     "undermines": "hierarchy",
+     "derivation": "'In loving memory of Harold, who loved this park.' is read against a seat that does not let one lie down."
+    },
+    "residue": "Said: this is a gift in memory of love for the park. Assumed: that a public gift is open to all."
+   }
+  }
+ ]
+}
