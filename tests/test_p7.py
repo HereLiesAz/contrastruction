@@ -61,7 +61,12 @@ class Entendre(unittest.TestCase):
         self.assertEqual(STEPS["entendre"].validate(c, {"sense_b": "owned", "bridge": ""}), [])
         self.assertTrue(STEPS["entendre"].validate(c, {"sense_b": "Valuable", "bridge": ""}))
         self.assertTrue(any("bridge" in x for x in STEPS["entendre"].validate(c, {"sense_b": "owned", "bridge": "cloud"})))
-        self.assertTrue(any("bridge" in x for x in STEPS["entendre"].validate(ctx(), {"sense_b": "owned", "bridge": "property"})))
+        o = {"sense_b": "owned", "bridge": "property"}       # no candidates were returned: a bridge is cleared, not rejected (the p7 trial failed 20 of 20 here)
+        self.assertEqual(STEPS["entendre"].validate(ctx(), o), [])
+        self.assertEqual(o["bridge"], "")
+        self.assertIn("No Otherwise candidates", STEPS["entendre"].user(ctx()))
+        msg = STEPS["entendre"].validate(c, {"sense_b": "owned", "bridge": "cloud"})[0]
+        self.assertIn("property", msg)                     # the retry message lists what is allowed
 
     def test_candidates_are_shown_only_when_otherwise_returned_some(self):
         self.assertNotIn("OTHERWISE returned", STEPS["entendre"].user(ctx()))
