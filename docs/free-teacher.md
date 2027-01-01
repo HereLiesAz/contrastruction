@@ -28,7 +28,7 @@ Apache-2.0 and MIT place no restriction on training another model on the outputs
 
 # How to run
 
-1. Kaggle: New Notebook, File, Import Notebook, URL `https://github.com/HereLiesAz/contrastruction/blob/claude/project-thread-s35f1h/notebooks/contrastruct_free_teacher.ipynb` (or upload the file). Settings: Accelerator GPU T4 x2, Internet on. Colab: open the same file from GitHub, T4 runtime.
+1. Kaggle: New Notebook, File, Import Notebook, URL `https://github.com/HereLiesAz/contrastruction/blob/main/notebooks/contrastruct_free_teacher.ipynb` (or upload the file). Settings: Accelerator GPU T4 x2, Internet on. Colab: open the same file from GitHub, T4 runtime.
 2. Run the cells in order. The trial cell does 20 targets and prints the accept rate, seconds per target and a projection for the time budget. Stop there if the numbers are bad.
 3. Run the long-run cell. If the session dies, start it again; it resumes. On Kaggle use Save Version, Save & Run All (Commit) for a long run, so the files survive a closed browser. To continue in a new session, add the old output as a dataset input and set `RESUME_FROM`.
 4. Run the held-out cell, then download the zip (`accepted.jsonl`, `rejected.jsonl`, `attempts.jsonl`, `report.md`, `report.json`, `heldout/`).
