@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. S61 to S70 (retrieved 2027-01-01) are four slogans from Wikipedia article text, a Twain epigram, two statutes (42 USC 2000e-2(a)(1), 18 USC 1001) and three Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. S61 to S70 (retrieved 2027-01-01) are four slogans from Wikipedia article text, a Twain epigram, two statutes (42 USC 2000e-2(a)(1), 18 USC 1001) and three Hacker News comments. S71 to S80 (retrieved 2027-01-01) are three statutes (35 USC 101, 29 USC 203(g) and (e)(1)), Emerson, Wilde, Franklin, a Bierce entry and three Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -3178,6 +3178,459 @@
         "residue": "Said: only organizers are breaking the law. Assumed: that the rule is known, when the comment says it rests on what the speaker knows."
       },
       "split": "fewshot"
+    },
+    {
+      "id": "S71_usc_101_invents_discovers",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "35 U.S.C. § 101 (patentable subject matter)",
+        "url": "https://www.law.cornell.edu/uscode/text/35/101",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Whoever invents or discovers any new and useful process, machine, manufacture, or composition of matter, or any new and useful improvement thereof, may obtain a patent therefor, subject to the conditions and requirements of this title.",
+      "record": {
+        "reading": "Whoever invents or discovers something new and useful may obtain a patent, subject to the conditions of the title.",
+        "distinction": {
+          "pair": [
+            "invents",
+            "discovers"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "invents",
+          "evidence": "'may obtain a patent therefor' and the list of 'process, machine, manufacture, or composition of matter' are made things, so 'invents' leads and 'discovers' is the word added to it"
+        },
+        "differance": {
+          "signified": "'new' as a quality that a thing has and that can be recognised",
+          "sign": "the word 'new'",
+          "unjustified_trust": "'new and useful' is trusted as a property of the thing, though newness is always new relative to what was known",
+          "betrayal": "any new and useful improvement thereof",
+          "shows": "An 'improvement thereof' is new only against the thing it improves, so the newness the sentence trusts is a relation to what is old."
+        },
+        "second": {
+          "text": "The sentence pairs 'invents' with 'discovers' and ranks the made above the found. Yet the newness it requires is recognised against what was known, and an 'improvement thereof' is new only in relation to the old. So inventing is a discovery of difference, and discovering is the way any invention is recognised as new. The first reading stays: makers may own new and useful things. It now includes that the new is named from what it is new to.",
+          "self_reference": "The sentence makes newness a property of the thing and then grants a patent for an improvement, which is new only against another thing.",
+          "undermines": "hierarchy",
+          "derivation": "'new and useful improvement thereof' defines the new by its relation to the old."
+        },
+        "residue": "Said: a new and useful thing may be patented. Assumed: that new is a property of the thing, when the sentence's own 'improvement' is new only against what it improves."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S72_emerson_consistency",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Ralph Waldo Emerson",
+        "work": "Essays: First Series, 'Self-Reliance' (Project Gutenberg #2944)",
+        "url": "https://www.gutenberg.org/ebooks/2944",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/2944/pg2944.txt)",
+        "license": "public domain"
+      },
+      "target": "A foolish consistency is the hobgoblin of little minds, adored by little statesmen and philosophers and divines. With consistency a great soul has simply nothing to do. He may as well concern himself with his shadow on the wall.",
+      "record": {
+        "reading": "A great soul has nothing to do with the consistency that little statesmen and philosophers adore.",
+        "distinction": {
+          "pair": [
+            "great soul",
+            "little minds"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "great soul",
+          "evidence": "'little minds' and 'little statesmen and philosophers and divines' adore consistency, and the 'great soul' has 'nothing to do' with it"
+        },
+        "differance": {
+          "signified": "the great soul as a self that persists apart from what it has said",
+          "sign": "the word 'consistency'",
+          "unjustified_trust": "'great soul' is trusted as a self that is not bound by its own earlier words",
+          "betrayal": "his shadow on the wall",
+          "shows": "The last image makes consistency the soul's 'shadow on the wall', so it is what a soul leaves behind as it moves, and the great soul has a shadow."
+        },
+        "second": {
+          "text": "The passage ranks the great soul above consistency. But its last image makes consistency the soul's 'shadow on the wall', so consistency is what a soul leaves behind as it moves, and a soul with no shadow has no body in the light. The passage also states a rule about great souls in general, which is a consistency of its own. The first reading stays: do not bind yourself to what you said. It now includes that consistency is the soul's record, and the little minds are those who mistake the record for the soul.",
+          "self_reference": "The passage dismisses consistency as a shadow, which is what a moving self leaves behind it.",
+          "undermines": "hierarchy",
+          "derivation": "'his shadow on the wall' makes consistency the soul's own trace."
+        },
+        "residue": "Said: the great soul has nothing to do with consistency. Assumed: a soul that leaves no trace of what it said, when the passage's image gives it one."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S73_usc_203g_employ",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "29 U.S.C. § 203(g) (Fair Labor Standards Act)",
+        "url": "https://www.law.cornell.edu/uscode/text/29/203",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "“Employ” includes to suffer or permit to work.",
+      "record": {
+        "reading": "To employ includes to suffer or permit to work.",
+        "distinction": {
+          "pair": [
+            "allowing",
+            "hiring"
+          ],
+          "label": "INFERRED",
+          "context": "a labor statute defining employment, read where hiring by contract is the familiar case"
+        },
+        "hierarchy": {
+          "side": "hiring",
+          "evidence": "'includes' extends the word beyond the familiar case, so hiring is the case from which the definition starts"
+        },
+        "differance": {
+          "signified": "employment as a relation fixed by an agreement that is there before the statute",
+          "sign": "the word 'includes'",
+          "unjustified_trust": "'includes' is trusted to widen 'employ' without saying what 'employ' is",
+          "betrayal": "suffer or permit to work",
+          "shows": "To 'suffer or permit' is to not prevent, so the definition makes the employer by an omission, and employment is constituted by what was allowed to happen."
+        },
+        "second": {
+          "text": "The sentence adds 'suffer or permit' to 'employ' as an extension. But to 'suffer or permit to work' is to not prevent it, so the employer is named by an omission. Then 'employ' means 'allow work to be done', and hiring is one way of allowing. The first reading stays: employment includes more than hiring. It now includes that hiring is a special case of permitting, and the definition is written from the wider case.",
+          "self_reference": "The sentence defines employing as including what an employer leaves alone.",
+          "undermines": "hierarchy",
+          "derivation": "'suffer or permit to work' names the employer by what he does not prevent."
+        },
+        "residue": "Said: employ includes allowing work. Assumed: that hiring is the core of employing, when the definition makes allowing the wider term."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S74_usc_203e_employee",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "29 U.S.C. § 203(e)(1) (Fair Labor Standards Act)",
+        "url": "https://www.law.cornell.edu/uscode/text/29/203",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Except as provided in paragraphs (2), (3), and (4), the term “employee” means any individual employed by an employer.",
+      "record": {
+        "reading": "An employee is any individual employed by an employer, except as the later paragraphs provide.",
+        "distinction": {
+          "pair": [
+            "employee",
+            "employer"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "employer",
+          "evidence": "'employed by an employer' names the employer as the party through whom the employee is defined"
+        },
+        "differance": {
+          "signified": "'employed' as a relation that exists before the two terms it joins",
+          "sign": "the word 'employed'",
+          "unjustified_trust": "the definition trusts 'employed' to say what an employee is, though the word already depends on both 'employee' and 'employer'",
+          "betrayal": "means any individual employed by an employer",
+          "shows": "The employee is defined as one who is employed by an employer, so each term is named through the other and 'employed' carries the whole meaning."
+        },
+        "second": {
+          "text": "Each term of the definition is named through the other, with 'employed' as the joint. The sentence does not say what employment is. It trusts the word 'employed', which depends on both terms, and the neighbouring definition of 'employ' fills it by what is permitted. The first reading stays: an employee is someone employed. It now includes that the definition has no ground except the relation it names.",
+          "self_reference": "The sentence defines an employee by the act of an employer and leaves the act undefined.",
+          "undermines": "hierarchy",
+          "derivation": "'employed by an employer' names the relation before and after it names either term."
+        },
+        "residue": "Said: an employee is one employed by an employer. Assumed: that 'employed' has a meaning that does not come from the two terms it joins."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S75_wilde_temptation",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Oscar Wilde",
+        "work": "The Picture of Dorian Gray, chapter 2 (Project Gutenberg #174)",
+        "url": "https://www.gutenberg.org/ebooks/174",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/174/pg174.txt)",
+        "license": "public domain"
+      },
+      "target": "The only way to get rid of a temptation is to yield to it. Resist it, and your soul grows sick with longing for the things it has forbidden to itself, with desire for what its monstrous laws have made monstrous and unlawful.",
+      "record": {
+        "reading": "The only way to be rid of temptation is to yield to it, since resisting makes the soul sick with longing for what its own laws have forbidden.",
+        "distinction": {
+          "pair": [
+            "yield",
+            "resist"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "yield",
+          "evidence": "'The only way to get rid of a temptation' gives yielding as the way out, and 'Resist it, and your soul grows sick' names the cost of the other"
+        },
+        "differance": {
+          "signified": "temptation as a desire that is there first and that the law only names",
+          "sign": "the word 'forbidden'",
+          "unjustified_trust": "'the things it has forbidden to itself' treats the desire as coming before the prohibition",
+          "betrayal": "what its monstrous laws have made monstrous and unlawful",
+          "shows": "The passage says the laws make the desire monstrous, so the temptation is partly produced by the prohibition that resisting obeys."
+        },
+        "second": {
+          "text": "The passage says that resisting produces a longing for what 'its monstrous laws have made monstrous'. So the temptation is partly the law's product. Then yielding to get rid of it removes the thing the law made and leaves the law standing, which will make the next thing monstrous. The first reading stays: yield to be rid of it. It now includes that the remedy is applied to a temptation that the soul's own laws keep producing.",
+          "self_reference": "The passage advises yielding to get rid of a temptation that it says the laws have made.",
+          "undermines": "hierarchy",
+          "derivation": "'made monstrous and unlawful' says the prohibition makes the desire what it is."
+        },
+        "residue": "Said: yielding ends temptation and resisting breeds longing. Assumed: that the temptation is there before the law, when the passage says the laws make it monstrous."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S76_franklin_felicity",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Benjamin Franklin",
+        "work": "The Autobiography of Benjamin Franklin (Project Gutenberg #148)",
+        "url": "https://www.gutenberg.org/ebooks/148",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/148/pg148.txt)",
+        "license": "public domain"
+      },
+      "target": "Human felicity is produc'd not so much by great pieces of good fortune that seldom happen, as by little advantages that occur every day. Thus, if you teach a poor young man to shave himself, and keep his razor in order, you may contribute more to the happiness of his life than in giving him a thousand guineas.",
+      "record": {
+        "reading": "Happiness comes more from small daily advantages than from rare good fortune, so teaching a poor young man to shave does more for him than a thousand guineas.",
+        "distinction": {
+          "pair": [
+            "great pieces of good fortune",
+            "little advantages"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "little advantages",
+          "evidence": "'not so much by great pieces of good fortune ... as by little advantages' ranks the small and daily above the large and rare"
+        },
+        "differance": {
+          "signified": "happiness as something the advantages add up to",
+          "sign": "the sum 'a thousand guineas'",
+          "unjustified_trust": "'contribute more to the happiness of his life' trusts happiness to be weighed, against a sum of money",
+          "betrayal": "than in giving him a thousand guineas",
+          "shows": "The small advantage is proved greater by being set against 'a thousand guineas', so the great sum is the scale that the small thing is measured on."
+        },
+        "second": {
+          "text": "The passage ranks little daily advantages above great fortune. But it proves the rank by setting a razor against 'a thousand guineas', so the great sum is the scale the small thing is measured on. The lesson in shaving is also given to the young man by someone, which is a piece of good fortune for him. The first reading stays: small advantages matter more. It now includes that the small is measured by the large and arrives as one.",
+          "self_reference": "The passage prefers small advantages and proves it with a comparison in money.",
+          "undermines": "hierarchy",
+          "derivation": "'than in giving him a thousand guineas' keeps the large sum as the measure."
+        },
+        "residue": "Said: the small daily advantage serves happiness better than a fortune. Assumed: that they can be compared, when the passage compares them in guineas."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S77_hn_open_office_introverts",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Why Open Offices?' (2015-07-29)",
+        "url": "https://news.ycombinator.com/item?id=9969531",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Why Open Offices?'."
+      },
+      "target": "Everything I've read says that, in order to be maximally productive, software developers needs to have long periods of quiet time where they can focus (I've never seen anything to say this is true only of programmers who are introverts). This, not supporting programmers' introversion, is the reason people criticize open-office plans for software development work.",
+      "record": {
+        "reading": "Open offices are criticised because developers need long stretches of quiet time to focus, and not because of introversion.",
+        "distinction": {
+          "pair": [
+            "introversion",
+            "quiet time"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "quiet time",
+          "evidence": "'the reason people criticize open-office plans' is given as quiet time and not introversion"
+        },
+        "differance": {
+          "signified": "'long periods of quiet time' as a need that holds for developers in general",
+          "sign": "the phrase 'Everything I've read says'",
+          "unjustified_trust": "the need for quiet is trusted on the strength of what the speaker has read, with no source named",
+          "betrayal": "I've never seen anything to say this is true only of programmers who are introverts",
+          "shows": "The claim that introversion is not the reason rests on an absence in the speaker's reading, so the generality is established by what the speaker has not seen."
+        },
+        "second": {
+          "text": "The comment ranks 'quiet time' above introversion as the reason for the criticism. Its ground is what the speaker has read and 'never seen', so the need for quiet is established by the range of one reader's experience. The first reading stays: the need for quiet, not temperament, is the reason. It now includes that the claim of generality comes from one reader's absence of contrary evidence.",
+          "self_reference": "The comment asserts a general need for quiet on the strength of what the speaker has and has not read.",
+          "undermines": "hierarchy",
+          "derivation": "'I've never seen anything to say' makes the speaker's reading the test."
+        },
+        "residue": "Said: developers need quiet, not introversion. Assumed: that what one has read covers developers in general."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S78_hn_dog_leash_agent",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'AIs Shouldn't Be Landlords' (2026-12-19)",
+        "url": "https://news.ycombinator.com/item?id=50964233",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'AIs Shouldn't Be Landlords'."
+      },
+      "target": "This is a really good analogy. If your dog is off the leash, all the legal consequences fall on the owner. Even euthanasia of the dog is intended as a punishment to the owner. Just because your agent might be capable of more damage doesn’t mean you’re off the hook.",
+      "record": {
+        "reading": "An AI agent is like a dog off its leash: the owner bears the consequences, even if the agent can do more damage.",
+        "distinction": {
+          "pair": [
+            "owner",
+            "dog"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "owner",
+          "evidence": "'all the legal consequences fall on the owner' ranks the owner as the one who bears them"
+        },
+        "differance": {
+          "signified": "responsibility as something that stays with the owner however capable the agent is",
+          "sign": "the image of the leash",
+          "unjustified_trust": "'all the legal consequences fall on the owner' trusts the consequence to stay with one party, though the example lands it on the dog",
+          "betrayal": "Even euthanasia of the dog is intended as a punishment to the owner",
+          "shows": "The dog's death is described as the owner's punishment, so the consequence falls on the dog in order to count as the owner's."
+        },
+        "second": {
+          "text": "The comment ranks the owner as the one who bears 'all the legal consequences'. But its example is a consequence that falls on the dog, and it says this is 'intended as a punishment to the owner'. The owner is reached only through what happens to the agent. The first reading stays: responsibility stays with the owner. It now includes that, in the analogy, responsibility is carried out on the dog and counted as the owner's.",
+          "self_reference": "The comment says responsibility falls on the owner and gives an example in which it falls on the dog.",
+          "undermines": "hierarchy",
+          "derivation": "'punishment to the owner' makes the dog the way the owner is reached."
+        },
+        "residue": "Said: the owner bears the consequences of the agent's acts. Assumed: that the consequences fall on the owner alone, when the example lands them on the dog."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S79_hn_tenure_tempted",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Does Windows defragment your SSD? (2014)' (2015-08-03)",
+        "url": "https://news.ycombinator.com/item?id=9998344",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Does Windows defragment your SSD? (2014)'."
+      },
+      "target": "Lots of professors leave academia to pursue other careers. It frequently happens when they're denied tenure, which has nothing to do with misconduct (there are a lot of junior faculty competing for a small number of tenure slots). In a field like CS, professors can get much higher salaries working outside of academia, so many are tempted to leave.",
+      "record": {
+        "reading": "Professors often leave academia when they are denied tenure, which has nothing to do with misconduct, and in a field like CS higher outside salaries tempt many to go.",
+        "distinction": {
+          "pair": [
+            "denied",
+            "tempted"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "tempted",
+          "evidence": "the comment ends with 'many are tempted to leave', which makes leaving a response to salary"
+        },
+        "differance": {
+          "signified": "leaving as a free choice drawn by pay",
+          "sign": "the word 'tempted'",
+          "unjustified_trust": "'tempted' is trusted to name an attraction, after the comment says the leaving follows a refusal",
+          "betrayal": "frequently happens when they're denied tenure",
+          "shows": "The comment says that leaving 'frequently happens when they're denied tenure', so the temptation is met after a refusal, and the refusal is what gives the salary its pull."
+        },
+        "second": {
+          "text": "The comment ends with 'tempted', which makes leaving a response to salary. But leaving 'frequently happens when they're denied tenure', so the temptation is met after a refusal, and the refusal is what gives the salary its pull. The first reading stays: leaving is about pay and not misconduct. It now includes that the pay works on people who have been denied, and 'tempted' names a choice that the denial prepares.",
+          "self_reference": "The comment explains leaving by temptation after saying that it follows a denial.",
+          "undermines": "hierarchy",
+          "derivation": "'frequently happens when they're denied tenure' places the denial before the temptation."
+        },
+        "residue": "Said: professors leave for pay, and denial of tenure has nothing to do with misconduct. Assumed: that the leaving is a choice, when it follows a refusal."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S80_bierce_laziness",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Ambrose Bierce",
+        "work": "The Devil's Dictionary, entry LAZINESS (Project Gutenberg #972)",
+        "url": "https://www.gutenberg.org/ebooks/972",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/972/pg972.txt)",
+        "license": "public domain"
+      },
+      "target": "LAZINESS, n. Unwarranted repose of manner in a person of low degree.",
+      "record": {
+        "reading": "Laziness is repose that is unwarranted because the person is of low rank.",
+        "distinction": {
+          "pair": [
+            "person of low degree",
+            "person of high degree"
+          ],
+          "label": "INFERRED",
+          "context": "a dictionary entry on idleness, read against the leisure of those whose rank warrants repose"
+        },
+        "hierarchy": {
+          "side": "person of high degree",
+          "evidence": "'Unwarranted repose ... in a person of low degree' implies that the same repose is warranted in someone of higher standing"
+        },
+        "differance": {
+          "signified": "repose as warranted or not by a standing that exists before it",
+          "sign": "the word 'Unwarranted'",
+          "unjustified_trust": "'unwarranted' is trusted as a standard, without saying who warrants",
+          "betrayal": "Unwarranted repose of manner",
+          "shows": "The repose is 'of manner', a look, so laziness is judged by how a person appears, and rank decides how the look is read."
+        },
+        "second": {
+          "text": "The entry treats the person of high degree as entitled to repose and the person of low degree as lazy for showing it. But what is judged is 'repose of manner', a look, so the same look is leisure or laziness according to who wears it. The warrant is then rank itself. The first reading stays: laziness is rest without standing. It now includes that rest is measured by the standing of the one resting, so that laziness names low rank seen at rest.",
+          "self_reference": "The entry defines laziness by a look and makes the rank of the person who wears it decide what the look means.",
+          "undermines": "hierarchy",
+          "derivation": "'repose of manner' makes the offence a matter of appearance."
+        },
+        "residue": "Said: idleness is laziness when the person is low. Assumed: a standard of warrant that exists apart from rank, when the entry's 'degree' supplies it."
+      },
+      "split": "heldout"
     }
   ]
 }

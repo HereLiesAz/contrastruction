@@ -1,12 +1,12 @@
 ---
 title: Stage 1 seed records
-status: draft for Az to review and correct; 70 records, unreviewed
+status: draft for Az to review and correct; 80 records, unreviewed
 data: evals/seeds/stage1_seeds.json (loader: evals/seeds/loader.py, tests: tests/test_seed_records.py)
 ---
 
 # Stage 1 seed records
 
-Seventy hand-written deconstruction records (deconstruction only, no own text, no contrastruction) on **real text found on the web or in public-domain sources**, in the record schema the step validators accept (`contrastruct/steps.py`): reading, distinction, hierarchy, différance (5b), second reading, residue. They answer the gap named in [training-data-plan.md](training-data-plan.md) S1.3: the gold records in `evals/real/` are all Derrida and de Man.
+Eighty hand-written deconstruction records (deconstruction only, no own text, no contrastruction) on **real text found on the web or in public-domain sources**, in the record schema the step validators accept (`contrastruct/steps.py`): reading, distinction, hierarchy, différance (5b), second reading, residue. They answer the gap named in [training-data-plan.md](training-data-plan.md) S1.3: the gold records in `evals/real/` are all Derrida and de Man.
 
 They are drafts. The records are this project's reading, not the authors'. Az reads them, corrects them, and may reject any.
 
@@ -33,9 +33,12 @@ They are drafts. The records are this project's reading, not the authors'. Az re
 | public-domain paragraph (batch 5) | 1 | Twain, Pudd'nhead Wilson's Calendar epigram on courage | Project Gutenberg plain text, retrieved 2027-01-01 |
 | rule (batch 5) | 2 | 42 USC 2000e-2(a)(1) (Title VII), 18 USC 1001 (false statements) | Cornell LII, retrieved 2027-01-01 |
 | forum claim (batch 5) | 3 | Hacker News comments, retrieved 2027-01-01: 'stolen' against 'reallocated', Hobbes and a neighbour's dogs, attending against organizing an unpermitted party | Hacker News (via the HN Algolia API) |
+| rule (batch 6) | 3 | 35 USC 101 (invents or discovers), 29 USC 203(g) ('suffer or permit to work') and 203(e)(1) (employee and employer) | Cornell LII, retrieved 2027-01-01 |
+| public-domain paragraph (batch 6) | 4 | Emerson (foolish consistency), Wilde (yield to temptation), Franklin (little advantages against a thousand guineas), Bierce (Laziness) | Project Gutenberg plain text, retrieved 2027-01-01 |
+| forum claim (batch 6) | 3 | Hacker News comments, retrieved 2027-01-01: open offices and introversion, an AI agent as a dog off its leash, professors denied tenure | Hacker News (via the HN Algolia API) |
 | blog claim | 5 | Short passages from blog posts: Sivers on geography and time, Sivers on his own distribution, Kottke on an inbox 'good problem', Godin on 'inarticulate' pushback, Godin on breakage as 'cost center' | sive.rs, kottke.org, seths.blog (read in the desktop browser) |
 
-Each record carries `source` (URL, retrieval date 2026-12-29, 2026-12-31 or 2027-01-01, who it came via, license) and a proposed `split`: 39 `fewshot` (teacher demonstrations), 31 `heldout` (evaluation, never shown to a teacher or used in training). Labels: 53 STATED, 17 INFERRED. Every record has a different signified, sign and betrayal quote (a test checks it), and both values of `undermines` occur.
+Each record carries `source` (URL, retrieval date 2026-12-29, 2026-12-31 or 2027-01-01, who it came via, license) and a proposed `split`: 44 `fewshot` (teacher demonstrations), 36 `heldout` (evaluation, never shown to a teacher or used in training). Labels: 61 STATED, 19 INFERRED. Every record has a different signified, sign and betrayal quote (a test checks it), and both values of `undermines` occur.
 
 ## How it was checked
 
@@ -44,6 +47,7 @@ Each record carries `source` (URL, retrieval date 2026-12-29, 2026-12-31 or 2027
 - Batch 3 (S41 to S50) was fetched on 2027-01-01 the same way, and string-checked that day: the HN comments against the HN Algolia API item text, the Bierce entries against the Gutenberg plain-text file, and the three statutes against the Cornell LII pages (whitespace removed, because LII's markup puts spaces before commas). All ten match.
 - Batch 4 (S51 to S60) was fetched and string-checked on 2027-01-01 the same way as batch 3 (statutes against LII with whitespace removed, Gutenberg texts against the plain-text files, HN comments against the Algolia API item text). All ten match.
 - Batch 5 (S61 to S70) was fetched and string-checked on 2027-01-01 the same way. The four slogans were checked against the text of the Wikipedia article page (fetched with an ordinary browser user agent; the Wikipedia API and some article pages returned HTTP 429 to an unidentified client). The Twain epigram was checked against the Gutenberg file, the statutes against LII (whitespace removed) and the HN comments against the Algolia item text. All ten match.
+- Batch 6 (S71 to S80) was fetched and string-checked on 2027-01-01 the same way: statutes against LII (whitespace removed), Gutenberg texts against the plain-text files, HN comments against the Algolia item text. All ten match.
 - `tests/test_seed_records.py`: every record passes each step validator, the betrayal is an exact quote of the target, STATED terms are in the target and INFERRED ones give a context, the second reading says the first stays available, and the wording stays clear of dissection, reduction, destruction and debunking.
 - What the tests cannot judge: whether each reading is fair, each binary genuine, each differance a real dependence and each second reading derived and not merely clever. That needs a judge and Az's eye.
 
@@ -93,3 +97,10 @@ Each second reading keeps the first reading available (the tests require "first 
 - INFERRED is 17 of 70. Every slogan here has one, and so do S66 (merit/ascription) and S67 (speech/silence).
 - S69 has a Hobbes reference in the comment itself. S68 (word accuracy) is close in move to S37 (fines as prices): each finds a measure that runs through the same currency as the thing it measures, with different binaries and betrayals.
 - The set is 70 of the 60 to 100 asked for.
+
+## Limits of batch 6
+
+- The set is 80 of the 60 to 100 asked for.
+- S73 and S74 are two definitions in the same statute section (203(g), 203(e)(1)) and read as a pair: one defines employing by permission, the other an employee by an employer. S80 is a fifth Bierce entry; Bierce's aphorisms already perform reversals, so S48 to S50, S56 and S80 could be held out as a group.
+- INFERRED is 19 of 80 (S73, S80 are new).
+- Three HN comments were picked from searches on everyday topics (open offices, a dog analogy, tenure). The dog-leash comment (S78) is dated 2026-12-19; the others are 2015.
