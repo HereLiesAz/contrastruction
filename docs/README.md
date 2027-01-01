@@ -15,5 +15,6 @@ Read in this order.
 10. [real-examples.md](real-examples.md): real excerpts of deconstructive moves (Derrida, de Man), mapped to the skill steps; fixtures in `evals/real/`.
 11. [seed-records.md](seed-records.md): 100 draft Stage 1 deconstruction records on real web and public-domain text; data in `evals/seeds/`.
 12. [scale-up-plan.md](scale-up-plan.md): plan to grow the 100 seeds to a trainable corpus (sizes, pipeline, validation, diversity, splits, Stage 2 reuse); plan only.
+13. [smoke-run-1.md](smoke-run-1.md): 24 in-session Stage 1 records run through the validators; what the result does and does not show; data in `evals/smoke/`.
 
 Convention: markdown code blocks use tildes (`~~~`).

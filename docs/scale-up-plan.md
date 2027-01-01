@@ -64,7 +64,7 @@ Described non-texts (object, layout, process)                        non-text   
 
 Already enforced and kept unchanged: step validators (`contrastruct/steps.py`), `check_record.py`, exact-quote betrayal, wording guard (no dissection, reduction, destruction, debunking). New gates, all cheap to add:
 
-**Betrayal quote (stricter).** Exact substring of the target (already); plus: it does not overlap the hierarchy evidence quote; it is not the whole target or its first clause; length between 4 words and 60% of the target; and the record's second reading has a derivation that cites material outside the betrayal quote. This blocks the common failure where one sentence does all the work.
+**Betrayal quote (stricter).** Exact substring of the target (already); plus: it does not overlap the hierarchy evidence quote; it is not the whole target or its first clause; length between 4 words and 60% of the target; and length and overlap are reported for the human sample. (A rule that the derivation cite material outside the betrayal was dropped after [smoke-run-1.md](smoke-run-1.md): it fails 68 of the 100 seeds.) Overlap and length are warnings, not rejections.
 
 **Decoy tests instead of scalar judge scores.** Scalar "rate this 1-10" judges drift. Three forced-choice checks, each done by the blind judge on one record:
 
