@@ -8,9 +8,11 @@ record or an earlier target is dropped. Third-party licensing is deferred (Az, 2
 """
 import argparse
 import html
+import http.client
 import json
 import random
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -100,7 +102,7 @@ def hn_targets(n, known, rng, get=_get, per_page=40):
         url = "https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode({"query": q, "tags": "comment", "hitsPerPage": per_page, "page": rng.randrange(0, 4)})
         try:
             hits = json.loads(get(url))["hits"]
-        except (OSError, ValueError, KeyError):
+        except (OSError, ValueError, KeyError, http.client.HTTPException):
             continue
         taken = 0
         for h in hits:
@@ -126,7 +128,7 @@ def gutenberg_targets(n, known, rng, get=_get, works=WORKS):
     for gid, author, title, topic in works:
         try:
             ps = paragraphs(get("https://www.gutenberg.org/cache/epub/%d/pg%d.txt" % (gid, gid), timeout=60))
-        except OSError:
+        except (OSError, http.client.HTTPException):
             continue
         rng.shuffle(ps)
         k = 0
@@ -157,7 +159,12 @@ def main(argv=None):
     known |= {norm(r["text"])[:80] for r in rows}
     rows += hn_targets(a.hn, known, rng)
     rng.shuffle(rows)
-    Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    if not rows:
+        print("no targets fetched: check that internet is on (Kaggle: Settings, Internet) and that hn.algolia.com and gutenberg.org are reachable", file=sys.stderr)
+        return 1
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     print("wrote %d targets to %s" % (len(rows), a.out))
     return 0
 

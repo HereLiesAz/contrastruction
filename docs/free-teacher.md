@@ -64,5 +64,6 @@ The validators check form, as smoke runs 1 and 2 showed: a record can pass all o
 # What this does not show
 
 - It has not run on a GPU. The vLLM launch flags (`--dtype half --enforce-eager`, AWQ detected from the model) follow the documented T4 path but are untested; the server-start cell prints the log tail and the llama.cpp path is the fallback.
+- A failed setup command (clone, pip, targets) prints its own stdout and stderr and stops the cell; read that before anything else. `targets.py` exits 1 with a message if it fetched nothing (internet off, or hosts blocked), and creates the folder of `--out` if it is missing. An earlier version crashed at the final write because the notebook changed directory after creating `out/`.
 - Throughput and accept rate are unknown until the trial cell runs. My guess is a few hundred targets an hour and an accept rate well under the 35% the plan assumed for a frontier teacher.
 - Few-shotting a Qwen teacher with Claude-written, unreviewed seeds is still self-distillation of those seeds' reading. P0 (Az reads the 55 few-shot seeds) is still open.

@@ -1,7 +1,13 @@
 """Target fetching (contrastruct/targets.py), tested offline with fixtures: parsing, filters, de-duplication, determinism."""
+import contextlib
+import io
 import json
+import os
 import random
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from contrastruct import targets as t
 
@@ -72,6 +78,41 @@ class Parse(unittest.TestCase):
     def test_thin_topics_have_the_most_queries(self):
         self.assertGreaterEqual(len(t.HN_QUERIES["language_meaning"]), len(t.HN_QUERIES["money_markets"]))
         self.assertGreaterEqual(len(t.HN_QUERIES["health_environment"]), len(t.HN_QUERIES["government_power"]))
+
+
+class Main(unittest.TestCase):
+    """Regression: the notebook passes a relative --out whose folder may not exist in the cwd (Colab crash, exit 1)."""
+
+    def rows(self):
+        return [{"id": "G1-0", "text": "x" * 300}]
+
+    def test_out_parent_is_created(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(t, "gutenberg_targets", return_value=self.rows()), \
+                mock.patch.object(t, "hn_targets", return_value=[]), mock.patch.object(t, "known_texts", return_value=set()):
+            old = os.getcwd()
+            os.chdir(d)
+            try:
+                self.assertEqual(t.main(["--out", "out/sub/targets.jsonl"]), 0)
+                self.assertEqual(len(Path("out/sub/targets.jsonl").read_text().splitlines()), 1)
+            finally:
+                os.chdir(old)
+
+    def test_zero_rows_fails_loudly_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(t, "gutenberg_targets", return_value=[]), \
+                mock.patch.object(t, "hn_targets", return_value=[]), mock.patch.object(t, "known_texts", return_value=set()):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(t.main(["--out", str(Path(d) / "t.jsonl")]), 1)
+            self.assertIn("internet", err.getvalue())
+            self.assertFalse((Path(d) / "t.jsonl").exists())
+
+    def test_http_client_errors_are_skipped_not_fatal(self):
+        import http.client
+
+        def boom(url, timeout=30):
+            raise http.client.IncompleteRead(b"")
+        self.assertEqual(t.hn_targets(3, set(), random.Random(1), get=boom), [])
+        self.assertEqual(t.gutenberg_targets(3, set(), random.Random(1), get=boom), [])
 
 
 if __name__ == "__main__":

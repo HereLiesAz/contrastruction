@@ -28,6 +28,12 @@ class Notebook(unittest.TestCase):
         for flag in ("--targets", "--out", "--backend", "--workers", "--fewshot", "--limit", "--budget-hours", "--heldout"):
             self.assertIn(flag, src + "".join(open(generate.__file__).read()))
 
+    def test_out_dir_is_absolute_and_subprocess_failures_show_stderr(self):
+        src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
+        self.assertIn(".resolve()", src)                       # OUT must survive os.chdir(REPO)
+        self.assertIn("def run(", src)
+        self.assertNotIn("check=True", src)                    # check=True raises a bare CalledProcessError without stderr
+
     def test_the_default_model_is_apache_licensed_and_named_in_the_doc(self):
         src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
         self.assertIn("Qwen/Qwen3-14B-AWQ", src)
