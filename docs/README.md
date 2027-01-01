@@ -14,5 +14,6 @@ Read in this order.
 9. [pipeline.md](pipeline.md): the scripted `contrastruct` CLI, what is deterministic, the Otherwise integration.
 10. [real-examples.md](real-examples.md): real excerpts of deconstructive moves (Derrida, de Man), mapped to the skill steps; fixtures in `evals/real/`.
 11. [seed-records.md](seed-records.md): 100 draft Stage 1 deconstruction records on real web and public-domain text; data in `evals/seeds/`.
+12. [scale-up-plan.md](scale-up-plan.md): plan to grow the 100 seeds to a trainable corpus (sizes, pipeline, validation, diversity, splits, Stage 2 reuse); plan only.
 
 Convention: markdown code blocks use tildes (`~~~`).
