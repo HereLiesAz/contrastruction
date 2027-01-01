@@ -175,6 +175,8 @@ def entendre_validate(c, o):
     a = c["entendre_a"]
     if o.get("sense_b") and norm(o["sense_b"]) == norm(a["sense_a"]):
         e.append("sense_b must differ from sense_a")
+    elif o.get("sense_b") and (norm(a["sense_a"]) in norm(o["sense_b"]) or norm(o["sense_b"]) in norm(a["sense_a"])):
+        e.append("sense_b only restates sense_a with more words; give a different meaning the same words can carry")
     b = str(o.get("bridge", "")).strip()
     cands = c.get("ow_candidates") or []
     if b and not cands:
@@ -263,15 +265,15 @@ def differance_user(c):
             "to see it we must betray our bias for speech and look at the writing, so we defer to writing.) "
             "Give: 'signified': what the text trusts without justification; 'sign': the sign it depends on and is never separated from; "
             "'unjustified_trust': the reader's bias, how the target gives that signified weight without justifying it. "
-            "'betrayal': where the bias shows itself, copied from the target character for character, one stretch, no ellipsis, nothing reworded, no quotation marks or full stop of your own at the ends; it may include the entendre words. "
+            "'betrayal': where the bias shows itself, copied from the target character for character, one short stretch (under 25 words), no ellipsis, nothing reworded, no quotation marks or full stop of your own at the ends; it may include the entendre words. "
             "'shows': one or two sentences on how that passage shows the dependence. "
-            "'failing_reading': the reading under which the bias fails. "
+            "'failing_reading': the reading under which the bias fails: a way of reading the text (or what lies behind it), not a restatement of the favored claim. "
             "'favored_fails': how, under that reading, the privileged side fails (name it). "
-            "'unfavored_succeeds': how, under the same reading, the demoted side succeeds (name it); it must follow from the reading, not be a separate assertion. "
+            "'unfavored_succeeds': how, under the same reading, the demoted side succeeds (name it exactly as in 'defers_to'); it must follow from the reading, not be a separate assertion. "
             "'betrayal_of_bias': what the reader must do to see the difference, addressed to the reader: stop trusting the favored side and read through the other. "
             "'difference_seen': what becomes visible only then. "
             "'defers_to': the demoted term, exactly. "
-            "'loop': one or two sentences: the concept or move that forces the deferral, where in the text's own terms it comes from, and how it depends on the opposition it undoes. Name both terms of the distinction. State the loop; do not resolve it and do not conclude the text is meaningless. "
+            "'loop': one or two sentences: the concept or move that forces the deferral, where in the text's own terms it comes from, and how it depends on the opposition it undoes. Name both terms of the distinction, each written exactly as in DISTINCTION above. State the loop; do not resolve it and do not conclude the text is meaningless. "
             "'enactment': one to three sentences to the reader of the target that put them in the loop, phrased as a test (if, when, unless), never as a flat claim about a person. "
             "'basis': TEXT, CONTEXT or SUPPOSED: where the failing reading's claims come from (the words, known outside context, or the reading's own premise, stated as 'read as if'). "
             "This is not a refutation and takes nothing apart; the favored side stays available, it stops being self-sufficient." +
@@ -301,6 +303,8 @@ def differance_validate(c, o):
         e.append(f"defers_to must be the demoted term \"{demoted_term(c)}\" (the side not privileged)")
     if o.get("favored_fails") and norm(o["favored_fails"]) == norm(o.get("unfavored_succeeds", "")):
         e.append("favored_fails and unfavored_succeeds must say different things: one for each side")
+    if o.get("unfavored_succeeds") and o.get("defers_to") and not term_in(o["unfavored_succeeds"], o["defers_to"]):
+        e.append(f"unfavored_succeeds must name the side the reader defers to: \"{o['defers_to']}\"")
     if o.get("betrayal_of_bias") and norm(o["betrayal_of_bias"]) == norm(o.get("difference_seen", "")):
         e.append("betrayal_of_bias (the reader's act) and difference_seen (what it shows) must differ")
     if o.get("basis") and o["basis"] not in BASES:

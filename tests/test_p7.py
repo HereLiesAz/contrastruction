@@ -1,6 +1,7 @@
 """Prompt p7 (docs/differance-p7.md): the double entendre (step 3a), the forced deferral in differance (5b), no `undermines` choice,
 Otherwise called on every record, the p7 checker rules, and legacy data kept intact."""
 import copy
+import inspect
 import json
 import os
 import tempfile
@@ -9,6 +10,7 @@ from pathlib import Path
 
 from contrastruct import balance, generate as g, legacy
 from contrastruct.backends import ReplayBackend
+from contrastruct import steps as S
 from contrastruct.pipeline import Pipeline
 from contrastruct.steps import DEFERRAL_KEYS, STEPS, SYSTEM, demoted_term
 from contrastruct.util import load_checker
@@ -366,3 +368,16 @@ class TeacherPromptDoc(unittest.TestCase):
     def test_the_differance_prompt_says_every_text_yields_one(self):
         from contrastruct import steps as S
         self.assertIn("none found", S.differance_user(ctx(differance=None)) if False else S.STEPS["differance"].user({**ctx(), "distinction": DIST}))
+
+
+class TrialTwoFixes(unittest.TestCase):
+    """p7 trial 2 (18/20): sense_b that only restates sense_a, and unfavored_succeeds naming the wrong side, were accepted."""
+
+    def test_sense_b_that_contains_sense_a_is_rejected(self):
+        c = ctx()
+        a = c["entendre_a"]["sense_a"]
+        self.assertTrue(any("restates" in x for x in STEPS["entendre"].validate(c, {"sense_b": a + " while working", "bridge": ""})))
+
+    def test_unfavored_succeeds_must_name_defers_to(self):
+        src = inspect.getsource(S.differance_validate)
+        self.assertIn("unfavored_succeeds must name the side the reader defers to", src)
