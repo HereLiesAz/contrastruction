@@ -1,0 +1,489 @@
+{
+ "_note": "Smoke run 2: 11 Stage 1 records written in-session by Claude, unreviewed, not blind, steered by the balance check (thin topics, INFERRED, non-hierarchy undermines, enacted_denial and binary_inversion). Each record carries `topic`, and `second.move`. Targets fetched 2027-01-01 and extracted verbatim by script; synthetic targets are marked. See docs/smoke-run-2.md.",
+ "records": [
+  {
+   "id": "N01",
+   "kind": "forum_claim",
+   "source": {
+    "author": "ncallaway",
+    "work": "comment 40763842",
+    "url": "https://news.ycombinator.com/item?id=40763842",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Sure, but that’s how language works. Lots of words that we use in modern English have drifted away from their original meaning. Language is the shared meaning between people, so if lots of people understand something the same way… then thats what the word means now",
+   "topic": "language_meaning",
+   "record": {
+    "reading": "Words change meaning, and a word means what most speakers now understand by it, since language is the meaning that people share.",
+    "distinction": {
+     "pair": [
+      "meaning",
+      "consensus"
+     ],
+     "label": "INFERRED",
+     "context": "the text never says consensus; it says 'lots of people understand something the same way'"
+    },
+    "hierarchy": {
+     "side": "consensus",
+     "evidence": "'if lots of people understand something the same way… then thats what the word means now' lets agreement decide meaning"
+    },
+    "differance": {
+     "signified": "meaning as whatever lots of people share",
+     "sign": "the phrase 'understand something the same way'",
+     "unjustified_trust": "'the same way' is trusted to be available to count, without asking what makes two understandings the same if not a meaning already there",
+     "betrayal": "understand something the same way",
+     "shows": "Counting people as understanding a word the same way already needs a meaning for the understandings to match, so the meaning that agreement is said to produce is used to recognize the agreement."
+    },
+    "second": {
+     "text": "Agreement is said to make the meaning, yet agreement can be recognized only as sameness of understanding, which presupposes a meaning to be the same about. The first reading stays available: usage changes what words mean. It no longer explains where the meaning comes from.",
+     "self_reference": "The comment has to be understood 'the same way' by its readers for its claim about sameness to be a claim at all.",
+     "undermines": "reading",
+     "derivation": "'understand something the same way' needs a standard of sameness, which is a meaning.",
+     "move": "ungrounded_premise"
+    },
+    "residue": "Said: meaning is what most people share. Assumed: that sharing can be counted without a prior meaning."
+   }
+  },
+  {
+   "id": "N02",
+   "kind": "forum_claim",
+   "source": {
+    "author": "pimlottc",
+    "work": "comment 42693593",
+    "url": "https://news.ycombinator.com/item?id=42693593",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "I don’t know what you mean by the “official” definition of “feminist”. There’s no single authority that decides what an English word means or how it should be used like there is for French (which has the Académie Française). Perhaps you mean to say the “original” meaning of the word, but language is not static. Meanings change over time and vary from place to place. I’m not trying to be pedant. Reasonable people can disagree on what being a feminist means, it doesn’t mean one side is automatically correct or another side is cynically acting in bad faith.",
+   "topic": "language_meaning",
+   "record": {
+    "reading": "No authority fixes what a word means and meanings change, so reasonable people can disagree about what 'feminist' means without either being wrong or acting in bad faith.",
+    "distinction": {
+     "pair": [
+      "correction",
+      "disagreement"
+     ],
+     "label": "INFERRED",
+     "context": "the comment opens by correcting its reader and ends by ruling on disagreement; neither word is in the text"
+    },
+    "hierarchy": {
+     "side": "disagreement",
+     "evidence": "'Reasonable people can disagree' is the settled position, against correcting another speaker's use of the word"
+    },
+    "differance": {
+     "signified": "a view that no one settles meaning, held from outside the disagreement",
+     "sign": "the phrase 'I’m not trying to be pedant'",
+     "unjustified_trust": "'not trying to be pedant' is trusted to separate these corrections from pedantry, without asking whether correcting 'official' and 'original' is what pedantry is",
+     "betrayal": "I’m not trying to be pedant",
+     "shows": "The denial comes right after two corrections of the other speaker's wording, so it names the act it says it is not performing."
+    },
+    "second": {
+     "text": "The comment denies being pedantic just after correcting its reader's choice of words, so the denial names what the corrections did. The first reading holds: no authority fixes meaning. The commenter is then one more speaker ruling on how 'feminist' and 'official' should be used.",
+     "self_reference": "The comment says 'no single authority' decides meaning while ruling on which word the other person should have used.",
+     "undermines": "reading",
+     "derivation": "'I don’t know what you mean by the “official” definition' and 'Perhaps you mean to say the “original” meaning' correct the reader before 'I’m not trying to be pedant'.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: no one has authority over meaning. Assumed: that correcting someone's word choice is not itself exercising authority."
+   }
+  },
+  {
+   "id": "N03",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Crito",
+    "work": "comment 9509444",
+    "url": "https://news.ycombinator.com/item?id=9509444",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Well, that depends on what you mean by \"valid\". The grammar rules that you find written down are an approximate encoding of rules that native speakers have all internalized. These written down rules are not perfect, and have edge cases. They allow for sentences that a native speaker would not formulate or easily comprehend. The \"Buffalo\" sentence is an example of such an edge case.",
+   "topic": "language_meaning",
+   "record": {
+    "reading": "Whether a sentence is valid depends on which rules are meant: the written grammar only approximately encodes what native speakers have internalized, and the Buffalo sentence shows where they diverge.",
+    "distinction": {
+     "pair": [
+      "grammar",
+      "usage"
+     ],
+     "label": "INFERRED",
+     "context": "the text speaks of 'written down' rules and rules native speakers 'internalized'; grammar and usage name the two"
+    },
+    "hierarchy": {
+     "side": "usage",
+     "evidence": "'an approximate encoding of rules that native speakers have all internalized' ranks the written rules below what speakers know"
+    },
+    "differance": {
+     "signified": "the rules native speakers have internalized, as a standard the written rules approximate",
+     "sign": "the word 'encoding'",
+     "unjustified_trust": "'approximate encoding' is trusted to leave the internalized rules standing as the original, without asking how they are known except through sentences and judgments like the Buffalo sentence",
+     "betrayal": "an approximate encoding of rules",
+     "shows": "Saying the written rules encode internalized rules puts the internalized rules first, yet the text reaches them only through the written rules' 'edge cases' and through what a speaker 'would not formulate'."
+    },
+    "second": {
+     "text": "The internalized rules are named as the original, but the only evidence offered for them is where the written rules and the speakers disagree. The first reading is not lost: the written rules are approximate. The original they approximate is reached only through the approximation.",
+     "self_reference": "The comment states the speakers' rules in its own written sentences, so its claim about encoding is itself an encoding.",
+     "undermines": "reading",
+     "derivation": "'an approximate encoding of rules' and 'an example of such an edge case' are how the text reaches the rules it says come first.",
+     "move": "aporia"
+    },
+    "residue": "Said: written rules approximate what speakers know. Assumed: that what speakers know is available apart from the rules that approximate it."
+   }
+  },
+  {
+   "id": "N04",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Crito",
+    "work": "comment 7119787",
+    "url": "https://news.ycombinator.com/item?id=7119787",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "My understanding is that the \"placebo effect\" doesn't refer to biased numbers or reporting, but exists when everything is measured correctly. It is objectively there, not a screwy result.",
+   "topic": "health_environment",
+   "record": {
+    "reading": "The placebo effect is a real effect that remains when measurement is done correctly, not an artifact of biased numbers or reporting.",
+    "distinction": {
+     "pair": [
+      "effect",
+      "artifact"
+     ],
+     "label": "INFERRED",
+     "context": "the text says 'objectively there' against a 'screwy result'; effect and artifact name the two"
+    },
+    "hierarchy": {
+     "side": "effect",
+     "evidence": "'objectively there' against 'not a screwy result' puts the effect above an artifact"
+    },
+    "differance": {
+     "signified": "an effect that is objectively there, apart from measurement",
+     "sign": "the phrase 'when everything is measured correctly'",
+     "unjustified_trust": "'measured correctly' is trusted to report the effect rather than make it, without asking what 'correctly' is measured against",
+     "betrayal": "exists when everything is measured correctly",
+     "shows": "The effect is said to be objectively there, yet its existence is stated as a condition of correct measurement."
+    },
+    "second": {
+     "text": "The effect is called objective, and in the same sentence its existence depends on a measurement being correct. The first reading survives: the effect is real. Its being 'objectively there' is then a report of how well the measuring went.",
+     "self_reference": "The sentence opens with 'My understanding is', so its claim to objectivity is stated as an understanding.",
+     "undermines": "reading",
+     "derivation": "'exists when everything is measured correctly' makes existence depend on measurement.",
+     "move": "undecidable"
+    },
+    "residue": "Said: the effect is objectively there. Assumed: that correct measurement only discovers an effect and does not fix what counts as one."
+   }
+  },
+  {
+   "id": "N05",
+   "kind": "forum_claim",
+   "source": {
+    "author": "Retra",
+    "work": "comment 9406559",
+    "url": "https://news.ycombinator.com/item?id=9406559",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Having read hundreds of internet posts describing anecdotal symptoms of ADHD, I can confirm nothing about what ADHD actual is or whether or not I have it. ADHD is, as far as I can tell, a condition whereby a person exhibits habits of some kind and feels the need to either judge themselves or not. Granted, I am not a doctor, but I have yet to meet a person that I've felt has the apparently superhuman diagnostic abilities required to identify ADHD. So I wouldn't worry about it either way. Live your life and try not to die or be unhappy.",
+   "topic": "health_environment",
+   "record": {
+    "reading": "The commenter claims to know nothing about what ADHD is, says it amounts to habits plus self-judgment, and advises not to worry either way.",
+    "distinction": {
+     "pair": [
+      "knowing",
+      "not knowing"
+     ],
+     "label": "INFERRED",
+     "context": "the comment disclaims knowledge and medical standing; neither word is in the text"
+    },
+    "hierarchy": {
+     "side": "not knowing",
+     "evidence": "'I can confirm nothing' and 'I am not a doctor' are offered as the footing for the advice that follows"
+    },
+    "differance": {
+     "signified": "a speaker with no claim to knowledge about ADHD",
+     "sign": "the phrase 'I can confirm nothing about what ADHD actual is'",
+     "unjustified_trust": "the disclaimer is trusted to keep the next sentence from being a claim",
+     "betrayal": "ADHD is, as far as I can tell, a condition whereby a person exhibits habits of some kind",
+     "shows": "Right after confirming nothing about what ADHD is, the comment says what it is, and right after 'not a doctor' it rules on what diagnosis can do."
+    },
+    "second": {
+     "text": "The comment disclaims any knowledge of what ADHD is and then defines it, and disclaims being a doctor and then judges what diagnosis can do. The first reading can be kept: the speaker is modest about what they know. The disclaimers are then the way the claims are made.",
+     "self_reference": "The advice 'So I wouldn't worry about it either way' is itself a judgment of what the asker needs.",
+     "undermines": "reading",
+     "derivation": "'I can confirm nothing about what ADHD actual is' is followed by 'ADHD is, as far as I can tell, a condition whereby'.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: I know nothing, and I am not a doctor. Assumed: that disclaiming expertise leaves one free to give a medical opinion."
+   }
+  },
+  {
+   "id": "N06",
+   "kind": "forum_claim",
+   "source": {
+    "author": "tekklloneer",
+    "work": "comment 13801648",
+    "url": "https://news.ycombinator.com/item?id=13801648",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation",
+    "retrieved": "2027-01-01"
+   },
+   "target": "You would. Calories in - calories out. Simple math. That's not all there is to it, but if you're trying to burn fat, it'll take you most of the way there.",
+   "topic": "health_environment",
+   "record": {
+    "reading": "Weight loss is calories in minus calories out, which is simple arithmetic and covers most of what matters for burning fat.",
+    "distinction": {
+     "pair": [
+      "simple",
+      "complex"
+     ],
+     "label": "INFERRED",
+     "context": "the comment says 'Simple math' and allows that there is more; complex names the more"
+    },
+    "hierarchy": {
+     "side": "simple",
+     "evidence": "'Simple math' comes first and 'most of the way there' credits it with most of the result"
+    },
+    "differance": {
+     "signified": "a complete account that is simple",
+     "sign": "the phrase 'That's not all there is to it'",
+     "unjustified_trust": "'most of the way there' is trusted to make the remainder small, without asking how the remainder is measured against the simple part",
+     "betrayal": "That's not all there is to it",
+     "shows": "The concession to an unnamed remainder follows the claim of simplicity, so the simple account is completed by what it leaves out."
+    },
+    "second": {
+     "text": "The simple account is given and then admitted to be partial, so what it leaves out is part of what makes it work. The first reading remains: calories in minus calories out covers much of it. It no longer stands alone as the simple account, because the complexity it sets aside is where 'most of the way' gets its meaning.",
+     "self_reference": "'Simple math' and 'not all there is to it' are both said in the same comment, so it states the simple and the more.",
+     "undermines": "hierarchy",
+     "derivation": "'That's not all there is to it, but' lets the unnamed remainder decide what 'most of the way there' means.",
+     "move": "binary_inversion"
+    },
+    "residue": "Said: it is simple math. Assumed: that the part left out can be left unnamed."
+   }
+  },
+  {
+   "id": "N07",
+   "kind": "rule",
+   "source": {
+    "author": "United States Congress",
+    "work": "42 U.S.C. 7602(g)",
+    "url": "https://www.law.cornell.edu/uscode/text/42/7602",
+    "via": "Cornell LII",
+    "license": "US government work",
+    "retrieved": "2027-01-01"
+   },
+   "target": "The term “ air pollutant ” means any air pollution agent or combination of such agents, including any physical, chemical, biological, radioactive (including source material, special nuclear material, and byproduct material) substance or matter which is emitted into or otherwise enters the ambient air.",
+   "topic": "health_environment",
+   "record": {
+    "reading": "An air pollutant is any pollution agent, physical, chemical, biological or radioactive, that is emitted into or enters the ambient air.",
+    "distinction": {
+     "pair": [
+      "pollutant",
+      "matter"
+     ],
+     "label": "INFERRED",
+     "context": "the text names an 'air pollution agent' and 'substance or matter'; pollutant and matter name the two"
+    },
+    "hierarchy": {
+     "side": "pollutant",
+     "evidence": "'any air pollution agent ... including any ... substance or matter' makes the agent the category and the matter its instances"
+    },
+    "differance": {
+     "signified": "the agent as something identified before the definition",
+     "sign": "the phrase 'air pollution agent'",
+     "unjustified_trust": "'air pollution agent' is trusted to be understood already, so the definition of 'air pollutant' can rest on it",
+     "betrayal": "any air pollution agent or combination of such agents",
+     "shows": "The defined term is explained by a near copy of itself, so what counts as a pollutant is taken from what the term already counts."
+    },
+    "second": {
+     "text": "The term is defined by an 'air pollution agent', which is the same notion in other words, so the definition begins from the idea it sets out to fix. The first reading still counts: the clause lists what is covered. What it settles is where the substance enters the air, not what makes something a pollutant.",
+     "self_reference": "The definition of 'air pollutant' contains 'air pollution agent' and 'such agents', so it uses the term it defines.",
+     "undermines": "reading",
+     "derivation": "'any air pollution agent or combination of such agents' repeats the defined term in other words.",
+     "move": "definition_by_lack"
+    },
+    "residue": "Said: a pollutant is an agent that enters the air. Assumed: that 'agent' needs no definition of its own."
+   }
+  },
+  {
+   "id": "N08",
+   "kind": "pd_paragraph",
+   "source": {
+    "author": "Oscar Wilde",
+    "work": "The Picture of Dorian Gray (1890), preface",
+    "url": "https://www.gutenberg.org/ebooks/174",
+    "via": "Project Gutenberg",
+    "license": "public domain",
+    "retrieved": "2027-01-01"
+   },
+   "target": "There is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all.",
+   "topic": "society_culture",
+   "record": {
+    "reading": "Books cannot be moral or immoral; they can only be well or badly written.",
+    "distinction": {
+     "pair": [
+      "moral",
+      "well written"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "well written",
+     "evidence": "'That is all' leaves only the aesthetic pair standing after the moral pair is denied"
+    },
+    "differance": {
+     "signified": "a judgment of a book that is purely aesthetic",
+     "sign": "the phrase 'well written, or badly written'",
+     "unjustified_trust": "'well' and 'badly' are trusted to measure writing without valuing it",
+     "betrayal": "Books are well written, or badly written",
+     "shows": "Well and badly are a good and bad pair, so the denial of moral judgment is carried out by another evaluation of the same form."
+    },
+    "second": {
+     "text": "The moral pair is refused and an evaluative pair is put in its place, so the text still judges books good or bad. The first reading is fair: a book's worth is not its morality. It is no longer a judgment free of value, but one set of values replacing another.",
+     "self_reference": "The sentence pronounces on what books may be judged as, which is what a moral ruling does.",
+     "undermines": "hierarchy",
+     "derivation": "'well written, or badly written' is a good and bad pair, the form of the pair it denies.",
+     "move": "binary_inversion"
+    },
+    "residue": "Said: books are not moral or immoral. Assumed: that 'well' and 'badly' are not themselves moral terms."
+   }
+  },
+  {
+   "id": "N09",
+   "kind": "rule",
+   "source": {
+    "author": "United States Congress",
+    "work": "1 U.S.C. 1",
+    "url": "https://www.law.cornell.edu/uscode/text/1/1",
+    "via": "Cornell LII",
+    "license": "US government work",
+    "retrieved": "2027-01-01"
+   },
+   "target": "words importing the singular include and apply to several persons, parties, or things; words importing the plural include the singular; words importing the masculine gender include the feminine as well; words used in the present tense include the future as well as the present",
+   "topic": "language_meaning",
+   "record": {
+    "reading": "In federal statutes, singular and plural words cover each other, masculine words cover the feminine, and the present tense covers the future.",
+    "distinction": {
+     "pair": [
+      "masculine",
+      "feminine"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "masculine",
+     "evidence": "'include the feminine as well' lets the masculine cover the feminine, and no clause lets the feminine cover the masculine"
+    },
+    "differance": {
+     "signified": "a gender-neutral reading of word forms",
+     "sign": "the phrase 'as well'",
+     "unjustified_trust": "'as well' is trusted to add the feminine on equal terms, without asking why the masculine is the form that carries it",
+     "betrayal": "include the feminine as well",
+     "shows": "The clause on number runs both ways, 'the plural include the singular', but this clause runs one way, so 'as well' marks the feminine as an addition to the masculine."
+    },
+    "second": {
+     "text": "Number is covered in both directions and gender in one, so the list's own wording puts the masculine in the position of the general form. The first reading is still there: the clauses are interpretive conveniences. The convenience carries a rank that the clause on number does not.",
+     "self_reference": "The list is written in the masculine-first form it describes, so its own wording applies the rule it states.",
+     "undermines": "reading",
+     "derivation": "'words importing the plural include the singular' runs both ways, while 'include the feminine as well' runs one way.",
+     "move": "hierarchy_exposure"
+    },
+    "residue": "Said: the masculine includes the feminine. Assumed: that the direction of the inclusion is neutral."
+   }
+  },
+  {
+   "id": "N10",
+   "kind": "corporate_text",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Not a medical product. Not intended to diagnose, treat, cure or prevent any disease. Our daily greens blend supports your immune system, balances your gut and restores your natural energy.",
+   "topic": "health_environment",
+   "record": {
+    "reading": "The product disclaims medical use and then claims benefits to the immune system, gut and energy.",
+    "distinction": {
+     "pair": [
+      "supplement",
+      "medicine"
+     ],
+     "label": "INFERRED",
+     "context": "the text says 'Not a medical product'; supplement and medicine name the two"
+    },
+    "hierarchy": {
+     "side": "supplement",
+     "evidence": "'Not a medical product' and 'Not intended to diagnose, treat, cure or prevent' come first and set the product outside medicine"
+    },
+    "differance": {
+     "signified": "a product that makes no medical claim",
+     "sign": "the phrase 'Not intended to diagnose, treat, cure or prevent any disease'",
+     "unjustified_trust": "the disclaimer is trusted to make the verbs that follow non-medical",
+     "betrayal": "supports your immune system, balances your gut and restores your natural energy",
+     "shows": "The disclaimer names the verbs of medicine and the next sentence uses verbs of the same kind, so the claim is made in the form the disclaimer denies."
+    },
+    "second": {
+     "text": "The text says what it is not and then does it: supports, balances and restores are the verbs of a remedy. The first reading holds: the disclaimer is a legal caution. The caution is then part of how the claim is presented.",
+     "self_reference": "The disclaimer reads 'Not a medical product' and so brings up the category the next sentence works in.",
+     "undermines": "reading",
+     "derivation": "'Not intended to diagnose, treat, cure or prevent any disease' is followed by 'restores your natural energy'.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: this is not medicine. Assumed: that disowning the word disowns what the sentence does."
+   }
+  },
+  {
+   "id": "N11",
+   "kind": "synthetic",
+   "source": {
+    "author": "Claude (synthetic)",
+    "work": "written for this pilot",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none",
+    "retrieved": "2027-01-01"
+   },
+   "target": "Nature is not something we visit. It is where we already are, even in the parking lot.",
+   "topic": "health_environment",
+   "record": {
+    "reading": "Nature is not a place apart to be visited; it is everywhere we are, including the parking lot.",
+    "distinction": {
+     "pair": [
+      "nature",
+      "civilization"
+     ],
+     "label": "INFERRED",
+     "context": "the text says 'visit' and 'parking lot'; nature and civilization name the two"
+    },
+    "hierarchy": {
+     "side": "nature",
+     "evidence": "'Nature is not something we visit' places nature around us, as where 'we already are'"
+    },
+    "differance": {
+     "signified": "nature as the whole in which everything stands",
+     "sign": "the phrase 'even in the parking lot'",
+     "unjustified_trust": "'even' is trusted to say the parking lot is a surprising place to find nature, which keeps the lot apart from it",
+     "betrayal": "even in the parking lot",
+     "shows": "'Even' treats the parking lot as the hardest case for nature, so the sentence that removes the line between nature and civilization draws it again."
+    },
+    "second": {
+     "text": "The sentence says nature is everywhere and then picks the parking lot as the place where that is least expected, which marks the lot as not nature. The first reading is not lost: nature includes where we already are. 'Even' shows the distinction it denies still at work.",
+     "self_reference": "The sentence says nature is not something to 'visit' while asking the reader to look for it in the lot, which is a visit.",
+     "undermines": "reading",
+     "derivation": "'even in the parking lot' ranks the lot as the unlikely place.",
+     "move": "binary_inversion"
+    },
+    "residue": "Said: nature is where we already are. Assumed: that some places are still the hard case."
+   }
+  }
+ ]
+}
