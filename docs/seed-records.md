@@ -1,12 +1,12 @@
 ---
 title: Stage 1 seed records
-status: draft for Az to review and correct; 40 records, unreviewed
+status: draft for Az to review and correct; 50 records, unreviewed
 data: evals/seeds/stage1_seeds.json (loader: evals/seeds/loader.py, tests: tests/test_seed_records.py)
 ---
 
 # Stage 1 seed records
 
-Forty hand-written deconstruction records (deconstruction only, no own text, no contrastruction) on **real text found on the web or in public-domain sources**, in the record schema the step validators accept (`contrastruct/steps.py`): reading, distinction, hierarchy, différance (5b), second reading, residue. They answer the gap named in [training-data-plan.md](training-data-plan.md) S1.3: the gold records in `evals/real/` are all Derrida and de Man.
+Fifty hand-written deconstruction records (deconstruction only, no own text, no contrastruction) on **real text found on the web or in public-domain sources**, in the record schema the step validators accept (`contrastruct/steps.py`): reading, distinction, hierarchy, différance (5b), second reading, residue. They answer the gap named in [training-data-plan.md](training-data-plan.md) S1.3: the gold records in `evals/real/` are all Derrida and de Man.
 
 They are drafts. The records are this project's reading, not the authors'. Az reads them, corrects them, and may reject any.
 
@@ -23,14 +23,18 @@ They are drafts. The records are this project's reading, not the authors'. Az re
 | forum claim (batch 2) | 7 | Hacker News comments, retrieved 2026-12-31: remote work and 'lazy management', rent control and 'subsidy', 'I never signed a contract with my landlord', Netflix 'household', gym membership and discipline, vegan diets for cats, a parking fine called unfair | Hacker News (via the HN Algolia API) |
 | public-domain paragraph (batch 2) | 2 | Wilde (Preface to Dorian Gray, on critics), Veblen (conspicuous consumption, ch. 4) | Project Gutenberg plain text, retrieved 2026-12-31 |
 | rule (batch 2) | 1 | 47 USC 230(c)(1), 'publisher or speaker of any information provided by another' | Cornell LII, retrieved 2026-12-31 |
+| forum claim (batch 3) | 4 | Hacker News comments, retrieved 2027-01-01: tipping against the invoice price, New Zealand without tipping, 'elites' and remote work, 'lazy' and remote first | Hacker News (via the HN Algolia API) |
+| rule (batch 3) | 3 | 15 USC 45(a)(1) (unfair practices 'declared unlawful'), 26 USC 61(a) (gross income), 18 USC 1465 (presumption from a count of copies) | Cornell LII, retrieved 2027-01-01 |
+| public-domain entry (batch 3) | 3 | Bierce, The Devil's Dictionary: Cynic, Education, Patience | Project Gutenberg plain text, retrieved 2027-01-01 |
 | blog claim | 5 | Short passages from blog posts: Sivers on geography and time, Sivers on his own distribution, Kottke on an inbox 'good problem', Godin on 'inarticulate' pushback, Godin on breakage as 'cost center' | sive.rs, kottke.org, seths.blog (read in the desktop browser) |
 
-Each record carries `source` (URL, retrieval date 2026-12-29 or 2026-12-31, who it came via, license) and a proposed `split`: 24 `fewshot` (teacher demonstrations), 16 `heldout` (evaluation, never shown to a teacher or used in training). Labels: 32 STATED, 8 INFERRED. Every record has a different signified, sign and betrayal quote (a test checks it), and both values of `undermines` occur.
+Each record carries `source` (URL, retrieval date 2026-12-29, 2026-12-31 or 2027-01-01, who it came via, license) and a proposed `split`: 29 `fewshot` (teacher demonstrations), 21 `heldout` (evaluation, never shown to a teacher or used in training). Labels: 40 STATED, 10 INFERRED. Every record has a different signified, sign and betrayal quote (a test checks it), and both values of `undermines` occur.
 
 ## How it was checked
 
 - All 30 targets were string-checked against the live source page on 2026-12-29 (whitespace normalised, zero-width characters removed). The three multi-paragraph Hacker News comments (S23, S24, S25) match word for word; the page text has no space at a paragraph break, and the targets use a single space there. The five blog targets (S26 to S30) match the live pages with whitespace removed.
 - Batch 2 (S31 to S40) was fetched on 2026-12-31 from the new environment's allowed hosts and string-checked the same day: the Hacker News comments against the HN Algolia API item text, the Wilde and Veblen paragraphs against the Project Gutenberg plain-text files, and the statute sentence against the Cornell LII page. All ten match word for word after whitespace normalisation.
+- Batch 3 (S41 to S50) was fetched on 2027-01-01 the same way, and string-checked that day: the HN comments against the HN Algolia API item text, the Bierce entries against the Gutenberg plain-text file, and the three statutes against the Cornell LII pages (whitespace removed, because LII's markup puts spaces before commas). All ten match.
 - `tests/test_seed_records.py`: every record passes each step validator, the betrayal is an exact quote of the target, STATED terms are in the target and INFERRED ones give a context, the second reading says the first stays available, and the wording stays clear of dissection, reduction, destruction and debunking.
 - What the tests cannot judge: whether each reading is fair, each binary genuine, each differance a real dependence and each second reading derived and not merely clever. That needs a judge and Az's eye.
 
@@ -59,3 +63,10 @@ Each second reading keeps the first reading available (the tests require "first 
 - Three of the ten are INFERRED (S33 consent/coercion, S37 principle/power, S40 author/host), so INFERRED is better covered but still a minority.
 - The second readings of S36 (cats and veganism) and S40 (47 USC 230) are the most likely to need correcting: both are about claims where a reader may think the first reading should be defended, and the records are written to keep it available. Az may reject any.
 - All nine allowed hosts answered from the new environment. The Wikisource API returned a rate-limit message to an unidentified client, so no record here depends on it.
+
+## Limits of batch 3
+
+- Batches 2 and 3 together add 20 records, so the set is 50 of the 60 to 100 asked for. No slogans were added: Wikipedia's API returned nothing to an unidentified client, and the slogans already in the set are the thin kind. New slogans need a source with longer copy.
+- INFERRED is now 10 of 50. S41 (fair/unfair) and S43 (quantity/intent) are statute records whose binaries rest on what the statute leaves unwritten.
+- The Bierce entries are aphorisms that already perform reversals, like S05. Az may want S48 to S50 held out of training for that reason, or dropped.
+- S46 (elites and remote work) and S47 (WFH) sit near each other in topic, and S44 and S45 are both about tipping, with different binaries and betrayals. Say if the overlap is too much.

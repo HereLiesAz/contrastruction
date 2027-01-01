@@ -68,7 +68,7 @@ Target kinds, so it does not learn one genre: claims, slogans, rules, short argu
 
 ## S1.3 Sources
 
-**A. Real seeds.** `evals/real/examples.json` (13 excerpts) and the 11 gold records in `evals/real/gold.json`: few-shot demonstrations for the teacher, the judge calibration set, and the held-out core. Not in training (copyright, and training on the test set ruins it). Plus the HTD article's own worked case (JFK) as the regression test, T1 of method.md 1.8.3. Forty more records on real web and public-domain text outside high theory (slogans, rules, speeches, a corporate letter, forum comments, blog posts) are drafted in `evals/seeds/stage1_seeds.json`, see [seed-records.md](seed-records.md); unreviewed, with a proposed 24 few-shot / 16 held-out split.
+**A. Real seeds.** `evals/real/examples.json` (13 excerpts) and the 11 gold records in `evals/real/gold.json`: few-shot demonstrations for the teacher, the judge calibration set, and the held-out core. Not in training (copyright, and training on the test set ruins it). Plus the HTD article's own worked case (JFK) as the regression test, T1 of method.md 1.8.3. Fifty more records on real web and public-domain text outside high theory (slogans, rules, speeches, a corporate letter, forum comments, blog posts) are drafted in `evals/seeds/stage1_seeds.json`, see [seed-records.md](seed-records.md); unreviewed, with a proposed 29 few-shot / 21 held-out split.
 
 **B. Public-domain and open texts.** Plato, Nietzsche, Mill, Twain and other public-domain translations and essays; historical speeches; openly licensed text corpora where the license permits training. Short passages (one sentence to three paragraphs). Check each corpus's license at ingestion.
 
