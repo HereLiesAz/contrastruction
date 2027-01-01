@@ -1,0 +1,185 @@
+{
+ "_note": "Enacted-denial seeds (Az, 2027-01-01: keep enacted_denial as its own move). Hand-written by Claude, unreviewed. Targets extracted by script from Project Gutenberg 1787 and the HN Algolia API; E04 is synthetic. Kept apart from stage1_seeds.json so that file's counts stay 100.",
+ "records": [
+  {
+   "id": "E01_hamlet_player_queen_oath",
+   "kind": "pd_paragraph",
+   "stage": 1,
+   "source": {
+    "retrieved": "2027-01-01",
+    "author": "William Shakespeare",
+    "work": "Hamlet, act 3 scene 2 (the Player Queen)",
+    "url": "https://www.gutenberg.org/ebooks/1787",
+    "via": "Project Gutenberg",
+    "license": "public domain"
+   },
+   "target": "Nor earth to me give food, nor heaven light, Sport and repose lock from me day and night, To desperation turn my trust and hope, An anchor's cheer in prison be my scope, Each opposite that blanks the face of joy Meet what I would have well, and it destroy, Both here and hence pursue me lasting strife, If, once a widow, ever I be wife!",
+   "split": "fewshot",
+   "record": {
+    "reading": "The Player Queen swears that if she ever marries again, after being a widow, she wishes on herself hunger, sleeplessness, despair and lasting strife.",
+    "distinction": {
+     "pair": [
+      "widow",
+      "wife"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "widow",
+     "evidence": "the whole run of wishes falls on her 'If, once a widow, ever I be wife', so widowhood is the state kept and wifehood is what is forfeited"
+    },
+    "differance": {
+     "signified": "her fidelity as settled, needing no oath to secure it",
+     "sign": "the word 'If'",
+     "unjustified_trust": "the vow trusts a list of penalties to rule out a second marriage, as if fidelity were secured by what would follow if it were broken",
+     "betrayal": "If, once a widow, ever I be wife!",
+     "shows": "The conditional names the second marriage inside the only sentence meant to exclude it, so the penalties need the event they forbid, and the vow gives remarriage a place in the sentence."
+    },
+    "second": {
+     "text": "The oath says she will never marry again and spends its length describing what would happen if she did. It raises the event it denies, and the length and heat of the vow are what make the matter look open. The first reading stays available: this is a vow of fidelity. It is also a speech in which the thing vowed against is the most present thing.",
+     "self_reference": "The vow is a promise of fidelity whose own form, a long series of penalties, is the evidence that the promise is in doubt.",
+     "undermines": "reading",
+     "derivation": "'If, once a widow, ever I be wife!' makes the second marriage the condition on which every penalty depends.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: I will never remarry. Assumed: that fidelity has to be proved by a list of what would befall the one who broke it."
+   }
+  },
+  {
+   "id": "E02_hn_not_making_excuses",
+   "kind": "forum_claim",
+   "stage": 1,
+   "source": {
+    "retrieved": "2027-01-01",
+    "author": "Hacker News commenter",
+    "work": "comment 9144112",
+    "url": "https://news.ycombinator.com/item?id=9144112",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation"
+   },
+   "target": "I'm not making excuses, but comparing a custom solution like Bloomberg terminals to a versatile platform like the Web is not a fair comparison. Despite the inherent performance disadvantages, people are stepping up and working on pushing Web applications to run faster. The efforts of the Ember team and others should be commended rather than ridiculed.",
+   "split": "fewshot",
+   "record": {
+    "reading": "The commenter says they are not making excuses and argues that a custom terminal cannot fairly be compared with the Web, and that those improving Web applications deserve praise, not ridicule.",
+    "distinction": {
+     "pair": [
+      "excuses",
+      "commended"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "commended",
+     "evidence": "the comment ends by saying the efforts 'should be commended rather than ridiculed', which is the point the opening prepares for"
+    },
+    "differance": {
+     "signified": "an explanation of performance that stays apart from a defence of those criticised",
+     "sign": "the phrase 'not making excuses'",
+     "unjustified_trust": "'I'm not making excuses' is trusted to mark what follows as a fair comparison and not a defence",
+     "betrayal": "I'm not making excuses, but comparing",
+     "shows": "The opening names excuses in order to deny them, and the sentences after it defend the criticised party, so the denial brings the word in and the rest does what it says is not being done."
+    },
+    "second": {
+     "text": "The comment begins by denying that it is an excuse and then goes on to defend the Ember team against ridicule. The denial raises the category it rules out, and what follows fits it. The first reading stays available: this is a fair comparison. It is also a defence that has named itself by saying it is not one.",
+     "self_reference": "The comment is itself a response to ridicule, and it describes its own stance by what it says it is not.",
+     "undermines": "reading",
+     "derivation": "'I'm not making excuses, but' introduces a defence of those who are 'ridiculed'.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: this is not an excuse. Assumed: that a defence can be told apart from a fair comparison by saying which it is."
+   }
+  },
+  {
+   "id": "E03_hn_not_a_conspiracy_theorist",
+   "kind": "forum_claim",
+   "stage": 1,
+   "source": {
+    "retrieved": "2027-01-01",
+    "author": "Hacker News commenter",
+    "work": "comment 7342773",
+    "url": "https://news.ycombinator.com/item?id=7342773",
+    "via": "HN Algolia API",
+    "license": "commenter copyright; short quotation"
+   },
+   "target": "Note: I am not a conspiracy theorist. However, I would agree with a hypothetical conspiracy theorist who would disagree with your assumption: Linux may be the platform for many high-value targets and companies, so it's not quantity, but...\"quality\" of a sort.",
+   "split": "fewshot",
+   "record": {
+    "reading": "The commenter says they are not a conspiracy theorist, then agrees with an imagined one that Linux is a platform for high-value targets, so what matters is the quality of the systems and not their number.",
+    "distinction": {
+     "pair": [
+      "I am not a conspiracy theorist",
+      "a hypothetical conspiracy theorist"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "I am not a conspiracy theorist",
+     "evidence": "the comment opens with it as a 'Note', so the speaker's standing is set before the claim is made"
+    },
+    "differance": {
+     "signified": "the speaker as a reasonable person apart from the view",
+     "sign": "the word 'hypothetical'",
+     "unjustified_trust": "'hypothetical' is trusted to keep the view on an invented person, so the speaker does not hold it",
+     "betrayal": "I would agree with a hypothetical conspiracy theorist",
+     "shows": "The view is moved onto an imagined person so the speaker need not hold it, yet the speaker agrees with that person, so the denial is followed by the agreement it was meant to cover."
+    },
+    "second": {
+     "text": "The note denies being a conspiracy theorist and the next sentence agrees with one, so the denial brings up the identity and the agreement takes it on at one remove. 'Hypothetical' stands in for the speaker. The first reading stays available: the speaker is making a claim about high-value targets. It is also a claim made from the place the note says the speaker does not occupy.",
+     "self_reference": "The comment's opening note is itself the thing that makes the reader ask whether the speaker is one.",
+     "undermines": "reading",
+     "derivation": "'I would agree with a hypothetical conspiracy theorist' follows the denial of being one.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: I am not a conspiracy theorist. Assumed: that agreeing with a hypothetical one leaves the speaker outside the category."
+   }
+  },
+  {
+   "id": "E04_synthetic_not_for_sale",
+   "kind": "synthetic",
+   "stage": 1,
+   "source": {
+    "retrieved": "2027-01-01",
+    "author": "Claude (synthetic)",
+    "work": "written for the enacted_denial seeds",
+    "url": "https://github.com/hereliesaz/contrastruction",
+    "via": "synthetic",
+    "license": "none"
+   },
+   "target": "Rest assured, your data is absolutely not for sale. We would never share it with third parties, except partners who help us serve you better.",
+   "split": "fewshot",
+   "record": {
+    "reading": "The company tells customers their data is not for sale and will not be shared with third parties, except partners who help serve them.",
+    "distinction": {
+     "pair": [
+      "not for sale",
+      "partners"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "not for sale",
+     "evidence": "'absolutely not for sale' is the assurance the sentence leads with, and the partners come as an exception"
+    },
+    "differance": {
+     "signified": "customer data as kept by the company alone",
+     "sign": "the phrase 'except partners'",
+     "unjustified_trust": "'Rest assured' is trusted to settle a worry without saying who the partners are",
+     "betrayal": "We would never share it with third parties, except partners who help us serve you better.",
+     "shows": "The assurance opens with 'absolutely not' and the next sentence names a class who do receive the data, so it raises the sale it denies and settles the matter by renaming the buyers."
+    },
+    "second": {
+     "text": "The text denies that the data is for sale and then lists a group who receive it, so it raises the sale and names the group that carries it out. 'Rest assured' supposes a worry that the denial then feeds. The first reading stays available: the company promises care with data. It is also a promise whose exception is the practice the reader feared.",
+     "self_reference": "The assurance is itself the text that makes a reader ask whether the data is for sale.",
+     "undermines": "hierarchy",
+     "derivation": "'We would never share it with third parties, except partners' states the exception after the denial.",
+     "move": "enacted_denial"
+    },
+    "residue": "Said: your data is not for sale. Assumed: that sharing with partners is not the thing the reader was worried about."
+   }
+  }
+ ]
+}
