@@ -65,6 +65,33 @@ cross/within. With five words and cue words I chose, that is agreement, not
 validation. The engine ranks pairs of concepts, so each sense needs a hand-picked
 cue word; it does not take sentences or find senses itself.
 
+## Second-reading handoff (`second_reading_handoff.py`)
+
+The model names `sense_a` (the original reading) as a cue word. The script
+pulls the word's SWOW associates, drops those near `sense_a`, runs
+`otherwise rank --swow` on `sense_a` against the leftovers, and prints JSON:
+ranked candidate `sense_b` cues with association weight, novelty, word-vector
+distance, SWOW hops/cost and path. With `--sentences` and `--sense-b` it also
+runs the BERT check (cross/within, held-out accuracy) on the model's contexts.
+`run_five.py` ran it on the five words; results in `handoff_results.json`.
+
+| word | sense_a | intended sense_b | in candidates | candidates (by novelty) |
+| --- | --- | --- | --- | --- |
+| defer | postpone | yield | no | refer, pass, payment, allow, deflect |
+| echo | sound | repeat | yes | cave, dolphin, bat, repeat, bats |
+| bank | money | river | yes | river, branch, chase, heist, piggy |
+| denial | refuse | repression | no | grief, river, regret, lie, avoidance |
+| see | perceive | understand | no | visit, spot, c, witness, saw |
+
+Exact hit on 2 of 5. `refer`/`deflect` (defer) and `avoidance`/`grief`/`regret`
+(denial) are near the intended sense and a model could pick them; `see` has no
+usable candidate. `bridge` in the output is the shared surface form, not a
+mechanism; the engine's mechanism bridges are not used. The BERT check uses
+the contexts supplied for the intended sense, so it tests that a second cloud
+exists, not that Otherwise's candidate produced it. The `second_cloud` flag
+(cross/within > 1.1 and held-out >= 0.8) is my threshold, not validated.
+Tests: `pytest test_second_reading_handoff.py` (pure helpers only).
+
 ## Caveats
 
 20 hand-written sentences per word, one model, one layer choice (mean of last
