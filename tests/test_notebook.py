@@ -34,6 +34,12 @@ class Notebook(unittest.TestCase):
         self.assertIn("def run(", src)
         self.assertNotIn("check=True", src)                    # check=True raises a bare CalledProcessError without stderr
 
+    def test_repo_path_is_absolute_and_a_missing_package_is_reported(self):
+        src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
+        self.assertIn('/content/contrastruction', src)        # a re-run starts inside the clone, so a relative REPO nests or misses it
+        self.assertIn("def has_package(", src)
+        self.assertIn("has no contrastruct/ package", src)   # both the stale-clone and wrong-REF paths say so
+
     def test_the_default_model_is_apache_licensed_and_named_in_the_doc(self):
         src = "".join("".join(c["source"]) for c in self.cells() if c["cell_type"] == "code")
         self.assertIn("Qwen/Qwen3-14B-AWQ", src)
