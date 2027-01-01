@@ -8,14 +8,15 @@ It warns on:
   undermines   `second.undermines`: hierarchy or reading, each within a band
   label        `distinction.label`: STATED or INFERRED, each within a band
   kind         `kind` of the target (forum claim, statute, slogan ...): one kind above a share
+  topic        `topic` of the target (TOPICS): one topic above a share
   pool         `source.via` (Project Gutenberg, Hacker News, Cornell LII ...): one pool above a share
   author       `source.author` (named authors only): one author above a share, from 50 records up
   monoculture  one move above a high share (a sanity check, not a quota)
 
 The move is read from the optional `second.move`, or from a sidecar {id: move} file. Records with neither count as untagged.
-There is no `domain` (topic) field in the records; `kind` and `pool` stand in for it until there is one.
+The topic is read from an optional row-level `topic`, or from a sidecar {id: topic} file. Untagged records are not counted.
 
-Standard library only. Usage: python3 -m contrastruct.balance records.json [--moves moves.json]
+Standard library only. Usage: python3 -m contrastruct.balance records.json [--moves moves.json] [--topics topics.json]
 """
 import json
 import sys
@@ -35,6 +36,10 @@ MOVES = {
     "definition_by_lack": ("proposed", "a category exists only through what it is set against or subtracts"),
     "ungrounded_premise": ("proposed", "the claim rests on a ground the speaker has not checked or named"),
 }
+# Topic of the target, the domain axis. Ten coarse values so that a share is meaningful; Az to confirm the list.
+TOPICS = ("government_power", "law_rules", "work", "money_markets", "housing_city", "technology_media",
+          "character_morals", "society_culture", "health_environment", "language_meaning")
+TOPIC_CAP = 0.30         # one topic above this share
 MONOCULTURE = 0.60       # one move above this share: a sanity check only
 UNDERMINES_BAND = (0.30, 0.70)   # share of each value
 LABEL_BAND = (0.30, 0.70)        # share of each value
@@ -70,8 +75,15 @@ def move_of(r, moves=None):
     return declared, bool(declared)
 
 
-def distribution(records, moves=None):
-    mv, under, label, kind, pool, author = (Counter() for _ in range(6))
+def topic_of(r, topics=None):
+    """The target's topic: row-level `topic`, else `topics[id]` from a sidecar, else None."""
+    if not isinstance(r, dict):
+        return None
+    return r.get("topic") or (topics or {}).get(r.get("id"))
+
+
+def distribution(records, moves=None, topics=None):
+    mv, under, label, kind, pool, author, topic = (Counter() for _ in range(7))
     tagged = 0
     for r in records:
         m, t = move_of(r, moves)
@@ -79,6 +91,9 @@ def distribution(records, moves=None):
         tagged += t
         under[_rec(r)["second"]["undermines"]] += 1
         label[_rec(r)["distinction"]["label"]] += 1
+        t = topic_of(r, topics)
+        if t:
+            topic[t] += 1
         if isinstance(r, dict) and "record" in r:
             kind[r.get("kind") or "unknown"] += 1
             src = r.get("source") or {}
@@ -87,12 +102,12 @@ def distribution(records, moves=None):
             if a and not any(g in a.lower() for g in _GENERIC_AUTHORS):
                 author[a] += 1
     return {"n": len(records), "tagged": tagged, "move": mv, "undermines": under, "label": label,
-            "kind": kind, "pool": pool, "author": author}
+            "kind": kind, "pool": pool, "author": author, "topic": topic}
 
 
-def warnings(records, moves=None):
+def warnings(records, moves=None, topics=None):
     """Warnings (strings) for a set of records. Empty list when balanced or when there are too few records to judge."""
-    d = distribution(records, moves)
+    d = distribution(records, moves, topics)
     n = d["n"]
     if n < MIN_N:
         return []
@@ -106,6 +121,14 @@ def warnings(records, moves=None):
         for v, c in d[name].most_common(1):
             if sum(d[name].values()) and c / n > cap:
                 out.append(f"{name} '{v}' is {c}/{n} = {c / n:.0%}, above the {cap:.0%} cap")
+    tagged_topics = sum(d["topic"].values())
+    if tagged_topics >= MIN_N:
+        for v, c in d["topic"].most_common(1):
+            if c / tagged_topics > TOPIC_CAP:
+                out.append(f"topic '{v}' is {c}/{tagged_topics} = {c / tagged_topics:.0%}, above the {TOPIC_CAP:.0%} cap")
+        for v in d["topic"]:
+            if v not in TOPICS:
+                out.append(f"topic '{v}' is not in the topic list")
     if n >= AUTHOR_MIN:
         for v, c in d["author"].most_common():
             if c / n > AUTHOR_CAP:
@@ -119,6 +142,12 @@ def warnings(records, moves=None):
 def main(argv=None, out=None):
     out = out or sys.stdout
     argv = list(sys.argv[1:] if argv is None else argv)
+    topics = None
+    if "--topics" in argv:
+        i = argv.index("--topics")
+        topics = json.load(open(argv[i + 1], encoding="utf-8"))
+        topics = topics.get("tags", topics)
+        del argv[i:i + 2]
     moves = None
     if "--moves" in argv:
         i = argv.index("--moves")
@@ -126,15 +155,15 @@ def main(argv=None, out=None):
         moves = moves.get("tags", moves)
         del argv[i:i + 2]
     if not argv:
-        print("usage: python3 -m contrastruct.balance records.json [--moves moves.json]", file=out)
+        print("usage: python3 -m contrastruct.balance records.json [--moves moves.json] [--topics topics.json]", file=out)
         return 4
     data = json.load(open(argv[0], encoding="utf-8"))
     records = data["records"] if isinstance(data, dict) else data
-    d = distribution(records, moves)
+    d = distribution(records, moves, topics)
     print(f"n={d['n']} tagged={d['tagged']}", file=out)
-    for k in ("move", "undermines", "label", "kind", "pool"):
+    for k in ("move", "undermines", "label", "kind", "pool", "topic"):
         print(f"{k}: " + ", ".join(f"{a}={b}" for a, b in d[k].most_common()), file=out)
-    for w in warnings(records, moves):
+    for w in warnings(records, moves, topics):
         print("WARN:", w, file=out)
     return 0
 

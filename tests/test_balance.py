@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from contrastruct import balance
-from contrastruct.balance import MOVES, distribution, main, move_of, pool_of, warnings
+from contrastruct.balance import MOVES, TOPICS, distribution, main, move_of, pool_of, topic_of, warnings
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -64,6 +64,30 @@ class Balance(unittest.TestCase):
         for r in small[:10]:
             r["source"]["author"] = "Ambrose Bierce"
         self.assertFalse(any("author" in w for w in warnings(small)))
+
+    def test_topic_concentration_warns_and_unknown_topics_are_named(self):
+        rs = mixed(40)
+        for i, r in enumerate(rs):
+            r["topic"] = "law_rules" if i < 20 else TOPICS[1 + i % 9]
+        self.assertTrue(any("topic 'law_rules'" in w and "cap" in w for w in warnings(rs)))
+        for r in rs:
+            r["topic"] = TOPICS[int(r["id"][1:]) % 10]
+        self.assertFalse(any("topic" in w for w in warnings(rs)))
+        rs[0]["topic"] = "weather"
+        self.assertTrue(any("'weather' is not in the topic list" in w for w in warnings(rs)))
+
+    def test_topic_sidecar_and_untagged_are_not_counted(self):
+        self.assertEqual(topic_of(rec(i=3), {"r3": "work"}), "work")
+        self.assertIsNone(topic_of(rec(i=3)))
+        self.assertFalse(any("topic" in w for w in warnings(mixed(30))))
+
+    def test_draft_topic_tags_cover_seeds_smoke_and_enacted_denial_and_use_known_topics(self):
+        tags = json.loads((ROOT / "evals/seeds/topics_draft.json").read_text(encoding="utf-8"))["tags"]
+        ids = set()
+        for f in ("evals/seeds/stage1_seeds.json", "evals/smoke/smoke_001.json", "evals/seeds/enacted_denial.json"):
+            ids |= {r["id"] for r in json.loads((ROOT / f).read_text(encoding="utf-8"))["records"]}
+        self.assertEqual(ids, set(tags))
+        self.assertTrue(set(tags.values()) <= set(TOPICS))
 
     def test_pool_names_are_normalised(self):
         self.assertEqual(pool_of("Project Gutenberg plain text (https://www.gutenberg.org/x)"), "Project Gutenberg")
