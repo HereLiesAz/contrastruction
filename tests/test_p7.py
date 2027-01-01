@@ -291,3 +291,73 @@ class Legacy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class P7Seeds(unittest.TestCase):
+    """evals/seeds/p7_seeds.json: the few-shot records that carry the entendre and the deferral fields."""
+
+    def seeds(self):
+        return json.loads((ROOT / "evals" / "seeds" / "p7_seeds.json").read_text(encoding="utf-8"))["records"]
+
+    def test_every_p7_seed_passes_the_step_validators(self):
+        from contrastruct import steps as S
+        for s in self.seeds():
+            r, t = s["record"], s["target"]
+            c = {"target": t, "target_text": t, "reading": r["reading"], "distinction": r["distinction"], "privileged": r["hierarchy"]}
+            e = r["entendre"]
+            errs = S.entendre_words_validate(c, {"words": e["words"], "sense_a": e["sense_a"]})
+            c["entendre_a"] = {"words": e["words"], "sense_a": e["sense_a"]}
+            errs += S.entendre_validate(c, {"sense_b": e["sense_b"], "bridge": e["bridge"]})
+            c["sense_b"] = e["sense_b"]
+            errs += S.differance_validate(c, dict(r["differance"]))
+            errs += S.second_validate(c, {k: r["second"][k] for k in ("text", "self_reference", "derivation")})
+            self.assertEqual(errs, [], s["id"])
+            self.assertEqual(r["schema"], "p7")
+            self.assertEqual(r["second"]["undermines"], "hierarchy")
+            self.assertEqual(g.flags(t, r, [])[0], [], s["id"])
+
+    def test_p7_seeds_replace_their_p6_originals_and_keep_the_file_untouched(self):
+        ids = [s["id"] for s in g.fewshot_seeds()]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue({s["id"] for s in self.seeds()} <= set(ids))
+        orig = json.loads((ROOT / "evals" / "seeds" / "stage1_seeds.json").read_text(encoding="utf-8"))["records"]
+        self.assertFalse(any(r["record"].get("entendre") for r in orig))
+
+    def test_the_p7_steps_are_shown_only_p7_examples(self):
+        class Rec:
+            name = "x"
+
+            def __init__(self):
+                self.systems = []
+
+            def complete(self, step, system, user):
+                self.systems.append((step, system))
+                return "{}"
+
+        t = Rec()
+        fb = g.FewShotBackend(t, g.fewshot_seeds(), k=2)
+        for step in ("entendre_words", "entendre", "differance", "second"):
+            fb.complete(step, "SYS", "TARGET:\nsome other text\nx")
+        p7 = {s["target"] for s in self.seeds()}
+        for step, system in t.systems:
+            shown = [l for l in system.splitlines() if l in {x["target"] for x in g.fewshot_seeds()}]
+            self.assertTrue(shown and all(l in p7 for l in shown), step)
+        self.assertIn('"defers_to"', t.systems[2][1])
+        self.assertIn('"sense_a"', t.systems[0][1])
+
+
+class TeacherPromptDoc(unittest.TestCase):
+    def test_the_teacher_prompt_doc_is_current(self):
+        from contrastruct import promptdoc
+        self.assertEqual((ROOT / "docs" / "teacher-prompt-p7.md").read_text(encoding="utf-8"), promptdoc.render())
+
+    def test_handoff_shaped_candidates_are_listed_and_bridges_checked(self):
+        from contrastruct import steps as S
+        c = ctx(ow_candidates=[{"cue": "yield", "novelty": 0.7, "path": "defer > yield"}])
+        self.assertIn("- yield (novelty 0.7; path defer > yield)", S.entendre_user(c))
+        self.assertEqual(S.entendre_validate(c, {"sense_b": "give way", "bridge": "yield"}), [])
+        self.assertTrue(S.entendre_validate(c, {"sense_b": "give way", "bridge": "surrender"}))
+
+    def test_the_differance_prompt_says_every_text_yields_one(self):
+        from contrastruct import steps as S
+        self.assertIn("none found", S.differance_user(ctx(differance=None)) if False else S.STEPS["differance"].user({**ctx(), "distinction": DIST}))

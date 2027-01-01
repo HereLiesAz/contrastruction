@@ -142,7 +142,20 @@ def entendre_words_validate(c, o):
 
 
 def _candidate_lines(cands):
-    return "\n".join(f"- {', '.join(x['members'])}" for x in cands)
+    """One line per candidate sense. Two shapes are read: pipeline clusters {'word', 'members': [...]} and the rows of
+    notebooks/two_vectors/second_reading_handoff.py, {'cue', 'novelty', 'path', ...} (the cue is the associate)."""
+    out = []
+    for x in cands:
+        if "members" in x:
+            out.append(f"- {', '.join(x['members'])}")
+        else:
+            extra = "; ".join(f"{k} {x[k]}" for k in ("novelty", "path") if x.get(k) not in (None, ""))
+            out.append(f"- {x['cue']}" + (f" ({extra})" if extra else ""))
+    return "\n".join(out)
+
+
+def _candidate_terms(cands):
+    return {norm(m) for x in cands for m in (x["members"] if "members" in x else [x["cue"]])}
 
 
 def entendre_user(c):
@@ -163,7 +176,7 @@ def entendre_validate(c, o):
         e.append("sense_b must differ from sense_a")
     b = str(o.get("bridge", "")).strip()
     if b:
-        allowed = {norm(m) for x in (c.get("ow_candidates") or []) for m in x["members"]}
+        allowed = _candidate_terms(c.get("ow_candidates") or [])
         if norm(b) not in allowed:
             e.append("bridge must be one of the associates Otherwise returned, or empty")
     return e
@@ -241,6 +254,7 @@ def differance_user(c):
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})" + ent +
             f"\nDEMOTED: {demoted_term(c)}"
             "\n\nDifferance is a double entendre: to differ and to defer. The two terms differ; the privileged one is favored, and the reader is biased for it. "
+            "Every text yields one; 'none found' is not an answer. "
             "Find a reading, any reading and with any claims it needs, under which the favored side fails while the unfavored side succeeds. "
             "Then the reader must betray their own bias for the favored side to see the difference, and in doing so defers to the unfavored side. "
             "(Example: speech is favored; its sound makes 'difference' and 'differance' one word, so speech fails at marking the difference and writing succeeds; "

@@ -1,0 +1,510 @@
+{
+ "_note": "p7 few-shot seeds: eight fewshot records upgraded with the double entendre (step 2a) and the forced-deferral fields of step 5b (docs/differance-p7.md). Hand-written for form; reading quality is not claimed. Same targets as eight records of stage1_seeds.json (the p6 originals stay there, untouched). Shown to the teacher only for the entendre_words, entendre, differance and second steps.",
+ "records": [
+  {
+   "id": "S10_keep_calm_carry_on",
+   "kind": "slogan",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "UK Ministry of Information",
+    "work": "'Keep Calm and Carry On' poster (1939)",
+    "url": "https://en.wikipedia.org/wiki/Keep_Calm_and_Carry_On",
+    "retrieved": "2026-12-29",
+    "via": "Wikipedia",
+    "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+   },
+   "target": "Keep Calm and Carry On",
+   "record": {
+    "reading": "The poster tells people to stay composed and go on with what they were doing.",
+    "distinction": {
+     "pair": [
+      "calm",
+      "fear"
+     ],
+     "label": "INFERRED",
+     "context": "a poster prepared in 1939 for a public expecting heavy air attack"
+    },
+    "hierarchy": {
+     "side": "calm",
+     "evidence": "'Keep Calm' is the first and governing imperative; 'Carry On' follows as its result"
+    },
+    "differance": {
+     "signified": "calm as an inner state a person already has and need only keep",
+     "sign": "the verb 'Keep'",
+     "unjustified_trust": "'Keep Calm' treats calm as a possession held in advance of any action",
+     "betrayal": "Carry On",
+     "shows": "Calm is to be shown by carrying on, so it is known only through the conduct and the poster's word 'Keep'; the inner state the poster trusts has no other witness.",
+     "failing_reading": "Read as if the poster is written by frightened people for frightened people: an order to be calm is the surest sign that calm is not there.",
+     "favored_fails": "Calm fails as something already possessed: nobody is ordered to keep what they hold, so the order shows that calm is absent.",
+     "unfavored_succeeds": "Fear succeeds as the poster's actual subject and audience: every word is addressed to it, and it alone gives the order something to do.",
+     "betrayal_of_bias": "Stop trusting that 'Keep Calm' describes a state the reader has; read the poster as addressed to someone afraid and ask who needs to be told.",
+     "difference_seen": "The poster is a message to fear, and calm is what it asks fear to wear.",
+     "defers_to": "fear",
+     "loop": "The poster's calm is defined by the fear it is ordered to cover, and fear is visible only through the calm that is asked of it; the poster needs fear to have a reader and denies fear to have a message. Stated, not resolved.",
+     "enactment": "If you read 'Keep Calm' and feel calm, ask whether the poster or the fear you brought to it gave the word anything to mean. If you feel fear, notice that the poster was written to you.",
+     "basis": "CONTEXT"
+    },
+    "second": {
+     "text": "The poster is addressed to people who are afraid, and only they can be told to keep anything. 'Keep Calm' therefore speaks to fear first and to calm second, and 'Carry On' gives fear something to do with itself. Calm is the poster's wording and fear is its reader. The first reading stays: be composed. Composure is asked of fear, so fear is what the poster defers to.",
+     "self_reference": "The poster is itself a calm, ordinary-looking sentence put up for an audience that does not feel calm.",
+     "derivation": "'Keep Calm and Carry On' orders a state and then an act, so it is spoken to someone who has neither.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: stay calm. Assumed: that calm is held in advance, when the order to keep it is addressed to the fear that would lose it.",
+    "entendre": {
+     "words": "Keep Calm",
+     "sense_a": "stay composed, hold on to a calm you already have",
+     "sense_b": "keep in the sense of hide: wear calm as a face and keep fear out of sight",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S11_loose_lips_sink_ships",
+   "kind": "slogan",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "US Office of War Information / War Advertising Council",
+    "work": "'Loose lips sink ships' poster slogan (World War II)",
+    "url": "https://en.wikipedia.org/wiki/Loose_lips_sink_ships",
+    "retrieved": "2026-12-29",
+    "via": "Wikipedia",
+    "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+   },
+   "target": "Loose lips sink ships",
+   "record": {
+    "reading": "Careless talk can cause ships to be sunk.",
+    "distinction": {
+     "pair": [
+      "talk",
+      "silence"
+     ],
+     "label": "INFERRED",
+     "context": "wartime posters urging civilians and servicemen to avoid discussing movements and plans"
+    },
+    "hierarchy": {
+     "side": "silence",
+     "evidence": "'Loose' marks talk as a fault, so the word-ordering favours the opposite, tight lips"
+    },
+    "differance": {
+     "signified": "a causal chain from careless talk to a sunk ship that needs no steps between",
+     "sign": "the rhyme of 'lips' and 'ships'",
+     "unjustified_trust": "'Loose lips sink ships' joins mouth and vessel in one clause, as though the link were as short as the sentence",
+     "betrayal": "sink ships",
+     "shows": "The sound ties the two nouns together before any argument does; the sign carries part of the persuasion that the chain of events would have to carry.",
+     "failing_reading": "Read as if the slogan is itself loose talk: a rhyme built to be repeated by every mouth that hears it.",
+     "favored_fails": "Silence fails as the slogan's own method: a message that works only by being repeated cannot be kept tight.",
+     "unfavored_succeeds": "Talk succeeds as the only way the slogan can reach anyone: its warning lives in the mouths that pass it on.",
+     "betrayal_of_bias": "Stop trusting that silence is what the slogan offers; say it aloud as its makers hoped you would, and listen to what your lips do with it.",
+     "difference_seen": "The slogan's warning against talk travels by talk, and its reach is the reach of the looseness it names.",
+     "defers_to": "talk",
+     "loop": "The slogan argues for silence only by being repeated, so silence is recommended in talk, and talk is judged loose by a phrase that has to be spoken; each term depends on the one it is set against.",
+     "enactment": "If you can say 'Loose lips sink ships' without passing it on, it has failed as a slogan. If you pass it on, ask what your own lips were doing.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "The slogan recommends silence in a form made to be repeated. Its rhyme of 'lips' and 'ships' makes it easy to say, and it spreads by the casual talk it warns about. 'Loose' puts the fault in the lips rather than in the person who speaks, so the warning is also an excuse. The first reading stays: be careful what you say. The slogan defers to talk as the only way its silence can be asked for.",
+     "self_reference": "The slogan is a spoken, repeatable phrase warning against the spread of spoken phrases.",
+     "derivation": "'Loose lips sink ships' rhymes so that it will be repeated, and repetition is the talk it names.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: careless talk costs ships. Assumed: that silence can be asked for without talk, and that the slogan's own circulation is not the same hazard.",
+    "entendre": {
+     "words": "Loose lips",
+     "sense_a": "careless, unguarded talk",
+     "sense_b": "lips that come loose of their owner and talk on their own, so the fault is in the mouth and not in the person",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S12_nike_just_do_it",
+   "kind": "slogan",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "Nike, Inc. / Wieden+Kennedy",
+    "work": "'Just Do It' tagline (coined 1988)",
+    "url": "https://en.wikipedia.org/wiki/Just_Do_It",
+    "retrieved": "2026-12-29",
+    "via": "Wikipedia",
+    "license": "short phrase; page text CC BY-SA 4.0 (Wikipedia page text); the quoted words are the slogan's own"
+   },
+   "target": "Just Do It",
+   "record": {
+    "reading": "The slogan tells the audience to stop deliberating and act.",
+    "distinction": {
+     "pair": [
+      "doing",
+      "deciding"
+     ],
+     "label": "INFERRED",
+     "context": "sports-apparel advertising addressed to people who hesitate before exercising"
+    },
+    "hierarchy": {
+     "side": "doing",
+     "evidence": "'Just' strips away everything between wanting and acting, and leaves only 'Do It'"
+    },
+    "differance": {
+     "signified": "action as a pure thing that comes before the deciding that would name it",
+     "sign": "the pronoun 'It'",
+     "unjustified_trust": "'Do It' treats 'it' as a plain, known act that needs no specifying",
+     "betrayal": "Do It",
+     "shows": "'It' names nothing by itself; whatever the listener has been putting off fills it, and the sponsor's mark fills it further, so the act is given its shape by the sign that points at it.",
+     "failing_reading": "Read as if the listener must decide to obey before acting: following a slogan that says 'do not decide' is itself a decision.",
+     "favored_fails": "Doing fails as something that comes first: the act the slogan asks for cannot begin until the listener has decided what 'It' is and to follow the instruction.",
+     "unfavored_succeeds": "Deciding succeeds as the step the slogan cannot skip: every obeying of it passes through a choice.",
+     "betrayal_of_bias": "Stop trusting that 'Just' removes the gap between wanting and acting; look for the moment in which you took the slogan up, and what happened in it.",
+     "difference_seen": "That moment is a decision, and the slogan depends on it.",
+     "defers_to": "deciding",
+     "loop": "The slogan removes deciding in order to make doing pure, but doing on its orders exists only after a deciding to follow it; deciding is denied by the doing that it makes possible.",
+     "enactment": "If you find you have done 'It' without deciding, ask when you settled what 'It' was. If you find you hesitated, the slogan has already shown where the deciding lives.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "'It' is empty on purpose, so that anyone's hesitation can complete it. 'Just' takes out the deciding, yet a listener must take in the instruction and decide to follow it before any doing begins. The slogan is a decision made for the listener and presented as no decision at all. The first reading stays: act. It acts by deferring to the deciding it says to skip.",
+     "self_reference": "The slogan is an act of persuasion that tells its audience to skip persuasion.",
+     "derivation": "'Just Do It' removes deciding with the word 'Just', but 'Do It' needs the listener to decide what 'It' is.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: do it without deciding. Assumed: that the listener has already decided what 'it' is and what the decision to follow the slogan comes to.",
+    "entendre": {
+     "words": "Do It",
+     "sense_a": "carry out the act, whatever it is, without further thought",
+     "sense_b": "do 'it' as an instruction that must first be understood and chosen before anyone can obey it",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S17_alien_definition",
+   "kind": "rule",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "United States Congress",
+    "work": "8 U.S.C. 1101(a)(3) (Immigration and Nationality Act), definition of 'alien'",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+    "retrieved": "2026-12-29",
+    "via": "Cornell Legal Information Institute",
+    "license": "US government work (public domain in the US)"
+   },
+   "target": "The term “alien” means any person not a citizen or national of the United States.",
+   "record": {
+    "reading": "An alien is any person who is not a citizen or national of the United States.",
+    "distinction": {
+     "pair": [
+      "citizen",
+      "alien"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "citizen",
+     "evidence": "'alien' is defined only by 'not a citizen or national', so citizenship is the term from which the other is derived"
+    },
+    "differance": {
+     "signified": "'alien' as a kind of person with a definite membership",
+     "sign": "the negation 'not a citizen or national'",
+     "unjustified_trust": "'The term “alien” means any person' treats alien as a category that can be filled with persons",
+     "betrayal": "any person",
+     "shows": "The definition starts from 'any person' and subtracts 'citizen or national'; the category exists through what it lacks and cannot be given without the term it is set against, while the person is there before the category.",
+     "failing_reading": "Read as if personhood is the only thing the definition can count on: a person is there before the law sorts them, and 'citizen' is a mark the law adds afterwards.",
+     "favored_fails": "Citizen fails as the first term: it names a standing that is granted to a person who is already a person, and so cannot be where the definition starts.",
+     "unfavored_succeeds": "Alien succeeds as the definition's honest starting point: it names the bare person before any grant of standing is made, which is what 'any person' is.",
+     "betrayal_of_bias": "Stop reading 'not a citizen' as a lack; read it as the definition's own name for a person before standing is granted.",
+     "difference_seen": "The person who is called an alien is the person the citizen also was, before the standing was granted.",
+     "defers_to": "alien",
+     "loop": "'Alien' is defined as what lacks citizenship, so citizen comes first; but the definition begins from 'any person', which is the alien's condition, so citizen is the term built on alien; each needs the other to be defined.",
+     "enactment": "If you can tell who is an alien without first saying who is a citizen, the order of the definition holds. If you cannot, ask which word your reading started from.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "The definition names a person first ('any person') and marks them by a lack ('not a citizen or national'). The person named first is what both groups share, so the definition begins where the alien begins and reaches citizen afterwards. 'Citizen' therefore depends on the bare person that 'alien' names. The first reading stays: this is a legal category. The category defers to the person it is carved out of.",
+     "self_reference": "The sentence defines the term it uses, 'The term “alien” means', and so shows the term being made by a sentence.",
+     "derivation": "'any person not a citizen or national of the United States' gets 'person' first and the category second.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: an alien is a non-citizen. Assumed: that citizen is the first term, when the definition starts from the bare person.",
+    "entendre": {
+     "words": "any person",
+     "sense_a": "every human being, as a group that has no qualification",
+     "sense_b": "any person as the common ground on which both citizen and alien stand, prior to either category",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S21_hn_hoa_mini_governments",
+   "kind": "forum_claim",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "anonymous Hacker News commenter (name omitted)",
+    "work": "Comment on 'Santa Monica council votes 7-0 to crack down on Airbnb' (13 May 2015)",
+    "url": "https://news.ycombinator.com/item?id=9542281",
+    "retrieved": "2026-12-29",
+    "via": "Hacker News, read through the HN Algolia API",
+    "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+    "original_context": "A thread about a city's rules on short-term rentals."
+   },
+   "target": "Home Owner's Associations are just mini-governments. Why is a government consisting of a 4 block home owners association deciding to ban AirBNB okay, but it is not okay for a city government to do this?",
+   "record": {
+    "reading": "A homeowners' association is a small government, so it is inconsistent to accept one banning Airbnb and to reject a city doing the same.",
+    "distinction": {
+     "pair": [
+      "association",
+      "government"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "government",
+     "evidence": "'just mini-governments' defines the association as a small instance of the thing it is compared to, and 'a city government' is the standard case"
+    },
+    "differance": {
+     "signified": "'government' as one category that has the same standing at every scale",
+     "sign": "the word 'government' applied to both bodies",
+     "unjustified_trust": "'a government consisting of a 4 block home owners association' trusts that the word names the same thing for a block and for a city",
+     "betrayal": "just mini-governments",
+     "shows": "'mini' concedes a difference of scale while 'just' denies that it matters; the comparison works only because one word is stretched over both, so its force is carried by the sign.",
+     "failing_reading": "Read as if 'mini' is the word that does the work: a body you can leave by selling your house is a different kind of thing from a city you cannot leave.",
+     "favored_fails": "Government fails as one category with the same standing at every scale: the comparison needs a difference of scale ('mini') that the word 'government' alone cannot hold.",
+     "unfavored_succeeds": "Association succeeds as a name for something the comment's own 'mini' concedes to be different: a body entered by choice, so its bans are not the same act as a city's.",
+     "betrayal_of_bias": "Stop trusting that one word covers both bodies; read 'mini' as the comment's own admission that they differ.",
+     "difference_seen": "The comment's comparison works only by the difference it denies, and that difference belongs to the association.",
+     "defers_to": "association",
+     "loop": "The comparison lends the association the standing of a government, yet the standing of a government is the standard against which the association is measured and found small; the association is needed to make the claim about government, and it is denied the name that it gives.",
+     "enactment": "If you accept that the two bans are the same act, ask which word of the comment you trusted to make them so. If you refuse, ask what 'mini' was doing in the sentence you were answering.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "The comment equates two bodies by giving them one name, and needs both 'just' and 'mini' to land. 'Mini' admits a difference of scale, and a difference of scale is also a difference of entry and exit, which is what the comment sets aside. The comparison works only on the difference it denies, and that difference is the association's. The first reading stays: the two cases should be treated alike. It defers to the association as the term that makes the difference visible.",
+     "self_reference": "The comment is a question about consistency, built on one word that has to cover two sizes of body.",
+     "derivation": "'are just mini-governments' says both 'the same' (just) and 'smaller' (mini) in one phrase.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: the association and the city are the same kind of thing. Assumed: that 'government' means one thing at both scales, and that 'mini' changes nothing.",
+    "entendre": {
+     "words": "just mini-governments",
+     "sense_a": "the same kind of thing as a government, only smaller",
+     "sense_b": "'just' as a mere diminutive: too small and too voluntary to be governments at all",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S38_wilde_preface_criticism",
+   "kind": "pd_paragraph",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "Oscar Wilde",
+    "work": "The Picture of Dorian Gray, Preface (Project Gutenberg #174)",
+    "url": "https://www.gutenberg.org/ebooks/174",
+    "retrieved": "2026-12-31",
+    "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/174/pg174.txt)",
+    "license": "public domain"
+   },
+   "target": "The highest as the lowest form of criticism is a mode of autobiography. Those who find ugly meanings in beautiful things are corrupt without being charming. This is a fault. Those who find beautiful meanings in beautiful things are the cultivated. For these there is hope. They are the elect to whom beautiful things mean only beauty.",
+   "record": {
+    "reading": "Critics who find ugly meanings in beautiful things are corrupt, while those who find only beauty in beautiful things are cultivated and elect.",
+    "distinction": {
+     "pair": [
+      "ugly",
+      "beautiful"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "beautiful",
+     "evidence": "'corrupt' falls on those who find 'ugly meanings' and 'the elect' on those to whom beautiful things 'mean only beauty'"
+    },
+    "differance": {
+     "signified": "beauty as a content that beautiful things hold, there for the cultivated to read off",
+     "sign": "the phrase 'beautiful meanings'",
+     "unjustified_trust": "'beautiful things mean only beauty' treats beauty as one fixed meaning that the elect find and the corrupt miss",
+     "betrayal": "The highest as the lowest form of criticism is a mode of autobiography",
+     "shows": "If every criticism is a mode of autobiography, then the 'beautiful meanings' are the critic's, and 'cultivated' is a description of the reader who brings them.",
+     "failing_reading": "Read as if the passage's first sentence is true: all criticism is a mode of autobiography, so what a critic finds in a thing is a report on the critic.",
+     "favored_fails": "Beautiful fails as a quality found in things: the 'beautiful meanings' the elect read off are their own, so beauty cannot be what the things contain.",
+     "unfavored_succeeds": "Ugly succeeds as an equal report on the reader: the corrupt critic's 'ugly meanings' are autobiography too, and by the passage's own rule they are as true of the critic as the elect's are.",
+     "betrayal_of_bias": "Stop trusting that the elect see what is there; read their finding of 'only beauty' as they would have to read the corrupt critic's finding of ugliness.",
+     "difference_seen": "Both findings are reports on the finder, and the ranking between them is the passage's own choice of what to admire.",
+     "defers_to": "ugly",
+     "loop": "The passage ranks critics by whether they find beautiful or ugly meanings, and says that every finding is autobiography; the rule that levels the ugly with the beautiful is the rule the ranking needs, and the ranking is the rule's only use.",
+     "enactment": "If you feel that 'the elect' are you, ask whether the beauty you found was in the page or in you. If you feel the passage names you corrupt, ask what it would mean to read that as autobiography.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "The passage ranks critics by what they find, then says that all criticism is 'a mode of autobiography', so both the ugly and the beautiful meanings report on the critic. The elect are those for whom beautiful things mean 'only beauty', a meaning that they bring. Under the passage's own rule, the ugly meanings of the corrupt are of the same kind and as true. The first reading stays: some readers see more finely than others. It defers to the ugly as an equal report that the ranking cannot do without.",
+     "self_reference": "The passage grades critics by what they find while saying that criticism is the critic's own self-report.",
+     "derivation": "'a mode of autobiography' makes the beauty found a report on the finder.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: the cultivated find beauty and the corrupt find ugliness. Assumed: that beauty is in the thing, when the passage itself says that a critic finds autobiography.",
+    "entendre": {
+     "words": "mean only beauty",
+     "sense_a": "are read as having beauty and nothing else as their meaning",
+     "sense_b": "'mean' as what the reader means by them: beauty is the meaning the elect bring",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S49_bierce_education",
+   "kind": "pd_paragraph",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "Ambrose Bierce",
+    "work": "The Devil's Dictionary, entry EDUCATION (Project Gutenberg #972)",
+    "url": "https://www.gutenberg.org/ebooks/972",
+    "retrieved": "2027-01-01",
+    "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/972/pg972.txt)",
+    "license": "public domain"
+   },
+   "target": "EDUCATION, n. That which discloses to the wise and disguises from the foolish their lack of understanding.",
+   "record": {
+    "reading": "Education shows the wise their lack of understanding and hides it from the foolish.",
+    "distinction": {
+     "pair": [
+      "wise",
+      "foolish"
+     ],
+     "label": "STATED",
+     "context": ""
+    },
+    "hierarchy": {
+     "side": "wise",
+     "evidence": "'discloses to the wise' gives the wise the sight of the lack, and 'disguises from the foolish' leaves the foolish without it"
+    },
+    "differance": {
+     "signified": "'lack of understanding' as a fact that is there to be disclosed or disguised",
+     "sign": "the phrase 'lack of understanding'",
+     "unjustified_trust": "the entry trusts a lack to be a settled fact, a thing that education can show or hide",
+     "betrayal": "discloses to the wise and disguises from the foolish",
+     "shows": "The wise are those to whom the lack is disclosed, and the foolish those from whom it is disguised, so each is defined by what education does to them.",
+     "failing_reading": "Read as if the entry is a definition that sorts its own readers: agreeing that education shows a lack is the proof of being counted wise, and disagreeing is the proof of being foolish.",
+     "favored_fails": "Wise fails as a standing that exists before education: the entry defines the wise as those to whom the lack is disclosed, so it cannot be wise that earns the disclosure.",
+     "unfavored_succeeds": "Foolish succeeds as the entry's first term: it names those from whom the lack is disguised, and the wise are made by contrast with it.",
+     "betrayal_of_bias": "Stop trusting that the reader is among the wise before reading; read the entry's 'wise' as a label it hands to whoever takes its point.",
+     "difference_seen": "The entry makes the two groups by how they take the definition, and the foolish reader is the reader it needs in order to have wise ones.",
+     "defers_to": "foolish",
+     "loop": "The entry defines education by what it does to the wise and the foolish, and defines the wise and the foolish by what education does to them; each term is given content only by the other, and the loop runs through the entry's own sentence.",
+     "enactment": "If you read 'wise' and took it for yourself, ask when you earned the word. If you took it for someone else, ask who gave you the right to hand it out.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "The entry ranks the wise as those to whom the lack is 'disclosed'. But the foolish are those it 'disguises' from, so each group is made by the disclosure and not found before it. A reader who agrees with the entry is counted wise by agreeing, and a reader who objects is counted foolish. The first reading stays: education shows humility to those who can take it. It defers to the foolish as the term that the entry's wise depend on.",
+     "self_reference": "The entry defines wise and foolish by education's effect and defines education by its effect on them.",
+     "derivation": "'discloses to the wise and disguises from the foolish' makes the two groups the effects of what the entry is defining.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: education shows the wise their ignorance and hides it from fools. Assumed: that wise and foolish exist before education, when each is defined by how it treats the lack.",
+    "entendre": {
+     "words": "discloses to the wise",
+     "sense_a": "shows the wise what they lack",
+     "sense_b": "'wise' as the name education gives to whoever is shown it: wisdom is the effect of the disclosure",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  },
+  {
+   "id": "S85_hobbes_solitary_poore",
+   "kind": "pd_paragraph",
+   "stage": 1,
+   "source": {
+    "kind": "real_web",
+    "author": "Thomas Hobbes",
+    "work": "Leviathan, ch. 13 (Project Gutenberg #3207), closing clause",
+    "url": "https://www.gutenberg.org/ebooks/3207",
+    "retrieved": "2027-01-01",
+    "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/3207/pg3207.txt)",
+    "license": "public domain"
+   },
+   "target": "And the life of man, solitary, poore, nasty, brutish, and short.",
+   "record": {
+    "reading": "Without government, Hobbes says, the life of man is solitary, poor, nasty, brutish and short.",
+    "distinction": {
+     "pair": [
+      "solitary",
+      "social"
+     ],
+     "label": "INFERRED",
+     "context": "Hobbes's picture of life before the state, drawn in a book addressed to readers who live in one"
+    },
+    "hierarchy": {
+     "side": "social",
+     "evidence": "'solitary' is the first word of the list and names what is lacking, which is company under a common power"
+    },
+    "differance": {
+     "signified": "life before society as a condition that exists and can be described from outside it",
+     "sign": "the word 'life'",
+     "unjustified_trust": "'the life of man' is described as solitary in a language that presupposes a reader",
+     "betrayal": "solitary, poore, nasty, brutish",
+     "shows": "The condition of solitude is given in a run of five adjectives, a rhetorical series addressed to readers, so it is recounted socially.",
+     "failing_reading": "Read as if the line is a sentence delivered to an audience: it is a series with a beat, built to be read aloud to someone, and the beat has a listener.",
+     "favored_fails": "Social fails as a state that the line stands outside of: the line is spoken in a shared language, with a shared rhythm, to readers, so the description of solitude is already social.",
+     "unfavored_succeeds": "Solitary succeeds as what the line's list depends on: each adjective is made to land on someone who has company to lose, and the word means something only in a mind that knows what it is to be together.",
+     "betrayal_of_bias": "Stop trusting that a life before society can be described from outside it; read the list as addressed to you, and notice who you must be for it to work.",
+     "difference_seen": "The solitude of the line is a social fact: it exists as a line in a book.",
+     "defers_to": "solitary",
+     "loop": "The line contrasts a solitary life with a social one and credits the social state with saving us from it; but the solitary life is described only by a social voice, so the social term is needed to make the solitary one, and the solitary one is needed to justify the social.",
+     "enactment": "If you feel the words landing on you, ask who you would have to be for them not to. If they do not land, ask whether you are reading alone.",
+     "basis": "TEXT"
+    },
+    "second": {
+     "text": "The clause describes a life that is 'solitary', yet it is a clause in a book, in a shared language and with a beat made for a reader. The solitude is pictured by those who are not solitary. Each of the five adjectives is meant to land on someone who has company to lose. The first reading stays: life without government is bad. It defers to solitary as the term that the social picture cannot do without.",
+     "self_reference": "The clause describes a life without company in a series of words made for a reader.",
+     "derivation": "'solitary, poore, nasty, brutish, and short' is a series addressed to someone.",
+     "undermines": "hierarchy"
+    },
+    "residue": "Said: life without a common power is bad. Assumed: that solitude can be described from outside society, when the description is in a book that readers share.",
+    "entendre": {
+     "words": "solitary, poore, nasty, brutish, and short",
+     "sense_a": "a list of the evils of life without government",
+     "sense_b": "a list made for a reader, a rhetorical series that only a society of readers could hear",
+     "sense_b_source": "MODEL",
+     "bridge": ""
+    },
+    "schema": "p7"
+   },
+   "split": "fewshot",
+   "p7": true
+  }
+ ]
+}

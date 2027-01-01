@@ -30,9 +30,11 @@ from .util import contains, norm
 
 REPO = Path(__file__).resolve().parent.parent
 SEEDS = REPO / "evals" / "seeds" / "stage1_seeds.json"
+P7_SEEDS = REPO / "evals" / "seeds" / "p7_seeds.json"       # eight few-shot records with the entendre and the forced-deferral fields (docs/differance-p7.md)
+P7_STEPS = ("entendre_words", "entendre", "differance", "second")   # steps whose examples must be p7 records
 BANNED = re.compile(r"take[s]? (it |the text |a text )?apart|taking apart|break[s]? (it |the text )?(down|apart)|dissect|debunk|demolish|unmask|refut", re.I)
 DONE = ("accepted", "rejected")          # statuses a resume skips; "error" is retried
-STEP_KEYS = {"read": ("reading",), "distinction": ("pair", "label", "context"), "hierarchy": ("side", "evidence"),
+STEP_KEYS = {"read": ("reading",), "entendre_words": ("words", "sense_a"), "entendre": ("sense_b", "bridge"), "distinction": ("pair", "label", "context"), "hierarchy": ("side", "evidence"),
              "differance": ("signified", "sign", "unjustified_trust", "betrayal", "shows", "failing_reading", "favored_fails", "unfavored_succeeds",
                             "betrayal_of_bias", "difference_seen", "defers_to", "loop", "enactment", "basis"),
              "second": ("text", "self_reference", "derivation"), "residue": ("residue",)}
@@ -69,16 +71,22 @@ def load_targets(path):
 
 
 # ---------------------------------------------------------------------------------------------- few-shot
-def fewshot_seeds(path=SEEDS):
-    """The seeds a teacher may be shown: split 'fewshot' only. The held-out split is never shown."""
-    rs = json.loads(Path(path).read_text(encoding="utf-8"))["records"]
-    return [r for r in rs if r.get("split") == "fewshot"]
+def fewshot_seeds(path=SEEDS, p7_path=P7_SEEDS):
+    """The seeds a teacher may be shown: split 'fewshot' only. The held-out split is never shown. The p7 seeds (same targets as eight
+    of the p6 seeds, upgraded with the entendre and deferral fields) are added when their file exists, and replace the p6 originals
+    of the same ids, so no target appears twice. FewShotBackend shows only p7 seeds for the p7 steps."""
+    rs = [r for r in json.loads(Path(path).read_text(encoding="utf-8"))["records"] if r.get("split") == "fewshot"]
+    if p7_path and Path(p7_path).exists():
+        p7 = [r for r in json.loads(Path(p7_path).read_text(encoding="utf-8"))["records"] if r.get("split") == "fewshot"]
+        ids = {r["id"] for r in p7}
+        rs = [r for r in rs if r["id"] not in ids] + p7
+    return rs
 
 
 def _example_block(step, seed):
     rec = seed["record"]
     keys = STEP_KEYS[step]
-    src = {"read": {"reading": rec["reading"]}, "distinction": rec["distinction"], "hierarchy": rec["hierarchy"],
+    src = {"read": {"reading": rec["reading"]}, "entendre_words": rec.get("entendre", {}), "entendre": rec.get("entendre", {}), "distinction": rec["distinction"], "hierarchy": rec["hierarchy"],
            "differance": rec["differance"], "second": rec["second"], "residue": {"residue": rec["residue"]}}[step]
     return "EXAMPLE TARGET:\n" + seed["target"] + "\nEXAMPLE REPLY:\n" + json.dumps({k: src[k] for k in keys if k in src}, ensure_ascii=False)
 
@@ -92,8 +100,10 @@ class FewShotBackend:
         self.inner, self.seeds, self.k = inner, list(seeds), k
         self.name = getattr(inner, "name", "?")
 
-    def pick(self, key, target_hint=""):
+    def pick(self, key, target_hint="", step=""):
         pool = [s for s in self.seeds if not target_hint or s["target"] not in target_hint]
+        if step in P7_STEPS:        # the p6 seeds have no entendre and no deferral fields: an example without them teaches the wrong reply
+            pool = [s for s in pool if s["record"].get("entendre")]
         if not pool or not self.k:
             return []
         h = int(hashlib.sha256(key.encode("utf-8")).hexdigest(), 16)
@@ -118,7 +128,7 @@ class FewShotBackend:
             shots = self._pick_by(key, user, [(lambda r: r["second"]["undermines"], m.group(1))] * self.k)
             if shots:
                 return shots
-        return self.pick(key, user)
+        return self.pick(key, user, step)
 
     def complete(self, step, system, user):
         shots = self.shots(step, user) if step in STEP_KEYS else []
