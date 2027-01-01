@@ -19,5 +19,6 @@ Read in this order.
 14. [balance-quotas.md](balance-quotas.md): skew warnings (`undermines`, label, kind, source, author); the move family and vocabulary to confirm; four enacted-denial seeds in `evals/seeds/enacted_denial.json`.
 15. [smoke-run-2.md](smoke-run-2.md): 11 in-session records aimed at the balance check (thin topics, INFERRED, reading, enacted denial, binary inversion); data in `evals/smoke/`.
 16. [free-teacher.md](free-teacher.md): a free Kaggle or Colab teacher (Qwen3-14B AWQ) for Stage 1 generation; `notebooks/contrastruct_free_teacher.ipynb`; how a weaker teacher is caught.
+17. [prompt-p6.md](prompt-p6.md): diagnosis of the 700-target p5 run and what prompt p6, the checks and the sampling change.
 
 Convention: markdown code blocks use tildes (`~~~`).

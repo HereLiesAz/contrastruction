@@ -12,3 +12,8 @@
 - Rule: no contrastruction record without `own` and `joint` (common ground non-empty, quotes exact in each text, sides matching the two deconstructions). Enforced by `check_record.py` and `tests/test_dependency.py::ThreeDeconstructions`.
 - Rule: the three stages are coarse placeholders. Do not invent finer steps; Az will break them down. Open questions are in `docs/method.md`.
 - Check the checker's source argument: betrayal quotes are checked against the opposing text (`resisted`), not the whole input, once there are two texts.
+
+## 2027-01-01 agreement numbers need their baseline
+- The p5 held-out `same_undermines` 87% equalled the score of always answering `hierarchy` against a 87% hierarchy reference. Report any agreement rate next to the always-majority rate, and do not read a rate as skill until it clears it.
+- Rule: a label the text defines (STATED iff both terms are words of the target) is computed by code, not chosen by the model. 46 of 156 accepted INFERRED rows broke it.
+- Rule: log every failed call's validator messages, not only the last; a diagnosis from the last message hides the model's mistakes.

@@ -37,6 +37,14 @@ STEP_KEYS = {"read": ("reading",), "distinction": ("pair", "label", "context"), 
              "second": ("text", "self_reference", "undermines", "derivation"), "residue": ("residue",)}
 MAX_CONSECUTIVE_ERRORS = 5
 COPY_RUN = 8                              # words; a run this long shared with a shown example is a copy
+READING_SHARE = 0.4                       # share of targets whose second reading is aimed at `undermines: reading` (docs/balance-quotas.md: 60/40)
+
+
+def aim_for(target_id, reading_share=READING_SHARE):
+    """Which `undermines` the teacher is asked for on this target. Fixed by a hash of the id, so a resumed run gives the same
+    answer, and the mix is the target share whatever the teacher would choose on its own (it chose hierarchy 94% of the time)."""
+    h = int(hashlib.sha256(("aim:" + str(target_id)).encode("utf-8")).hexdigest(), 16) % 1000
+    return "reading" if h < reading_share * 1000 else "hierarchy"
 
 
 # ---------------------------------------------------------------------------------------------- targets
@@ -90,8 +98,29 @@ class FewShotBackend:
         h = int(hashlib.sha256(key.encode("utf-8")).hexdigest(), 16)
         return [pool[(h + i * 7919) % len(pool)] for i in range(min(self.k, len(pool)))]
 
+    def _pick_by(self, key, user, want):
+        """One seed for each (field, value) in `want`, so a step shows both sides of a balance the teacher tends to collapse."""
+        out = []
+        for i, (get, value) in enumerate(want):
+            pool = [s for s in self.seeds if get(s["record"]) == value and s["target"] not in user]
+            if pool:
+                h = int(hashlib.sha256((key + str(i)).encode("utf-8")).hexdigest(), 16)
+                out.append(pool[h % len(pool)])
+        return out
+
+    def shots(self, step, user):
+        key = _target_of(user)
+        if step == "distinction":       # the seeds are 82% STATED; always show one of each
+            return self._pick_by(key, user, [(lambda r: r["distinction"]["label"], "STATED"), (lambda r: r["distinction"]["label"], "INFERRED")])[:max(self.k, 0)] if self.k else []
+        m = re.search(r"^AIM: (hierarchy|reading)$", user, re.M)
+        if step == "second" and m:      # the second reading is shown with the `undermines` it is asked for
+            shots = self._pick_by(key, user, [(lambda r: r["second"]["undermines"], m.group(1))] * self.k)
+            if shots:
+                return shots
+        return self.pick(key, user)
+
     def complete(self, step, system, user):
-        shots = self.pick(_target_of(user), user) if step in STEP_KEYS else []
+        shots = self.shots(step, user) if step in STEP_KEYS else []
         if shots:
             system = system + "\n\nWorked examples of this step on other texts. Follow their form, not their content:\n\n" + "\n\n".join(_example_block(step, s) for s in shots)
         return self.inner.complete(step, system, user)
@@ -151,11 +180,13 @@ def attempt(t, pipeline, examples, teacher):
     t0 = time.time()
     row = {"id": t["id"], "kind": t["kind"], "source": t.get("source", {}), "topic": t.get("topic"), "target": t["text"], "teacher": teacher}
     try:
-        res = pipeline.deconstruct(t["text"])
+        aim = aim_for(t["id"])
+        res = pipeline.deconstruct(t["text"], aim=aim)
     except Exception as e:      # a transport or server problem, or a bug: an error row, retried on resume, never a rejection
         return {**row, "status": "error", "failure": type(e).__name__, "errors": [str(e)[:300]], "seconds": round(time.time() - t0, 1)}
     steps = [e for e in res.trace if "attempt" in e]
-    row["step_calls"] = [{"step": e["step"], "attempt": e["attempt"], "ok": not e["errors"]} for e in steps]
+    row["aim"] = aim
+    row["step_calls"] = [{"step": e["step"], "attempt": e["attempt"], "ok": not e["errors"], **({"errors": [x[:160] for x in e["errors"]]} if e["errors"] else {})} for e in steps]
     row["seconds"] = round(time.time() - t0, 1)
     if res.status != "ok":
         detail = res.record.get("failure_detail") or [{"why": "?"}]
@@ -349,16 +380,30 @@ def heldout_agreement(out, path=SEEDS):
             rows[r["id"]] = r
     acc = {i: r for i, r in rows.items() if r["status"] == "accepted" and i in ref}
     m = {"same_label": 0, "same_side": 0, "same_undermines": 0, "betrayal_overlaps": 0, "pair_shares_a_term": 0}
+    shared = side_given_shared = 0
     for i, r in acc.items():
         a, b = r["record"], ref[i]
         m["same_label"] += a["distinction"]["label"] == b["distinction"]["label"]
-        m["same_side"] += _overlap(a["hierarchy"]["side"], b["hierarchy"]["side"], 1)
+        side = _overlap(a["hierarchy"]["side"], b["hierarchy"]["side"], 1)
+        m["same_side"] += side
         m["same_undermines"] += a["second"]["undermines"] == b["second"]["undermines"]
         m["betrayal_overlaps"] += _overlap(a["differance"]["betrayal"], b["differance"]["betrayal"])
-        m["pair_shares_a_term"] += any(_overlap(x, y, 1) for x in a["distinction"]["pair"] for y in b["distinction"]["pair"])
+        share = any(_overlap(x, y, 1) for x in a["distinction"]["pair"] for y in b["distinction"]["pair"])
+        m["pair_shares_a_term"] += share
+        shared += share
+        side_given_shared += share and side
     n = len(acc)
+    # What a teacher would score by always answering the reference's most common value. Agreement at or below this says nothing about reading.
+    def majority(f):
+        vals = [f(b) for b in ref.values()]
+        top = max(set(vals), key=vals.count)
+        return round(sum(1 for i in acc if f(ref[i]) == top) / n, 3) if n else None
     return {"decided": len([i for i in rows if i in ref]), "accepted": n, "of": len(ref),
-            **{k: {"n": v, "rate": round(v / n, 3) if n else None} for k, v in m.items()}}
+            # "n" is the number of matches (kept for older readers); the rate is matches over `accepted`.
+            **{k: {"n": v, "rate": round(v / n, 3) if n else None} for k, v in m.items()},
+            "same_side_given_shared_term": {"n": side_given_shared, "of": shared, "rate": round(side_given_shared / shared, 3) if shared else None},
+            "always_majority_baseline": {"same_label": majority(lambda b: b["distinction"]["label"]),
+                                         "same_undermines": majority(lambda b: b["second"]["undermines"])}}
 
 
 # ---------------------------------------------------------------------------------------------- command line

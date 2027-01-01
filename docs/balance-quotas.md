@@ -75,7 +75,7 @@ move          steering targets only, no cap and no floor:
               warning only if one move passes 60% (monoculture sanity check)
 ~~~
 
-How they are applied: each target is assigned a cell before generation, and the teacher prompt says which `undermines` to aim at and which move to steer toward. The teacher declares `second.move`. At acceptance, a value past its band stops being accepted; thin ones keep being generated with a steering prompt. The move is an optional field, so the step validators and existing records are unchanged. The quotas are my proposal with no data behind them beyond the table above.
+How they are applied: each target is assigned a cell before generation, and the teacher prompt says which `undermines` to aim at and which move to steer toward. (Since p6 the `undermines` aim is implemented, 40% reading by hash of the id, see [prompt-p6.md](prompt-p6.md); the p5 run had no aim and the teacher chose hierarchy 94% of the time. The label and the move are not yet assigned.) The teacher declares `second.move`. At acceptance, a value past its band stops being accepted; thin ones keep being generated with a steering prompt. The move is an optional field, so the step validators and existing records are unchanged. The quotas are my proposal with no data behind them beyond the table above.
 
 # The warning
 

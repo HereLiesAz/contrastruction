@@ -1,5 +1,6 @@
 """Free-teacher generation run (contrastruct/generate.py): checkpoint and resume, error rows, time budget, accept rates, few-shot hygiene, extra checks."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -33,7 +34,11 @@ class Teacher:
             raise BackendError("connection refused")
         if tgt is None or (tgt, step) in self.broken:
             return "I cannot do that."
-        return json.dumps(REPLY[step](self.by_target[tgt]))
+        out = REPLY[step](self.by_target[tgt])
+        aim = re.search(r"^AIM: (hierarchy|reading)$", user, re.M)
+        if step == "second" and aim:        # a teacher that does what the prompt asks for `undermines`
+            out = dict(out, undermines=aim.group(1))
+        return json.dumps(out)
 
 
 def targets(n, **kw):
@@ -139,7 +144,7 @@ class FewShot(unittest.TestCase):
         t = Teacher()
         fb = g.FewShotBackend(t, g.fewshot_seeds(), k=2)
         for r in SMOKE[:2]:
-            for step in ("read", "distinction"):
+            for step in ("read", "hierarchy"):
                 fb.complete(step, "SYS", "TARGET:\n" + r["target"] + "\nx")
         sysmsgs = [s for _, s in t.systems]
         self.assertTrue(all(s.startswith("SYS") and "EXAMPLE TARGET:" in s for s in sysmsgs))

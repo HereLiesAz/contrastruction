@@ -45,7 +45,7 @@ class Happy(unittest.TestCase):
         _, be, _ = run(script())
         second = next(c for c in be.calls if c["step"] == "second")["user"]
         self.assertIn("Our people are our greatest asset.", second)
-        self.assertIn("at most five sentences", second)
+        self.assertIn("three to five sentences", second)
 
 
 class Gate(unittest.TestCase):
@@ -113,7 +113,7 @@ class Validation(unittest.TestCase):
         self.assertTrue(any("restates" in e for e in errs))
 
     def test_stated_distinction_needs_both_terms_in_target(self):
-        bad = dict(HAPPY["distinction"], label="STATED")
+        bad = dict(HAPPY["distinction"], label="STATED", context="", pair=["people", "property"])
         res, _, _ = run(script(distinction=[bad, HAPPY["distinction"]]))
         errs = [t["errors"] for t in res.trace if t.get("step") == "distinction"][0]
         self.assertTrue(any("STATED" in e for e in errs))
