@@ -5,6 +5,7 @@ contain, and a validator that returns a list of problems (empty = accept). Valid
 a rejected reply is retried with the problems quoted back. Changing any prompt text means bumping PROMPT_VERSION.
 """
 import difflib
+import re
 
 from .record import OPEN_KINDS, VALUE_KINDS, occurrences
 from . import twopass
@@ -14,7 +15,8 @@ SYSTEM = (
     "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
     "Deconstruction here is Derrida's, not dissection, reduction, destruction or debunking: it never takes a text apart into pieces, "
     "never refutes it, and discards nothing. It shows what the text's own ranking of terms depends on, including a signified it trusts without noticing how much it relies on its sign, which frees the "
-    "reading from treating one sense as the only one. Contrastruction is possible only afterwards: both the opposing text and your own position are deconstructed, separately, and a third deconstruction reads the two against and with each other. "
+    "reading from treating one sense as the only one. The step that does this is differance, a double entendre: differ (name the difference between the terms) and defer "
+    "(show, under some reading, that the favored term fails where the other succeeds, so the reader must defer to the other; the reader's own bias for the favored term is what has to be betrayed to see it). Contrastruction is possible only afterwards: both the opposing text and your own position are deconstructed, separately, and a third deconstruction reads the two against and with each other. "
     "Reply with a single JSON object and nothing else: no prose, no code fence. "
     "Use exactly the keys requested. When asked for a quote, copy an exact contiguous span from the given text, "
     "character for character, with nothing added or removed. Be specific to the text; generalities fail the checks."
@@ -115,15 +117,69 @@ def read_validate(c, o):
     return e
 
 
+# ---------------------------------------------------------------- step 2a: the double entendre (p7)
+def entendre_words_user(c):
+    return (_target_block(c) + "\nREADING: " + c["reading"] +
+            "\n\nFind the double entendre: words of the target that can be taken two ways. There always is one. "
+            "'words': an exact quote from the target, as short as it can be (one to twelve words). "
+            "'sense_a': the sense of those words that the reading above uses, the original sense. "
+            "A bare pun is not the aim; the entendre only locates the words the rest of the deconstruction turns on." +
+            '\n\nReply: {"words": "<exact quote>", "sense_a": "..."}')
+
+
+def entendre_words_validate(c, o):
+    e = _nonempty(o, "words", "sense_a")
+    if o.get("words"):
+        span = span_in(c["target_text"], o["words"])
+        if span:
+            o["words"] = span
+        else:
+            near = closest_span(c["target_text"], o["words"])
+            e.append("words is not an exact quote from the target" + (f". The closest words in the target are: \"{near}\"" if near else ""))
+        if len(o["words"].split()) > 12:
+            e.append("words is longer than twelve words: quote only the words that carry the two senses")
+    return e
+
+
+def _candidate_lines(cands):
+    return "\n".join(f"- {', '.join(x['members'])}" for x in cands)
+
+
+def entendre_user(c):
+    a = c["entendre_a"]
+    cands = c.get("ow_candidates") or []
+    block = ("\nOTHERWISE returned these clusters of associates of the words, each a direction a second sense could take:\n" + _candidate_lines(cands) +
+             "\nYou may build 'sense_b' on one of them; if you do, name the associate in 'bridge'. Drop any the words cannot carry.") if cands else ""
+    return (_target_block(c) + f"\nREADING: {c['reading']}\nWORDS: {a['words']}\nSENSE A (the original): {a['sense_a']}" + block +
+            "\n\nGive 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. "
+            "'bridge': the associate you built it on, or an empty string if you did not use one." +
+            '\n\nReply: {"sense_b": "...", "bridge": "<associate or empty>"}')
+
+
+def entendre_validate(c, o):
+    e = _nonempty(o, "sense_b")
+    a = c["entendre_a"]
+    if o.get("sense_b") and norm(o["sense_b"]) == norm(a["sense_a"]):
+        e.append("sense_b must differ from sense_a")
+    b = str(o.get("bridge", "")).strip()
+    if b:
+        allowed = {norm(m) for x in (c.get("ow_candidates") or []) for m in x["members"]}
+        if norm(b) not in allowed:
+            e.append("bridge must be one of the associates Otherwise returned, or empty")
+    return e
+
+
 def distinction_user(c):
     widen = ("\nYour earlier attempts did not name a binary whose terms are words of the target. Do this: name the presumed context the target "
              "is spoken in, choose the pair it silently relies on, and label it INFERRED with that context. INFERRED is a full answer, not a fallback." if c.get("widen") else "")
+    a, b = c.get("entendre_a"), c.get("sense_b")
+    hint = (f"\nHINT (not binding): the words \"{a['words']}\" can be taken as \"{a['sense_a']}\" or \"{b}\"; the binary often lies between the two senses." if a and b else "")
     return (_target_block(c) + "\nREADING: " + c["reading"] +
             "\n\nName the binary this reading rests on, X/Y. Terms must differ.\n"
             "- STATED: you can copy both X and Y from the target, word for word. Check each one against the target before you answer.\n"
             "- INFERRED: at least one term is a word the target does not contain (an abstract word such as public/private, insider/outsider, "
             "natural/artificial, or a term the target only implies). Then give the context it comes from in 'context'.\n"
-            "Many texts rest on an unstated binary; naming it is as good an answer as naming a stated one. Do not label a pair STATED unless both terms are in the target." + widen +
+            "Many texts rest on an unstated binary; naming it is as good an answer as naming a stated one. Do not label a pair STATED unless both terms are in the target." + widen + hint +
             '\n\nReply: {"pair": ["X", "Y"], "label": "STATED|INFERRED", "context": "<context if INFERRED, else empty>"}')
 
 
@@ -163,22 +219,56 @@ def hierarchy_validate(c, o):
     return e
 
 
+LEGACY_DIFFERANCE_KEYS = ["signified", "sign", "unjustified_trust", "betrayal", "shows"]     # p5/p6 records carry only these
+DEFERRAL_KEYS = ["failing_reading", "favored_fails", "unfavored_succeeds", "betrayal_of_bias", "difference_seen",
+                 "defers_to", "loop", "enactment", "basis"]                                    # p7 adds these (docs/differance-p7.md)
+DIFFERANCE_KEYS = LEGACY_DIFFERANCE_KEYS + DEFERRAL_KEYS
+BASES = ("TEXT", "CONTEXT", "SUPPOSED")
+_CONDITIONAL = re.compile(r"\b(if|when|unless|whoever|whether|suppose|supposing|should)\b", re.I)
+_FLAT_YOU = re.compile(r"\byou(?:'re| are| were| have been)\b", re.I)
+
+
+def demoted_term(c):
+    """The term of the distinction that is not the privileged side (step 4)."""
+    side = norm(c["privileged"]["side"])
+    rest = [t for t in c["distinction"]["pair"] if norm(t) != side]
+    return rest[0] if rest else ""
+
+
 def differance_user(c):
-    d, h = c["distinction"], c["privileged"]
-    return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
-            "\n\nDifferance. Find a signified the target uses without asking what it would be apart from the sign that pointed it out: it is given weighted trust without justification. "
-            "'signified': what is trusted. 'sign': the sign (word, phrase, form) it depends on and is never separated from. "
-            "'unjustified_trust': how the target gives it weight without justifying it (quote or name the framing). "
-            "'betrayal': where the author betrays that trust by not having recognized how much the signified relies on the sign. Copy it from the target character for character: "
-            "one stretch of 6 to 30 words, no ellipsis, no joining of two places, nothing reworded, no quotation marks or full stop of your own at the ends. "
-            "Choose a stretch other than the evidence you gave for the privileged side; the betrayal is where the text slips, not where it ranks. "
+    d, h, a = c["distinction"], c["privileged"], c.get("entendre_a") or {}
+    ent = (f"\nDOUBLE ENTENDRE: the words \"{a['words']}\" as \"{a['sense_a']}\" (original) or \"{c.get('sense_b', '')}\"" if a else "")
+    return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})" + ent +
+            f"\nDEMOTED: {demoted_term(c)}"
+            "\n\nDifferance is a double entendre: to differ and to defer. The two terms differ; the privileged one is favored, and the reader is biased for it. "
+            "Find a reading, any reading and with any claims it needs, under which the favored side fails while the unfavored side succeeds. "
+            "Then the reader must betray their own bias for the favored side to see the difference, and in doing so defers to the unfavored side. "
+            "(Example: speech is favored; its sound makes 'difference' and 'differance' one word, so speech fails at marking the difference and writing succeeds; "
+            "to see it we must betray our bias for speech and look at the writing, so we defer to writing.) "
+            "Give: 'signified': what the text trusts without justification; 'sign': the sign it depends on and is never separated from; "
+            "'unjustified_trust': the reader's bias, how the target gives that signified weight without justifying it. "
+            "'betrayal': where the bias shows itself, copied from the target character for character, one stretch, no ellipsis, nothing reworded, no quotation marks or full stop of your own at the ends; it may include the entendre words. "
             "'shows': one or two sentences on how that passage shows the dependence. "
-            "This is not a refutation and takes nothing apart; it states what the privileged reading relies on without noticing." +
-            '\n\nReply: {"signified": "...", "sign": "...", "unjustified_trust": "...", "betrayal": "<exact quote from the target>", "shows": "..."}')
+            "'failing_reading': the reading under which the bias fails. "
+            "'favored_fails': how, under that reading, the privileged side fails (name it). "
+            "'unfavored_succeeds': how, under the same reading, the demoted side succeeds (name it); it must follow from the reading, not be a separate assertion. "
+            "'betrayal_of_bias': what the reader must do to see the difference, addressed to the reader: stop trusting the favored side and read through the other. "
+            "'difference_seen': what becomes visible only then. "
+            "'defers_to': the demoted term, exactly. "
+            "'loop': one or two sentences: the concept or move that forces the deferral, where in the text's own terms it comes from, and how it depends on the opposition it undoes. Name both terms of the distinction. State the loop; do not resolve it and do not conclude the text is meaningless. "
+            "'enactment': one to three sentences to the reader of the target that put them in the loop, phrased as a test (if, when, unless), never as a flat claim about a person. "
+            "'basis': TEXT, CONTEXT or SUPPOSED: where the failing reading's claims come from (the words, known outside context, or the reading's own premise, stated as 'read as if'). "
+            "This is not a refutation and takes nothing apart; the favored side stays available, it stops being self-sufficient." +
+            '\n\nReply: {"signified": "...", "sign": "...", "unjustified_trust": "...", "betrayal": "<exact quote from the target>", "shows": "...", '
+            '"failing_reading": "...", "favored_fails": "...", "unfavored_succeeds": "...", "betrayal_of_bias": "...", "difference_seen": "...", '
+            '"defers_to": "<the demoted term>", "loop": "...", "enactment": "...", "basis": "TEXT|CONTEXT|SUPPOSED"}')
 
 
 def differance_validate(c, o):
-    e = _nonempty(o, "signified", "sign", "unjustified_trust", "betrayal", "shows")
+    # A p7 reply is missing-key checked against DIFFERANCE_KEYS by the pipeline; a stored legacy (p5/p6) record has none of the deferral
+    # keys and is checked as before. Any deferral key present means the whole p7 set is required and checked.
+    p7 = any(k in o for k in DEFERRAL_KEYS)
+    e = _nonempty(o, *(DIFFERANCE_KEYS if p7 else LEGACY_DIFFERANCE_KEYS))
     if o.get("betrayal"):
         span = span_in(c["target_text"], o["betrayal"])
         if span:
@@ -189,42 +279,47 @@ def differance_validate(c, o):
                      (f". The closest words in the target are: \"{near}\"" if near else ""))
     if o.get("signified") and norm(o["signified"]) == norm(o.get("sign", "")):
         e.append("signified and sign must differ (the signified is what the sign points at)")
+    if not p7:
+        return e
+    if o.get("defers_to") and norm(o["defers_to"]) != norm(demoted_term(c)):
+        e.append(f"defers_to must be the demoted term \"{demoted_term(c)}\" (the side not privileged)")
+    if o.get("favored_fails") and norm(o["favored_fails"]) == norm(o.get("unfavored_succeeds", "")):
+        e.append("favored_fails and unfavored_succeeds must say different things: one for each side")
+    if o.get("betrayal_of_bias") and norm(o["betrayal_of_bias"]) == norm(o.get("difference_seen", "")):
+        e.append("betrayal_of_bias (the reader's act) and difference_seen (what it shows) must differ")
+    if o.get("basis") and o["basis"] not in BASES:
+        e.append("basis must be TEXT, CONTEXT or SUPPOSED")
+    if o.get("loop"):
+        miss = [t for t in c["distinction"]["pair"] if not term_in(o["loop"], t)]
+        if miss:
+            e.append("loop must name both terms of the distinction; missing: " + ", ".join(f"'{m}'" for m in miss))
+    if o.get("enactment"):
+        for sent in sentences(o["enactment"]):
+            if _FLAT_YOU.search(sent) and not _CONDITIONAL.search(sent):
+                e.append("enactment states something about the reader flatly (\"you are ...\"); phrase it as a test: if, when, unless ...")
+                break
+        if not _CONDITIONAL.search(o["enactment"]):
+            e.append("enactment must be a test (if, when, unless ...), not a statement about the reader")
     return e
-
-
-AIMS = {
-    "hierarchy": ("The second reading must undermine the HIERARCHY: the side the target ranks below is carried by the target's own terms, "
-                  "and the ranking depends on it. Set 'undermines' to \"hierarchy\"."),
-    "reading": ("The second reading must undermine the FIRST READING, not the ranking: show in the target's own words or form that the first reading "
-                "is one reading among others, for example that its key term, its act of saying, or its audience allows a sense the first reading leaves out. "
-                "Do not argue about which side is ranked higher. Set 'undermines' to \"reading\"."),
-}
 
 
 def second_user(c):
     d, h, f = c["distinction"], c["privileged"], c.get("differance") or {}
-    aim = AIMS.get(c.get("aim"))
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
-            + (f"\nDIFFERANCE: the signified \"{f['signified']}\" is trusted without justification ({f['unjustified_trust']}) and depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"" if f else "") +
-            (f"\nAIM: {c['aim']}" if aim else "") +
-            "\n\nDerive a second reading, three to five sentences, that (a) treats the target as speaking about itself "
-            "(its act of saying, its form, its assumptions), (b) shows that the first reading cannot be the only one: the target's own terms carry "
-            "a sense the first reading leaves out, and the first reading depends on it. "
-            + (aim + " " if aim else "Say in 'undermines' whether it is the first reading (\"reading\") or the ranking (\"hierarchy\") that loses its claim to be the only one. ") +
+            + (f"\nDIFFERANCE: the signified \"{f['signified']}\" is trusted without justification ({f['unjustified_trust']}) and depends on the sign \"{f['sign']}\"; "
+               f"betrayed at: \"{f['betrayal']}\". Under the reading \"{f.get('failing_reading', '')}\" the favored side fails ({f.get('favored_fails', '')}) and the reader defers to {f.get('defers_to', '')} ({f.get('unfavored_succeeds', '')})" if f else "") +
+            "\n\nDerive a second reading, three to five sentences, from the deferral above: (a) it treats the target as speaking about itself "
+            "(its act of saying, its form, its assumptions), (b) it states how the first reading loses its claim to be the only one, because the ranking it rested on has been deferred to the other side. "
             "Do not refute, debunk, reduce or take the target apart; the first reading stays available, it only loses its privilege. "
-            "(c) is derived from the target's own words or a stated context and follows from the differance above. A rival opinion, a bare pun, or a restatement is not a second reading. "
+            "The second reading follows from the differance above; a rival opinion, a bare pun, or a restatement is not a second reading. "
             "In 'derivation', copy in quotation marks a run of at least three consecutive words of the target (the whole text if it is shorter) and show how the reading follows from it." +
-            '\n\nReply: {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."}')
+            '\n\nReply: {"text": "...", "self_reference": "...", "derivation": "..."}')
 
 
 def second_validate(c, o):
     e = _nonempty(o, "text", "self_reference", "derivation")
     if len(sentences(o.get("text", ""))) > 5:
         e.append("second reading longer than five sentences: cut it to three to five")
-    if o.get("undermines") not in ("reading", "hierarchy"):
-        e.append("'undermines' must be 'reading' or 'hierarchy'")
-    elif c.get("aim") in AIMS and o["undermines"] != c["aim"]:
-        e.append(f"'undermines' must be \"{c['aim']}\" for this text: " + AIMS[c["aim"]])
     if norm(o.get("text", "")) == norm(c["reading"]):
         e.append("second reading restates the first")
     tt = c["target_text"]
@@ -255,7 +350,8 @@ def _as_own(c):
     """The run context seen as the deconstruction of one's own position: the same step functions, pointed at the own text."""
     d = dict(c)
     d.update(target=c["own_text"], target_text=c["own_text"], reading=c.get("own_reading"), distinction=c.get("own_distinction"),
-             privileged=c.get("own_privileged"), differance=c.get("own_differance"), second=c.get("own_second"))
+             privileged=c.get("own_privileged"), differance=c.get("own_differance"), second=c.get("own_second"),
+             entendre_a=c.get("own_entendre_a"), sense_b=c.get("own_sense_b"), ow_candidates=c.get("own_ow_candidates"))
     return d
 
 
@@ -264,6 +360,8 @@ def _own(user, validate):
 
 
 own_read_user, own_read_validate = _own(read_user, read_validate)
+own_entendre_words_user, own_entendre_words_validate = _own(entendre_words_user, entendre_words_validate)
+own_entendre_user, own_entendre_validate = _own(entendre_user, entendre_validate)
 own_distinction_user, own_distinction_validate = _own(distinction_user, distinction_validate)
 own_hierarchy_user, own_hierarchy_validate = _own(hierarchy_user, hierarchy_validate)
 own_differance_user, own_differance_validate = _own(differance_user, differance_validate)
@@ -272,7 +370,7 @@ own_second_user, own_second_validate = _own(second_user, second_validate)
 
 def joint_user(c):
     def side(p, d, f, s2, label):
-        return (f"{label}\n  PRIVILEGES: {p['side']} ({p['evidence']})\n  DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"\n"
+        return (f"{label}\n  PRIVILEGES: {p['side']} ({p['evidence']})\n  DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"; the reader defers to {f.get('defers_to', '?')}\n"
                 f"  SECOND READING: {s2['text']}\n")
     return ("OPPOSING TEXT:\n" + c["target_text"] + "\n\nYOUR OWN POSITION:\n" + c["own_text"] + "\n\n" +
             side(c["privileged"], c["distinction"], c["differance"], c["second"], "DECONSTRUCTION OF THE OPPOSING TEXT") +
@@ -349,7 +447,7 @@ def _decon_block(c):
         return ""
     t = f"\nDECONSTRUCTION ALREADY DONE (contrastruction rests on it):\nPRIVILEGED: {h['side']} ({h['evidence']})\n"
     if f:
-        t += f"DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"\n"
+        t += f"DIFFERANCE: the signified \"{f['signified']}\" depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"; the reader defers to {f.get('defers_to', '?')}\n"
     t += f"SECOND READING: {s2['text']}\n"
     j, op = c.get("joint"), c.get("own_privileged")
     if j and op:
@@ -711,16 +809,20 @@ STEPS = {s.id: s for s in [
     Step("draft", "0", ["answer"], draft_user, draft_validate),
     Step("frame", "1-2,8", ["target", "resisted_source", "resisted_text", "given", "open"], frame_user, frame_validate),
     Step("read", "3", ["reading"], read_user, read_validate),
+    Step("entendre_words", "2a", ["words", "sense_a"], entendre_words_user, entendre_words_validate),
+    Step("entendre", "2a", ["sense_b", "bridge"], entendre_user, entendre_validate),
     Step("distinction", "4", ["pair", "label"], distinction_user, distinction_validate),
     Step("hierarchy", "5", ["side", "evidence"], hierarchy_user, hierarchy_validate),
-    Step("differance", "5b", ["signified", "sign", "unjustified_trust", "betrayal", "shows"], differance_user, differance_validate),
-    Step("second", "6", ["text", "self_reference", "undermines", "derivation"], second_user, second_validate),
+    Step("differance", "5b", DIFFERANCE_KEYS, differance_user, differance_validate),
+    Step("second", "6", ["text", "self_reference", "derivation"], second_user, second_validate),
     Step("residue", "7", ["residue"], residue_user, residue_validate),
     Step("own_read", "7a (own)", ["reading"], own_read_user, own_read_validate),
+    Step("own_entendre_words", "7a (own)", ["words", "sense_a"], own_entendre_words_user, own_entendre_words_validate),
+    Step("own_entendre", "7a (own)", ["sense_b", "bridge"], own_entendre_user, own_entendre_validate),
     Step("own_distinction", "7a (own)", ["pair", "label"], own_distinction_user, own_distinction_validate),
     Step("own_hierarchy", "7a (own)", ["side", "evidence"], own_hierarchy_user, own_hierarchy_validate),
-    Step("own_differance", "7a (own)", ["signified", "sign", "unjustified_trust", "betrayal", "shows"], own_differance_user, own_differance_validate),
-    Step("own_second", "7a (own)", ["text", "self_reference", "undermines", "derivation"], own_second_user, own_second_validate),
+    Step("own_differance", "7a (own)", DIFFERANCE_KEYS, own_differance_user, own_differance_validate),
+    Step("own_second", "7a (own)", ["text", "self_reference", "derivation"], own_second_user, own_second_validate),
     Step("joint", "7b", ["against", "with", "common_ground", "from_opposing", "from_own", "shows"], joint_user, joint_validate),
     Step("open", "9", ["open_points"], open_user, open_validate),
     Step("mech", "11 (frames)", ["bridges", "anchor"], mech_user, mech_validate),

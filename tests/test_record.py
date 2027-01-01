@@ -8,7 +8,7 @@ from contrastruct.pipeline import Pipeline
 from contrastruct.steps import assign_validate, open_validate
 from evals.long.fixtures import load
 
-from .helpers import HAPPY, script
+from .helpers import HAPPY, script, upgrade
 
 F3 = load("f3_shift")
 SENSES = ["river bank", "financial bank", "to put somewhere safe"]
@@ -112,7 +112,7 @@ class PipelineRun(unittest.TestCase):
             joint={**HAPPY["joint"], "from_opposing": "bank of the Ash"},
             open={"open_points": OPEN},
             assign={"choices": Rows.CH, "freed": "the river sense no longer rules out the others", "assignment": "the town on the river, with a vault bank on Court Street"})
-        be = ReplayBackend(s)
+        be = ReplayBackend(upgrade(s))
         p = Pipeline(be, failure_log=os.path.join(tempfile.mkdtemp(), "f.jsonl"))
         res = p.run(text)
         self.assertEqual(res.status, "ok", res.checker_fails)

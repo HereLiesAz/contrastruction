@@ -1,0 +1,53 @@
+{
+  "note": "Produced with prompt p5/p6, before p7 (docs/differance-p7.md). Kept intact: no entendre, no deferral fields, and `undermines` was a choice (94% hierarchy, 6% reading). Not for training under the p7 schema; regenerate with p7 when approved.",
+  "files": {
+    "accepted.jsonl": {
+      "rows": 589,
+      "legacy_rows": 589,
+      "prompt_versions": [
+        "p5"
+      ],
+      "sha256": "c69e3cb1cc259e50c3d0813da4461966815e736d5eb197321565e9463e1c4b17"
+    },
+    "rejected.jsonl": {
+      "rows": 111,
+      "legacy_rows": 111,
+      "prompt_versions": [
+        "p5"
+      ],
+      "sha256": "c00e3ab4b6cb49d44796f1509fc3aad903b29367cbc57727803bd71bfc2c0fca"
+    },
+    "attempts.jsonl": {
+      "rows": 700,
+      "legacy_rows": 700,
+      "prompt_versions": [
+        "p5"
+      ],
+      "sha256": "9d0d559998e1964ad1b87be2907c398cc09896c67ac1449b096ffbe8d0476be6"
+    },
+    "heldout/accepted.jsonl": {
+      "rows": 39,
+      "legacy_rows": 39,
+      "prompt_versions": [
+        "p5"
+      ],
+      "sha256": "1a90da3c6f474f682b2a1e4565e58525f69200f626c7b60d62833f8d5e3fb944"
+    },
+    "heldout/rejected.jsonl": {
+      "rows": 6,
+      "legacy_rows": 6,
+      "prompt_versions": [
+        "p5"
+      ],
+      "sha256": "de55a26b895cccfd105f83b476d9fe634aae15285b9278cdb9e00c0c8ed33533"
+    },
+    "heldout/attempts.jsonl": {
+      "rows": 45,
+      "legacy_rows": 45,
+      "prompt_versions": [
+        "p5"
+      ],
+      "sha256": "668e5d25c8b4b8ee41110ed5ee34e9098204c66a15132123773994f9ff104f9f"
+    }
+  }
+}

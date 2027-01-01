@@ -68,19 +68,15 @@ class Steps(unittest.TestCase):
         e = STEPS["hierarchy"].validate(ctx(), {"side": "both", "evidence": "x"})
         self.assertIn("'food' or 'trouble'", e[0])
 
-    def test_aim_is_in_the_prompt_and_enforced(self):
+    def test_no_aim_and_no_undermines_choice_since_p7(self):
         c = ctx(differance=None, second={"text": "a"}, aim="reading")
         c["reading"] = "plain"
-        self.assertIn("\nAIM: reading\n", STEPS["second"].user(c))
-        self.assertIn("FIRST READING, not the ranking", STEPS["second"].user(c))
-        o = {"text": "A reading. Two.", "self_reference": "s", "undermines": "hierarchy", "derivation": "\"two years\u2019 experience that\" shows it"}
-        e = STEPS["second"].validate(c, o)
-        self.assertTrue(any('must be "reading"' in x for x in e))
-        self.assertEqual(STEPS["second"].validate(c, dict(o, undermines="reading")), [])
-        self.assertNotIn("AIM:", STEPS["second"].user(ctx(differance=None, second={"text": "a"})))
+        u = STEPS["second"].user(c)
+        self.assertNotIn("AIM:", u)
+        self.assertNotIn("undermines", u)
+        o = {"text": "A reading. Two.", "self_reference": "s", "derivation": "\"two years\u2019 experience that\" shows it"}
+        self.assertEqual(STEPS["second"].validate(c, o), [])
 
-
-class Steering(unittest.TestCase):
     def test_aim_is_stable_and_near_the_target_share(self):
         ids = ["T%04d" % i for i in range(2000)]
         a = [g.aim_for(i) for i in ids]
@@ -114,7 +110,7 @@ class Steering(unittest.TestCase):
         row = g.attempt({"id": "Z", "text": "t", "kind": "k"}, P(), [], None)
         self.assertEqual(len(row["step_calls"][0]["errors"][0]), 160)
         self.assertNotIn("errors", row["step_calls"][1])
-        self.assertIn(row["aim"], ("hierarchy", "reading"))
+        self.assertNotIn("aim", row)
 
 
 class Sampling(unittest.TestCase):

@@ -112,7 +112,10 @@ def warnings(records, moves=None, topics=None):
     if n < MIN_N:
         return []
     out = []
+    p7 = all(_rec(r).get("schema") == "p7" for r in records)     # p7: the deferral undermines the hierarchy always, so there is no mix to balance
     for name, band, values in (("undermines", UNDERMINES_BAND, ("hierarchy", "reading")), ("label", LABEL_BAND, ("STATED", "INFERRED"))):
+        if name == "undermines" and p7:
+            continue
         for v in values:
             share = d[name].get(v, 0) / n
             if not band[0] <= share <= band[1]:

@@ -9,15 +9,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from contrastruct import generate as g
+from .helpers import p7_deferral, p7_entendre
 
 SMOKE = json.loads((Path(__file__).resolve().parent.parent / "evals" / "smoke" / "smoke_001.json").read_text(encoding="utf-8"))["records"][:3]
 KEYS = {"read": lambda r: {"reading": r["reading"]}, "distinction": lambda r: r["distinction"], "hierarchy": lambda r: r["hierarchy"],
-        "differance": lambda r: r["differance"], "second": lambda r: r["second"], "residue": lambda r: {"residue": r["residue"]}}
+        "entendre_words": lambda r: p7_entendre(r)["entendre_words"], "entendre": lambda r: p7_entendre(r)["entendre"],
+        "differance": lambda r: {**r["differance"], **p7_deferral(r)}, "second": lambda r: r["second"], "residue": lambda r: {"residue": r["residue"]}}
 SEEN = []
 
 
 def step_of(user):
-    for marker, step in (("Reply: {\"reading\"", "read"), ("Reply: {\"pair\"", "distinction"), ("Reply: {\"side\"", "hierarchy"),
+    for marker, step in (("Reply: {\"reading\"", "read"), ("Reply: {\"words\"", "entendre_words"), ("Reply: {\"sense_b\"", "entendre"), ("Reply: {\"pair\"", "distinction"), ("Reply: {\"side\"", "hierarchy"),
                          ("Reply: {\"signified\"", "differance"), ("Reply: {\"text\"", "second"), ("Reply: {\"residue\"", "residue")):
         if marker in user:
             return step
@@ -27,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["content-length"])))
         system, user = body["messages"][0]["content"], body["messages"][1]["content"]
-        SEEN.append({"system": system, "extra": body.get("chat_template_kwargs")})
+        SEEN.append({"system": system, "extra": body.get("chat_template_kwargs"), "step": step_of(user)})
         r = next(x for x in SMOKE if x["target"][:60] in user)
         out = KEYS[step_of(user)](r["record"])
         aim = re.search(r"^AIM: (hierarchy|reading)$", user, re.M)
@@ -63,7 +65,8 @@ class Http(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(rep["overall"], {"n": 3, "accepted": 3, "rate": 1.0})
             self.assertTrue(all(s["extra"] == {"enable_thinking": False} for s in SEEN))
-            self.assertTrue(all("EXAMPLE TARGET:" in s["system"] for s in SEEN))
+            # the entendre steps have no worked examples in the seeds (p7 adds them; the seeds are p6 records)
+            self.assertTrue(all("EXAMPLE TARGET:" in s["system"] for s in SEEN if not (s["step"] or "").startswith("entendre")))
             self.assertEqual(rep["teacher"]["model"], "teacher")
         finally:
             srv.shutdown()

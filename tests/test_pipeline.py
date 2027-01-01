@@ -31,8 +31,8 @@ class Happy(unittest.TestCase):
     def test_one_model_call_per_judgment_step(self):
         _, be, _ = run(script())
         steps = [c["step"] for c in be.calls]
-        self.assertEqual(steps, ["gate", "draft", "frame", "read", "distinction", "hierarchy", "differance", "second", "residue",
-                                 "own_read", "own_distinction", "own_hierarchy", "own_differance", "own_second", "joint", "open", "assign", "consistency", "fresh", "branch", "uptake", "revise"])
+        self.assertEqual(steps, ["gate", "draft", "frame", "read", "entendre_words", "entendre", "distinction", "hierarchy", "differance", "second", "residue",
+                                 "own_read", "own_entendre_words", "own_entendre", "own_distinction", "own_hierarchy", "own_differance", "own_second", "joint", "open", "assign", "consistency", "fresh", "branch", "uptake", "revise"])
 
     def test_engagement_only_with_party(self):
         _, be, _ = run(script())
@@ -313,7 +313,7 @@ class DeconstructOnly(unittest.TestCase):
 
     def test_only_deconstruction_steps_are_called(self):
         res, be = self._run(script())
-        self.assertEqual([c["step"] for c in be.calls], ["read", "distinction", "hierarchy", "differance", "second", "residue"])
+        self.assertEqual([c["step"] for c in be.calls], ["read", "entendre_words", "entendre", "distinction", "hierarchy", "differance", "second", "residue"])
         self.assertEqual(res.status, "ok")
         for k in ("reading", "distinction", "privileged", "differance", "second_reading", "residue"):
             self.assertIn(k, res.record)

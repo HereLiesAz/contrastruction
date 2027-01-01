@@ -18,7 +18,7 @@ from .steps import STEPS, SYSTEM
 from .util import contains, extract_json, load_checker, norm
 
 RAW_LIMIT = 4000
-FALLBACK_SECOND = {"text": "(deconstruction did not complete)", "self_reference": "", "undermines": "reading", "derivation": ""}
+FALLBACK_SECOND = {"text": "(deconstruction did not complete)", "self_reference": "", "undermines": "hierarchy", "derivation": ""}
 
 
 class Result:
@@ -151,8 +151,7 @@ class Pipeline:
     def deconstruct(self, text, aim=None):
         """Stage 1 (docs/training-data-plan.md S1.4, docs/scale-up-plan.md): steps 3-7 only, on the text as given.
         No gate, draft, own text, joint reading or contrastruction. A failure is logged, never trained on.
-        `aim` ("hierarchy" or "reading", optional) is which `undermines` the second reading must have; the generator sets it
-        per target to steer the balance (docs/prompt-p6.md)."""
+        `aim` is accepted and ignored since p7: the deferral undermines the hierarchy, always (docs/differance-p7.md)."""
         text = text.strip()
         if not text:
             raise ValueError("empty input")
@@ -194,6 +193,7 @@ class Pipeline:
     # ------------------------------------------------------------------ steps 3-7
     def _deconstruct(self, ctx, res, text):
         rec = res.record
+        rec["schema"] = "p7"
         ctx.setdefault("second", FALLBACK_SECOND)
         ctx.setdefault("residue", "")
         o, errs = self.call("read", ctx, res)
@@ -201,6 +201,8 @@ class Pipeline:
             self.fail(res, "FAIL_READ", "; ".join(errs), text)
             return False
         ctx["reading"] = rec["reading"] = o["reading"]
+        if not self._entendre(ctx, res, text, rec, "", "FAIL_ENTENDRE"):
+            return False
         o, errs = self.call("distinction", ctx, res)
         if not o:
             ctx["widen"] = True
@@ -218,9 +220,10 @@ class Pipeline:
             if sid == "hierarchy":
                 ctx["privileged"] = rec["privileged"] = {"side": o["side"], "evidence": o["evidence"]}
             elif sid == "differance":
-                ctx["differance"] = rec["differance"] = {k: o[k] for k in ("signified", "sign", "unjustified_trust", "betrayal", "shows")}
+                ctx["differance"] = rec["differance"] = {k: o[k] for k in STEPS["differance"].keys}
             elif sid == "second":
-                ctx["second"] = rec["second_reading"] = {k: o[k] for k in ("text", "self_reference", "undermines", "derivation")}
+                # p7: the deferral undermines the hierarchy, always; the first reading loses its sole claim as a consequence (docs/differance-p7.md)
+                ctx["second"] = rec["second_reading"] = {**{k: o[k] for k in ("text", "self_reference", "derivation")}, "undermines": "hierarchy"}
             else:
                 ctx["residue"] = rec["residue"] = o["residue"]
         return True
@@ -234,6 +237,8 @@ class Pipeline:
             self.fail(res, "FAIL_OWN_READ", "; ".join(errs), text)
             return False
         ctx["own_reading"] = own["reading"] = o["reading"]
+        if not self._entendre(ctx, res, text, own, "own_", "FAIL_OWN_ENTENDRE"):
+            return False
         o, errs = self.call("own_distinction", ctx, res)
         if not o:
             ctx["widen"] = True
@@ -251,7 +256,42 @@ class Pipeline:
                 return False
             keys = STEPS[sid].keys
             ctx[key] = own[rk] = {k: o[k] for k in keys}
+            if sid == "own_second":
+                own[rk]["undermines"] = "hierarchy"
         return True
+
+    def _entendre(self, ctx, res, text, rec, pre, code):
+        """Step 2a (p7): the double entendre. There always is one; a run without it fails. The model fixes the original sense (sense_a),
+        Otherwise (when present, called on every record) returns candidate senses of those words, and the model builds sense_b on them
+        or on its own. The record keeps where sense_b came from. Otherwise is optional: without it sense_b_source is MODEL."""
+        o, errs = self.call(pre + "entendre_words", ctx, res)
+        if not o:
+            self.fail(res, code, "; ".join(errs), text)
+            return False
+        ctx[pre + "entendre_a"] = {"words": o["words"], "sense_a": o["sense_a"]}
+        cands = []
+        if self.ow:
+            cands = self._candidates(o["words"])
+            res.otherwise = "used"
+            res.trace.append({"step": "otherwise.entendre", "words": o["words"], "candidates": cands})
+        ctx[pre + "ow_candidates"] = cands
+        b, errs = self.call(pre + "entendre", ctx, res)
+        if not b:
+            self.fail(res, code, "; ".join(errs), text)
+            return False
+        bridge = str(b.get("bridge", "")).strip()
+        ctx[pre + "sense_b"] = b["sense_b"]
+        rec["entendre"] = {"words": o["words"], "sense_a": o["sense_a"], "sense_b": b["sense_b"],
+                           "sense_b_source": "OTHERWISE" if bridge else "MODEL", "bridge": bridge}
+        return True
+
+    def _candidates(self, words):
+        """Clusters of associates for the content words of the entendre words, as [{'word', 'members'}]. Empty when Otherwise has none."""
+        out = []
+        for w in re.findall(r"[A-Za-z][A-Za-z'-]*", words):
+            for cl in self.ow.senses(w)[:4]:
+                out.append({"word": w, "members": cl["members"][:8]})
+        return out[:6]
 
     def _joint(self, ctx, res, text):
         """Step 7b: the two deconstructions read against and with each other. Common ground is a required output."""
