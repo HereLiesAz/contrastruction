@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -2269,6 +2269,460 @@
           "derivation": "'disguised as a virtue' needs the virtue to be a form that is recognised."
         },
         "residue": "Said: patience is despair in the costume of a virtue. Assumed: that the costume is recognised as virtue, which is what lets the despair pass."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S51_usc_sherman_restraint",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "15 U.S.C. § 1 (Sherman Act), first sentence",
+        "url": "https://www.law.cornell.edu/uscode/text/15/1",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Every contract, combination in the form of trust or otherwise, or conspiracy, in restraint of trade or commerce among the several States, or with foreign nations, is declared to be illegal.",
+      "record": {
+        "reading": "Agreements and conspiracies that restrain trade among the states or abroad are illegal.",
+        "distinction": {
+          "pair": [
+            "restraint",
+            "free trade"
+          ],
+          "label": "INFERRED",
+          "context": "an antitrust statute, read where open trade is assumed to be the normal state that a contract can depart from"
+        },
+        "hierarchy": {
+          "side": "free trade",
+          "evidence": "'in restraint of trade' marks a departure, so trade without restraint is the unstated condition the sentence protects"
+        },
+        "differance": {
+          "signified": "trade as free by nature, a baseline that a contract restrains",
+          "sign": "the word 'restraint'",
+          "unjustified_trust": "'Every contract ... in restraint of trade' trusts that some contracts restrain and others do not, though a contract binds those who make it",
+          "betrayal": "Every contract, combination",
+          "shows": "The sentence begins with 'Every contract', and every contract restricts its parties, so 'in restraint of trade' cannot be a property that some contracts simply have."
+        },
+        "second": {
+          "text": "The sentence says that every contract in restraint of trade is illegal. But 'every contract' restrains its parties in some way, so the line between contracts that are 'in restraint of trade' and those that are not is not drawn by the sentence. It is drawn by whoever decides which restraint counts. The first reading stays: restraints on trade are illegal. It now includes that the sentence trusts 'restraint' to sort contracts that all restrain, and leaves that sorting to its readers.",
+          "self_reference": "The sentence condemns restraint while opening with the kind of act that always restrains.",
+          "undermines": "reading",
+          "derivation": "'Every contract, combination' names acts that restrain their parties before any question of trade arises."
+        },
+        "residue": "Said: restraining trade is illegal. Assumed: a free trade that is already there, and a way of telling which contracts depart from it, which the sentence leaves to later readers."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S52_usc_1983_color_of_law",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "42 U.S.C. § 1983, opening clause",
+        "url": "https://www.law.cornell.edu/uscode/text/42/1983",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Every person who, under color of any statute, ordinance, regulation, custom, or usage, of any State or Territory or the District of Columbia, subjects, or causes to be subjected, any citizen of the United States or other person within the jurisdiction thereof to the deprivation of any rights, privileges, or immunities secured by the Constitution and laws, shall be liable to the party injured",
+      "record": {
+        "reading": "A person who, acting under color of state law, deprives someone of rights secured by the Constitution and laws is liable to the injured party.",
+        "distinction": {
+          "pair": [
+            "statute",
+            "custom"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "statute",
+          "evidence": "the list opens with 'statute' and the written law, and 'under color' names the authority that the written law lends to an act"
+        },
+        "differance": {
+          "signified": "the authority of state law as the source of an act's official character",
+          "sign": "the phrase 'under color'",
+          "unjustified_trust": "'under color' is trusted to tell acts done with the state's authority from acts done without it",
+          "betrayal": "regulation, custom, or usage",
+          "shows": "The list reaches from the written 'statute' to unwritten 'custom, or usage', so what has the color of state law includes whatever is treated as law."
+        },
+        "second": {
+          "text": "The sentence opens its list with 'statute' and ends it with 'custom, or usage', so what counts as state authority runs from the written to the merely habitual. 'Under color' then names the look of authority, and the look is made by the same practice it is said to come from. The first reading stays: state actors are liable. It now includes that who counts as acting for the state is decided by how their act appears.",
+          "self_reference": "The sentence names the written law as the source of authority and lets habit stand in the same list.",
+          "undermines": "hierarchy",
+          "derivation": "'regulation, custom, or usage' puts unwritten practice in the list that begins with statute."
+        },
+        "residue": "Said: those who act with the state's authority are liable. Assumed: that the state's authority is known, when the sentence counts custom and usage as its source."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S53_usc_107_fair_use",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "17 U.S.C. § 107, first sentence",
+        "url": "https://www.law.cornell.edu/uscode/text/17/107",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Notwithstanding the provisions of sections 106 and 106A, the fair use of a copyrighted work, including such use by reproduction in copies or phonorecords or by any other means specified by that section, for purposes such as criticism, comment, news reporting, teaching (including multiple copies for classroom use), scholarship, or research, is not an infringement of copyright.",
+      "record": {
+        "reading": "A fair use of a copyrighted work, for purposes such as criticism or teaching, is not infringement.",
+        "distinction": {
+          "pair": [
+            "fair use",
+            "infringement"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "infringement",
+          "evidence": "'Notwithstanding the provisions of sections 106' puts the owner's rights first and the fair use as what is set aside from them"
+        },
+        "differance": {
+          "signified": "a use of a work as an act separate from copying it",
+          "sign": "the word 'use'",
+          "unjustified_trust": "'use by reproduction in copies' treats copying as one form of use, so a fair use and an infringing copy can be the same act",
+          "betrayal": "including such use by reproduction in copies or phonorecords",
+          "shows": "Fair use is said to include reproduction, the act that the owner's rights forbid, so the exception is the rule's own act under another name."
+        },
+        "second": {
+          "text": "The sentence makes infringement the rule and fair use the exception 'notwithstanding' it. But fair use is said to include 'reproduction in copies', which is the act the owner's rights cover. The same act is infringement or fair use according to purposes such as 'criticism, comment' and the rest, so the exception is not outside the rule. The first reading stays: fair use is permitted. It now includes that fair use is the rule's own act read by its purpose, and the rule cannot be stated without it.",
+          "self_reference": "The sentence sets fair use apart from the owner's rights while defining it as an act those rights already name.",
+          "undermines": "hierarchy",
+          "derivation": "'use by reproduction in copies' names the act the exception shares with the rule."
+        },
+        "residue": "Said: fair use is not infringement. Assumed: that the two are different acts, when the sentence names the same act, reproduction, on both sides."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S54_machiavelli_feared_loved",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Niccolò Machiavelli",
+        "work": "The Prince, ch. 17, translated by W. K. Marriott (Project Gutenberg #1232)",
+        "url": "https://www.gutenberg.org/ebooks/1232",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/1232/pg1232.txt)",
+        "license": "public domain"
+      },
+      "target": "It may be answered that one should wish to be both, but, because it is difficult to unite them in one person, it is much safer to be feared than loved, when, of the two, either must be dispensed with.",
+      "record": {
+        "reading": "A ruler should wish to be both loved and feared, but if only one is possible it is safer to be feared.",
+        "distinction": {
+          "pair": [
+            "feared",
+            "loved"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "feared",
+          "evidence": "'much safer to be feared than loved' ranks fear above love for the case where one must go"
+        },
+        "differance": {
+          "signified": "safety as a condition of the ruler that exists apart from how the ruled regard him",
+          "sign": "the word 'safer'",
+          "unjustified_trust": "'much safer' is offered as a fact about rulers without saying what the danger is, when the danger is the regard of the ruled",
+          "betrayal": "one should wish to be both",
+          "shows": "The ranking comes only after 'one should wish to be both', so the preference for fear is a fallback that the wish for both makes possible."
+        },
+        "second": {
+          "text": "The sentence ranks 'feared' above 'loved', but only after saying 'one should wish to be both'. The ranking applies when 'either must be dispensed with', so it is a second best, and the first choice belongs to what it ranks below. 'Safer' also depends on how the ruled regard the ruler, which is what love and fear are. The first reading stays: if forced, choose fear. It now includes that love is the standard the forced choice is measured against.",
+          "self_reference": "The sentence ranks fear over love in a clause that begins by wishing for both.",
+          "undermines": "hierarchy",
+          "derivation": "'one should wish to be both' makes the ranking a fallback from the wish."
+        },
+        "residue": "Said: fear is the safer of the two. Assumed: that the wish is for both, so that the preference for fear is one that the writer reaches only by giving up something he still wants."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S55_smith_butcher",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Adam Smith",
+        "work": "An Inquiry into the Nature and Causes of the Wealth of Nations, Book I, ch. 2 (Project Gutenberg #3300)",
+        "url": "https://www.gutenberg.org/ebooks/3300",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/3300/pg3300.txt)",
+        "license": "public domain"
+      },
+      "target": "It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own interest. We address ourselves, not to their humanity, but to their self-love, and never talk to them of our own necessities, but of their advantages.",
+      "record": {
+        "reading": "We get our dinner from the butcher, the brewer and the baker through their self-interest, not their benevolence.",
+        "distinction": {
+          "pair": [
+            "benevolence",
+            "interest"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "interest",
+          "evidence": "'not from the benevolence ... but from their regard to their own interest' puts interest as what can be relied on"
+        },
+        "differance": {
+          "signified": "'their own interest' as a motive that is in the baker before anyone speaks to it",
+          "sign": "the act of addressing them",
+          "unjustified_trust": "'their own interest' is treated as a given in the baker, though the passage shows it named to him in speech, as 'their advantages'",
+          "betrayal": "never talk to them of our own necessities, but of their advantages",
+          "shows": "The appeal to self-interest is a way of talking to the baker, so his 'own interest' is in part put before him by the customer."
+        },
+        "second": {
+          "text": "The passage ranks 'their own interest' above 'benevolence' as what we can count on. But it says we 'talk to them' of 'their advantages', so the interest is named to the baker by the customer, in speech, and the appeal works by being accepted as his. The regard to 'their own interest' is then also a kind of regard for us. The first reading stays: trade runs on self-interest. It now includes that self-interest needs a listener, and the customer supplies one.",
+          "self_reference": "The passage says we rely on their interest and describes how we talk to them about it.",
+          "undermines": "hierarchy",
+          "derivation": "'talk to them ... of their advantages' makes the interest something that is said to the baker."
+        },
+        "residue": "Said: dinner comes from self-interest, not kindness. Assumed: that interest is simply there in the baker, when the passage describes the customer addressing it."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S56_bierce_admiration",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Ambrose Bierce",
+        "work": "The Devil's Dictionary, entry ADMIRATION (Project Gutenberg #972)",
+        "url": "https://www.gutenberg.org/ebooks/972",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/972/pg972.txt)",
+        "license": "public domain"
+      },
+      "target": "ADMIRATION, n. Our polite recognition of another's resemblance to ourselves.",
+      "record": {
+        "reading": "Admiration is our polite recognition of another's likeness to ourselves.",
+        "distinction": {
+          "pair": [
+            "another",
+            "ourselves"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "ourselves",
+          "evidence": "'resemblance to ourselves' makes the admirer the measure, and the other's merit is what resembles it"
+        },
+        "differance": {
+          "signified": "the other's qualities as features that we recognise",
+          "sign": "the word 'resemblance'",
+          "unjustified_trust": "'recognition' is trusted to be neutral, though it is 'ours' and 'polite'",
+          "betrayal": "Our polite recognition",
+          "shows": "The recognition is 'ours' and 'polite', so the other's merit is reported in the admirer's terms and said aloud to the other."
+        },
+        "second": {
+          "text": "The entry ranks 'ourselves' as the measure of what is admired. But a 'recognition' is of 'another's resemblance', so the other must have the features that resemble, and the admiration is owed to them as well as to self-regard. 'Polite' then names what is done with the recognition: it is said aloud, to the other, and so the other is addressed. The first reading stays: admiration is self-regard. It now includes that self-regard needs another in whom to find itself.",
+          "self_reference": "The entry defines admiration as self-regard and needs another person's features to carry it.",
+          "undermines": "hierarchy",
+          "derivation": "'another's resemblance' gives the other the features that the recognition finds."
+        },
+        "residue": "Said: admiring is seeing ourselves in another. Assumed: that the other contributes nothing, when the resemblance must be in them to be found."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S57_hn_single_units",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Barcelona buys apartment building at center of eviction protests' (2025-02-23)",
+        "url": "https://news.ycombinator.com/item?id=43150682",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Barcelona buys apartment building at center of eviction protests'."
+      },
+      "target": "It's also worth pointing out in crowded cities like San Francisco that large numbers of single people band together as roommates and rent family sized units in order to afford rent, and due to a general shortage overall. When those single individuals are able to move out into a smaller apartment, it starts freeing up the shared family size units. Banning single units is extremely counterproductive and overall raises prices for families in situations like these.",
+      "record": {
+        "reading": "Banning single units raises prices for families, because single people share family sized units to afford rent and free them when they can move into smaller ones.",
+        "distinction": {
+          "pair": [
+            "single",
+            "family"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "family",
+          "evidence": "'extremely counterproductive and overall raises prices for families' measures the harm of a ban by what happens to families"
+        },
+        "differance": {
+          "signified": "'family sized' as a category of housing defined by who lives in it",
+          "sign": "the phrase 'family sized'",
+          "unjustified_trust": "the comment defends the supply of 'family sized units' for families, trusting the phrase to say who lives there",
+          "betrayal": "rent family sized units",
+          "shows": "The single people in the comment's own example 'rent family sized units', so 'family sized' names a size and not the household that fills it."
+        },
+        "second": {
+          "text": "The comment defends 'families' by keeping single people in 'family sized units'. But the units in its own example are 'family sized' and occupied by roommates, so the category names a size and any group can fill it. Families and singles are then both users of the same stock, and 'prices for families' is a price that shared singles also set. The first reading stays: a ban would hurt families. It now includes that the family is not the unit the comment's own example uses.",
+          "self_reference": "The comment defends family housing with an example in which single people live in it.",
+          "undermines": "hierarchy",
+          "derivation": "'rent family sized units' shows singles renting the category the comment reserves for families."
+        },
+        "residue": "Said: banning single units hurts families. Assumed: that 'family sized' housing belongs to families, when the comment describes singles living in it."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S58_hn_lax_tickets",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'If You Double-Park and You’re Rich, Should You Pay a Higher Fine?' (2023-05-04)",
+        "url": "https://news.ycombinator.com/item?id=35813530",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'If You Double-Park and You’re Rich, Should You Pay a Higher Fine?'."
+      },
+      "target": "US is far to lax when it comes to cars/driving, just take the car and or licence of repeat offenders, make them earn it back. My neighbor was recently complaining to me about how it was unfair that his unpaid parking tickets amounted to more than the value of his car.",
+      "record": {
+        "reading": "The US is too lax with drivers and should take the car or licence of repeat offenders, as shown by a neighbour's unpaid tickets that came to more than his car was worth.",
+        "distinction": {
+          "pair": [
+            "lax",
+            "unfair"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "lax",
+          "evidence": "'far to lax' names the fault, and the neighbour's 'unfair' is reported as the complaint of someone the law has been lenient with"
+        },
+        "differance": {
+          "signified": "the offender's unpaid debt as a measure of what he deserves",
+          "sign": "the sum that is 'more than the value of his car'",
+          "unjustified_trust": "the comment trusts the size of the total to show that the neighbour has no case, and 'take the car' to set it right",
+          "betrayal": "unpaid parking tickets amounted to more than the value of his car",
+          "shows": "The total grew because the tickets stayed unpaid and unpursued, which is the laxness the comment names, so the sum records the delay."
+        },
+        "second": {
+          "text": "The comment says the law is too lax and cites a neighbour whose unpaid tickets 'amounted to more than the value of his car'. That sum is large because the tickets went unpaid and were not acted on, which is the laxness the comment names. The neighbour's 'unfair' is then a report of how lax the system was, in the sentence that calls it lax. The first reading stays: repeat offenders should lose the car. It now includes that the size of the debt records the delay, and 'take the car' would take it at the price of that delay.",
+          "self_reference": "The comment calls the system lax and offers as its example a debt that laxness let grow.",
+          "undermines": "reading",
+          "derivation": "'unpaid parking tickets amounted to more than the value of his car' measures the length of the delay."
+        },
+        "residue": "Said: the system is too lax and the neighbour's complaint is unjust. Assumed: that the debt shows the neighbour's wrong, when it also records the system's delay."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S59_hn_dogs_vegetarian",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on '‘Sea Slaves’: The human misery that feeds pets and livestock' (2015-07-27)",
+        "url": "https://news.ycombinator.com/item?id=9958263",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled '‘Sea Slaves’: The human misery that feeds pets and livestock'."
+      },
+      "target": "I can't speak for cats, but it's certainly possible for dogs to do fine on a vegetarian diet. I know several dog owners who do this. You may have to do blood work, and be more observant about their health. Note: Dogs, not cats, and vegetarian, not vegan. I notice you were careful to make these distinctions in your first paragraph, but then (IMHO) went too far with \"Your friends are literally killing their pets.\"",
+      "record": {
+        "reading": "Vegetarian diets can work for dogs, and the earlier speaker went too far in saying that friends are literally killing their pets.",
+        "distinction": {
+          "pair": [
+            "dogs",
+            "cats"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "dogs",
+          "evidence": "'Dogs, not cats, and vegetarian, not vegan' asks for careful distinctions and puts the claim about dogs as the one that can stand"
+        },
+        "differance": {
+          "signified": "accuracy, measured by careful distinctions, as the standard for judging another's claim",
+          "sign": "the word 'literally'",
+          "unjustified_trust": "the comment trusts careful distinction as the test of the other speaker's claim and applies it to them only",
+          "betrayal": "I know several dog owners who do this",
+          "shows": "The comment rests 'dogs do fine' on 'several dog owners', a small sample, while faulting the other speaker for going too far."
+        },
+        "second": {
+          "text": "The comment faults another for going 'too far' with 'literally killing' and asks for careful distinctions. Its own ground is 'I know several dog owners who do this', a small sample asked to carry 'dogs do fine'. The standard of care it applies to the other's claim applies to its own. The first reading stays: the earlier claim overstated. It now includes that the correction is made with the same kind of evidence.",
+          "self_reference": "The comment demands careful distinctions and rests its own claim on acquaintances.",
+          "undermines": "hierarchy",
+          "derivation": "'I know several dog owners who do this' is the evidence offered for a claim about dogs in general."
+        },
+        "residue": "Said: vegetarian diets can suit dogs, and the other speaker overreached. Assumed: that the speaker's evidence is of a sounder kind than the overstatement it corrects."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S60_hn_no_facebook",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'How do we stop Meta in 2024? We fix the information loop' (2024-01-02)",
+        "url": "https://news.ycombinator.com/item?id=38841719",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'How do we stop Meta in 2024? We fix the information loop'."
+      },
+      "target": "From my perspective the problem is often other people... without a Facebook account I have a hard time getting invited to events, and lately even more difficulty purchasing used items locally, people organize roommates and rentals on facebook! one organization I volunteered for briefly organized everything via Facebook message and were upset that I didn't have an account.",
+      "record": {
+        "reading": "Without a Facebook account the speaker is shut out of events, local sales, rentals and a volunteer group, so the problem is other people and not his own choice.",
+        "distinction": {
+          "pair": [
+            "Facebook account",
+            "other people"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "other people",
+          "evidence": "'the problem is often other people' puts the fault in the others' habits and not in the speaker's lack of an account"
+        },
+        "differance": {
+          "signified": "not having an account as a private choice that concerns only the speaker",
+          "sign": "the phrase 'without a Facebook account'",
+          "unjustified_trust": "the absence is described as the speaker's position, and the others' expectation is reported as the obstacle",
+          "betrayal": "upset that I didn't have an account",
+          "shows": "The organisation was 'upset' that he had no account, so the absence is something the others see and respond to, and not a private fact."
+        },
+        "second": {
+          "text": "The comment places the problem in 'other people' and not in the speaker's lack of an account. But every example is a place where the account is what people ask for, from 'events' to 'roommates and rentals' to a volunteer group 'upset that I didn't have an account'. So the lack is named by the others' expectation, and the others' expectation is a response to the speaker's choice. The first reading stays: the others set the terms. It now includes that the speaker's choice is the thing they object to and the thing he reports.",
+          "self_reference": "The comment blames others for an expectation that his own absence of an account brings to light.",
+          "undermines": "hierarchy",
+          "derivation": "'upset that I didn't have an account' shows the absence as a relation between him and them."
+        },
+        "residue": "Said: the problem is other people's use of Facebook. Assumed: that not having an account concerns only the speaker, when the comment shows others responding to it."
       },
       "split": "heldout"
     }
