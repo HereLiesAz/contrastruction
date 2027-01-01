@@ -6,12 +6,16 @@
              CONTRASTRUCT_API_KEY (optional)
   replay     canned replies from a JSON file, for tests and dry runs; calls no model
 Optional for the HTTP backends: CONTRASTRUCT_TEMPERATURE, CONTRASTRUCT_MAX_TOKENS, CONTRASTRUCT_TIMEOUT.
+Optional for the openai backend: CONTRASTRUCT_EXTRA_BODY, a JSON object merged into each request (for example
+{"chat_template_kwargs": {"enable_thinking": false}} to turn off Qwen3 thinking on a vLLM server).
 """
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 
+_THINK = re.compile(r"<think>.*?</think>\s*", re.S)   # reasoning models (Qwen3, DeepSeek) may emit a thinking block before the answer
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-6"
 
 
@@ -76,20 +80,29 @@ class OpenAIBackend:
             raise BackendError("openai backend needs CONTRASTRUCT_BASE_URL and CONTRASTRUCT_MODEL")
         self.key = env.get("CONTRASTRUCT_API_KEY")
         self.opts = _common(env)
+        extra = env.get("CONTRASTRUCT_EXTRA_BODY")
+        try:
+            self.extra = json.loads(extra) if extra else {}
+        except ValueError:
+            raise BackendError("CONTRASTRUCT_EXTRA_BODY is not valid JSON") from None
+        if not isinstance(self.extra, dict):
+            raise BackendError("CONTRASTRUCT_EXTRA_BODY must be a JSON object")
 
     def complete(self, step, system, user):
         body = {"model": self.model, "max_tokens": self.opts["max_tokens"],
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         if self.opts["temperature"] is not None:
             body["temperature"] = self.opts["temperature"]
+        body.update(self.extra)
         headers = {"content-type": "application/json"}
         if self.key:
             headers["authorization"] = "Bearer " + self.key
         data = _post(self.base + "/chat/completions", headers, body, self.opts["timeout"])
         try:
-            return data["choices"][0]["message"]["content"]
+            text = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise BackendError("unexpected response shape from openai-compatible backend") from None
+        return _THINK.sub("", text or "")
 
 
 class ReplayBackend:

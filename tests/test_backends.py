@@ -65,6 +65,17 @@ class Http(unittest.TestCase):
         self.assertEqual(r["body"]["messages"][0], {"role": "system", "content": "SYS"})
         self.assertEqual(r["body"]["temperature"], 0.0)
 
+    def test_a_thinking_block_is_stripped_from_the_reply(self):
+        from contrastruct import backends
+        self.assertEqual(backends._THINK.sub("", '<think>\nmaybe {"a": 1}\n</think>\n{"ok": true}'), '{"ok": true}')
+
+    def test_extra_body_is_merged_into_the_request(self):
+        b = OpenAIBackend({"CONTRASTRUCT_BASE_URL": self.url + "/v1", "CONTRASTRUCT_MODEL": "local",
+                           "CONTRASTRUCT_EXTRA_BODY": '{"chat_template_kwargs": {"enable_thinking": false}}'})
+        b.complete("gate", "SYS", "USER")
+        self.assertEqual(Stub.seen[0]["body"]["chat_template_kwargs"], {"enable_thinking": False})
+        self.assertEqual(Stub.seen[0]["body"]["model"], "local")
+
     def test_http_error_becomes_backend_error(self):
         Stub.status = 500
         b = OpenAIBackend({"CONTRASTRUCT_BASE_URL": self.url, "CONTRASTRUCT_MODEL": "x"})
@@ -80,6 +91,12 @@ class Config(unittest.TestCase):
     def test_openai_needs_url_and_model(self):
         with self.assertRaises(BackendError):
             OpenAIBackend({"CONTRASTRUCT_BASE_URL": "http://x"})
+
+    def test_extra_body_must_be_a_json_object(self):
+        base = {"CONTRASTRUCT_BASE_URL": "http://x", "CONTRASTRUCT_MODEL": "m"}
+        for bad in ("{oops", "[1]"):
+            with self.assertRaises(BackendError):
+                OpenAIBackend({**base, "CONTRASTRUCT_EXTRA_BODY": bad})
 
     def test_unknown_backend(self):
         with self.assertRaises(BackendError):

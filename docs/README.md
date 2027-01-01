@@ -18,5 +18,6 @@ Read in this order.
 13. [smoke-run-1.md](smoke-run-1.md): 24 in-session Stage 1 records run through the validators; what the result does and does not show; data in `evals/smoke/`.
 14. [balance-quotas.md](balance-quotas.md): skew warnings (`undermines`, label, kind, source, author); the move family and vocabulary to confirm; four enacted-denial seeds in `evals/seeds/enacted_denial.json`.
 15. [smoke-run-2.md](smoke-run-2.md): 11 in-session records aimed at the balance check (thin topics, INFERRED, reading, enacted denial, binary inversion); data in `evals/smoke/`.
+16. [free-teacher.md](free-teacher.md): a free Kaggle or Colab teacher (Qwen3-14B AWQ) for Stage 1 generation; `notebooks/contrastruct_free_teacher.ipynb`; how a weaker teacher is caught.
 
 Convention: markdown code blocks use tildes (`~~~`).
