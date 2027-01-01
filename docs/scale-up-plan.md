@@ -81,7 +81,7 @@ exact        content hash of target
 near         5-word shingle MinHash on target, Jaccard >= 0.5 -> keep one
 record       same (pair_key, signified) within one source work -> keep one; pair_key from evals/pairs/keys.py
 per-key cap  no pair_key above 2% of accepted rows (generic pairs like true/false dominate otherwise)
-```
+per-work cap no author-work above 1%; no domain above 15%
 ~~~
 
 **Exact-quote plus source recheck.** Any row whose target is shorter than its source is also re-verified against the stored source offsets, so a teacher cannot quietly alter the target.
