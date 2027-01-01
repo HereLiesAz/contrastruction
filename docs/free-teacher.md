@@ -35,6 +35,10 @@ Apache-2.0 and MIT place no restriction on training another model on the outputs
 
 Limits of the free tiers: Kaggle 12 hours per session and about 30 GPU hours a week; Colab free sessions are shorter and can drop when idle. Both are handled by the checkpoint, not avoided. Kaggle needs a phone-verified account for internet access. The notebook defaults to 9 hours of new work, which leaves room to finish in-flight targets.
 
+# First long run (p5) and p6
+
+The first long run (700 targets, prompt p5) accepted 589 (84%), with strong skew in `undermines` (94% hierarchy), label (74% STATED), pool (Hacker News 56%) and six authors over 5%. The causes and the p6 changes are in [prompt-p6.md](prompt-p6.md). Run the trial cell again before a long run; targets now default to 200 HN and 340 Gutenberg.
+
 # What the code does
 
 - `generate.py` reads targets, runs `Pipeline.deconstruct` on each with the 55 few-shot seeds as worked examples in the system prompt (the 45 held-out seeds are never shown), and appends one row per target to `attempts.jsonl` as soon as it is decided. A restart skips decided targets. A transport or server failure is an `error` row: it is retried on resume and never counted in accept rates. Five in a row stop the run.

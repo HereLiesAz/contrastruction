@@ -8,7 +8,7 @@ import difflib
 
 from .record import OPEN_KINDS, VALUE_KINDS, occurrences
 from . import twopass
-from .util import contains, norm, sentences
+from .util import closest_span, contains, norm, sentences, span_in, term_in
 
 SYSTEM = (
     "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
@@ -116,11 +116,14 @@ def read_validate(c, o):
 
 
 def distinction_user(c):
-    widen = ("\nYour earlier attempts found no binary. Widen to INFERRED: name the presumed context the target is spoken in, "
-             "and the pair it silently relies on." if c.get("widen") else "")
+    widen = ("\nYour earlier attempts did not name a binary whose terms are words of the target. Do this: name the presumed context the target "
+             "is spoken in, choose the pair it silently relies on, and label it INFERRED with that context. INFERRED is a full answer, not a fallback." if c.get("widen") else "")
     return (_target_block(c) + "\nREADING: " + c["reading"] +
-            "\n\nName the binary this reading rests on, X/Y. label STATED if both terms appear in the target, "
-            "INFERRED if it comes from presumed context (then give that context). Terms must differ." + widen +
+            "\n\nName the binary this reading rests on, X/Y. Terms must differ.\n"
+            "- STATED: you can copy both X and Y from the target, word for word. Check each one against the target before you answer.\n"
+            "- INFERRED: at least one term is a word the target does not contain (an abstract word such as public/private, insider/outsider, "
+            "natural/artificial, or a term the target only implies). Then give the context it comes from in 'context'.\n"
+            "Many texts rest on an unstated binary; naming it is as good an answer as naming a stated one. Do not label a pair STATED unless both terms are in the target." + widen +
             '\n\nReply: {"pair": ["X", "Y"], "label": "STATED|INFERRED", "context": "<context if INFERRED, else empty>"}')
 
 
@@ -131,8 +134,15 @@ def distinction_validate(c, o):
         return ["'pair' must be two different non-empty terms"]
     if o.get("label") not in ("STATED", "INFERRED"):
         e.append("'label' must be STATED or INFERRED (NONE is not an outcome)")
-    if o.get("label") == "STATED" and not all(contains(c["target_text"], p) for p in pair):
-        e.append("label STATED but both terms do not appear in the target; use INFERRED with a context")
+    if o.get("label") == "INFERRED" and all(span_in(c["target_text"], p) for p in pair):
+        o["label"] = "STATED"           # the label is defined by the text, not chosen: both terms are words of the target. (46 of 156 INFERRED rows in the p5 run were like this.)
+    if o.get("label") == "STATED":
+        missing = [p for p in pair if not term_in(c["target_text"], p)]
+        if missing and str(o.get("context", "")).strip():
+            o["label"] = "INFERRED"     # the reply itself says the terms come from a context: STATED is defined as both terms in the target
+        elif missing:
+            e.append("label STATED but " + " and ".join(f"'{m}'" for m in missing) + " does not appear in the target; "
+                     "either choose a pair whose terms you can copy from the target, or label it INFERRED and give the context in 'context'")
     if o.get("label") == "INFERRED" and not str(o.get("context", "")).strip():
         e.append("INFERRED needs a context")
     return e
@@ -149,7 +159,7 @@ def hierarchy_user(c):
 def hierarchy_validate(c, o):
     e = _nonempty(o, "side", "evidence")
     if o.get("side") and norm(o["side"]) not in [norm(p) for p in c["distinction"]["pair"]]:
-        e.append("side must be one of the two terms of the distinction")
+        e.append("side must be one of the two terms of the distinction: reply with exactly '%s' or '%s'" % tuple(c["distinction"]["pair"]))
     return e
 
 
@@ -159,7 +169,9 @@ def differance_user(c):
             "\n\nDifferance. Find a signified the target uses without asking what it would be apart from the sign that pointed it out: it is given weighted trust without justification. "
             "'signified': what is trusted. 'sign': the sign (word, phrase, form) it depends on and is never separated from. "
             "'unjustified_trust': how the target gives it weight without justifying it (quote or name the framing). "
-            "'betrayal': an exact quote from the target where the author betrays that trust by not having recognized how much the signified relies on the sign. "
+            "'betrayal': where the author betrays that trust by not having recognized how much the signified relies on the sign. Copy it from the target character for character: "
+            "one stretch of 6 to 30 words, no ellipsis, no joining of two places, nothing reworded, no quotation marks or full stop of your own at the ends. "
+            "Choose a stretch other than the evidence you gave for the privileged side; the betrayal is where the text slips, not where it ranks. "
             "'shows': one or two sentences on how that passage shows the dependence. "
             "This is not a refutation and takes nothing apart; it states what the privileged reading relies on without noticing." +
             '\n\nReply: {"signified": "...", "sign": "...", "unjustified_trust": "...", "betrayal": "<exact quote from the target>", "shows": "..."}')
@@ -167,31 +179,52 @@ def differance_user(c):
 
 def differance_validate(c, o):
     e = _nonempty(o, "signified", "sign", "unjustified_trust", "betrayal", "shows")
-    if o.get("betrayal") and not contains(c["target_text"], o["betrayal"]):
-        e.append("betrayal is not an exact quote from the target")
+    if o.get("betrayal"):
+        span = span_in(c["target_text"], o["betrayal"])
+        if span:
+            o["betrayal"] = span        # store the text's own characters (curly quotes, edge punctuation) so the strict check downstream passes
+        else:
+            near = closest_span(c["target_text"], o["betrayal"])
+            e.append("betrayal is not an exact quote from the target; copy one unbroken stretch, no ellipsis" +
+                     (f". The closest words in the target are: \"{near}\"" if near else ""))
     if o.get("signified") and norm(o["signified"]) == norm(o.get("sign", "")):
         e.append("signified and sign must differ (the signified is what the sign points at)")
     return e
 
 
+AIMS = {
+    "hierarchy": ("The second reading must undermine the HIERARCHY: the side the target ranks below is carried by the target's own terms, "
+                  "and the ranking depends on it. Set 'undermines' to \"hierarchy\"."),
+    "reading": ("The second reading must undermine the FIRST READING, not the ranking: show in the target's own words or form that the first reading "
+                "is one reading among others, for example that its key term, its act of saying, or its audience allows a sense the first reading leaves out. "
+                "Do not argue about which side is ranked higher. Set 'undermines' to \"reading\"."),
+}
+
+
 def second_user(c):
     d, h, f = c["distinction"], c["privileged"], c.get("differance") or {}
+    aim = AIMS.get(c.get("aim"))
     return (_target_block(c) + f"\nREADING: {c['reading']}\nDISTINCTION: {d['pair'][0]} / {d['pair'][1]}\nPRIVILEGES: {h['side']} ({h['evidence']})"
             + (f"\nDIFFERANCE: the signified \"{f['signified']}\" is trusted without justification ({f['unjustified_trust']}) and depends on the sign \"{f['sign']}\"; betrayed at: \"{f['betrayal']}\"" if f else "") +
-            "\n\nDerive a second reading, at most five sentences, that (a) treats the target as speaking about itself "
-            "(its act of saying, its form, its assumptions), (b) shows that the first reading or the hierarchy cannot be the only one, and overturns the ranking: the target's own terms carry "
-            "the reading it ranked below, and the first reading depends on it. Do not refute, debunk, reduce or take the target apart; the first reading stays available, it only loses its privilege. "
+            (f"\nAIM: {c['aim']}" if aim else "") +
+            "\n\nDerive a second reading, three to five sentences, that (a) treats the target as speaking about itself "
+            "(its act of saying, its form, its assumptions), (b) shows that the first reading cannot be the only one: the target's own terms carry "
+            "a sense the first reading leaves out, and the first reading depends on it. "
+            + (aim + " " if aim else "Say in 'undermines' whether it is the first reading (\"reading\") or the ranking (\"hierarchy\") that loses its claim to be the only one. ") +
+            "Do not refute, debunk, reduce or take the target apart; the first reading stays available, it only loses its privilege. "
             "(c) is derived from the target's own words or a stated context and follows from the differance above. A rival opinion, a bare pun, or a restatement is not a second reading. "
-            "In 'derivation', quote at least one phrase of the target (three or more words if it has them) and show how the reading follows from it." +
+            "In 'derivation', copy in quotation marks a run of at least three consecutive words of the target (the whole text if it is shorter) and show how the reading follows from it." +
             '\n\nReply: {"text": "...", "self_reference": "...", "undermines": "reading|hierarchy", "derivation": "..."}')
 
 
 def second_validate(c, o):
     e = _nonempty(o, "text", "self_reference", "derivation")
     if len(sentences(o.get("text", ""))) > 5:
-        e.append("second reading longer than five sentences")
+        e.append("second reading longer than five sentences: cut it to three to five")
     if o.get("undermines") not in ("reading", "hierarchy"):
         e.append("'undermines' must be 'reading' or 'hierarchy'")
+    elif c.get("aim") in AIMS and o["undermines"] != c["aim"]:
+        e.append(f"'undermines' must be \"{c['aim']}\" for this text: " + AIMS[c["aim"]])
     if norm(o.get("text", "")) == norm(c["reading"]):
         e.append("second reading restates the first")
     tt = c["target_text"]

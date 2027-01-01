@@ -148,14 +148,16 @@ class Pipeline:
         # steps 13-15: use
         return self._finish(res, ctx, text, resisted_src)
 
-    def deconstruct(self, text):
+    def deconstruct(self, text, aim=None):
         """Stage 1 (docs/training-data-plan.md S1.4, docs/scale-up-plan.md): steps 3-7 only, on the text as given.
-        No gate, draft, own text, joint reading or contrastruction. A failure is logged, never trained on."""
+        No gate, draft, own text, joint reading or contrastruction. A failure is logged, never trained on.
+        `aim` ("hierarchy" or "reading", optional) is which `undermines` the second reading must have; the generator sets it
+        per target to steer the balance (docs/prompt-p6.md)."""
         text = text.strip()
         if not text:
             raise ValueError("empty input")
         res = Result()
-        ctx = {"text": text, "widen": False, "party": None, "target": text, "target_text": text, "resisted_text": text}
+        ctx = {"text": text, "widen": False, "party": None, "target": text, "target_text": text, "resisted_text": text, "aim": aim}
         res.trace.append({"step": "_meta", "version": __version__, "prompt_version": PROMPT_VERSION, "mode": "deconstruct-only",
                           "backend": getattr(self.backend, "name", "?")})
         if self._deconstruct(ctx, res, text):

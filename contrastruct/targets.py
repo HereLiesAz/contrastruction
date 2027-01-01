@@ -1,6 +1,6 @@
 """Fetch fresh Stage 1 targets for a generation run. Standard library only; needs internet (Kaggle: Settings, Internet on).
 
-    python -m contrastruct.targets --out targets.jsonl --hn 400 --gutenberg 300
+    python -m contrastruct.targets --out targets.jsonl --hn 200 --gutenberg 340
 
 Hacker News comments come from the HN Algolia API, steered by topic (docs/balance-quotas.md: the thin topics get more
 queries). Gutenberg paragraphs come from a short list of public-domain works. Anything that duplicates a seed, a smoke
@@ -42,7 +42,13 @@ WORKS = [
     (833, "Thorstein Veblen", "The Theory of the Leisure Class", "society_culture"), (7370, "John Locke", "Second Treatise of Government", "government_power"),
     (3207, "Thomas Hobbes", "Leviathan", "government_power"), (1228, "Charles Darwin", "On the Origin of Species", "health_environment"),
     (4239, "T. R. Malthus", "An Essay on the Principle of Population", "money_markets"), (5827, "Bertrand Russell", "The Problems of Philosophy", "language_meaning"),
+    # added for p6: the p5 run drew 30-33 paragraphs from each of the nine works above, so six authors sat at 5-6% of accepted rows (cap 5%)
+    (2944, "Ralph Waldo Emerson", "Essays, First Series", "character_morals"), (4363, "Friedrich Nietzsche", "Beyond Good and Evil", "character_morals"),
+    (1232, "Niccol\u00f2 Machiavelli", "The Prince", "government_power"), (3600, "Michel de Montaigne", "Essays of Michel de Montaigne", "character_morals"),
+    (815, "Alexis de Tocqueville", "Democracy in America, Volume 1", "society_culture"), (10615, "John Locke", "An Essay Concerning Humane Understanding, Volume 1", "language_meaning"),
+    (37090, "Bertrand Russell", "Our Knowledge of the External World", "language_meaning"), (2130, "Thomas More", "Utopia", "society_culture"),
 ]
+MAX_PER_AUTHOR = 24     # paragraphs from any one author; the balance cap is 5% of accepted rows (docs/balance-quotas.md)
 
 
 def known_texts(files=KNOWN_FILES):
@@ -122,9 +128,11 @@ def hn_targets(n, known, rng, get=_get, per_page=40):
     return rows[:n]
 
 
-def gutenberg_targets(n, known, rng, get=_get, works=WORKS):
-    per = max(1, -(-n // len(works)))
-    rows, seen = [], set(known)
+def gutenberg_targets(n, known, rng, get=_get, works=WORKS, max_per_author=MAX_PER_AUTHOR):
+    """Up to n paragraphs, spread evenly over the works and never more than `max_per_author` from one author (two works by
+    one author share the allowance). Asking for more than the allowance can hold returns fewer than n."""
+    per = max(1, min(-(-n // len(works)), max_per_author))
+    rows, seen, by_author = [], set(known), {}
     for gid, author, title, topic in works:
         try:
             ps = paragraphs(get("https://www.gutenberg.org/cache/epub/%d/pg%d.txt" % (gid, gid), timeout=60))
@@ -134,9 +142,10 @@ def gutenberg_targets(n, known, rng, get=_get, works=WORKS):
         k = 0
         for t in ps:
             key = norm(t)[:80]
-            if key in seen:
+            if key in seen or by_author.get(author, 0) >= max_per_author:
                 continue
             seen.add(key)
+            by_author[author] = by_author.get(author, 0) + 1
             rows.append({"id": "G%d-%d" % (gid, k), "kind": "pd_paragraph", "text": t, "topic": topic,
                          "source": {"author": author, "work": title, "url": "https://www.gutenberg.org/ebooks/%d" % gid,
                                     "via": "Project Gutenberg", "license": "public domain", "retrieved": TODAY}})
@@ -150,12 +159,13 @@ def gutenberg_targets(n, known, rng, get=_get, works=WORKS):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--hn", type=int, default=400)
-    ap.add_argument("--gutenberg", type=int, default=300)
+    ap.add_argument("--hn", type=int, default=200, help="Hacker News comments; keep under 40%% of the run (balance cap on one source pool)")
+    ap.add_argument("--gutenberg", type=int, default=340)
+    ap.add_argument("--max-per-author", type=int, default=MAX_PER_AUTHOR)
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args(argv)
     rng, known = random.Random(a.seed), known_texts()
-    rows = gutenberg_targets(a.gutenberg, known, rng)
+    rows = gutenberg_targets(a.gutenberg, known, rng, max_per_author=a.max_per_author)
     known |= {norm(r["text"])[:80] for r in rows}
     rows += hn_targets(a.hn, known, rng)
     rng.shuffle(rows)

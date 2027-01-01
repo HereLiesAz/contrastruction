@@ -1,6 +1,7 @@
 """The generation run over a real HTTP round trip: an OpenAI-compatible stub server, the openai backend, thinking blocks, the few-shot system prompt."""
 import json
 import os
+import re
 import tempfile
 import threading
 import unittest
@@ -28,7 +29,11 @@ class Handler(BaseHTTPRequestHandler):
         system, user = body["messages"][0]["content"], body["messages"][1]["content"]
         SEEN.append({"system": system, "extra": body.get("chat_template_kwargs")})
         r = next(x for x in SMOKE if x["target"][:60] in user)
-        reply = "<think>let me look at {this}</think>\n" + json.dumps(KEYS[step_of(user)](r["record"]))
+        out = KEYS[step_of(user)](r["record"])
+        aim = re.search(r"^AIM: (hierarchy|reading)$", user, re.M)
+        if step_of(user) == "second" and aim:
+            out = dict(out, undermines=aim.group(1))
+        reply = "<think>let me look at {this}</think>\n" + json.dumps(out)
         data = json.dumps({"choices": [{"message": {"content": reply}}]}).encode()
         self.send_response(200)
         self.send_header("content-type", "application/json")
