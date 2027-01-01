@@ -6,6 +6,7 @@ Usage: check_record.py record.json source.txt [resisted.txt]
   source.txt    the target text the record is about
   resisted.txt  the text of the resisted version (defaults to source.txt)
 
+       check_record.py --deconstruct record.json source.txt    the deconstruction alone (the deconstruct skill's records)
 Exit 0 if all checks pass, 1 if checks fail, 2 if the record logs a skill failure (a 'failure' field). Prints one line per failed check.
 Contrastruction depends on a completed deconstruction (Az): a record that claims an agreeable reading must carry the differance step and a
 'freed' link to the privileged side and the second reading, and its choices must move off the default reading the privileged side imposes.
@@ -132,33 +133,11 @@ def contrastruction_dependency(rec, need):
     need(moved, "no choice moves off its default: this agreeable reading did not need the deconstruction")
 
 
-def run(rec, source, resisted):
-    fails = []
-
-    def need(cond, msg):
-        if not cond:
-            fails.append(msg)
-
-    if rec.get("gate") == "skip":
-        return fails
-    need(rec.get("gate") == "pass", "gate must be 'pass' or 'skip'")
-
-    for k in ("target", "reading", "residue", "draft_change"):
-        need(bool(str(rec.get(k, "")).strip()), f"missing or empty: {k}")
-
-    tgt = rec.get("target", "")
-    if tgt and not tgt.lower().startswith("describe:"):
-        need(norm(tgt) in norm(source), "target quote not found in source (M1/C1)")
-
+def decon_part(rec, source, resisted, need):
+    """The deconstruction alone (steps 3 to 7): distinction, hierarchy evidence, differance (with the p7 entendre and deferral), second reading.
+    Shared by run() (contrastruction records) and run_decon() (the deconstruct skill's records). Returns (pair, side)."""
     d = rec.get("distinction", {})
     label = d.get("label")
-    if str(rec.get("failure", "")).startswith(DECON_FAILURES):
-        need(not any(rec.get(k) for k in CONTRA_KEYS), "contrastruction claimed without a completed deconstruction (" + rec["failure"] + ")")
-        return fails
-    if rec.get("failure"):
-        # logged skill failure (FAIL_NO_BINARY / FAIL_NO_OPEN_POINTS / FAIL_NO_READING):
-        # not a valid outcome; reported separately, see __main__
-        return fails
     need(label in ("STATED", "INFERRED"), "distinction.label invalid (NONE is not an outcome)")
     pair = d.get("pair", [])
     need(len(pair) == 2 and norm(pair[0]) != norm(pair[1]), "distinction needs two different terms")
@@ -188,6 +167,56 @@ def run(rec, source, resisted):
     if rec.get("schema") == "p7":
         need(s.get("undermines") == "hierarchy", "p7: the deferral undermines the hierarchy, always (second_reading.undermines must be 'hierarchy')")
     need(norm(s.get("text", "")) != norm(rec.get("reading", "")), "second reading restates reading (F5)")
+    return pair, p.get("side", "")
+
+
+def run_decon(rec, source):
+    """Mechanical checks for a deconstruction record alone (skills/deconstruct): no open points, choices, own or joint blocks."""
+    fails = []
+
+    def need(cond, msg):
+        if not cond:
+            fails.append(msg)
+
+    for k in ("target", "reading", "residue"):
+        need(bool(str(rec.get(k, "")).strip()), f"missing or empty: {k}")
+    tgt = rec.get("target", "")
+    if tgt and not tgt.lower().startswith("describe:"):
+        need(norm(tgt) in norm(source), "target quote not found in source (M1/C1)")
+    if str(rec.get("failure", "")).strip():
+        return fails
+    decon_part(rec, source, source, need)
+    return fails
+
+
+def run(rec, source, resisted):
+    fails = []
+
+    def need(cond, msg):
+        if not cond:
+            fails.append(msg)
+
+    if rec.get("gate") == "skip":
+        return fails
+    need(rec.get("gate") == "pass", "gate must be 'pass' or 'skip'")
+
+    for k in ("target", "reading", "residue", "draft_change"):
+        need(bool(str(rec.get(k, "")).strip()), f"missing or empty: {k}")
+
+    tgt = rec.get("target", "")
+    if tgt and not tgt.lower().startswith("describe:"):
+        need(norm(tgt) in norm(source), "target quote not found in source (M1/C1)")
+
+    d = rec.get("distinction", {})
+    label = d.get("label")
+    if str(rec.get("failure", "")).startswith(DECON_FAILURES):
+        need(not any(rec.get(k) for k in CONTRA_KEYS), "contrastruction claimed without a completed deconstruction (" + rec["failure"] + ")")
+        return fails
+    if rec.get("failure"):
+        # logged skill failure (FAIL_NO_BINARY / FAIL_NO_OPEN_POINTS / FAIL_NO_READING):
+        # not a valid outcome; reported separately, see __main__
+        return fails
+    decon_part(rec, source, resisted, need)
 
     res = rec.get("resisted", "")
     if res and not res.lower().startswith("describe:"):
@@ -227,6 +256,16 @@ def run(rec, source, resisted):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 4 and sys.argv[1] == "--deconstruct":       # check_record.py --deconstruct record.json source.txt
+        rec = json.load(open(sys.argv[2], encoding="utf-8"))
+        f = run_decon(rec, open(sys.argv[3], encoding="utf-8").read())
+        for m in f:
+            print("FAIL:", m)
+        if rec.get("failure"):
+            print("SKILL-FAILURE:", rec["failure"], "(logged)")
+            sys.exit(2)
+        print("OK" if not f else f"{len(f)} check(s) failed")
+        sys.exit(1 if f else 0)
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     rec = json.load(open(sys.argv[1], encoding="utf-8"))
