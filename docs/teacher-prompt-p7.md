@@ -73,8 +73,9 @@ Keep Calm and Carry On
 READING: The poster tells people to stay composed and go on with what they were doing.
 WORDS: Keep Calm
 SENSE A (the original): stay composed, hold on to a calm you already have
+No Otherwise candidates are available for these words: build 'sense_b' on your own, and 'bridge' is an empty string.
 
-Give 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. 'bridge': the associate you built it on, or an empty string if you did not use one.
+Give 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. 'bridge': the associate you built it on, or an empty string if you did not use one (always empty when no associates are listed).
 
 Reply: {"sense_b": "...", "bridge": "<associate or empty>"}
 ~~~
@@ -94,7 +95,7 @@ OTHERWISE returned these clusters of associates of the words, each a direction a
 - quiet, sea, still
 You may build 'sense_b' on one of them; if you do, name the associate in 'bridge'. Drop any the words cannot carry.
 
-Give 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. 'bridge': the associate you built it on, or an empty string if you did not use one.
+Give 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. 'bridge': the associate you built it on, or an empty string if you did not use one (always empty when no associates are listed).
 
 Reply: {"sense_b": "...", "bridge": "<associate or empty>"}
 ~~~
@@ -114,7 +115,7 @@ OTHERWISE returned these clusters of associates of the words, each a direction a
 - store (novelty 0.44; path keep > store)
 You may build 'sense_b' on one of them; if you do, name the associate in 'bridge'. Drop any the words cannot carry.
 
-Give 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. 'bridge': the associate you built it on, or an empty string if you did not use one.
+Give 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. 'bridge': the associate you built it on, or an empty string if you did not use one (always empty when no associates are listed).
 
 Reply: {"sense_b": "...", "bridge": "<associate or empty>"}
 ~~~

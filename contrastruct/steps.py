@@ -162,10 +162,11 @@ def entendre_user(c):
     a = c["entendre_a"]
     cands = c.get("ow_candidates") or []
     block = ("\nOTHERWISE returned these clusters of associates of the words, each a direction a second sense could take:\n" + _candidate_lines(cands) +
-             "\nYou may build 'sense_b' on one of them; if you do, name the associate in 'bridge'. Drop any the words cannot carry.") if cands else ""
+             "\nYou may build 'sense_b' on one of them; if you do, name the associate in 'bridge'. Drop any the words cannot carry.") if cands else \
+            "\nNo Otherwise candidates are available for these words: build 'sense_b' on your own, and 'bridge' is an empty string."
     return (_target_block(c) + f"\nREADING: {c['reading']}\nWORDS: {a['words']}\nSENSE A (the original): {a['sense_a']}" + block +
             "\n\nGive 'sense_b': the other sense the same words can carry. It must differ from sense A and be a sense these words actually have in this text, or that a reading of the text could give them. "
-            "'bridge': the associate you built it on, or an empty string if you did not use one." +
+            "'bridge': the associate you built it on, or an empty string if you did not use one (always empty when no associates are listed)." +
             '\n\nReply: {"sense_b": "...", "bridge": "<associate or empty>"}')
 
 
@@ -175,10 +176,11 @@ def entendre_validate(c, o):
     if o.get("sense_b") and norm(o["sense_b"]) == norm(a["sense_a"]):
         e.append("sense_b must differ from sense_a")
     b = str(o.get("bridge", "")).strip()
-    if b:
-        allowed = _candidate_terms(c.get("ow_candidates") or [])
-        if norm(b) not in allowed:
-            e.append("bridge must be one of the associates Otherwise returned, or empty")
+    cands = c.get("ow_candidates") or []
+    if b and not cands:
+        o["bridge"] = ""            # nothing was returned to bridge to (p7 trial: 20 of 20 records failed here); the sense is the model's own
+    elif b and norm(b) not in _candidate_terms(cands):
+        e.append("bridge must be exactly one of these associates, or empty: " + ", ".join(sorted({m for x in cands for m in (x["members"] if "members" in x else [x["cue"]])})))
     return e
 
 
