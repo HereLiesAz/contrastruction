@@ -1,0 +1,18 @@
+{
+  "f6_real_morningstar_jfk": {
+    "source": "sources/How To Deconstruct Almost Anything.txt (Morningstar, 1993)",
+    "note": "Every value is a verbatim string from the source; tests check it. This is the one worked deconstruction we hold in full: use it as the reference for what the deconstruction stage should find.",
+    "text": "John F. Kennedy was not a homosexual.",
+    "distinction": "homosexual/heterosexual",
+    "hierarchy": "it presumes superiority of heterosexuality over homosexuality",
+    "second_reading": "Thus the text can be read as questioning the very assertion that it is making.",
+    "second_reading_argument": "It is not generally claimed that John F. Kennedy was a homosexual. Since it is not an issue, why would anyone choose to explicitly declare that he was not a homosexual unless they wanted to make it an issue?"
+  },
+  "f7_real_derrida_center": {
+    "source": "Derrida, Structure, Sign, and Play in the Discourse of the Human Sciences (1970 translation), project file sources/Derrida - Structure, Sign, and Play.txt; not in the repo",
+    "note": "Gold senses of 'center' are the project's hand labels (principle: what governs the structure; location: the middle point of the totality), not Derrida's. The reference reading is his own sentence in the text.",
+    "text_is_verbatim_excerpt": true,
+    "self_undermining_statement": "The center is not the center.",
+    "paradox": "the center is, paradoxically, within the structure and outside it"
+  }
+}

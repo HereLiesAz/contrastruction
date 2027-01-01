@@ -1,0 +1,7 @@
+{"_note": "Seeds are starting points, not verified to exist in the archive. Edit freely. source_type: primary | secondary | unannounced. Priority rows: SIGNIFIED, BETRAYAL.",
+ "seeds": [
+  {"id": "morningstar", "url": "http://www.fudco.com/chip/deconstr.html", "source_type": "secondary", "author": "Chip Morningstar", "work": "How To Deconstruct Almost Anything", "why": "method source; control seed"},
+  {"id": "courses_deconstruction", "url": "http://www.stanford.edu/~mrosenfe/", "source_type": "secondary", "author": "", "work": "course pages", "prefix": true, "why": "placeholder: replace with real course/lecture-note hosts after CDX checks"},
+  {"id": "derrida_texts", "url": "http://www.hydra.umn.edu/derrida/", "source_type": "primary", "author": "Jacques Derrida", "work": "online translations", "prefix": true, "why": "primary text; check availability"},
+  {"id": "demanr", "url": "http://www.theory.org.uk/", "source_type": "secondary", "author": "", "work": "theory.org.uk", "prefix": true, "why": "introductions; secondary"}
+ ]}

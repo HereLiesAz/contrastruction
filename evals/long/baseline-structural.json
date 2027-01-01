@@ -1,0 +1,213 @@
+{
+  "structural": {
+    "single_slots": {
+      "distinction_keys": [
+        "pair",
+        "label"
+      ],
+      "hierarchy_keys": [
+        "side",
+        "evidence"
+      ],
+      "second_keys": [
+        "text",
+        "self_reference",
+        "undermines",
+        "derivation"
+      ],
+      "binaries_per_record": 1,
+      "positions_per_record": 1
+    },
+    "fixtures": {
+      "f1_sentence": {
+        "words": 6,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [
+          {
+            "term": "asset",
+            "gold_occurrences": 1,
+            "substring_hits": 1,
+            "occurrences_found_by_record_module": 1,
+            "offsets_recorded": true
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 6816,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 6,
+          "one_word_edit_rejected_as_identical": false
+        }
+      },
+      "f2_paragraph": {
+        "words": 99,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [
+          {
+            "term": "asset",
+            "gold_occurrences": 3,
+            "substring_hits": 3,
+            "occurrences_found_by_record_module": 3,
+            "offsets_recorded": true
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 14301,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 99,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f3_shift": {
+        "words": 130,
+        "occurrence_identity": {
+          "applies": true,
+          "term": "bank",
+          "gold_occurrences": 7,
+          "gold_senses": [
+            "money",
+            "river",
+            "safekeeping"
+          ],
+          "two_senses_for_one_span_accepted": false,
+          "two_senses_with_occurrence_ids_and_context_accepted": true,
+          "can_say_which_occurrence": true
+        },
+        "substring": [
+          {
+            "term": "bank",
+            "gold_occurrences": 7,
+            "substring_hits": 7,
+            "occurrences_found_by_record_module": 7,
+            "offsets_recorded": true
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 16131,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 130,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f4_contradiction": {
+        "words": 421,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [],
+        "prompt_size": {
+          "chars_per_pass": 40876,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 421,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f5_chapter": {
+        "words": 709,
+        "occurrence_identity": {
+          "applies": true,
+          "term": "asset",
+          "gold_occurrences": 5,
+          "gold_senses": [
+            "balance",
+            "valuable"
+          ],
+          "two_senses_for_one_span_accepted": false,
+          "two_senses_with_occurrence_ids_and_context_accepted": true,
+          "can_say_which_occurrence": true
+        },
+        "substring": [
+          {
+            "term": "asset",
+            "gold_occurrences": 5,
+            "substring_hits": 5,
+            "occurrences_found_by_record_module": 5,
+            "offsets_recorded": true
+          },
+          {
+            "term": "charge",
+            "gold_occurrences": 5,
+            "substring_hits": 5,
+            "occurrences_found_by_record_module": 5,
+            "offsets_recorded": true
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 63016,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 709,
+          "one_word_edit_rejected_as_identical": true
+        }
+      },
+      "f6_real_morningstar_jfk": {
+        "words": 7,
+        "occurrence_identity": {
+          "applies": false
+        },
+        "substring": [
+          {
+            "term": "homosexual",
+            "gold_occurrences": 1,
+            "substring_hits": 1,
+            "occurrences_found_by_record_module": 1,
+            "offsets_recorded": true
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 6861,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 7,
+          "one_word_edit_rejected_as_identical": false
+        }
+      },
+      "f7_real_derrida_center": {
+        "words": 86,
+        "occurrence_identity": {
+          "applies": true,
+          "term": "center",
+          "gold_occurrences": 8,
+          "gold_senses": [
+            "location",
+            "principle"
+          ],
+          "two_senses_for_one_span_accepted": false,
+          "two_senses_with_occurrence_ids_and_context_accepted": true,
+          "can_say_which_occurrence": true
+        },
+        "substring": [
+          {
+            "term": "center",
+            "gold_occurrences": 8,
+            "substring_hits": 8,
+            "occurrences_found_by_record_module": 8,
+            "offsets_recorded": true
+          }
+        ],
+        "prompt_size": {
+          "chars_per_pass": 14121,
+          "steps_embedding_full_text": 15
+        },
+        "revise_similarity": {
+          "words": 86,
+          "one_word_edit_rejected_as_identical": true
+        }
+      }
+    }
+  },
+  "live": "NOT RUN: --live not given"
+}

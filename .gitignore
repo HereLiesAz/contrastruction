@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+build/
+dist/
+out/
+__pycache__/
+*.pyc
+contrastruct-failures.jsonl
+wayback_out/

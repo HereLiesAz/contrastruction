@@ -1,0 +1,33 @@
+# The Ferry
+
+## One
+
+The Pell Street ferry carried eleven hundred people a day across the strait, and the company that ran it described its boats, in every annual report, as its principal {{asset:balance|asset}}. The phrase was accountant's English: a thing owned, carried at cost, written down each year as the hulls aged. The ferry's {{charge:fee|charge}} for a crossing was two dollars, unchanged since the boats were new. <<c1|The company had promised the town, in writing, that it would never raise that fare without a public vote.>> The promise was framed in the ticket office, and children learned to read by sounding it out.
+
+## Two
+
+The captain of the oldest boat was a woman named Odell, and she was in {{charge:duty|charge}} of forty crossings a week. She did not think of the boat as an {{asset:balance|asset}}. She thought of it as a thing that could be lost with the people in it, and she kept a list, handwritten, of what she would do in each way it could go wrong. The deckhands called the list the Book. New hands read it on their first day and were quizzed on it on their second.
+
+## Three
+
+In the autumn a passenger fell from the upper deck, and a dispute followed about whose fault it was. The town newspaper printed a {{charge:accusation|charge}} that the company had cut the number of deckhands to save money. The company denied it. <<d1|The board published the staffing rosters for the past five years so that anyone could count the deckhands.>> The rosters showed no cuts, and the newspaper printed a correction on page four, below a notice about drain repairs.
+
+## Four
+
+Odell testified at the inquiry. Asked whether the boat was safe, she said that safe was not a property a boat had but a thing the crew did, every crossing, and that a boat with a good crew was an {{asset:valuable|asset}} in a sense the ledger had no column for. The inquiry's lawyer asked her to confine herself to the facts. She said that was a fact. The transcript records a pause here, and then the lawyer moving on.
+
+## Five
+
+The company's reply to the inquiry was to invest. It bought two new engines, retrained the crews, and paid Odell's deckhands above the going rate, on the theory that the people who knew the Book were the {{asset:valuable|asset}} that could not be bought from a shipyard. The board said so in its next report, in a paragraph that sat awkwardly beside the balance sheet, where the same boats were still listed as {{asset:balance|assets}} at depreciated cost.
+
+## Six
+
+Costs rose. The new engines burned less fuel but cost more to keep, and the higher wages were permanent. By the third year the ferry was losing money on every crossing, and the board began to discuss the one number it had said it would never touch. <<d2|It held a public meeting on the fare, with the ticket office's framed promise on the wall behind the chair.>> Two hundred people came. Most of them said they would pay more, and a few said they would not, and the chair wrote all of it down.
+
+## Seven
+
+The vote was never taken. In January the company, facing a deadline from its lender, raised the fare to three dollars by notice, effective the first of March. <<c2|It did not hold a vote, and it did not tell the town in advance.>> The notice was posted at the ticket office, below the framed promise. A deckhand who had memorised the Book noticed that the two papers hung eighteen inches apart, and said so to Odell, who said she had noticed too.
+
+## Eight
+
+The lender, asked later, called the fare increase a routine {{charge:fee|charge}} adjustment and said it had not known about the promise. The board said the promise had been made by an earlier board. The town said it had been made to the town. Odell, asked what she thought, said she was in {{charge:duty|charge}} of the boat and not of the paperwork, and that the boat would run on Monday either way. It did. The ferry carried eleven hundred people that day across the strait, and the ticket office took their three dollars.
