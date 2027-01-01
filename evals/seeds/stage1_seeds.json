@@ -1,5 +1,5 @@
 {
-  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. S61 to S70 (retrieved 2027-01-01) are four slogans from Wikipedia article text, a Twain epigram, two statutes (42 USC 2000e-2(a)(1), 18 USC 1001) and three Hacker News comments. S71 to S80 (retrieved 2027-01-01) are three statutes (35 USC 101, 29 USC 203(g) and (e)(1)), Emerson, Wilde, Franklin, a Bierce entry and three Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md.",
+  "_note": "Stage 1 seed records (deconstruction only), drafted by Claude for Az to review and correct; unreviewed. Each target is real text taken from the web or a public-domain source named in 'source' (retrieved 2026-12-29). S21 to S25 are real Hacker News comments (commenter names omitted). S26 to S30 are real personal-blog passages (Derek Sivers, Jason Kottke, Seth Godin), named as the blogs' own bylines. S31 to S40 (retrieved 2026-12-31) are seven Hacker News comments, two Project Gutenberg paragraphs (Wilde, Veblen) and one statute sentence (47 USC 230(c)(1)). S41 to S50 (retrieved 2027-01-01) are three statute texts (15 USC 45(a)(1), 26 USC 61(a), 18 USC 1465), four Hacker News comments and three Devil's Dictionary entries (Bierce). S51 to S60 (retrieved 2027-01-01) are three statutes (15 USC 1, 42 USC 1983, 17 USC 107), Machiavelli, Adam Smith, one more Bierce entry and four Hacker News comments. S61 to S70 (retrieved 2027-01-01) are four slogans from Wikipedia article text, a Twain epigram, two statutes (42 USC 2000e-2(a)(1), 18 USC 1001) and three Hacker News comments. S71 to S80 (retrieved 2027-01-01) are three statutes (35 USC 101, 29 USC 203(g) and (e)(1)), Emerson, Wilde, Franklin, a Bierce entry and three Hacker News comments. All 30 targets were string-checked against the live source page the same day (whitespace normalised, zero-width characters removed). The record (steps 3 to 7 with differance 5b, plus residue) is this project's reading, not the author's. 'split' is a proposal: 'fewshot' for teacher demonstrations, 'heldout' for evaluation. See docs/seed-records.md. S81 to S100 (retrieved 2027-01-01) are six public-domain paragraphs (Austen, Thoreau, Swift, Dickens, Hobbes, Wollstonecraft), a Bierce entry, four statutes (42 USC 1981, 18 USC 241, 17 USC 102(a), 18 USC 1461) and ten Hacker News comments.",
   "records": [
     {
       "id": "S01_mill_harm_principle",
@@ -3631,6 +3631,915 @@
         "residue": "Said: idleness is laziness when the person is low. Assumed: a standard of warrant that exists apart from rank, when the entry's 'degree' supplies it."
       },
       "split": "heldout"
+    },
+    {
+      "id": "S81_austen_truth_acknowledged",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Jane Austen",
+        "work": "Pride and Prejudice, chapter 1 (Project Gutenberg #1342)",
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/1342/pg1342.txt)",
+        "license": "public domain"
+      },
+      "target": "It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.",
+      "record": {
+        "reading": "A single man of good fortune must want a wife, a truth so well fixed in the minds of neighbouring families that they treat him as the property of one of their daughters.",
+        "distinction": {
+          "pair": [
+            "single man",
+            "wife"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "single man",
+          "evidence": "'a single man in possession of a good fortune must be in want of a wife' gives the man the want, and the wife as what he lacks"
+        },
+        "differance": {
+          "signified": "a 'truth universally acknowledged' as a fact that holds apart from who acknowledges it",
+          "sign": "the word 'acknowledged'",
+          "unjustified_trust": "'a truth universally acknowledged' is trusted as a truth, though the next sentence says where it is held",
+          "betrayal": "this truth is so well fixed in the minds of the surrounding families",
+          "shows": "The truth is said to be 'fixed in the minds of the surrounding families', so it is a belief held by those who would have the man married, and the want is theirs."
+        },
+        "second": {
+          "text": "The opening gives the man the want ('must be in want of a wife'). The next sentence places the truth 'in the minds of the surrounding families' and makes the man 'the rightful property' of their daughters. So the want is the families' want, attributed to him. The first reading stays: single men of fortune look for wives. It now includes that the truth is held by those who want him married, and the sentence reports that as the way it is held.",
+          "self_reference": "The sentence states a truth as universal and then says whose minds it is fixed in.",
+          "undermines": "reading",
+          "derivation": "'well fixed in the minds of the surrounding families' gives the truth its holders."
+        },
+        "residue": "Said: a rich single man must want a wife. Assumed: that the want is his, when the next sentence places it in the families who would have him."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S82_thoreau_live_deliberately",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Henry David Thoreau",
+        "work": "Walden, 'Where I Lived, and What I Lived For' (Project Gutenberg #205)",
+        "url": "https://www.gutenberg.org/ebooks/205",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/205/pg205.txt)",
+        "license": "public domain"
+      },
+      "target": "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.",
+      "record": {
+        "reading": "Thoreau went to the woods to live deliberately and learn what life has to teach, so as not to find at death that he had not lived.",
+        "distinction": {
+          "pair": [
+            "deliberately",
+            "lived"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "deliberately",
+          "evidence": "'wished to live deliberately' and 'front only the essential facts' give deliberate choice as the way of living"
+        },
+        "differance": {
+          "signified": "'the essential facts of life' as what is left when the inessential is removed",
+          "sign": "the phrase 'essential facts'",
+          "unjustified_trust": "'essential facts' are trusted as known, though the passage does not say which facts are essential",
+          "betrayal": "when I came to die, discover that I had not lived",
+          "shows": "Whether he lived is to be discovered 'when I came to die', so the deliberate choice is made under a verdict that arrives after it."
+        },
+        "second": {
+          "text": "The passage ranks living 'deliberately' above the alternative. But whether one 'had not lived' is to be discovered 'when I came to die', so the deliberate choice is made under a standard that arrives later. Choosing 'the essential facts' is then a guess at a verdict, a kind of waiting on what cannot yet be known. The first reading stays: live by choice and not by habit. It now includes that the deliberate life is led in trust of a verdict not yet given.",
+          "self_reference": "The passage prefers deliberate living and measures it by a discovery made at death.",
+          "undermines": "hierarchy",
+          "derivation": "'when I came to die, discover that I had not lived' puts the measure after the life."
+        },
+        "residue": "Said: he went to live deliberately. Assumed: a standard of having lived that he can already apply, when the passage says it is discovered at the end."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S83_swift_melancholy_object",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Jonathan Swift",
+        "work": "A Modest Proposal (Project Gutenberg #1080), first sentence",
+        "url": "https://www.gutenberg.org/ebooks/1080",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/1080/pg1080.txt)",
+        "license": "public domain"
+      },
+      "target": "It is a melancholy object to those, who walk through this great town, or travel in the country, when they see the streets, the roads, and cabbin-doors crowded with beggars of the female sex, followed by three, four, or six children, all in rags, and importuning every passenger for an alms.",
+      "record": {
+        "reading": "It is sad for those who travel the streets and roads to see them crowded with women beggars and ragged children asking every passer-by for alms.",
+        "distinction": {
+          "pair": [
+            "beggars",
+            "passenger"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "passenger",
+          "evidence": "the scene is 'a melancholy object to those who walk', so the sadness is placed in the one who passes"
+        },
+        "differance": {
+          "signified": "the scene as an 'object' that is sad in itself to any observer",
+          "sign": "the word 'object'",
+          "unjustified_trust": "'a melancholy object' treats the women and children as what the walker sees, and the sadness as the walker's",
+          "betrayal": "importuning every passenger for an alms",
+          "shows": "The beggars are the ones acting in the sentence, 'importuning every passenger', so the sight is also their address to the walker, reported as a nuisance."
+        },
+        "second": {
+          "text": "The sentence makes the passer-by the one who suffers: the scene is 'a melancholy object to those, who walk'. The women and children are seen from outside, 'crowded' and 'importuning'. Yet the beggars are the ones acting in the sentence, so the scene is also their address to the walker. The first reading stays: the sight is sad. It now includes that the sadness belongs to the walker, and the beggars' request is what the sentence reports as the trouble.",
+          "self_reference": "The sentence mourns a sight and reports the beggars' plea as the walker's burden.",
+          "undermines": "hierarchy",
+          "derivation": "'importuning every passenger' makes the beggars' act a part of the sight."
+        },
+        "residue": "Said: the sight of women and children begging is melancholy. Assumed: that the sadness is a fact about the scene, when the sentence places it in those who pass."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S84_dickens_best_worst",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Charles Dickens",
+        "work": "A Tale of Two Cities, chapter 1 (Project Gutenberg #98), opening",
+        "url": "https://www.gutenberg.org/ebooks/98",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/98/pg98.txt)",
+        "license": "public domain"
+      },
+      "target": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity",
+      "record": {
+        "reading": "The period was at once the best and the worst of times, an age of wisdom and of foolishness, of belief and of incredulity.",
+        "distinction": {
+          "pair": [
+            "best",
+            "worst"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "best",
+          "evidence": "'best', 'wisdom' and 'belief' come first in each pair, and the passage names the age by them"
+        },
+        "differance": {
+          "signified": "the age as a single thing that can be rated best or worst",
+          "sign": "the word 'times'",
+          "unjustified_trust": "each 'it was' names the age as one thing, though the same thing is said to be both",
+          "betrayal": "it was the age of wisdom, it was the age of foolishness",
+          "shows": "The list puts opposites under the same noun, 'age', so the age is where both are present and cannot be rated as one."
+        },
+        "second": {
+          "text": "The sentence lists opposites under the same 'it was' and puts 'best', 'wisdom' and 'belief' first. But each pair shares its noun, so the age is one thing and is both. Ranking one side as the age's truth is what the sentence will not do, though its order does it. The first reading stays: the age was good. It now includes that 'the best of times' and 'the worst of times' are the same times.",
+          "self_reference": "The sentence rates an age as best and as worst in the same words.",
+          "undermines": "hierarchy",
+          "derivation": "'it was the best of times, it was the worst of times' gives both ratings to one noun."
+        },
+        "residue": "Said: the age was best and worst. Assumed: that 'times' names one thing that can be rated, and the sentence says it carries both."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S85_hobbes_solitary_poore",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Thomas Hobbes",
+        "work": "Leviathan, ch. 13 (Project Gutenberg #3207), closing clause",
+        "url": "https://www.gutenberg.org/ebooks/3207",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/3207/pg3207.txt)",
+        "license": "public domain"
+      },
+      "target": "And the life of man, solitary, poore, nasty, brutish, and short.",
+      "record": {
+        "reading": "Without government, Hobbes says, the life of man is solitary, poor, nasty, brutish and short.",
+        "distinction": {
+          "pair": [
+            "solitary",
+            "social"
+          ],
+          "label": "INFERRED",
+          "context": "Hobbes's picture of life before the state, drawn in a book addressed to readers who live in one"
+        },
+        "hierarchy": {
+          "side": "social",
+          "evidence": "'solitary' is the first word of the list and names what is lacking, which is company under a common power"
+        },
+        "differance": {
+          "signified": "life before society as a condition that exists and can be described from outside it",
+          "sign": "the word 'life'",
+          "unjustified_trust": "'the life of man' is described as solitary in a language that presupposes a reader",
+          "betrayal": "solitary, poore, nasty, brutish",
+          "shows": "The condition of solitude is given in a run of five adjectives, a rhetorical series addressed to readers, so it is recounted socially."
+        },
+        "second": {
+          "text": "The clause describes a life that is 'solitary', yet it is a clause in a book, in a shared language and a shared rhythm. The isolation is pictured by those who are not isolated. The first reading stays: life without government is bad. It now includes that the picture of solitude needs a reader, and so is a picture drawn in society.",
+          "self_reference": "The clause describes a life without company in a series of words made for a reader.",
+          "undermines": "hierarchy",
+          "derivation": "'solitary, poore, nasty, brutish' is a series addressed to someone."
+        },
+        "residue": "Said: life without a common power is bad. Assumed: that solitude can be described from outside society, when the description is in a book that readers share."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S86_wollstonecraft_power_over",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Mary Wollstonecraft",
+        "work": "A Vindication of the Rights of Woman (Project Gutenberg #3420)",
+        "url": "https://www.gutenberg.org/ebooks/3420",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/3420/pg3420.txt)",
+        "license": "public domain"
+      },
+      "target": "This is the very point I aim at. I do not wish them to have power over men; but over themselves.",
+      "record": {
+        "reading": "Wollstonecraft wants women to have power over themselves and not over men.",
+        "distinction": {
+          "pair": [
+            "men",
+            "themselves"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "themselves",
+          "evidence": "'I do not wish them to have power over men; but over themselves' sets self-rule against rule over others and prefers the first"
+        },
+        "differance": {
+          "signified": "'power' as a single quantity that can be held over a person or over oneself",
+          "sign": "the word 'power'",
+          "unjustified_trust": "'power over themselves' is trusted to differ from 'power over men', though both are called power",
+          "betrayal": "I do not wish them to have power over men; but over themselves",
+          "shows": "The same word 'power' serves for both, and 'over' holds the self in the same relation as the other person, so self-rule is named in the language of rule."
+        },
+        "second": {
+          "text": "The sentence separates power over men from power over themselves, and prefers the second. But both are 'power', and 'over' puts the self in the same relation as the other, as a subject of command. The refusal of rule over men is made in the language of rule. The first reading stays: women should govern themselves and not men. It now includes that self-government is described as a kind of rule, so the sentence keeps the structure that it refuses.",
+          "self_reference": "The sentence rejects power over others in words that describe self-rule as power over a self.",
+          "undermines": "hierarchy",
+          "derivation": "'power over men; but over themselves' uses one word and one relation for both."
+        },
+        "residue": "Said: power over themselves, not over men. Assumed: that self-rule is a different thing from rule, when the sentence names it by the same word."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S87_bierce_religion",
+      "kind": "pd_paragraph",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "Ambrose Bierce",
+        "work": "The Devil's Dictionary, entry RELIGION (Project Gutenberg #972)",
+        "url": "https://www.gutenberg.org/ebooks/972",
+        "retrieved": "2027-01-01",
+        "via": "Project Gutenberg plain text (https://www.gutenberg.org/cache/epub/972/pg972.txt)",
+        "license": "public domain"
+      },
+      "target": "RELIGION, n. A daughter of Hope and Fear, explaining to Ignorance the nature of the Unknowable.",
+      "record": {
+        "reading": "Religion is the child of hope and fear, explaining to ignorance the nature of the unknowable.",
+        "distinction": {
+          "pair": [
+            "Hope",
+            "Fear"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "Hope",
+          "evidence": "'A daughter of Hope and Fear' names Hope first and gives the daughter a comforting task, 'explaining'"
+        },
+        "differance": {
+          "signified": "'the nature of the Unknowable' as something that can be explained",
+          "sign": "the word 'explaining'",
+          "unjustified_trust": "'explaining' is trusted to do what 'the Unknowable' is said to put beyond explaining",
+          "betrayal": "explaining to Ignorance the nature of the Unknowable",
+          "shows": "The entry itself explains the nature of religion, and does so by naming an Unknowable that it says is beyond explaining, so it performs the act it describes."
+        },
+        "second": {
+          "text": "The entry defines religion as explaining the Unknowable to Ignorance. But a definition also explains, here the nature of religion, and it does so with an Unknowable in view. The entry's own act is the act it describes. The first reading stays: religion is comfort in a hard world. It now includes that the definer explains the Unknowable too, by calling it that and placing it in a sentence.",
+          "self_reference": "The entry explains the unknowable while saying that religion explains it.",
+          "undermines": "reading",
+          "derivation": "'the nature of the Unknowable' is both what religion explains and what the entry names."
+        },
+        "residue": "Said: religion is hope and fear explaining what cannot be known. Assumed: that the entry stands outside the explaining, when it gives one."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S88_usc_1981_white_citizens",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "42 U.S.C. § 1981(a), opening",
+        "url": "https://www.law.cornell.edu/uscode/text/42/1981",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "All persons within the jurisdiction of the United States shall have the same right in every State and Territory to make and enforce contracts, to sue, be parties, give evidence, and to the full and equal benefit of all laws and proceedings for the security of persons and property as is enjoyed by white citizens",
+      "record": {
+        "reading": "All persons in the United States have the same right to make contracts, sue, and have the equal benefit of the laws as white citizens enjoy.",
+        "distinction": {
+          "pair": [
+            "all persons",
+            "white citizens"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "white citizens",
+          "evidence": "'as is enjoyed by white citizens' gives the measure of the right, and 'all persons' are the ones brought up to it"
+        },
+        "differance": {
+          "signified": "'the same right' as an equal standard that exists before the statute",
+          "sign": "the phrase 'as is enjoyed by white citizens'",
+          "unjustified_trust": "the standard of equality is trusted to be what one named group already enjoys",
+          "betrayal": "as is enjoyed by white citizens",
+          "shows": "'All persons' is measured by what one group enjoys, so the universal term is defined by a particular one."
+        },
+        "second": {
+          "text": "The sentence promises 'all persons' the same right and measures it by what 'white citizens' enjoy. The universal term is defined by a particular one, which is named because the norm it sets was unequal. The first reading stays: all persons have equal rights to contract and to sue. It now includes that the equality is stated against a group named as the standard, and the sentence records that standard.",
+          "self_reference": "The sentence states equality for all persons by the measure of one group.",
+          "undermines": "hierarchy",
+          "derivation": "'as is enjoyed by white citizens' sets the group as the norm."
+        },
+        "residue": "Said: all persons get the same right. Assumed: that 'the same' can be defined without a group that has it, which the sentence names."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S89_usc_241_conspiracy",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "18 U.S.C. § 241 (conspiracy against rights), first paragraph",
+        "url": "https://www.law.cornell.edu/uscode/text/18/241",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "If two or more persons conspire to injure, oppress, threaten, or intimidate any person in any State, Territory, Commonwealth, Possession, or District in the free exercise or enjoyment of any right or privilege secured to him by the Constitution or laws of the United States, or because of his having so exercised the same",
+      "record": {
+        "reading": "It is an offence for two or more persons to conspire to injure or intimidate a person in exercising a right secured by the Constitution or laws, or because he did.",
+        "distinction": {
+          "pair": [
+            "two or more persons",
+            "any person"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "any person",
+          "evidence": "'any person' in 'free exercise or enjoyment' of a right is the one protected, against the conspiring 'two or more persons'"
+        },
+        "differance": {
+          "signified": "a right as a possession that a person has before and apart from its exercise",
+          "sign": "the word 'exercise'",
+          "unjustified_trust": "'any right or privilege secured to him' is trusted as a possession, measured by its 'free exercise or enjoyment'",
+          "betrayal": "because of his having so exercised the same",
+          "shows": "The offence includes acting against a person 'because of' a past exercise, so the right is identified through the retaliation that follows it."
+        },
+        "second": {
+          "text": "The sentence protects 'any person' from 'two or more persons'. But the right it protects is also identified through the conspirators' motive, 'because of his having so exercised the same', so the right appears in the statute as what has been retaliated against. The single person is defined as the target of a group. The first reading stays: a group may not injure a person exercising a right. It now includes that the right is named from the reprisal.",
+          "self_reference": "The sentence protects a right in advance and defines it partly by the reprisal after its exercise.",
+          "undermines": "hierarchy",
+          "derivation": "'because of his having so exercised the same' names the right by what follows it."
+        },
+        "residue": "Said: no group may injure a person in the exercise of a right. Assumed: that the right is there before it is exercised, when the sentence names it through the retaliation."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S90_usc_102a_fixed",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "17 U.S.C. § 102(a), first sentence",
+        "url": "https://www.law.cornell.edu/uscode/text/17/102",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Copyright protection subsists, in accordance with this title, in original works of authorship fixed in any tangible medium of expression, now known or later developed, from which they can be perceived, reproduced, or otherwise communicated, either directly or with the aid of a machine or device.",
+      "record": {
+        "reading": "Copyright protects original works of authorship fixed in any tangible medium, now known or later developed, from which they can be perceived or communicated.",
+        "distinction": {
+          "pair": [
+            "original",
+            "fixed"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "original",
+          "evidence": "'original works of authorship' is the subject of protection, and the fixing in a medium is a condition on it"
+        },
+        "differance": {
+          "signified": "a 'work' as a thing that exists before it is fixed",
+          "sign": "the phrase 'tangible medium of expression'",
+          "unjustified_trust": "the work is trusted to be 'original' before it is 'fixed', though the protection attaches only once it is",
+          "betrayal": "now known or later developed",
+          "shows": "The media are 'now known or later developed', so the forms that fix the work and define its limits are open to ones not yet made."
+        },
+        "second": {
+          "text": "The sentence says protection 'subsists' in works, but only those 'fixed in any tangible medium', so what subsists is the work as it is fixed. And the media are 'now known or later developed', so the boundaries of the work are set by forms not yet made. A work is then what its medium lets it be. The first reading stays: original works are protected. It now includes that the work is what its fixing makes it, and 'original' names what the medium carries.",
+          "self_reference": "The sentence protects original works and makes the medium, including media not yet invented, a condition of there being a work.",
+          "undermines": "reading",
+          "derivation": "'now known or later developed' leaves the fixing open to forms that do not yet exist."
+        },
+        "residue": "Said: original works fixed in a medium are protected. Assumed: that the work exists apart from its medium, when protection attaches to the fixing."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S91_usc_1461_obscene_list",
+      "kind": "rule",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "United States Congress",
+        "work": "18 U.S.C. § 1461 (mailing obscene or crime-inciting matter), opening clause",
+        "url": "https://www.law.cornell.edu/uscode/text/18/1461",
+        "retrieved": "2027-01-01",
+        "via": "Cornell Legal Information Institute (LII)",
+        "license": "US government work"
+      },
+      "target": "Every obscene, lewd, lascivious, indecent, filthy or vile article, matter, thing, device, or substance",
+      "record": {
+        "reading": "The statute covers every article or substance that is obscene, lewd, lascivious, indecent, filthy or vile.",
+        "distinction": {
+          "pair": [
+            "thing",
+            "meaning"
+          ],
+          "label": "INFERRED",
+          "context": "an obscenity statute that locates the quality in articles, things, devices and substances, and not in their use or in the reader"
+        },
+        "hierarchy": {
+          "side": "thing",
+          "evidence": "the adjectives are attached to 'article, matter, thing, device, or substance', so the quality is placed in the object"
+        },
+        "differance": {
+          "signified": "obscenity as a property that the article has",
+          "sign": "the run of adjectives 'obscene, lewd, lascivious, indecent, filthy or vile'",
+          "unjustified_trust": "each adjective is trusted to name a quality of the thing, though most of them name a response to it",
+          "betrayal": "lascivious, indecent, filthy or vile",
+          "shows": "'Lascivious', 'indecent', 'filthy' and 'vile' are verdicts of those who judge, piled on one another, and none comes to a definition of the quality."
+        },
+        "second": {
+          "text": "The clause attaches six adjectives to 'article, matter, thing, device, or substance', as if the quality were in the object. But 'lewd', 'filthy' and 'vile' name a reader's response, and each word is explained only by the words beside it. So each is a verdict from the one who judges, and the list is a run of near-synonyms that cannot stop at a definition. The first reading stays: certain things are obscene. It now includes that the things are named by the response that the list piles up.",
+          "self_reference": "The clause locates obscenity in things and names it by a list of responses.",
+          "undermines": "hierarchy",
+          "derivation": "'lascivious, indecent, filthy or vile' is a run of verdicts, not a description of the thing."
+        },
+        "residue": "Said: some things are obscene. Assumed: that obscenity is a quality of the thing, when the list names it by the judgement it provokes."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S92_hn_cashback_subsidy",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Bitcoin transaction malleability: looking at the bytes' (2014-02-14)",
+        "url": "https://news.ycombinator.com/item?id=7237547",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Bitcoin transaction malleability: looking at the bytes'."
+      },
+      "target": "Which is paid by everyone, even people that settle their transaction in case. I use a cash-back credit-card and effectively my fellow shoppers are subsidising my purchases, because we're all collectively paying the card fees which I'm getting a rev-share on. CCs are a deeply weird model.",
+      "record": {
+        "reading": "A cash-back credit card is paid for by other shoppers through card fees, so the speaker's purchases are subsidised by them.",
+        "distinction": {
+          "pair": [
+            "subsidising",
+            "rev-share"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "subsidising",
+          "evidence": "'my fellow shoppers are subsidising my purchases' names others as the payers and the speaker as the one who gains"
+        },
+        "differance": {
+          "signified": "the card fee as a cost paid by the other shoppers and shared with the holder",
+          "sign": "the word 'fellow'",
+          "unjustified_trust": "'fellow shoppers' is trusted as a group separate from the speaker, who receives the reward",
+          "betrayal": "we're all collectively paying the card fees which I'm getting a rev-share on",
+          "shows": "The speaker is among 'we're all collectively paying', so the fees that fund the reward are partly his own."
+        },
+        "second": {
+          "text": "The comment says 'my fellow shoppers are subsidising my purchases', then says 'we're all collectively paying the card fees', which includes the speaker. He is subsidiser and subsidised. The first reading stays: cash back is paid for by others. It now includes that the speaker pays part of the fees he is refunded, so payer and beneficiary overlap.",
+          "self_reference": "The comment says others subsidise the speaker and counts the speaker among those who pay.",
+          "undermines": "reading",
+          "derivation": "'we're all collectively paying the card fees' includes the speaker among the payers."
+        },
+        "residue": "Said: my fellow shoppers subsidise my cash back. Assumed: that the payers and the recipient are different people, when the comment says we all pay."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S93_hn_smart_thermostat",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Honeywell Lyric thermostat' (2014-06-10)",
+        "url": "https://news.ycombinator.com/item?id=7873636",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Honeywell Lyric thermostat'."
+      },
+      "target": "not sure the 'smart' thermostat market will grow huge in a reasonable time frame. 'save' money by buying a 250-400$ (+ installation) thermostat when a normal one costs around 40$. This works for some people/situations, but I'd rather just turn the heat down before I go out the door. On top of it all, your thermostat can now be used against you in a court of law, and who knows what companies will do with this information.",
+      "record": {
+        "reading": "A smart thermostat costs far more than a normal one and can be used against the owner, so the speaker would turn the heat down himself before going out.",
+        "distinction": {
+          "pair": [
+            "smart",
+            "normal"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "normal",
+          "evidence": "'a normal one costs around 40$' and 'I'd rather just turn the heat down' rank the ordinary device and the person's own act above the smart one"
+        },
+        "differance": {
+          "signified": "saving money as the thing the smart thermostat is for",
+          "sign": "the scare quotes around 'save'",
+          "unjustified_trust": "the quotation marks say the saving is not real, while the comment's own alternative saves by the same means",
+          "betrayal": "I'd rather just turn the heat down before I go out the door",
+          "shows": "The speaker's alternative is the saving itself, done by a person, so what the smart thermostat is said to sell is an act he already performs."
+        },
+        "second": {
+          "text": "The comment ranks the 'normal' thermostat above the 'smart' one and puts 'save' in quotation marks for the smart one's saving. But its alternative, 'turn the heat down before I go out the door', is that same saving, done by a person. The smart thermostat's claim is then the person's act, moved into the device. The first reading stays: a smart thermostat is not worth the price. It now includes that what it is said to sell is the act the speaker already performs.",
+          "self_reference": "The comment doubts the smart thermostat's saving and recommends an act that saves in the same way.",
+          "undermines": "hierarchy",
+          "derivation": "'turn the heat down before I go out the door' is the saving that 'save' in quotation marks doubts."
+        },
+        "residue": "Said: a smart thermostat is overpriced and intrusive. Assumed: that the saving is not real, when the speaker's own alternative is the same saving."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S94_hn_musicians_teachers",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'To Apple, Love Taylor' (2015-06-21)",
+        "url": "https://news.ycombinator.com/item?id=9754934",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'To Apple, Love Taylor'."
+      },
+      "target": "That just seems to result in everyone getting underpaid. Keep paying musicians, let's just figure out how to pay teachers and bus drivers and everyone else more. If we say that musicians should be paid less because our standard as society is that everyone else is underpaid and that's fine, that's really disrespectful to the productive workers for the world.",
+      "record": {
+        "reading": "Musicians should keep being paid, and the answer is to pay teachers, bus drivers and others more, and not to set musicians' pay by everyone else's.",
+        "distinction": {
+          "pair": [
+            "musicians",
+            "productive workers"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "productive workers",
+          "evidence": "'really disrespectful to the productive workers for the world' names the other workers as those whose standing is at stake"
+        },
+        "differance": {
+          "signified": "'productive work' as a measure of what workers are owed",
+          "sign": "the word 'productive'",
+          "unjustified_trust": "'the productive workers for the world' is trusted as a class, though the comment began by defending musicians' pay",
+          "betrayal": "that's really disrespectful to the productive workers for the world",
+          "shows": "The defence of musicians ends by calling other workers 'productive', the word by which workers might be ranked, and uses it against ranking musicians below them."
+        },
+        "second": {
+          "text": "The comment defends musicians' pay by asking that teachers and bus drivers be paid more. It then names 'the productive workers for the world' as those disrespected by lowering musicians' pay. 'Productive' is the word that would rank workers, and the comment uses it against a ranking of musicians below others. The first reading stays: raise everyone's pay, and do not lower the musicians'. It now includes that the defence relies on the measure of productivity by which musicians might be ranked.",
+          "self_reference": "The comment defends one group of workers by a word that would rank them.",
+          "undermines": "hierarchy",
+          "derivation": "'productive workers for the world' is the measure the defence of musicians relies on."
+        },
+        "residue": "Said: keep paying musicians and raise pay for others. Assumed: that 'productive' names workers without ranking them, when the comment uses it as a rank."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S95_hn_campus_consequences",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Why I didn’t apologize for that Yale Law School email' (2021-10-26)",
+        "url": "https://news.ycombinator.com/item?id=29001858",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Why I didn’t apologize for that Yale Law School email'."
+      },
+      "target": "Free speech on campus does actually mean freedom from consequences from the administration. Yale might not have to allow free speech on its campus, but it purports to. And what they did was a violation of that principle. And while the other students are free to harass him for invented crimes, he's free to call them out for doing so.",
+      "record": {
+        "reading": "Free speech on campus means freedom from consequences from the administration, while other students are free to criticise him and he is free to answer.",
+        "distinction": {
+          "pair": [
+            "free speech",
+            "consequences"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "free speech",
+          "evidence": "'Free speech on campus does actually mean freedom from consequences' ranks speech above the consequences it may bring"
+        },
+        "differance": {
+          "signified": "'consequences' as something that comes from the administration and not from other students",
+          "sign": "the phrase 'freedom from consequences'",
+          "unjustified_trust": "'consequences' is trusted to mean what the administration does, with the students' response left outside",
+          "betrayal": "the other students are free to harass him for invented crimes, he's free to call them out",
+          "shows": "Harassment and reply are consequences of speech, so the speech the comment defends is one in which consequences are allowed from everyone except the administration."
+        },
+        "second": {
+          "text": "The comment says free speech 'does actually mean freedom from consequences' from the administration. Yet it says the other students are 'free to harass him', and that he is 'free to call them out'. Harassment and reply are consequences of speech, so the free speech it describes allows consequences from every source except the administration. The first reading stays: the administration should not punish speech. It now includes that 'freedom from consequences' names freedom from one source of consequences only.",
+          "self_reference": "The comment claims freedom from consequences and describes a field full of them.",
+          "undermines": "hierarchy",
+          "derivation": "'free to harass him ... free to call them out' lists consequences of speech."
+        },
+        "residue": "Said: free speech means freedom from the administration's consequences. Assumed: that consequences are one thing, when the comment allows the others."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S96_hn_fares_regressive_tax",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Toll roads are spreading in America' (2025-12-28)",
+        "url": "https://news.ycombinator.com/item?id=46412053",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Toll roads are spreading in America'."
+      },
+      "target": "This is a strange argument that leaves out some important considerations. You could easily say that because the rich don’t need to use public transit the fares charged for riding public transit are a regressive tax on the working class that use it. Shouldn’t you also argue against public transportation ride fares enriching the private companies that build turnstiles and ticketing machines?",
+      "record": {
+        "reading": "By the same argument public transit fares would be a regressive tax on the working class, so one should also object to fares enriching the firms that build turnstiles.",
+        "distinction": {
+          "pair": [
+            "the rich",
+            "the working class"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "the working class",
+          "evidence": "'a regressive tax on the working class that use it' puts the working class as the group burdened by the charge"
+        },
+        "differance": {
+          "signified": "a fare as a tax, a charge owed to the public",
+          "sign": "the phrase 'regressive tax'",
+          "unjustified_trust": "'a regressive tax' is trusted to describe a fare, though a fare is a price for a ride",
+          "betrayal": "a regressive tax on the working class that use it",
+          "shows": "The comment's example works only if a fare and a tax are the same kind of thing, which is the equivalence the argument it answers needed."
+        },
+        "second": {
+          "text": "The comment offers an analogy that is meant to make the original argument look strange: by it, fares would be 'a regressive tax'. But the analogy works only if a fare and a tax are the same kind of thing, which is the equivalence the original argument needed. The comment uses the premise it rejects as its example. The first reading stays: the original argument proves too much. It now includes that the reply makes sense only by granting the original's central equivalence.",
+          "self_reference": "The comment answers an argument by an example that grants the argument's premise.",
+          "undermines": "reading",
+          "derivation": "'a regressive tax on the working class' uses the equivalence the comment treats as strange."
+        },
+        "residue": "Said: this argument would also make fares a regressive tax, which is absurd. Assumed: that the equivalence of charge and tax is absurd, when the example needs it."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S97_hn_sunscreen_mandate",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Why You Have to Wear a Seat Belt, but Can Drive a Motorcycle' (2015-05-12)",
+        "url": "https://news.ycombinator.com/item?id=9534758",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Why You Have to Wear a Seat Belt, but Can Drive a Motorcycle'."
+      },
+      "target": "Or do we bear less cost because these people die, which saves heath care costs over their lives? Similarly, you could also argue than lack of sunscreen use leads to massive costs to society, so why not mandate that we all wear sunscreen at the beach and fine those who don't?",
+      "record": {
+        "reading": "If cost to society justified seat belt mandates, the same argument would justify fining people who go without sunscreen at the beach.",
+        "distinction": {
+          "pair": [
+            "choice",
+            "mandate"
+          ],
+          "label": "INFERRED",
+          "context": "a reply in a thread on why seat belts are required and motorcycle helmets are not, arguing from the cost to society"
+        },
+        "hierarchy": {
+          "side": "choice",
+          "evidence": "'why not mandate' is asked as a reductio, which sets the individual's choice against the mandate it says cost would justify"
+        },
+        "differance": {
+          "signified": "'cost' to society as a fixed quantity that could justify a mandate",
+          "sign": "the word 'cost'",
+          "unjustified_trust": "cost is trusted as calculable, though the comment suggests it could come out negative",
+          "betrayal": "Or do we bear less cost because these people die",
+          "shows": "The comment asks whether death reduces the cost to society, so the argument from cost could favour the outcome it is used to prevent."
+        },
+        "second": {
+          "text": "The comment uses 'cost' to make its point about sunscreen, and begins by asking whether society bears 'less cost because these people die'. If death reduces cost, the argument from cost would favour the outcome it is meant to prevent. Cost then does not settle whether a mandate is right, and the sunscreen example is not the reductio it looks like. The first reading stays: cost to society cannot alone justify mandates. It now includes that the comment's own calculation shows why.",
+          "self_reference": "The comment argues from cost and asks in its first sentence whether cost might fall when people die.",
+          "undermines": "hierarchy",
+          "derivation": "'bear less cost because these people die' turns cost into a saving."
+        },
+        "residue": "Said: cost to society does not justify a mandate, or sunscreen would be required. Assumed: that cost points one way, when the comment says it might not."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S98_hn_curriculum_preference",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Colorado’s Effort Against Teenage Pregnancies Is a Startling Success' (2015-07-06)",
+        "url": "https://news.ycombinator.com/item?id=9840579",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Colorado’s Effort Against Teenage Pregnancies Is a Startling Success'."
+      },
+      "target": "The parents are free to home school their children if they do not want them to learn the curriculum being taught. If we let every parent determine the curriculum for all students, well we would never even get the curriculum defined. So what is taught has to be chosen based on what is most beneficial for the children (as a whole) to be functioning members of society, and not on parent preference.",
+      "record": {
+        "reading": "Parents who dislike the curriculum can home school, and a curriculum cannot be set by each parent, so it is chosen for what benefits the children as a whole.",
+        "distinction": {
+          "pair": [
+            "parent preference",
+            "children"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "children",
+          "evidence": "'not on parent preference' sets preference against what is 'most beneficial for the children'"
+        },
+        "differance": {
+          "signified": "what is 'most beneficial for the children (as a whole)' as a standard that exists apart from anyone's preference",
+          "sign": "the phrase 'as a whole'",
+          "unjustified_trust": "'most beneficial' is trusted as a fact, though the comment says it 'has to be chosen'",
+          "betrayal": "has to be chosen based on what is most beneficial",
+          "shows": "The beneficial is chosen, and a choice is someone's preference, so the standard set against preference is itself chosen."
+        },
+        "second": {
+          "text": "The comment ranks what is 'most beneficial for the children' above 'parent preference'. But what is taught 'has to be chosen', and a choice is someone's preference, exercised by the body that sets the curriculum. The standard set against preference is itself chosen. The first reading stays: a curriculum cannot be set by each parent. It now includes that a curriculum is always someone's preference, in this case a public one.",
+          "self_reference": "The comment sets a chosen standard against preference.",
+          "undermines": "hierarchy",
+          "derivation": "'has to be chosen based on what is most beneficial' makes the standard a choice."
+        },
+        "residue": "Said: the curriculum is set for what benefits children, not what parents prefer. Assumed: that the benefit is there to be found, when the comment says it is chosen."
+      },
+      "split": "fewshot"
+    },
+    {
+      "id": "S99_hn_lazy_lawn",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'Organic Lawn Care For the Cheap and Lazy' (2014-07-21)",
+        "url": "https://news.ycombinator.com/item?id=8066498",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'Organic Lawn Care For the Cheap and Lazy'."
+      },
+      "target": "Now I'm curious what the cheapest and laziest lawn care solution would be for someone only interested in avoiding municipal fines and rocks through the windows from neighbors. It's got to be cleverer than mowing less frequently. Surely there's some way to hack lawns so they require almost no care at all right? (Short of buying a townhome?)",
+      "record": {
+        "reading": "The speaker wants the cheapest and laziest lawn care that only avoids fines and stones through windows, and hopes some way of hacking lawns will need almost no care.",
+        "distinction": {
+          "pair": [
+            "care",
+            "compliance"
+          ],
+          "label": "INFERRED",
+          "context": "a thread on lawn care for someone whose aim is to satisfy neighbours and the municipality, and not to have a good lawn"
+        },
+        "hierarchy": {
+          "side": "compliance",
+          "evidence": "'only interested in avoiding municipal fines and rocks through the windows' makes the aim to satisfy others and not to care for the lawn"
+        },
+        "differance": {
+          "signified": "a lawn as an object that needs care apart from who sees it",
+          "sign": "the word 'lawn'",
+          "unjustified_trust": "'hack lawns so they require almost no care' treats the care as a cost and the lawn as a fixed object",
+          "betrayal": "avoiding municipal fines and rocks through the windows from neighbors",
+          "shows": "The lawn's only purpose is to avoid the reactions of the city and the neighbours, so the care the speaker wants to avoid is what their view demands."
+        },
+        "second": {
+          "text": "The comment ranks avoiding fines and broken windows above caring for the lawn. But its only reason for a lawn is what 'municipal fines' and 'neighbors' do, so the lawn exists as the city's and the neighbours' expectation. What he wants to avoid is the care that this expectation demands, and what he wants to keep is the lawn it demands. The first reading stays: he wants a lawn that needs no care. It now includes that the lawn is a relation to onlookers, and the care is owed to them.",
+          "self_reference": "The comment wants to avoid the care of a lawn and keep the lawn for the sake of onlookers.",
+          "undermines": "hierarchy",
+          "derivation": "'avoiding municipal fines and rocks through the windows from neighbors' makes the lawn a demand of others."
+        },
+        "residue": "Said: I want the laziest lawn that avoids fines. Assumed: that the lawn is one's own, when its only reason is the view of the neighbours."
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "S100_hn_est_eastern",
+      "kind": "forum_claim",
+      "stage": 1,
+      "source": {
+        "kind": "real_web",
+        "author": "anonymous Hacker News commenter (name omitted)",
+        "work": "Comment on 'NASA announces discovery of Earth-like planet with earth similarity index 0.98' (2015-07-23)",
+        "url": "https://news.ycombinator.com/item?id=9935832",
+        "retrieved": "2027-01-01",
+        "via": "Hacker News, read through the HN Algolia API",
+        "license": "forum comment; copyright held by the commenter; short quotation, name omitted",
+        "original_context": "A Hacker News thread titled 'NASA announces discovery of Earth-like planet with earth similarity index 0.98'."
+      },
+      "target": "People think they are being more precise by saying \"EST,\" but, quick, are we in daylight savings time now, or out of it? It turns out we are, and I don't meant to suggest that GP didn't know this. But what if we weren't in daylight savings time, and GP said \"EST\"? Would we have to change an hour? I highly recommend just saying \"Eastern Time.\"",
+      "record": {
+        "reading": "Saying 'EST' looks more precise but is not, because it depends on whether daylight saving time is in effect, so 'Eastern Time' is better.",
+        "distinction": {
+          "pair": [
+            "EST",
+            "Eastern Time"
+          ],
+          "label": "STATED",
+          "context": ""
+        },
+        "hierarchy": {
+          "side": "Eastern Time",
+          "evidence": "'I highly recommend just saying \"Eastern Time\"' ranks the general name above the abbreviation that seems more precise"
+        },
+        "differance": {
+          "signified": "precision as a quality that a label such as 'EST' has",
+          "sign": "the label 'EST'",
+          "unjustified_trust": "'People think they are being more precise' names precision as the thing sought, and trusts it to come with the label",
+          "betrayal": "It turns out we are",
+          "shows": "The comment reports a fact that had to be turned out, whether it is daylight saving time now, so the knowledge it says 'EST' demands is needed to read its own example."
+        },
+        "second": {
+          "text": "The comment ranks 'Eastern Time' above 'EST' because 'EST' needs the speaker to know whether daylight saving time is in effect. But it says 'It turns out we are', which reports a fact that had to be found out, so the knowledge it says 'EST' demands is needed to read the comment too. 'Eastern Time' does not remove the fact, it hides the need for it. The first reading stays: prefer the name that does not depend on the season. It now includes that the name still means the offset in force, and the fact is still there.",
+          "self_reference": "The comment says a label demands a fact and reports that fact as something it had to find out.",
+          "undermines": "hierarchy",
+          "derivation": "'It turns out we are' shows the fact the comment says 'EST' demands."
+        },
+        "residue": "Said: 'Eastern Time' is safer than 'EST'. Assumed: that the general name avoids the need to know the offset, when the offset is what it names."
+      },
+      "split": "fewshot"
     }
   ]
 }
