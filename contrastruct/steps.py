@@ -9,7 +9,7 @@ import re
 
 from .record import OPEN_KINDS, VALUE_KINDS, occurrences
 from . import twopass
-from .util import closest_span, contains, norm, sentences, span_in, term_in
+from .util import closest_span, contains, norm, sentences, span_in, term_in, term_named
 
 SYSTEM = (
     "You perform ONE step of a fixed text-analysis procedure (deconstruction, then contrastruction). "
@@ -135,7 +135,7 @@ def entendre_words_validate(c, o):
             o["words"] = span
         else:
             near = closest_span(c["target_text"], o["words"])
-            e.append("words is not an exact quote from the target" + (f". The closest words in the target are: \"{near}\"" if near else ""))
+            e.append("words is not an exact quote from the target" + (f". The closest words in the target are: \"{near}\". Use that stretch, or any unbroken part of it, exactly as it stands" if near else ""))
         if len(o["words"].split()) > 12:
             e.append("words is longer than twelve words: quote only the words that carry the two senses")
     return e
@@ -196,6 +196,7 @@ def distinction_user(c):
             "- STATED: you can copy both X and Y from the target, word for word. Check each one against the target before you answer.\n"
             "- INFERRED: at least one term is a word the target does not contain (an abstract word such as public/private, insider/outsider, "
             "natural/artificial, or a term the target only implies). Then give the context it comes from in 'context'.\n"
+            "Keep each term short, six words at most: the head phrase that names the side, never a whole clause (write 'a divine gift', not 'a divine gift or power from God that is given to some and not to others'). "
             "Many texts rest on an unstated binary; naming it is as good an answer as naming a stated one. Do not label a pair STATED unless both terms are in the target." + widen + hint +
             '\n\nReply: {"pair": ["X", "Y"], "label": "STATED|INFERRED", "context": "<context if INFERRED, else empty>"}')
 
@@ -265,7 +266,7 @@ def differance_user(c):
             "to see it we must betray our bias for speech and look at the writing, so we defer to writing.) "
             "Give: 'signified': what the text trusts without justification; 'sign': the sign it depends on and is never separated from; "
             "'unjustified_trust': the reader's bias, how the target gives that signified weight without justifying it. "
-            "'betrayal': where the bias shows itself, copied from the target character for character, one short stretch (under 25 words), no ellipsis, nothing reworded, no quotation marks or full stop of your own at the ends; it may include the entendre words. "
+            "'betrayal': where the bias shows itself, copied from the target character for character: ONE unbroken stretch from ONE place in the text (3 to 20 words), no ellipsis, nothing skipped or reworded, no quotation marks or full stop of your own at the ends; it may include the entendre words. If the bias shows in two places, pick the clearer one; never join two places, and never trim the middle out. Find it in the target, then copy it. "
             "'shows': one or two sentences on how that passage shows the dependence. "
             "'failing_reading': the reading under which the bias fails: a way of reading the text (or what lies behind it), not a restatement of the favored claim. "
             "'favored_fails': how, under that reading, the privileged side fails (name it). "
@@ -273,7 +274,7 @@ def differance_user(c):
             "'betrayal_of_bias': what the reader must do to see the difference, addressed to the reader: stop trusting the favored side and read through the other. "
             "'difference_seen': what becomes visible only then. "
             "'defers_to': the demoted term, exactly. "
-            "'loop': one or two sentences: the concept or move that forces the deferral, where in the text's own terms it comes from, and how it depends on the opposition it undoes. Name both terms of the distinction, each written exactly as in DISTINCTION above. State the loop; do not resolve it and do not conclude the text is meaningless. "
+            "'loop': one or two sentences: the concept or move that forces the deferral, where in the text's own terms it comes from, and how it depends on the opposition it undoes. Write the loop so that it contains both terms of the distinction exactly as written in DISTINCTION above, copied, not paraphrased, shortened or inflected (" + f"\"{d['pair'][0]}\" and \"{d['pair'][1]}\"" + "). State the loop; do not resolve it and do not conclude the text is meaningless. "
             "'enactment': one to three sentences to the reader of the target that put them in the loop, phrased as a test (if, when, unless), never as a flat claim about a person. "
             "'basis': TEXT, CONTEXT or SUPPOSED: where the failing reading's claims come from (the words, known outside context, or the reading's own premise, stated as 'read as if'). "
             "This is not a refutation and takes nothing apart; the favored side stays available, it stops being self-sufficient." +
@@ -294,7 +295,7 @@ def differance_validate(c, o):
         else:
             near = closest_span(c["target_text"], o["betrayal"])
             e.append("betrayal is not an exact quote from the target; copy one unbroken stretch, no ellipsis" +
-                     (f". The closest words in the target are: \"{near}\"" if near else ""))
+                     (f". The closest words in the target are: \"{near}\". Use that stretch, or any unbroken part of it, exactly as it stands" if near else ""))
     if o.get("signified") and norm(o["signified"]) == norm(o.get("sign", "")):
         e.append("signified and sign must differ (the signified is what the sign points at)")
     if not p7:
@@ -310,7 +311,7 @@ def differance_validate(c, o):
     if o.get("basis") and o["basis"] not in BASES:
         e.append("basis must be TEXT, CONTEXT or SUPPOSED")
     if o.get("loop"):
-        miss = [t for t in c["distinction"]["pair"] if not term_in(o["loop"], t)]
+        miss = [t for t in c["distinction"]["pair"] if not term_named(o["loop"], t)]
         if miss:
             e.append("loop must name both terms of the distinction; missing: " + ", ".join(f"'{m}'" for m in miss))
     if o.get("enactment"):

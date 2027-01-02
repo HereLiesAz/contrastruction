@@ -107,6 +107,26 @@ class Deferral(unittest.TestCase):
         e = STEPS["differance"].validate(ctx(), self.good(loop="The sentence depends on itself."))
         self.assertTrue(any("loop must name both terms" in x for x in e))
 
+    def test_p8_loop_tolerates_inflection_and_a_long_terms_one_miss_but_not_a_missing_side(self):
+        """p8: the p7 first run failed 9 of 12 loops on terms of 5 to 14 words and on inflections (clement/clemency)."""
+        c = ctx(distinction={"pair": ["clement", "a divine gift or power from God received by some"], "label": "INFERRED", "context": "c"},
+                privileged={"side": "clement", "evidence": "e"})
+        ok = "Clemency depends on a divine gift or power from God received, which it never earns."
+        self.assertFalse([x for x in STEPS["differance"].validate(c, self.good(loop=ok)) if "loop" in x])
+        self.assertTrue(any("loop must name both" in x for x in STEPS["differance"].validate(c, self.good(loop="Clement rule depends on itself."))))
+        short = ctx(distinction={"pair": ["people", "assets"], "label": "INFERRED", "context": "c"})
+        self.assertTrue(any("missing: 'assets'" in x for x in STEPS["differance"].validate(short, self.good(loop="The people depend on the people."))))
+
+    def test_p8_prompt_asks_for_short_terms_verbatim_loop_terms_and_one_place_betrayal(self):
+        u = STEPS["differance"].user(ctx())
+        self.assertIn('"people" and "assets"', u)
+        self.assertIn("ONE unbroken stretch from ONE place", u)
+        self.assertIn("six words at most", STEPS["distinction"].user(ctx()))
+
+    def test_p8_spliced_betrayal_is_sent_back_with_a_stretch_to_use(self):
+        e = STEPS["differance"].validate(ctx(), self.good(betrayal="Our people ... greatest asset"))
+        self.assertTrue(any("Use that stretch" in x and "greatest asset" in x for x in e))
+
     def test_enactment_is_a_test_not_a_diagnosis(self):
         self.assertTrue(STEPS["differance"].validate(ctx(), self.good(enactment="You are the asset.")))
         e = STEPS["differance"].validate(ctx(), self.good(enactment="If you hear praise, you are reading through the word. You are an asset."))

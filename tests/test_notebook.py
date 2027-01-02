@@ -64,12 +64,12 @@ class Notebook(unittest.TestCase):
         self.assertIn('"reset", "--hard", "FETCH_HEAD"', src)
 
     def test_the_run_stops_unless_the_code_is_the_expected_prompt_version(self):
-        self.assertIn('EXPECT_PROMPT = "p7"', self.cell("# ---- settings"))
+        self.assertIn('EXPECT_PROMPT = "p8"', self.cell("# ---- settings"))
         src = self.cell("def has_package")
         self.assertIn("EXPECT_PROMPT", src)
         self.assertIn("contrastruct.PROMPT_VERSION != EXPECT_PROMPT", src)
         from contrastruct import PROMPT_VERSION
-        self.assertEqual(PROMPT_VERSION, "p7")
+        self.assertEqual(PROMPT_VERSION, "p8")
 
     def test_the_trial_stops_on_accepted_rows_without_an_entendre(self):
         src = self.cell("# ---- trial")

@@ -25,3 +25,4 @@ Read in this order.
 20. `skills/deconstruct/` and `skills/contrastruct/`: the two skills. `deconstruct` holds the method once (steps 1 to 7, p7); `contrastruct` runs it three times and adds the contrastruction. Worked examples are checked by tests/test_skill_p7.py.
 
 Convention: markdown code blocks use tildes (`~~~`).
+- [prompt-p8.md](prompt-p8.md): p8 repair of the p7 first-try différance failures (short distinction terms, verbatim loop terms, one-place betrayal, inflection-tolerant loop check).
