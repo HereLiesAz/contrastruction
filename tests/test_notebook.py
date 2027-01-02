@@ -71,8 +71,10 @@ class Notebook(unittest.TestCase):
         from contrastruct import PROMPT_VERSION
         self.assertEqual(PROMPT_VERSION, "p8")
 
-    def test_the_trial_stops_on_accepted_rows_without_an_entendre(self):
+    def test_the_trial_no_longer_asks_for_a_hand_delete_and_still_guards_against_entendre_less_rows(self):
         src = self.cell("# ---- trial")
+        self.assertNotIn("Delete", src)
+        self.assertNotIn("SystemExit", src)
         self.assertIn('"entendre" not in', src)
         self.assertLess(src.index('"entendre" not in'), src.index("report.json"))
 

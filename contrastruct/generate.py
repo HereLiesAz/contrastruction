@@ -224,6 +224,35 @@ def read_attempts(out):
     return rows
 
 
+def _stale(r):
+    """A decided row that did not come from the current prompt: its teacher metadata names another prompt_version, or it is an
+    accepted record with no entendre (every record since p7 has one)."""
+    v = (r.get("teacher") or {}).get("prompt_version")
+    if v is not None and v != PROMPT_VERSION:
+        return True
+    return r.get("status") == "accepted" and "entendre" not in (r.get("record") or {})
+
+
+def quarantine_stale(out, log=print):
+    """Move decided rows from an earlier prompt out of OUT/attempts.jsonl into OUT/attempts.stale-<version>.jsonl, so the
+    targets they covered are decided again with the current prompt and the report never mixes prompts. Nothing is deleted.
+    Returns the number moved."""
+    out = Path(out)
+    p = out / "attempts.jsonl"
+    rows = read_attempts(out)
+    stale = [r for r in rows if r.get("status") in DONE and _stale(r)]
+    if not stale:
+        return 0
+    for r in stale:
+        v = (r.get("teacher") or {}).get("prompt_version") or "unknown"
+        with (out / f"attempts.stale-{v}.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    keep = [r for r in rows if not (r.get("status") in DONE and _stale(r))]
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
+    log(f"{len(stale)} decided rows came from an earlier prompt; moved to {out}/attempts.stale-*.jsonl and decided again with {PROMPT_VERSION}")
+    return len(stale)
+
+
 def run(targets, make_pipeline, out, examples=(), teacher=None, budget_s=None, workers=4, clock=time.time, log=print, snapshot_every=100):
     """Decide every target not already decided in OUT/attempts.jsonl, stopping cleanly when the time budget is spent.
     make_pipeline() returns a Pipeline (one per worker thread). Returns a summary dict."""
@@ -303,11 +332,14 @@ def summarize(out):
     rows = list(last.values())
     acc = [r for r in rows if r["status"] == "accepted"]
     steps = defaultdict(lambda: [0, 0])
+    why = Counter()
     for r in rows:
         for c in r.get("step_calls", []):
             if c["attempt"] == 0:
                 steps[c["step"]][0] += 1
                 steps[c["step"]][1] += c["ok"]
+                for e in c.get("errors") or []:
+                    why[f"{c['step']}: {re.split(r'[:;.,]', e, maxsplit=1)[0][:70]}"] += 1
     recs = [{"id": r["id"], "kind": r["kind"], "source": r["source"], "topic": r.get("topic"), "target": r["target"], "record": r["record"]} for r in acc]
     dist = balance.distribution(recs) if recs else {}
     return {
@@ -319,11 +351,13 @@ def summarize(out):
         "by_label": dict(Counter(r["record"]["distinction"]["label"] for r in acc)),
         "failures": dict(Counter(r["failure"] for r in rows if r["status"] == "rejected")),
         "first_try_valid_by_step": {k: {"calls": v[0], "valid": v[1], "rate": round(v[1] / v[0], 3)} for k, v in steps.items()},
+        "first_try_failures_by_check": dict(why.most_common()),
         "flags": dict(Counter(f for r in acc for f in r.get("flags", []))),
         "undermines": dict(Counter(r["record"]["second"]["undermines"] for r in acc)),
         "balance_warnings": balance.warnings(recs) if recs else [],
         "seconds_per_target": round(sum(r.get("seconds", 0) for r in rows) / len(rows), 1) if rows else None,
-        "teacher": next((r.get("teacher") for r in rows if r.get("teacher")), None),
+        "teacher": next((r.get("teacher") for r in reversed(rows) if r.get("teacher")), None),
+        "row_prompt_versions": dict(Counter((r.get("teacher") or {}).get("prompt_version") or "unknown" for r in rows)),
     }
 
 
@@ -364,7 +398,12 @@ def render_report(rep):
          "~~~", "accept rate by kind", _table(rep["by_kind"]), "", "by source pool", _table(rep["by_source_pool"]), "", "by topic", _table(rep["by_topic"]), "~~~", "",
          "~~~", "rejections by failure code", *[f"{k:<28}{v}" for k, v in sorted(rep["failures"].items())], "",
          "first-try validity by step (calls that passed without a retry)", *[f"{k:<28}{v['valid']}/{v['calls']}  {v['rate']:.0%}" for k, v in rep["first_try_valid_by_step"].items()], "~~~", "",
+         *(["first-try failures by check (a call can fail more than one)", "~~~", *[f"{v:>3}  {k}" for k, v in rep.get("first_try_failures_by_check", {}).items()], "~~~", ""]
+           if rep.get("first_try_failures_by_check") else []),
          f"labels: {rep['by_label']}  undermines: {rep['undermines']}  flags for the human sample: {rep['flags']}", ""]
+    vs = rep.get("row_prompt_versions") or {}
+    if set(vs) - {rep["prompt_version"]}:
+        s += [f"WARNING: rows come from more than one prompt ({vs}); the numbers above mix them.", ""]
     if rep["balance_warnings"]:
         s += ["balance warnings (accepted rows only):", "", "~~~", *rep["balance_warnings"], "~~~", ""]
     return "\n".join(s)
@@ -443,6 +482,7 @@ def main(argv=None):
         targets = load_targets(a.targets)
     else:
         ap.error("--targets is required unless --heldout")
+    quarantine_stale(a.out)
     if a.limit:
         done = {r["id"] for r in read_attempts(a.out) if r.get("status") in DONE}
         targets = [t for t in targets if t["id"] not in done][:a.limit]
