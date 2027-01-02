@@ -84,6 +84,37 @@ def term_in(haystack, term):
     return bool(words) and all(w in have for w in words)
 
 
+_STOP = frozenset("a an the of to in on at by for from with and or as is are be was were that this it its their his her".split())
+
+
+def _same_word(a, b):
+    """Same word allowing an inflection or a derivation: equal stems, or a shared beginning covering all but the last two letters
+    of the shorter one (compel/compelled, clement/clemency, preserve/preservation). Words under four letters must be equal."""
+    if a == b:
+        return True
+    n = min(len(a), len(b))
+    if n < 4:
+        return False
+    k = 0
+    while k < n and a[k] == b[k]:
+        k += 1
+    return k >= max(4, n - 2)
+
+
+def term_named(haystack, term):
+    """Is `term` named in `haystack`? Used for the loop (differance), which must engage both terms of the distinction. True if the
+    term is quoted, or if every content word of it (articles, prepositions and the like ignored) has a same-word in the text by
+    _same_word. A long term (five or more content words) may miss one, so a 14-word term need not be retyped letter for letter;
+    a term of four or fewer content words may miss none."""
+    if span_in(haystack, term):
+        return True
+    words = [_stem(w) for w in str(term).split()]
+    content = [w for w in words if w and w not in _STOP] or [w for w in words if w]
+    have = [_stem(w) for w in str(haystack).split()]
+    miss = sum(1 for w in content if not any(_same_word(w, h) for h in have if h))
+    return bool(content) and miss <= (1 if len(content) >= 5 else 0)
+
+
 def sentences(s):
     return [x for x in re.split(r"(?<=[.!?])\s+", str(s).strip()) if x]
 

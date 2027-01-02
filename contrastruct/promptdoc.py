@@ -22,7 +22,7 @@ title: The p7 teacher prompt
 status: generated from contrastruct/steps.py (python -m contrastruct.promptdoc --write); the tests fail when it is stale
 source: Az, 2027-01-01, thread "Align differance step with double meaning"
 ---
-# The p7 teacher prompt
+# The p7 teacher prompt (as revised in p8)
 
 The teacher model is asked one step at a time. Every step gets the same system prompt, one step prompt, and (with `--fewshot`) worked
 examples from `evals/seeds/p7_seeds.json` for the steps that changed. This file shows each of them as the model receives them, on one
