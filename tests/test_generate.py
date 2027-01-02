@@ -247,3 +247,59 @@ class Heldout(unittest.TestCase):
             ts = targets(4)
             g.run(ts, lambda: Pipeline(Teacher(), max_retries=0), d, workers=1, snapshot_every=2)
             self.assertTrue((Path(d) / "report.json").exists())
+
+
+class StaleCheckpoint(unittest.TestCase):
+    """A checkpoint from an earlier prompt (Colab, Drive) is moved aside and decided again; it never mixes into the report."""
+
+    def rows(self, d):
+        good = {"id": "NEW", "status": "accepted", "teacher": {"prompt_version": g.PROMPT_VERSION}, "record": {"entendre": {}}}
+        old_acc = {"id": "OLD1", "status": "accepted", "teacher": {"prompt_version": "p6"}, "record": {}}
+        old_rej = {"id": "OLD2", "status": "rejected", "teacher": {"prompt_version": "p7"}, "failure": "FAIL_DIFFERANCE"}
+        err = {"id": "ERR", "status": "error", "teacher": {"prompt_version": "p6"}}
+        (Path(d) / "attempts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (old_acc, good, old_rej, err)))
+
+    def test_rows_from_other_prompts_are_moved_aside_not_deleted(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.rows(d)
+            self.assertEqual(g.quarantine_stale(d, log=lambda *_: None), 2)
+            self.assertEqual({r["id"] for r in g.read_attempts(d)}, {"NEW", "ERR"})
+            self.assertTrue((Path(d) / "attempts.stale-p6.jsonl").exists() and (Path(d) / "attempts.stale-p7.jsonl").exists())
+            self.assertEqual(g.quarantine_stale(d, log=lambda *_: None), 0)
+
+    def test_an_accepted_row_without_entendre_and_without_a_teacher_is_stale(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "attempts.jsonl").write_text(json.dumps({"id": "X", "status": "accepted", "record": {}}) + "\n")
+            self.assertEqual(g.quarantine_stale(d, log=lambda *_: None), 1)
+            self.assertTrue((Path(d) / "attempts.stale-unknown.jsonl").exists())
+
+    def test_main_decides_the_quarantined_targets_again_and_the_report_is_one_prompt(self):
+        with tempfile.TemporaryDirectory() as d:
+            out, r = Path(d) / "out", SMOKE[0]
+            out.mkdir()
+            (out / "attempts.jsonl").write_text(json.dumps({"id": "A", "status": "accepted", "teacher": {"prompt_version": "p6"}, "record": {}}) + "\n")
+            (Path(d) / "t.jsonl").write_text(json.dumps({"id": "A", "text": r["target"], "kind": r["kind"], "source": r["source"]}) + "\n")
+            script = {k: REPLY[k](r["record"]) for k in REPLY}
+            (Path(d) / "s.json").write_text(json.dumps(script))
+            self.assertEqual(g.main(["--targets", str(Path(d) / "t.jsonl"), "--out", str(out), "--backend", "replay", "--script", str(Path(d) / "s.json"), "--fewshot", "0", "--limit", "5"]), 0)
+            rep = json.loads((out / "report.json").read_text())
+            self.assertEqual(rep["row_prompt_versions"], {g.PROMPT_VERSION: 1})
+            self.assertNotIn("WARNING", (out / "report.md").read_text())
+            self.assertIn("prompt_version: " + g.PROMPT_VERSION, (out / "report.md").read_text())
+
+    def test_a_report_over_mixed_prompts_says_so_and_names_the_latest_teacher(self):
+        rep = {"overall": {"accepted": 0, "n": 0, "rate": None}, "teacher": {"prompt_version": g.PROMPT_VERSION}, "prompt_version": g.PROMPT_VERSION,
+               "seconds_per_target": 0, "by_kind": {}, "by_source_pool": {}, "by_topic": {}, "failures": {}, "first_try_valid_by_step": {},
+               "by_label": {}, "undermines": {}, "flags": {}, "balance_warnings": [], "row_prompt_versions": {"p6": 20, g.PROMPT_VERSION: 20}}
+        self.assertIn("WARNING: rows come from more than one prompt", g.render_report(rep))
+
+
+class FirstTryFailures(unittest.TestCase):
+    def test_the_report_tallies_first_try_failures_by_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            row = {"id": "A", "kind": "k", "source": {}, "topic": "t", "target": "x", "status": "rejected", "failure": "FAIL_DIFFERANCE", "errors": [],
+                   "step_calls": [{"step": "differance", "attempt": 0, "ok": False, "errors": ["loop must name both terms of the distinction; missing: 'a'", "betrayal is not an exact quote from the target; copy one"]},
+                                  {"step": "differance", "attempt": 1, "ok": False, "errors": ["loop must name both terms of the distinction; missing: 'b'"]}]}
+            (Path(d) / "attempts.jsonl").write_text(json.dumps(row) + "\n")
+            rep = g.summarize(d)
+            self.assertEqual(rep["first_try_failures_by_check"], {"differance: loop must name both terms of the distinction": 1, "differance: betrayal is not an exact quote from the target": 1})

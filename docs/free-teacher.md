@@ -77,3 +77,14 @@ The validators check form, as smoke runs 1 and 2 showed: a record can pass all o
 ## Prompt p7 trial (2027-01-01)
 
 Prompt p7 (docs/differance-p7.md, docs/teacher-prompt-p7.md) has never run on a teacher. The notebook now has `TRIAL_ONLY = True`: the run stops after the 20-target trial and skips the held-out calibration. Read `report.md` from the trial (accept rate, the FAIL_ENTENDRE and FAIL_DIFFERANCE counts, per-step first-try rates), then set `TRIAL_ONLY = False` for the long run. Otherwise is used only when `OTHERWISE_DIR` points at a checkout; without it every `sense_b_source` is MODEL. The p7 steps are shown worked examples from `evals/seeds/p7_seeds.json` (eight hand-written records).
+
+## Resuming after a prompt change (p8)
+
+`generate.main` moves every decided row whose teacher `prompt_version` differs from the code's, and every accepted row with no
+`entendre`, out of `attempts.jsonl` into `attempts.stale-<version>.jsonl` before it picks targets. Those targets are decided again
+with the current prompt; nothing is deleted, and nothing has to be deleted by hand. The report header names the latest teacher, and
+warns when rows of more than one prompt are present. The report also tallies first-try failures by check (which validator message
+sent a step back), so a low first-try rate says why.
+
+Balance warnings on a small trial are not findings: the default target mix has two pools (Hacker News, Gutenberg), so one pool is
+always above the 40% cap until a third pool is fetched.
